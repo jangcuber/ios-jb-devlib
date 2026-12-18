@@ -1,0 +1,1317 @@
+{
+  "1ddcfa25e24a": {
+    "q": {
+      "type": "repo",
+      "q": "topic:jailbreak-tweak",
+      "pages": 5
+    },
+    "done": true,
+    "found": 239,
+    "at": "2026-12-18T01:42"
+  },
+  "91b8ffe9ca43": {
+    "q": {
+      "type": "repo",
+      "q": "topic:ios-tweak",
+      "pages": 5
+    },
+    "done": true,
+    "found": 142,
+    "at": "2026-12-18T01:42"
+  },
+  "17ccc4d815cb": {
+    "q": {
+      "type": "repo",
+      "q": "topic:theos",
+      "pages": 5
+    },
+    "done": true,
+    "found": 500,
+    "at": "2026-12-18T01:42"
+  },
+  "15007f990e89": {
+    "q": {
+      "type": "repo",
+      "q": "topic:theos-tweak",
+      "pages": 5
+    },
+    "done": true,
+    "found": 61,
+    "at": "2026-12-18T01:42"
+  },
+  "a28a3315858e": {
+    "q": {
+      "type": "repo",
+      "q": "topic:tweak",
+      "pages": 5
+    },
+    "done": true,
+    "found": 500,
+    "at": "2026-12-18T01:43"
+  },
+  "7a10da56402b": {
+    "q": {
+      "type": "repo",
+      "q": "topic:jailbreak",
+      "pages": 5
+    },
+    "done": true,
+    "found": 500,
+    "at": "2026-12-18T01:43"
+  },
+  "ad1ff9b065cf": {
+    "q": {
+      "type": "repo",
+      "q": "topic:rootless",
+      "pages": 5
+    },
+    "done": true,
+    "found": 418,
+    "at": "2026-12-18T01:44"
+  },
+  "d21a6bc26cd0": {
+    "q": {
+      "type": "repo",
+      "q": "topic:roothide",
+      "pages": 5
+    },
+    "done": true,
+    "found": 94,
+    "at": "2026-12-18T01:44"
+  },
+  "a658987392d0": {
+    "q": {
+      "type": "repo",
+      "q": "topic:logos",
+      "pages": 5
+    },
+    "done": true,
+    "found": 500,
+    "at": "2026-12-18T01:44"
+  },
+  "093cc4583278": {
+    "q": {
+      "type": "repo",
+      "q": "topic:cydia-tweak",
+      "pages": 5
+    },
+    "done": true,
+    "found": 142,
+    "at": "2026-12-18T01:44"
+  },
+  "d43b98342f60": {
+    "q": {
+      "type": "repo",
+      "q": "topic:springboard",
+      "pages": 5
+    },
+    "done": true,
+    "found": 96,
+    "at": "2026-12-18T01:44"
+  },
+  "66236e5bb6f9": {
+    "q": {
+      "type": "repo",
+      "q": "topic:dopamine",
+      "pages": 5
+    },
+    "done": true,
+    "found": 151,
+    "at": "2026-12-18T01:45"
+  },
+  "fff788c19da8": {
+    "q": {
+      "type": "repo",
+      "q": "topic:palera1n",
+      "pages": 5
+    },
+    "done": true,
+    "found": 38,
+    "at": "2026-12-18T01:45"
+  },
+  "d10bf4137d16": {
+    "q": {
+      "type": "repo",
+      "q": "topic:jailbreak-ios",
+      "pages": 5
+    },
+    "done": true,
+    "found": 1,
+    "at": "2026-12-18T01:45"
+  },
+  "2f77a045fc41": {
+    "q": {
+      "type": "repo",
+      "q": "topic:ios-jailbreak",
+      "pages": 5
+    },
+    "done": true,
+    "found": 31,
+    "at": "2026-12-18T01:45"
+  },
+  "fa5f0b60594a": {
+    "q": {
+      "type": "repo",
+      "q": "topic:tweaks",
+      "pages": 5
+    },
+    "done": true,
+    "found": 500,
+    "at": "2026-12-18T01:45"
+  },
+  "e8d59c06de04": {
+    "q": {
+      "type": "repo",
+      "q": "topic:cydia",
+      "pages": 5
+    },
+    "done": true,
+    "found": 291,
+    "at": "2026-12-18T01:45"
+  },
+  "1a8775c330e5": {
+    "q": {
+      "type": "repo",
+      "q": "topic:sileo",
+      "pages": 5
+    },
+    "done": true,
+    "found": 104,
+    "at": "2026-12-18T01:45"
+  },
+  "494e28b1fdee": {
+    "q": {
+      "type": "repo",
+      "q": "topic:orion",
+      "pages": 5
+    },
+    "done": true,
+    "found": 141,
+    "at": "2026-12-18T01:46"
+  },
+  "4bfa93d7f398": {
+    "q": {
+      "type": "repo",
+      "q": "topic:ellekit",
+      "pages": 5
+    },
+    "done": true,
+    "found": 14,
+    "at": "2026-12-18T01:46"
+  },
+  "4ff31fbaf343": {
+    "q": {
+      "type": "repo",
+      "q": "topic:trollstore",
+      "pages": 5
+    },
+    "done": true,
+    "found": 149,
+    "at": "2026-12-18T01:46"
+  },
+  "f0d7b555b335": {
+    "q": {
+      "type": "repo",
+      "q": "theos tweak",
+      "pages": 2
+    },
+    "done": true,
+    "found": 200,
+    "at": "2026-12-18T01:46"
+  },
+  "d2fdb8309ff3": {
+    "q": {
+      "type": "repo",
+      "q": "springboard tweak",
+      "pages": 2
+    },
+    "done": true,
+    "found": 75,
+    "at": "2026-12-18T01:46"
+  },
+  "cef876211b80": {
+    "q": {
+      "type": "repo",
+      "q": "rootless tweak",
+      "pages": 2
+    },
+    "done": true,
+    "found": 200,
+    "at": "2026-12-18T01:46"
+  },
+  "c71ebf499936": {
+    "q": {
+      "type": "repo",
+      "q": "jailbreak tweak ios 16",
+      "pages": 2
+    },
+    "done": true,
+    "found": 43,
+    "at": "2026-12-18T01:46"
+  },
+  "069bd986e4e7": {
+    "q": {
+      "type": "repo",
+      "q": "jailbreak tweak ios 15",
+      "pages": 2
+    },
+    "done": true,
+    "found": 48,
+    "at": "2026-12-18T01:46"
+  },
+  "f7b60b59707d": {
+    "q": {
+      "type": "repo",
+      "q": "jailbreak tweak ios 14",
+      "pages": 2
+    },
+    "done": true,
+    "found": 16,
+    "at": "2026-12-18T01:46"
+  },
+  "7b331d3debb7": {
+    "q": {
+      "type": "repo",
+      "q": "jailbreak tweak ios 13",
+      "pages": 2
+    },
+    "done": true,
+    "found": 12,
+    "at": "2026-12-18T01:46"
+  },
+  "715d974d8890": {
+    "q": {
+      "type": "repo",
+      "q": "tweak control center module",
+      "pages": 2
+    },
+    "done": true,
+    "found": 16,
+    "at": "2026-12-18T01:46"
+  },
+  "2c943f1eaaec": {
+    "q": {
+      "type": "repo",
+      "q": "tweak lockscreen",
+      "pages": 2
+    },
+    "done": true,
+    "found": 62,
+    "at": "2026-12-18T01:46"
+  },
+  "59ee4ee31f87": {
+    "q": {
+      "type": "repo",
+      "q": "tweak status bar",
+      "pages": 2
+    },
+    "done": true,
+    "found": 74,
+    "at": "2026-12-18T01:46"
+  },
+  "df2e7fd0415a": {
+    "q": {
+      "type": "repo",
+      "q": "tweak notification",
+      "pages": 2
+    },
+    "done": true,
+    "found": 176,
+    "at": "2026-12-18T01:47"
+  },
+  "fa501365517b": {
+    "q": {
+      "type": "repo",
+      "q": "tweak keyboard ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 29,
+    "at": "2026-12-18T01:47"
+  },
+  "c8856b791cbc": {
+    "q": {
+      "type": "repo",
+      "q": "tweak volume button",
+      "pages": 2
+    },
+    "done": true,
+    "found": 3,
+    "at": "2026-12-18T01:47"
+  },
+  "8feef827575f": {
+    "q": {
+      "type": "repo",
+      "q": "tweak dock",
+      "pages": 2
+    },
+    "done": true,
+    "found": 162,
+    "at": "2026-12-18T01:47"
+  },
+  "e10d8db60f51": {
+    "q": {
+      "type": "repo",
+      "q": "tweak homescreen",
+      "pages": 2
+    },
+    "done": true,
+    "found": 18,
+    "at": "2026-12-18T01:47"
+  },
+  "d55fde49083a": {
+    "q": {
+      "type": "repo",
+      "q": "tweak preferences theos",
+      "pages": 2
+    },
+    "done": true,
+    "found": 4,
+    "at": "2026-12-18T01:47"
+  },
+  "20b2d9421492": {
+    "q": {
+      "type": "repo",
+      "q": "tweak ipad",
+      "pages": 2
+    },
+    "done": true,
+    "found": 104,
+    "at": "2026-12-18T01:47"
+  },
+  "795151118805": {
+    "q": {
+      "type": "repo",
+      "q": "tweak camera ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 34,
+    "at": "2026-12-18T01:47"
+  },
+  "2acc5e9aa826": {
+    "q": {
+      "type": "repo",
+      "q": "tweak safari ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 19,
+    "at": "2026-12-18T01:47"
+  },
+  "d9dc638b6010": {
+    "q": {
+      "type": "repo",
+      "q": "tweak battery ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 27,
+    "at": "2026-12-18T01:47"
+  },
+  "f548eec0983c": {
+    "q": {
+      "type": "repo",
+      "q": "tweak gestures ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 10,
+    "at": "2026-12-18T01:47"
+  },
+  "0ee77e7ede8c": {
+    "q": {
+      "type": "repo",
+      "q": "logos hook ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 5,
+    "at": "2026-12-18T01:47"
+  },
+  "b544ef4399d7": {
+    "q": {
+      "type": "repo",
+      "q": "orion swift tweak",
+      "pages": 2
+    },
+    "done": true,
+    "found": 9,
+    "at": "2026-12-18T01:47"
+  },
+  "656b66bbefa3": {
+    "q": {
+      "type": "repo",
+      "q": "tweak music app",
+      "pages": 2
+    },
+    "done": true,
+    "found": 40,
+    "at": "2026-12-18T01:47"
+  },
+  "0300ded6ad60": {
+    "q": {
+      "type": "repo",
+      "q": "tweak photos app",
+      "pages": 2
+    },
+    "done": true,
+    "found": 19,
+    "at": "2026-12-18T01:47"
+  },
+  "840dc515ac4c": {
+    "q": {
+      "type": "repo",
+      "q": "theos preference bundle",
+      "pages": 2
+    },
+    "done": true,
+    "found": 1,
+    "at": "2026-12-18T01:47"
+  },
+  "ce544cc65d51": {
+    "q": {
+      "type": "repo",
+      "q": "tweak dynamic island",
+      "pages": 2
+    },
+    "done": true,
+    "found": 25,
+    "at": "2026-12-18T01:47"
+  },
+  "fd8d5f0806e9": {
+    "q": {
+      "type": "repo",
+      "q": "tweak app switcher",
+      "pages": 2
+    },
+    "done": true,
+    "found": 44,
+    "at": "2026-12-18T01:48"
+  },
+  "8621aa515ec4": {
+    "q": {
+      "type": "repo",
+      "q": "tweak folder ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 17,
+    "at": "2026-12-18T01:48"
+  },
+  "0d4734a04713": {
+    "q": {
+      "type": "repo",
+      "q": "tweak animation ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 18,
+    "at": "2026-12-18T01:48"
+  },
+  "ec90de39d639": {
+    "q": {
+      "type": "repo",
+      "q": "tweak haptic",
+      "pages": 2
+    },
+    "done": true,
+    "found": 25,
+    "at": "2026-12-18T01:48"
+  },
+  "27e9481118f3": {
+    "q": {
+      "type": "repo",
+      "q": "tweak wallpaper ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 25,
+    "at": "2026-12-18T01:48"
+  },
+  "c209ee3b336f": {
+    "q": {
+      "type": "repo",
+      "q": "tweak siri",
+      "pages": 2
+    },
+    "done": true,
+    "found": 23,
+    "at": "2026-12-18T01:48"
+  },
+  "fc7c5a390405": {
+    "q": {
+      "type": "repo",
+      "q": "tweak multitasking ipad",
+      "pages": 2
+    },
+    "done": true,
+    "found": 1,
+    "at": "2026-12-18T01:48"
+  },
+  "4903326a0600": {
+    "q": {
+      "type": "repo",
+      "q": "tweak floating window",
+      "pages": 2
+    },
+    "done": true,
+    "found": 9,
+    "at": "2026-12-18T01:48"
+  },
+  "4dd106c6b838": {
+    "q": {
+      "type": "repo",
+      "q": "tweak always on display",
+      "pages": 2
+    },
+    "done": true,
+    "found": 8,
+    "at": "2026-12-18T01:48"
+  },
+  "63a07a9c6a27": {
+    "q": {
+      "type": "repo",
+      "q": "flex ios runtime",
+      "pages": 2
+    },
+    "done": true,
+    "found": 2,
+    "at": "2026-12-18T01:48"
+  },
+  "f9df71ca9f68": {
+    "q": {
+      "type": "repo",
+      "q": "tweak settings app ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 19,
+    "at": "2026-12-18T01:48"
+  },
+  "d9706db6a0f3": {
+    "q": {
+      "type": "repo",
+      "q": "tweak messages ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 30,
+    "at": "2026-12-18T01:48"
+  },
+  "480678f9a817": {
+    "q": {
+      "type": "repo",
+      "q": "tweak phone app ios",
+      "pages": 2
+    },
+    "done": true,
+    "found": 9,
+    "at": "2026-12-18T01:48"
+  },
+  "b404528ed433": {
+    "q": {
+      "type": "code",
+      "q": "filename:Makefile \"tweak.mk\"",
+      "pages": 5
+    },
+    "done": true,
+    "found": 422,
+    "at": "2026-12-18T01:56"
+  },
+  "afceeea55be1": {
+    "q": {
+      "type": "code",
+      "q": "filename:Makefile \"THEOS_PACKAGE_SCHEME = rootless\"",
+      "pages": 3
+    },
+    "done": true,
+    "found": 232,
+    "at": "2026-12-18T02:01"
+  },
+  "cfb335d39247": {
+    "q": {
+      "type": "code",
+      "q": "extension:x \"%hook SBIconView\"",
+      "pages": 2
+    },
+    "done": true,
+    "found": 49,
+    "at": "2026-12-18T02:02"
+  },
+  "ebba304948e0": {
+    "q": {
+      "type": "code",
+      "q": "extension:x \"%hook _UIStatusBar\"",
+      "pages": 2
+    },
+    "done": true,
+    "found": 39,
+    "at": "2026-12-18T02:02"
+  },
+  "e5b32541af67": {
+    "q": {
+      "type": "code",
+      "q": "extension:xm \"%hook SpringBoard\"",
+      "pages": 2
+    },
+    "done": true,
+    "found": 159,
+    "at": "2026-12-18T02:05"
+  },
+  "f42519b6a29d": {
+    "q": {
+      "type": "code",
+      "q": "\"ClassHook<\" \"import Orion\"",
+      "pages": 2
+    },
+    "done": true,
+    "found": 30,
+    "at": "2026-12-18T02:05"
+  },
+  "45446c41ff99": {
+    "q": {
+      "type": "code",
+      "q": "extension:x \"%hook CCUIModularControlCenter\"",
+      "pages": 1
+    },
+    "done": true,
+    "found": 12,
+    "at": "2026-12-18T02:05"
+  },
+  "9fc7c5be28be": {
+    "q": {
+      "type": "code",
+      "q": "extension:x \"%hook SBVolumeControl\"",
+      "pages": 1
+    },
+    "done": true,
+    "found": 17,
+    "at": "2026-12-18T02:06"
+  },
+  "8020d4996e4d": {
+    "q": {
+      "type": "code",
+      "q": "extension:x \"%hook CSCoverSheetViewController\"",
+      "pages": 1
+    },
+    "done": true,
+    "found": 38,
+    "at": "2026-12-18T02:06"
+  },
+  "a5a0caf2a804": {
+    "q": {
+      "type": "code",
+      "q": "extension:xm \"%hook UIKeyboardImpl\"",
+      "pages": 1
+    },
+    "done": true,
+    "found": 61,
+    "at": "2026-12-18T02:07"
+  },
+  "a792f0603af2": {
+    "q": {
+      "type": "code",
+      "q": "extension:x \"%hook NCNotificationShortLookView\"",
+      "pages": 1
+    },
+    "done": true,
+    "found": 16,
+    "at": "2026-12-18T02:07"
+  },
+  "ae9ce760f8d2": {
+    "q": {
+      "type": "code",
+      "q": "extension:x \"%hook SBFloatingDockController\"",
+      "pages": 1
+    },
+    "done": true,
+    "found": 2,
+    "at": "2026-12-18T02:07"
+  },
+  "4ea1432d108c": {
+    "q": {
+      "type": "user",
+      "login": "PoomSmart"
+    },
+    "done": true,
+    "found": 365,
+    "at": "2026-12-18T02:07"
+  },
+  "094ce615d9a7": {
+    "q": {
+      "type": "user",
+      "login": "opa334"
+    },
+    "done": true,
+    "found": 64,
+    "at": "2026-12-18T02:07"
+  },
+  "c7bead3d18e3": {
+    "q": {
+      "type": "user",
+      "login": "MTACS"
+    },
+    "done": true,
+    "found": 110,
+    "at": "2026-12-18T02:07"
+  },
+  "1c14246b0bc7": {
+    "q": {
+      "type": "user",
+      "login": "udevsharold"
+    },
+    "done": true,
+    "found": 43,
+    "at": "2026-12-18T02:07"
+  },
+  "68defb7fae43": {
+    "q": {
+      "type": "user",
+      "login": "hbang"
+    },
+    "done": true,
+    "found": 62,
+    "at": "2026-12-18T02:08"
+  },
+  "1ed80795ae43": {
+    "q": {
+      "type": "user",
+      "login": "Galactic-Dev"
+    },
+    "done": true,
+    "found": 14,
+    "at": "2026-12-18T02:08"
+  },
+  "c26cf144d9b5": {
+    "q": {
+      "type": "user",
+      "login": "LacertosusRepo"
+    },
+    "done": true,
+    "found": 9,
+    "at": "2026-12-18T02:08"
+  },
+  "0d08940528ab": {
+    "q": {
+      "type": "user",
+      "login": "ryannair05"
+    },
+    "done": true,
+    "found": 57,
+    "at": "2026-12-18T02:08"
+  },
+  "f27c2db936ef": {
+    "q": {
+      "type": "user",
+      "login": "NoisyFlake"
+    },
+    "done": true,
+    "found": 43,
+    "at": "2026-12-18T02:08"
+  },
+  "d8c1a5182e09": {
+    "q": {
+      "type": "user",
+      "login": "julioverne"
+    },
+    "done": true,
+    "found": 99,
+    "at": "2026-12-18T02:08"
+  },
+  "c33ebbf41a01": {
+    "q": {
+      "type": "user",
+      "login": "CreatureSurvive"
+    },
+    "done": true,
+    "found": 121,
+    "at": "2026-12-18T02:08"
+  },
+  "1b4d03351a63": {
+    "q": {
+      "type": "user",
+      "login": "jacobcxdev"
+    },
+    "done": true,
+    "found": 93,
+    "at": "2026-12-18T02:08"
+  },
+  "d0edea6a5c1f": {
+    "q": {
+      "type": "user",
+      "login": "leftyfl1p"
+    },
+    "done": true,
+    "found": 26,
+    "at": "2026-12-18T02:08"
+  },
+  "b64b181750f3": {
+    "q": {
+      "type": "user",
+      "login": "ichitaso"
+    },
+    "done": true,
+    "found": 208,
+    "at": "2026-12-18T02:08"
+  },
+  "f96bd59db758": {
+    "q": {
+      "type": "user",
+      "login": "level3tjg"
+    },
+    "done": true,
+    "found": 39,
+    "at": "2026-12-18T02:08"
+  },
+  "8422724051f5": {
+    "q": {
+      "type": "user",
+      "login": "Skittyblock"
+    },
+    "done": true,
+    "found": 43,
+    "at": "2026-12-18T02:08"
+  },
+  "89001535d527": {
+    "q": {
+      "type": "user",
+      "login": "dayanch96"
+    },
+    "done": true,
+    "found": 48,
+    "at": "2026-12-18T02:08"
+  },
+  "ce49f7ccd30d": {
+    "q": {
+      "type": "user",
+      "login": "Lessica"
+    },
+    "done": true,
+    "found": 245,
+    "at": "2026-12-18T02:08"
+  },
+  "f17432dca1e7": {
+    "q": {
+      "type": "user",
+      "login": "roothide"
+    },
+    "done": true,
+    "found": 54,
+    "at": "2026-12-18T02:08"
+  },
+  "16b5a7cc132f": {
+    "q": {
+      "type": "user",
+      "login": "elihwyma"
+    },
+    "done": true,
+    "found": 135,
+    "at": "2026-12-18T02:08"
+  },
+  "f3ec1553376c": {
+    "q": {
+      "type": "user",
+      "login": "Baw-Appie"
+    },
+    "done": true,
+    "found": 152,
+    "at": "2026-12-18T02:08"
+  },
+  "29049d7156aa": {
+    "q": {
+      "type": "user",
+      "login": "TheRealKeto"
+    },
+    "done": true,
+    "found": 27,
+    "at": "2026-12-18T02:08"
+  },
+  "38ee8eec2ada": {
+    "q": {
+      "type": "user",
+      "login": "Muirey03"
+    },
+    "done": true,
+    "found": 75,
+    "at": "2026-12-18T02:08"
+  },
+  "0ae0d0b0465f": {
+    "q": {
+      "type": "user",
+      "login": "SparkDev97"
+    },
+    "done": true,
+    "found": 20,
+    "at": "2026-12-18T02:08"
+  },
+  "1ea59bf5f28c": {
+    "q": {
+      "type": "user",
+      "login": "conradev"
+    },
+    "done": true,
+    "found": 75,
+    "at": "2026-12-18T02:08"
+  },
+  "22cfbc78eec8": {
+    "q": {
+      "type": "user",
+      "login": "akemin-dayo"
+    },
+    "done": true,
+    "found": 39,
+    "at": "2026-12-18T02:08"
+  },
+  "981e337f1cac": {
+    "q": {
+      "type": "user",
+      "login": "Cryptiiiic"
+    },
+    "done": true,
+    "found": 60,
+    "at": "2026-12-18T02:08"
+  },
+  "40e118bebc3b": {
+    "q": {
+      "type": "user",
+      "login": "p0358"
+    },
+    "done": true,
+    "found": 95,
+    "at": "2026-12-18T02:08"
+  },
+  "1b37317bf8e5": {
+    "q": {
+      "type": "user",
+      "login": "Tr1Fecta"
+    },
+    "done": true,
+    "found": 0,
+    "at": "2026-12-18T02:08"
+  },
+  "4cf6441e47e0": {
+    "q": {
+      "type": "user",
+      "login": "nahtedetihw"
+    },
+    "done": true,
+    "found": 66,
+    "at": "2026-12-18T02:08"
+  },
+  "ea5edb644f76": {
+    "q": {
+      "type": "user",
+      "login": "Randy420Marsh"
+    },
+    "done": true,
+    "found": 265,
+    "at": "2026-12-18T02:08"
+  },
+  "f4603deb0b02": {
+    "q": {
+      "type": "user",
+      "login": "s1ri4n"
+    },
+    "done": true,
+    "found": 0,
+    "at": "2026-12-18T02:08"
+  },
+  "99ab3cfbd9d4": {
+    "q": {
+      "type": "user",
+      "login": "Nightwind"
+    },
+    "done": true,
+    "found": 0,
+    "at": "2026-12-18T02:08"
+  },
+  "3bd0637620b7": {
+    "q": {
+      "type": "user",
+      "login": "thatmarcel"
+    },
+    "done": true,
+    "found": 112,
+    "at": "2026-12-18T02:08"
+  },
+  "9edd7842e846": {
+    "q": {
+      "type": "user",
+      "login": "uroboro"
+    },
+    "done": true,
+    "found": 50,
+    "at": "2026-12-18T02:08"
+  },
+  "38b8941ce363": {
+    "q": {
+      "type": "user",
+      "login": "ETHN"
+    },
+    "done": true,
+    "found": 10,
+    "at": "2026-12-18T02:08"
+  },
+  "d40a942efe3a": {
+    "q": {
+      "type": "user",
+      "login": "arm64e"
+    },
+    "done": true,
+    "found": 2,
+    "at": "2026-12-18T02:08"
+  },
+  "c814ca155bf6": {
+    "q": {
+      "type": "user",
+      "login": "coolstar"
+    },
+    "done": true,
+    "found": 219,
+    "at": "2026-12-18T02:09"
+  },
+  "ff763af465ab": {
+    "q": {
+      "type": "user",
+      "login": "sbingner"
+    },
+    "done": true,
+    "found": 61,
+    "at": "2026-12-18T02:09"
+  },
+  "2378b29ab796": {
+    "q": {
+      "type": "user",
+      "login": "Jond-ie"
+    },
+    "done": true,
+    "found": 16,
+    "at": "2026-12-18T02:09"
+  },
+  "ab1861fb0dae": {
+    "q": {
+      "type": "user",
+      "login": "kolbicz"
+    },
+    "done": true,
+    "found": 33,
+    "at": "2026-12-18T02:09"
+  },
+  "3ad80e9d8703": {
+    "q": {
+      "type": "user",
+      "login": "qnblackcat"
+    },
+    "done": true,
+    "found": 83,
+    "at": "2026-12-18T02:09"
+  },
+  "d55e1e5ecd44": {
+    "q": {
+      "type": "user",
+      "login": "dgh0st"
+    },
+    "done": true,
+    "found": 77,
+    "at": "2026-12-18T02:09"
+  },
+  "dfa773289957": {
+    "q": {
+      "type": "user",
+      "login": "joshuaseltzer"
+    },
+    "done": true,
+    "found": 42,
+    "at": "2026-12-18T02:09"
+  },
+  "535aa68eb68d": {
+    "q": {
+      "type": "user",
+      "login": "tomt000"
+    },
+    "done": true,
+    "found": 1,
+    "at": "2026-12-18T02:09"
+  },
+  "3186fec7e220": {
+    "q": {
+      "type": "user",
+      "login": "Kc57"
+    },
+    "done": true,
+    "found": 22,
+    "at": "2026-12-18T02:09"
+  },
+  "56c3f9941c74": {
+    "q": {
+      "type": "user",
+      "login": "brendonjkding"
+    },
+    "done": true,
+    "found": 49,
+    "at": "2026-12-18T02:09"
+  },
+  "e05c8810b6ae": {
+    "q": {
+      "type": "user",
+      "login": "gilshahar7"
+    },
+    "done": true,
+    "found": 47,
+    "at": "2026-12-18T02:09"
+  },
+  "8161c9a86c05": {
+    "q": {
+      "type": "user",
+      "login": "phantomdevxyz"
+    },
+    "done": true,
+    "found": 0,
+    "at": "2026-12-18T02:09"
+  },
+  "948ed84c1c32": {
+    "q": {
+      "type": "user",
+      "login": "AnthoPakPak"
+    },
+    "done": true,
+    "found": 26,
+    "at": "2026-12-18T02:09"
+  },
+  "50d94ffa68a3": {
+    "q": {
+      "type": "user",
+      "login": "Paisseon"
+    },
+    "done": true,
+    "found": 37,
+    "at": "2026-12-18T02:09"
+  },
+  "84fe2040f0b2": {
+    "q": {
+      "type": "user",
+      "login": "NightwindDev"
+    },
+    "done": true,
+    "found": 46,
+    "at": "2026-12-18T02:09"
+  },
+  "5085d6bc1318": {
+    "q": {
+      "type": "user",
+      "login": "Shiny-Hunter"
+    },
+    "done": true,
+    "found": 5,
+    "at": "2026-12-18T02:09"
+  },
+  "35dc2914b05b": {
+    "q": {
+      "type": "user",
+      "login": "MrGcGamer"
+    },
+    "done": true,
+    "found": 37,
+    "at": "2026-12-18T02:09"
+  },
+  "ec01f63daa8e": {
+    "q": {
+      "type": "user",
+      "login": "Lrdsnow"
+    },
+    "done": true,
+    "found": 56,
+    "at": "2026-12-18T02:09"
+  },
+  "089ace806b31": {
+    "q": {
+      "type": "user",
+      "login": "ElleKit"
+    },
+    "done": true,
+    "found": 0,
+    "at": "2026-12-18T02:09"
+  },
+  "4a7043b05a27": {
+    "q": {
+      "type": "user",
+      "login": "evelyneee"
+    },
+    "done": true,
+    "found": 0,
+    "at": "2026-12-18T02:09"
+  },
+  "e524c3eb3ad7": {
+    "q": {
+      "type": "user",
+      "login": "chr1sdev"
+    },
+    "done": true,
+    "found": 0,
+    "at": "2026-12-18T02:09"
+  },
+  "e973e2fc7893": {
+    "q": {
+      "type": "user",
+      "login": "acquitelol"
+    },
+    "done": true,
+    "found": 55,
+    "at": "2026-12-18T02:09"
+  },
+  "a5dfa2f71aca": {
+    "q": {
+      "type": "user",
+      "login": "rpetrich"
+    },
+    "done": true,
+    "found": 186,
+    "at": "2026-12-18T02:09"
+  },
+  "332d83eb264e": {
+    "q": {
+      "type": "user",
+      "login": "rweichler"
+    },
+    "done": true,
+    "found": 76,
+    "at": "2026-12-18T02:09"
+  },
+  "c332b1e047f4": {
+    "q": {
+      "type": "user",
+      "login": "kirb"
+    },
+    "done": true,
+    "found": 65,
+    "at": "2026-12-18T02:09"
+  },
+  "a41512f2abe2": {
+    "q": {
+      "type": "user",
+      "login": "Zachary7829"
+    },
+    "done": true,
+    "found": 81,
+    "at": "2026-12-18T02:09"
+  },
+  "e958a3ca6852": {
+    "q": {
+      "type": "user",
+      "login": "AzzouDuGhetto"
+    },
+    "done": true,
+    "found": 0,
+    "at": "2026-12-18T02:09"
+  },
+  "9b392f3c12e7": {
+    "q": {
+      "type": "user",
+      "login": "itsnebulalol"
+    },
+    "done": true,
+    "found": 62,
+    "at": "2026-12-18T02:09"
+  }
+}

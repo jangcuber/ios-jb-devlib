@@ -1,0 +1,145 @@
+{
+  "id": "ruler225/jailbreaktweaks",
+  "platform": "ios",
+  "curated": {
+    "name": "jailbreaktweaks",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Collection: WakeTunes, fasterunlock, Spotify fixes (queue to Up Next, hide devices bar, disable Genius), terriblehud/videohud volume HUD tweaks.",
+    "summary_ko": "트윅 모음: WakeTunes, Spotify 큐/UI 수정, 볼륨 HUD 변형(terriblehud/videohud).",
+    "categories": [
+      "audio_media",
+      "app_tweaks_social"
+    ],
+    "notes": "No license → reference-only. videohud/terriblehud are volume-HUD references (legacy). Repo ships prebuilt .deb/.zip files in videohud/ — do not install.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ruler225/jailbreaktweaks",
+      "owner": "ruler225",
+      "description": "All of my open source jailbreak tweaks for iOS",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 48,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-05-01T16:08:35Z",
+      "created_at": "2017-06-07T17:58:36Z",
+      "default_branch": "master",
+      "size_kb": 1771,
+      "topics": [
+        "ios10",
+        "ios11",
+        "jailbreak",
+        "logos",
+        "mobilesubstrate",
+        "objective-c",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "0bf4d40cf38e557d6555af827138b2030ab47ada",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 508,
+      "Header": 163,
+      "Objective-C": 22
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ruler225.fasterunlock",
+        "com.ruler225.iamnogenius",
+        "com.ruler225.nospotifydevicesavailable",
+        "com.ruler225.spotifyannoyancefixers",
+        "com.ruler225.stickyqueue",
+        "com.ruler225.terriblehud",
+        "com.ruler225.videohud",
+        "com.ruler225.waketunes"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard",
+        "com.spotify.client"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "AVVolumeSlider",
+      "SBHUDController",
+      "SBHUDWindow",
+      "SBHomeHardwareButton",
+      "SBMediaController",
+      "SBNCScreenController",
+      "SBProximitySensorManager",
+      "SBRingerHUDView",
+      "SBVolumeHUDView",
+      "SPTGeniusNowPlayingViewController",
+      "SPTGeniusNowPlayingViewControllerImpl",
+      "SPTNowPlayingBarContentUnitProvider",
+      "SPTPlayerTrack",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 14,
+    "hook_method_count": 27,
+    "categories_auto": [
+      "audio_media",
+      "app_tweaks_social",
+      "music",
+      "hardware_buttons",
+      "springboard",
+      "notifications"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "notifications": 2,
+      "hardware_buttons": 4,
+      "audio_media": 10,
+      "music": 6,
+      "app_tweaks_social": 8
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

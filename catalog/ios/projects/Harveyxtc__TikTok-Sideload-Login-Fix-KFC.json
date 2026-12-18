@@ -1,0 +1,115 @@
+{
+  "id": "Harveyxtc/TikTok-Sideload-Login-Fix-KFC",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Injected dylib for sideloaded TikTok builds to fix keychain login and 'make the client behave like the real thing' (client spoofing of a third-party service); repo has only a 4-line stub source.",
+    "summary_ko": "사이드로드 TikTok 로그인 수정 및 정품처럼 동작(클라이언트 위장).",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules (no jailbreak exploits, detection/auth bypass, piracy/paid unlock, data/secret extraction).",
+    "notes": "Policy-flagged at triage; no feature records written; code not reused.",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Harveyxtc/TikTok-Sideload-Login-Fix-KFC",
+      "owner": "Harveyxtc",
+      "description": "TikTok sideload login fix for iOS — makes login work on a free developer certificate (paid & enterprise too), and repairs Live, stability and other sideload issues. One .deb you inject into your own TikTok IPA.",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-12T22:28:58Z",
+      "created_at": "2026-12-05T01:18:34Z",
+      "default_branch": "main",
+      "size_kb": 63,
+      "topics": [
+        "altstore",
+        "dylib",
+        "dylib-injection",
+        "esign",
+        "free-developer-certificate",
+        "ios",
+        "ipa",
+        "keychain",
+        "ksign",
+        "login-fix",
+        "non-jailbroken",
+        "sideload",
+        "sideloaded",
+        "sideloadly",
+        "theos",
+        "tiktok",
+        "trollstore",
+        "tweak",
+        "tweaked-ipas",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NOASSERTION",
+    "license_class": "unknown",
+    "license_files": {
+      "license": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "4059a45e384083b9cfc09120627518e067e83d73",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 5
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "xtc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "theming",
+      "homescreen",
+      "notifications",
+      "display",
+      "audio_media",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "notifications": 1,
+      "display": 1,
+      "theming": 2,
+      "audio_media": 1,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

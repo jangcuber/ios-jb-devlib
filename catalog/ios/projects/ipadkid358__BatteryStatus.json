@@ -1,0 +1,127 @@
+{
+  "id": "ipadkid358/BatteryStatus",
+  "platform": "ios",
+  "curated": {
+    "name": "BatteryStatus",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Fixes Bluetooth headphone battery display in the status bar by sourcing levels from BCBatteryDeviceController (iOS 9-11).",
+    "summary_ko": "BCBatteryDeviceController 값을 사용해 블루투스 헤드폰 배터리를 상태바에 표시 (iOS 9~11, 레거시).",
+    "ios_min": "9.0",
+    "ios_max": "11.x",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.ipadkid.batterystatus"
+    ],
+    "categories": [
+      "battery_charging",
+      "connectivity",
+      "statusbar"
+    ],
+    "keywords": [
+      "BCBatteryDeviceController",
+      "bluetooth battery",
+      "블루투스 배터리"
+    ],
+    "notes": "Legacy but shows the BCBatteryDevice <-> BluetoothDevice mapping (matchIdentifier = BT address). Tier reference-only due to age, license is CC-BY-4.0 (permissive-attribution).",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-BATTERY-BATTERYSTATUS-BTLEVEL-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ipadkid358/BatteryStatus",
+      "owner": "ipadkid358",
+      "description": "Show bluetooth battery information in status bar",
+      "language": "Logos",
+      "license": "CC-BY-4.0",
+      "stars": 10,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-06-27T17:54:40Z",
+      "created_at": "2018-01-13T23:58:44Z",
+      "default_branch": "master",
+      "size_kb": 9,
+      "topics": [
+        "battery",
+        "bluetooth",
+        "fix",
+        "ios",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "CC-BY-4.0",
+    "license_class": "permissive-attribution",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "a4844ebea04f2facc6694c31735abaa61af22d46",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 58
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ipadkid.batterystatus"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "BCBatteryDevice",
+      "BluetoothDevice"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "battery_charging",
+      "widgets",
+      "statusbar",
+      "ipados",
+      "connectivity"
+    ],
+    "category_scores": {
+      "statusbar": 1,
+      "battery_charging": 3,
+      "ipados": 1,
+      "widgets": 2,
+      "connectivity": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

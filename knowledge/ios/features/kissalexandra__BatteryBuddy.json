@@ -1,0 +1,182 @@
+[
+  {
+    "id": "IOS-STATUSBAR-BBUDDY-ICON-001",
+    "name_ko": "상태바 배터리를 이미지(표정) 아이콘으로 교체 (Logos 없이 MSHookMessageEx)",
+    "name_en": "Replace status-bar battery with mood images (MSHookMessageEx, no Logos)",
+    "category": "statusbar",
+    "subcategories": [
+      "battery_charging",
+      "theming"
+    ],
+    "keywords": [
+      "배터리 아이콘 교체",
+      "custom battery icon",
+      "_UIBatteryView",
+      "chargePercent",
+      "chargingState",
+      "MSHookMessageEx",
+      "class_addProperty",
+      "objc_setAssociatedObject",
+      "isLowPowerModeEnabled",
+      "귀여운 배터리"
+    ],
+    "summary": "Pure Objective-C tweak (no Logos): constructor adds associated-object properties/methods to _UIBatteryView with class_addProperty/class_addMethod, then MSHookMessageEx's -_shouldShowBolt (NO), -fillColor (alpha 0.25), -chargePercent (pick Sad/Neutral/Happy PNG at <=20/<=49/>49 %), -chargingState (track charging and rebuild overlay) and -_updateFillLayer. Images load from jbroot /var/mobile/Documents/dev.traurige/BatteryBuddy/ and are tinted labelColor or black when NSProcessInfo.isLowPowerModeEnabled.",
+    "call_flow": "constructor -> class_addMethod/Property(_UIBatteryView) -> MSHookMessageEx(...) ; _UIBatteryView -_updateFillLayer -> -chargingState -> -refreshIcon -> -chargePercent -> choose image -> -updateIconColor",
+    "project": "kissalexandra/BatteryBuddy",
+    "commit": "ddbea467e544d076f3b5bf12b8bbb6143a8a7d65",
+    "files": [
+      {
+        "path": "Tweak/BatteryBuddy.m",
+        "lines": "10-120",
+        "role": "status bar overrides"
+      },
+      {
+        "path": "Tweak/BatteryBuddy.m",
+        "lines": "176-215",
+        "role": "prefs + runtime hook install"
+      },
+      {
+        "path": "Tweak/BatteryBuddy.h",
+        "lines": "1-35",
+        "role": "paths/ROOT_PATH_NS_VAR"
+      }
+    ],
+    "classes": [
+      "_UIBatteryView",
+      "NSProcessInfo"
+    ],
+    "methods": [
+      "-_shouldShowBolt",
+      "-fillColor",
+      "-chargePercent",
+      "-chargingState",
+      "-_updateFillLayer",
+      "-isLowPowerModeEnabled"
+    ],
+    "functions": [
+      "MSHookMessageEx",
+      "class_addMethod",
+      "class_addProperty",
+      "objc_setAssociatedObject"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite dev.traurige.batterybuddy.preferences (Enabled, ShowInStatusBar, ShowOnLockScreen); read once at constructor (respring to apply).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=13.0; Makefile TARGET 13.0 (rootful) / 15.0 (rootless); README claims iOS 13+."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL. Pattern (MSHookMessageEx + class_addProperty/associated objects without Logos) is easy to re-implement.",
+    "reuse_value": 3,
+    "disable_method": "Toggle Enabled off in prefs + respring; uninstall dev.traurige.batterybuddy.",
+    "test_method": "Enable + ShowInStatusBar, respring: battery glyph shows face image that changes at 20/49%.",
+    "known_issues": "Image swap happens inside the chargePercent getter (side effects in getter). refreshIcon removes all UIImageView subviews of the battery view.",
+    "alternatives": [
+      "IOS-STATUSBAR-AMPERE-IOS16STYLE-003",
+      "IOS-STATUSBAR-VBD-FILL-001"
+    ],
+    "comparison": "Overlay approach is version-tolerant (no geometry overrides) but loses the stock percentage; Ampere restyles stock drawing.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-BBUDDY-CHARGE-002",
+    "name_ko": "잠금화면 충전 배터리 표시에 커스텀 이미지 오버레이",
+    "name_en": "Overlay custom images on lock-screen charging battery view",
+    "category": "lockscreen",
+    "subcategories": [
+      "battery_charging",
+      "animations"
+    ],
+    "keywords": [
+      "충전 화면",
+      "charging animation lock screen",
+      "CSBatteryFillView",
+      "didMoveToWindow",
+      "잠금화면 충전 표시",
+      "lockscreen battery",
+      "커스텀 충전 이미지"
+    ],
+    "summary": "MSHookMessageEx on -[CSBatteryFillView didMoveToWindow] (CoverSheet charging battery shown when plugging in) disables superview clipping and adds two template-rendered UIImageViews (face + charger, white tint) to the superview via associated-object properties added at runtime.",
+    "call_flow": "plug in -> CoverSheet charging view -> CSBatteryFillView -didMoveToWindow (hook) -> add face/charger UIImageViews to superview",
+    "project": "kissalexandra/BatteryBuddy",
+    "commit": "ddbea467e544d076f3b5bf12b8bbb6143a8a7d65",
+    "files": [
+      {
+        "path": "Tweak/BatteryBuddy.m",
+        "lines": "122-172",
+        "role": "lock screen hook"
+      },
+      {
+        "path": "Tweak/BatteryBuddy.m",
+        "lines": "217-227",
+        "role": "hook install"
+      }
+    ],
+    "classes": [
+      "CSBatteryFillView"
+    ],
+    "methods": [
+      "-didMoveToWindow"
+    ],
+    "functions": [
+      "MSHookMessageEx",
+      "class_addMethod",
+      "class_addProperty"
+    ],
+    "frameworks": [
+      "CoverSheet",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite dev.traurige.batterybuddy.preferences (Enabled, ShowInStatusBar, ShowOnLockScreen); read once at constructor (respring to apply).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=13.0; Makefile TARGET 13.0 (rootful) / 15.0 (rootless); README claims iOS 13+."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL. Pattern (MSHookMessageEx + class_addProperty/associated objects without Logos) is easy to re-implement.",
+    "reuse_value": 2,
+    "disable_method": "Toggle Enabled off in prefs + respring; uninstall dev.traurige.batterybuddy.",
+    "test_method": "Enable ShowOnLockScreen, lock device, plug in charger.",
+    "known_issues": "Charger offset is hard-coded (-25 px).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

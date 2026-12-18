@@ -1,0 +1,163 @@
+{
+  "id": "MatoiDev/Witcher",
+  "platform": "ios",
+  "curated": {
+    "name": "Witcher",
+    "summary": "Custom app switcher driven by slow home-bar drags (iOS 14-15), kill/reopen apps with haptics.",
+    "summary_ko": "홈바를 천천히 끌면 나타나는 커스텀 앱 전환기(iOS 14-15, MIT). 플루이드 스위처 제스처 가로채기와 앱 종료 코드 참고.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "14.0",
+    "ios_max": "15.6.1",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "dr.erast.witcher"
+    ],
+    "categories": [
+      "gestures",
+      "multitasking",
+      "haptics"
+    ],
+    "features": [
+      "IOS-GESTURES-WITCHER-SWITCHERGESTURE-001",
+      "IOS-MULTITASK-WITCHER-KILLAPPS-002"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/MatoiDev/Witcher",
+      "owner": "MatoiDev",
+      "description": "Magical iOS App Switcher",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 55,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-07-05T14:18:15Z",
+      "created_at": "2024-05-03T18:15:12Z",
+      "default_branch": "main",
+      "size_kb": 2277,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "jb",
+        "objcective-c",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "1f6adf8c7341c3fac52fd5fb6c463fb56881e0b0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 663,
+      "Header": 3505,
+      "Objective-C": 10499
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dr.erast.witcher"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard",
+        "com.apple.springboard.launchapplications"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AppKit",
+      "CoreFoundation",
+      "CoreGraphics",
+      "CoreText",
+      "Preferences",
+      "QuartzCore",
+      "SpringBoard",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "BSPlatform",
+      "CCUIModularControlCenterOverlayViewController",
+      "CCUIOverlayStatusBarPresentationProvider",
+      "CSQuickActionsViewController",
+      "MTLumaDodgePillSettings",
+      "SBClickGestureRecognizer",
+      "SBFTouchPassThroughView",
+      "SBFluidSwitcherGestureManager",
+      "SBFluidSwitcherSpaceTitleItem",
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions",
+      "SBLockHardwareButtonActions",
+      "SBMainSwitcherViewController",
+      "SBPressGestureRecognizer",
+      "SpringBoard",
+      "UIKeyboardImpl"
+    ],
+    "hooked_class_count": 16,
+    "hook_method_count": 39,
+    "categories_auto": [
+      "hardware_buttons",
+      "multitasking",
+      "gestures",
+      "controlcenter",
+      "springboard",
+      "lockscreen"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "lockscreen": 2,
+      "statusbar": 2,
+      "controlcenter": 4,
+      "gestures": 6,
+      "hardware_buttons": 10,
+      "multitasking": 8,
+      "keyboard": 2,
+      "settings_app": 1,
+      "tweak_prefs": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "swiftui-app",
+  "platform": "ios",
+  "name_ko": "SwiftUI 앱 (Theos, rootless .deb)",
+  "summary": "SwiftUI app (iOS 15+) built with Theos against Xcode's iPhoneOS SDK (TARGET iphone:clang:latest:15.0), packaged as rootless .deb with uicache postinst. Notes stored as JSON, environment info, error-handling demo via bridging header. README covers Xcode 27 xcodebuild + ldid alternative and .tipa.",
+  "keywords": [
+    "app",
+    "SwiftUI",
+    "Swift",
+    "theos",
+    "rootless",
+    "deb",
+    "tipa",
+    "TrollStore",
+    "xcodebuild",
+    "ldid",
+    "bridging header",
+    "앱",
+    "스위프트UI"
+  ],
+  "based_on": "theos NIC iphone/application_swiftui (CC0)",
+  "components": [
+    "error-handling"
+  ],
+  "language": "Swift",
+  "license": "MIT",
+  "provenance": [
+    {
+      "project": "theos/theos",
+      "path": "vendor/templates/ios/application_swiftui",
+      "relation": "inspired-by",
+      "license": "CC0-1.0",
+      "notes": "Makefile/Info.plist layout only"
+    }
+  ],
+  "build_status": "build_verified",
+  "build_log": "ld: warning: -multiply_defined is obsolete\n==> Generating debug symbols for ProbeSwiftUI…\n==> Stripping ProbeSwiftUI (arm64)…\n==> Signing ProbeSwiftUI…\n> Making stage for application ProbeSwiftUI…\ndm.pl: building package `com.devlib.probeswiftui:iphoneos-arm64' in `./packages/com.devlib.probeswiftui_0.0.1_iphoneos-arm64.deb'",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "Xcode iPhoneOS27.3.sdk via TARGET iphone:clang:latest:15.0, arm64, rootless",
+    "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)",
+    "xcode": "27.3",
+    "host": "macOS 27.3 arm64"
+  },
+  "instantiate": "python3 -I tools/new_project.py swiftui-app <dest> --name MyApp [--bundle-id com.me.myapp] [--author Me]",
+  "next_steps": "cd <dest> && THEOS=~/theos make package FINALPACKAGE=1",
+  "build_date": "2026-12-18",
+  "build_artifact": "com.devlib.probeswiftui_0.0.1_iphoneos-arm64.deb",
+  "build_attempts": [
+    {
+      "target": "iphone:clang:16.5:15.0",
+      "sdk": "theos/sdks/iPhoneOS16.5.sdk",
+      "result": "failed",
+      "error": "App.swift:1:8: error: failed to build module 'SwiftUI'; this SDK is not supported by the compiler (the SDK is built with 'Apple Swift version 5.8 (swiftlang-5.8.0.117.59 clang-1403.0.22.8.50)', while this compiler is 'Apple Swift version 6.4.4 effective-5.10')"
+    },
+    {
+      "target": "iphone:clang:latest:15.0",
+      "sdk": "Xcode iPhoneOS27.3.sdk",
+      "result": "build_verified",
+      "notes": "binary LC_BUILD_VERSION minos 15.0 sdk 27.3"
+    }
+  ],
+  "xcode_alternative": "documented in README (xcodebuild -sdk iphoneos CODE_SIGNING_ALLOWED=NO + ldid); not verified"
+}

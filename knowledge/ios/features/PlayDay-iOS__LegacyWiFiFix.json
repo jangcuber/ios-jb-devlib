@@ -1,0 +1,106 @@
+[
+  {
+    "id": "IOS-CONNECTIVITY-LEGACYWIFIFIX-RSNAKM-001",
+    "name_ko": "구형 iOS(3~12)에서 WPA2/WPA3 혼합 Wi-Fi 연결 실패 수정 — wifid RSN IE 파서 함수 시그니처 검색 후 MSHookFunction, 미지원 AKM 제거",
+    "name_en": "Fix joining WPA2/WPA3 transitional Wi-Fi on legacy iOS (3-12) — locate wifid's RSN IE parser by CFString xrefs, MSHookFunction it and strip unsupported AKMs",
+    "category": "connectivity",
+    "subcategories": [
+      "system_utility",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "WPA3 transition",
+      "와이파이 연결 안됨",
+      "WPA2/WPA3 혼합",
+      "구형 iOS 와이파이",
+      "RSN IE",
+      "AKM",
+      "SAE",
+      "wifid",
+      "WiFiManager.bundle",
+      "IE_KEY_RSN_AUTHSELS",
+      "MSHookFunction",
+      "_dyld_register_func_for_add_image",
+      "패턴 검색 훅",
+      "legacy wifi fix"
+    ],
+    "summary": "Per the header analysis, wifid (iOS 5+) / WiFiManager.bundle in configd (iOS 3-4) picks the 'best' AKM from IE_KEY_RSN_AUTHSELS with a comparison that lets a later unknown AKM (e.g. SAE = 8) overwrite a supported one (PSK = 2), then rejects the network — breaking WPA2/WPA3 transitional APs. The tweak (filter Executables wifid, configd) registers _dyld_register_func_for_add_image; for each image findRSN_IE_ParserInImage() resolves the __cfstring entries for \"IE_KEY_RSN_VERSION\" and \"IE_KEY_RSN_AUTHSELS\" (__DATA or __DATA_CONST), walks code references to VERSION, finds the function prologue, requires the VERSION ref within 0x200 bytes of the start and an AUTHSELS ref within 0x800, and MSHookFunction's it once. The replacement calls the original parser and, on success, rewrites RSN_IE.IE_KEY_RSN_AUTHSELS keeping only CFNumbers in 1..g_max_known_akm (2 on iOS ≤5, 4 on 6-7, 6 on 8+, chosen with IS_IOS_OR_NEWER), leaving the array untouched if nothing supported remains. Per-BSS logging is budgeted to 16 lines.",
+    "call_flow": "wifid/configd load -> %ctor (pick max AKM by CF version) -> _dyld_register_func_for_add_image(onImageAdded) -> findRSN_IE_ParserInImage (cfstring xrefs) -> MSHookFunction -> scan result -> hooked_parseRSN_IE -> orig -> filterAuthSels(RSN_IE) -> association picks PSK",
+    "project": "PlayDay-iOS/LegacyWiFiFix",
+    "commit": "d8efe1f32a760f87be255d658088327335d9c433",
+    "files": [
+      {
+        "path": "src/Tweak.x",
+        "lines": "1-195",
+        "role": "bug description, AKM filter, hook, image callback, %ctor"
+      },
+      {
+        "path": "src/finder.h",
+        "lines": "17-92",
+        "role": "parser locator via __cfstring xrefs and distance heuristics"
+      },
+      {
+        "path": "LegacyWiFiFix.plist",
+        "lines": "1-1",
+        "role": "filter Executables wifid, configd"
+      }
+    ],
+    "classes": [
+      "wifid RSN IE dictionary (CFMutableDictionary RSN_IE / IE_KEY_RSN_AUTHSELS, C API)"
+    ],
+    "methods": [
+      "parseRSN_IE() [unexported C function in wifid / WiFiManager.bundle, MSHookFunction]"
+    ],
+    "functions": [
+      "parseRSN_IE (located)",
+      "findRSN_IE_ParserInImage",
+      "filterAuthSels",
+      "MSHookFunction",
+      "_dyld_register_func_for_add_image",
+      "CFDictionarySetValue"
+    ],
+    "frameworks": [
+      "CoreFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "wifid",
+      "configd"
+    ],
+    "prefs": "None.",
+    "ios_versions": {
+      "min": "3.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:12.4:3.0 (min 3.0); runtime gates IS_IOS_OR_NEWER(iOS_8_0 / iOS_6_0) select the AKM range. No upper bound in code.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "control/README: fixes iOS 3.x-12.x; finder.h comment lists the wifid/WiFiManager builds the heuristics were validated against (3.1.2 ... 12.5.8)."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "control Architecture iphoneos-arm; ARCHS armv6 armv7 arm64 (legacy rootful jailbreaks)."
+    },
+    "dependencies": [
+      "mobilesubstrate (>= 0.9.3367)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, 2026 PlayDay). The CFString-xref function finder (finder.h/macho.h/disasm.h) is a reusable pattern for hooking unexported C functions.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall and restart wifid (or reboot). Fail-safe per comments: if the parser is not found no hook is installed; a wrong hit would crash wifid, launchd back-off stops it (Wi-Fi off) without a boot loop.",
+    "test_method": "On iOS ≤12 join a WPA2/WPA3-transition SSID: without the tweak it fails, with it it connects; syslog shows 'LegacyWiFiFix: found parseRSN_IE at ...' and 'stripped unknown AKM 8'.",
+    "known_issues": "Heuristic binary search can mis-target on unvalidated builds; only strips AKMs (no WPA3 support added). iOS 13+ not needed/not targeted.",
+    "alternatives": [],
+    "comparison": "Only analysed Wi-Fi association fix; unlike other connectivity records it hooks an unexported C function in wifid rather than SpringBoard UI/state.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

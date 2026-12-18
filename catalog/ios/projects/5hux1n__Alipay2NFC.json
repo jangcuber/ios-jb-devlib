@@ -1,0 +1,112 @@
+{
+  "id": "5hux1n/Alipay2NFC",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/5hux1n/Alipay2NFC",
+      "owner": "5hux1n",
+      "description": "Redirect Alipay 碰一碰 (NFC tap-to-pay) to a second/multi-instance Alipay client on jailbroken iOS",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-20T06:44:36Z",
+      "created_at": "2026-09-18T21:58:20Z",
+      "default_branch": "main",
+      "size_kb": 186,
+      "topics": [
+        "alipay",
+        "ios",
+        "jailbreak",
+        "nfc",
+        "roothide",
+        "rootless",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "6a7dfdb3d01458ee210e27fe0c33ee2e18ce02c9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 229,
+      "Logos": 353,
+      "Header": 15
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "im.mjh.alipay2nfc"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.alipay.iphoneclient"
+      ],
+      "target_executables": [
+        "AlipayWallet"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "objc",
+      "os"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "files_packages": 3,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

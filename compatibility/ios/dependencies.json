@@ -1,0 +1,471 @@
+[
+  {
+    "id": "IOS-DEP-CEPHEI-001",
+    "topic": "dependency",
+    "subject": "Cephei (ws.hbang.common) 2.0 is rootless-only; 1.x stays rootful",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Cephei 2.0 (2023-05-28) exclusively supports rootless jailbreaks: control Depends firmware (>= 15.0), Architecture iphoneos-arm64, Makefile forces THEOS_PACKAGE_SCHEME = rootless and TARGET iphone:latest:15.0. Cephei 1.17.x remains for rootful. 2.0 removed legacy /usr/lib/libcephei.dylib symlinks, CepheiUI auto-loading and deprecated classes. Tweaks depend on ws.hbang.common (>= 2.0) for rootless.",
+    "details": "README still says 'All iOS versions since 5.0 are supported' (stale for 2.0). Repo not archived but last commit 2023-06-04; no formal deprecation notice found. Cephei 2.0 contains Swift, so allemande can't convert it. qnblackcat/rootless-tweaks notes preference problems in Cephei-based tweaks after recompiling.",
+    "symbols": [
+      "Cephei",
+      "CepheiPrefs",
+      "CepheiUI",
+      "HBPreferences",
+      "ws.hbang.common"
+    ],
+    "keywords": [
+      "Cephei",
+      "세페이",
+      "tweak preferences library",
+      "트윅 설정 라이브러리",
+      "HBPreferences"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "hbang/libcephei@7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57:control:3"
+      },
+      {
+        "type": "repo",
+        "ref": "hbang/libcephei@7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57:control:5"
+      },
+      {
+        "type": "repo",
+        "ref": "hbang/libcephei@7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57:Makefile:4"
+      },
+      {
+        "type": "repo",
+        "ref": "hbang/libcephei@7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57:README.md:6"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/hbang/libcephei/releases/tag/2.0"
+      },
+      {
+        "type": "repo",
+        "ref": "qnblackcat/rootless-tweaks@33b4ae25d9810c48e81335cbe70b8f23472940af:README.md:13"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-CEPHEI-002",
+    "topic": "dependency",
+    "subject": "Cephei link paths: /usr/lib/Cephei.framework (rootful) -> @rpath/Cephei.framework (rootless) -> @loader_path/.jbroot/Library/Frameworks/Cephei.framework (roothide)",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Old rootful binaries link /usr/lib/Cephei.framework/Cephei and /usr/lib/CepheiPrefs.framework/CepheiPrefs; rootless-patcher rewrites them to @rpath/Cephei.framework/Cephei. roothide's docs give @loader_path/.jbroot/Library/Frameworks/Cephei.framework/Cephei as the example install name. Link Cephei via <instance>_EXTRA_FRAMEWORKS += Cephei (Theos ships the SDK).",
+    "details": "Mixing a rootful-linked tweak with rootless Cephei 2.0 fails at load time (image not found).",
+    "symbols": [
+      "Cephei.framework",
+      "CepheiPrefs.framework",
+      "_EXTRA_FRAMEWORKS",
+      "@rpath"
+    ],
+    "keywords": [
+      "Cephei framework path",
+      "세페이 경로",
+      "image not found Cephei"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:layout/Library/Application Support/rootless-patcher/repack-rootless.sh:32"
+      },
+      {
+        "type": "repo",
+        "ref": "roothide/Developer@c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b:roothide.md:17"
+      },
+      {
+        "type": "repo",
+        "ref": "hbang/libcephei@7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57:README.md:18"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-ALTLIST-003",
+    "topic": "dependency",
+    "subject": "AltList (com.opa334.altlist) replaces AppList for per-app settings",
+    "versions": {
+      "from": "7.0",
+      "to": null
+    },
+    "summary": "AltList is 'a modern AppList alternative': per-app preference controllers (ATLApplicationListSubcontroller etc.) built on LSApplicationWorkspace/LSApplicationProxy, no RocketBootstrap or SpringBoard injection. Makefile builds rootful (iphone:clang:14.5:7.0) or rootless (16.5:15.0). Used as a runtime dependency by PullOver Pro's port, VolumeMixer, MacStatusBarAndDock.",
+    "details": "Repo control 1.0.11 shows Architecture iphoneos-arm (rootful); rootless packages are produced by the scheme switch. Roothide availability not verified here.",
+    "symbols": [
+      "AltList",
+      "ATLApplicationListSubcontroller",
+      "ATLApplicationListSelectionController",
+      "LSApplicationWorkspace",
+      "LSApplicationProxy",
+      "com.opa334.altlist"
+    ],
+    "keywords": [
+      "app list",
+      "앱 목록",
+      "per-app settings",
+      "앱별 설정",
+      "AltList",
+      "AppList 대체"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "opa334/AltList@9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7:README.md:2"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/AltList@9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7:README.md:17"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/AltList@9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7:Makefile:2"
+      },
+      {
+        "type": "repo",
+        "ref": "brendonjkding/VolumeMixer@dd8a2de08ed6af01d37109db95ebb7d503fc0827:control:3"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:README.md:27"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-APPLIST-004",
+    "topic": "dependency",
+    "subject": "AppList (rpetrich) unmaintained, no rootless build found",
+    "versions": {
+      "from": null,
+      "to": "14.x"
+    },
+    "summary": "rpetrich/AppList's last commit is 2019-04-27 ('1.5.15 beta 1') and it has no rootless support in the source; it needs SpringBoard communication. Port tweaks to AltList (or LSApplicationWorkspace directly).",
+    "details": "Whether a third party ships a rootless AppList build is not verified.",
+    "symbols": [
+      "AppList",
+      "ALApplicationList",
+      "ALApplicationTableDataSource"
+    ],
+    "keywords": [
+      "AppList",
+      "앱리스트",
+      "deprecated dependency",
+      "지원 중단 의존성"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/rpetrich/AppList"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/AltList@9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7:README.md:5"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-ACTIVATOR-005",
+    "topic": "dependency",
+    "subject": "libactivator (Activator): only public headers are open source; rootless status unknown",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "rpetrich/libactivator contains only the public API headers (LAActivator.h, LAEvent.h, LAListener.h, ...) with last public commit 2014-08-04 ('Public Release 1.9.0'); the implementation is closed source. Theos bundles the headers. Rootless/roothide availability of Activator itself is not verified (null).",
+    "details": "Modern alternatives in this KB: Triggr (1.x GPLv3 source, 2.x closed; 'Like Activator, rebuilt for iOS 15-27', with MIT libtriggr for developers). Activator listener tweaks (tomaszpoliszuk/Activator* repos) depend on Activator being installed.",
+    "symbols": [
+      "LAActivator",
+      "LAEvent",
+      "LAListener",
+      "libactivator"
+    ],
+    "keywords": [
+      "Activator",
+      "액티베이터",
+      "gesture actions",
+      "제스처 동작",
+      "listener"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "rpetrich/libactivator@bfac8ee70e8ad6560305dc7f0fa586c1b5696ef1:LAActivator.h"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:libactivator/LAActivator.h"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:README.md:7"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-CCSUPPORT-006",
+    "topic": "dependency",
+    "subject": "CCSupport (com.opa334.ccsupport): third-party Control Center modules",
+    "versions": {
+      "from": "11.0",
+      "to": null
+    },
+    "summary": "CCSupport loads third-party CC modules from <jbroot>/Library/ControlCenter/Bundles, redirects module configuration to ModuleConfiguration_CCSupport.plist, unlocks fixed modules. control: Depends mobilesubstrate, firmware (>=11.0); Provides/Replaces/Conflicts com.ioscreatix.silo. Rootless build targets 15.0 (else 11.0) and uses libroot paths.",
+    "details": "Supported upper iOS bound (16 vs 17/18) not verified; source contains gates up to iOS 16.",
+    "symbols": [
+      "CCSupport",
+      "CCUIModuleInstanceManager",
+      "/Library/ControlCenter/Bundles",
+      "com.ioscreatix.silo"
+    ],
+    "keywords": [
+      "CCSupport",
+      "제어센터 모듈 지원",
+      "custom control center module",
+      "커스텀 제어센터 모듈"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:control:3"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:control:4"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Defines.h:8"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Makefile:2"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-PREFLOADER-007",
+    "topic": "dependency",
+    "subject": "PreferenceLoader: upstream 2.2.0 is rootful; rootless build is a separate patched package",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "DHowett/preferenceloader (last upstream commit 2013, LGPLv3) has control version 2.2.0, Architecture iphoneos-arm, and hardcodes /Library/PreferenceLoader/Preferences. Rootless jailbreaks ship a patched build (who builds it and its exact version - e.g. 2.2.6 - is NOT verified here). Keep Depends: preferenceloader; package managers resolve the scheme-appropriate build.",
+    "details": "PreferenceLoader's entry plists can restrict by CoreFoundation version range (prefs.xm compares kCFCoreFoundationVersionNumber against lower/upper bounds).",
+    "symbols": [
+      "preferenceloader",
+      "PLCustomListController",
+      "/Library/PreferenceLoader/Preferences",
+      "pl_filter"
+    ],
+    "keywords": [
+      "PreferenceLoader",
+      "프리퍼런스로더",
+      "settings entry",
+      "설정 항목"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "DHowett/preferenceloader@c491bfaea2a73368f1b670b7114738e9762b34bd:control:4"
+      },
+      {
+        "type": "repo",
+        "ref": "DHowett/preferenceloader@c491bfaea2a73368f1b670b7114738e9762b34bd:Tweak.xm:57"
+      },
+      {
+        "type": "repo",
+        "ref": "DHowett/preferenceloader@c491bfaea2a73368f1b670b7114738e9762b34bd:prefs.xm:210"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-LIBROOT-008",
+    "topic": "dependency",
+    "subject": "libroot dependency (libroot-dopamine) and Theos linking",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Rootless/roothide-aware tweaks link libroot statically (libroot_dyn) via Theos (linked unconditionally per theos.dev); the jailbreak may provide <jbroot>/usr/lib/libroot.dylib (Dopamine package libroot-dopamine, Architecture iphoneos-arm64, 1.0.1) to override the root. No runtime package dependency is required for the static libroot_dyn variant.",
+    "details": "Package id com.opa334.libroot is unverified.",
+    "symbols": [
+      "libroot",
+      "libroot-dopamine",
+      "libroot_dyn",
+      "JBROOT_PATH_NSSTRING"
+    ],
+    "keywords": [
+      "libroot",
+      "libroot 의존성"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/libroot"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/Dopamine/blob/main/Packages/libroot/control"
+      },
+      {
+        "type": "url",
+        "ref": "https://theos.dev/docs/rootless"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-SUBSTRATE-009",
+    "topic": "dependency",
+    "subject": "'mobilesubstrate' is a virtual dependency satisfied by ElleKit/Substitute/Substrate",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Tweaks keep Depends: mobilesubstrate. ElleKit's control: Package ellekit, Provides mobilesubstrate (= 99), org.coolstar.libhooker (= 1.6.9); Conflicts/Replaces mobilesubstrate, org.coolstar.libhooker and substitute; Architecture iphoneos-arm64 (rootless) or iphoneos-arm (rootful). Orion runtime requires mobilesubstrate (>= 0.9.5000).",
+    "details": "ElleKit does not provide cy+cpu.* virtual packages (those come from the firmware tool).",
+    "symbols": [
+      "mobilesubstrate",
+      "ellekit",
+      "org.coolstar.libhooker",
+      "substitute",
+      "Depends"
+    ],
+    "keywords": [
+      "mobilesubstrate dependency",
+      "모바일서브스트레이트 의존성",
+      "ElleKit provides",
+      "control Depends"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/tealbathingsuit/ellekit/blob/main/packaging/control"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/orion@762159dc214d5aafa2edfc7554c659fc3c658b5b:control:3"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:control:3"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-FIRMWARE-010",
+    "topic": "dependency",
+    "subject": "Virtual packages firmware / cy+cpu / cy+model generated on device",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "The 'firmware' package (version = iOS version) plus cy+os.*, cy+cpu.<arch>, cy+model.<model>, cy+kernel.*, cy+lib.corefoundation and gsc.* capabilities are generated on device by Zebra's Firmware tool, shipped by Procursus darwintools (libexec/firmware). Use Depends: firmware (>= 15.0) for rootless packages and firmware (>= 12.2) | org.swift.libswift for Swift.",
+    "details": "Examples: Cephei 2.0 firmware (>= 15.0); CCSupport firmware (>=11.0); SixLS firmware (>= 11.0) + libswift alternative.",
+    "symbols": [
+      "firmware",
+      "cy+cpu.arm64",
+      "cy+model.iphone",
+      "cy+os.ios",
+      "darwintools"
+    ],
+    "keywords": [
+      "firmware dependency",
+      "펌웨어 의존성",
+      "iOS version dependency",
+      "iOS 버전 의존성",
+      "virtual package",
+      "가상 패키지"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "ProcursusTeam/Procursus@b6185221bf1ce3dda8b4baeee61e75e3f7c7d399:makefiles/darwintools.mk:24"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/zbrateam/Firmware/blob/master/src/main.m"
+      },
+      {
+        "type": "repo",
+        "ref": "hbang/libcephei@7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57:control:3"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-OLDABI-011",
+    "topic": "dependency",
+    "subject": "Old-ABI compatibility package as a dependency (Legacy arm64e Support / oldabi)",
+    "versions": {
+      "from": "14.5",
+      "to": null
+    },
+    "summary": "When a converted package still contains an old-ABI arm64e binary, rootless-patcher adds the old-ABI dependency to control; on Dopamine the shim is 'Legacy arm64e Support' from the ElleKit repo, on XinaA15 rootless 'oldabi-xina'. Rebuilding with the new ABI removes the need.",
+    "details": "Exact package identifiers for the Dopamine shim not verified (name as shown to users).",
+    "symbols": [
+      "oldabi",
+      "Legacy arm64e Support",
+      "oldabi-xina"
+    ],
+    "keywords": [
+      "oldabi dependency",
+      "oldabi 의존성"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:WRITEUP.md:22"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:oldabi.md:14"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-ORION-012",
+    "topic": "dependency",
+    "subject": "Orion runtime dependency for Swift tweaks (dev.theos.orion)",
+    "versions": {
+      "from": "12.2",
+      "to": "25.x"
+    },
+    "summary": "Swift/Orion tweaks must Depend on dev.theos.orion (provided by dev.theos.orion12 for iOS 12.2-13.x or dev.theos.orion14 for 14.0-<26.0 in this Theos/orion checkout).",
+    "details": "See IOS-TOOLCHAIN-SWIFT-009 for details.",
+    "symbols": [
+      "dev.theos.orion",
+      "dev.theos.orion14",
+      "Orion"
+    ],
+    "keywords": [
+      "Orion runtime",
+      "오리온 런타임"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/orion@762159dc214d5aafa2edfc7554c659fc3c658b5b:Makefile:22"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/orion@762159dc214d5aafa2edfc7554c659fc3c658b5b:control:5"
+      }
+    ]
+  }
+]

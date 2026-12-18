@@ -1,0 +1,104 @@
+[
+  {
+    "id": "IOS-HAPTICS-LOCKDROIDHAPTICS-NODE-001",
+    "name_ko": "다른 트윅(LockDroid 패턴 잠금) 노드 선택 시 햅틱 — 늦게 로드되는 클래스를 objc_addLoadImageFunc로 기다렸다가 타입 인코딩 확인 후 훅",
+    "name_en": "Haptic tick on another tweak's event (LockDroid pattern node) — wait for the late-loaded class with objc_addLoadImageFunc and hook after type-encoding check",
+    "category": "haptics",
+    "subcategories": [
+      "lockscreen",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "haptic feedback",
+      "햅틱",
+      "진동 피드백",
+      "패턴 잠금 진동",
+      "UISelectionFeedbackGenerator",
+      "selectionChanged",
+      "LockDroid",
+      "LockDroidSwipeLockView",
+      "addSelectedNode:",
+      "objc_addLoadImageFunc",
+      "method_getTypeEncoding",
+      "addon tweak",
+      "다른 트윅 확장"
+    ],
+    "summary": "An add-on that extends a third-party tweak without modifying it. LockDroid's class LockDroidSwipeLockView lives in a dylib that may load after this one, so the %ctor (on the main queue) tries objc_lookUpClass and, if absent, registers objc_addLoadImageFunc; each image-load batch is coalesced into one main-queue retry (atomic flags), outside the ObjC runtime lock. Once the class appears, the hook group is %init'd with LockDroidSwipeLockView = lockView only if -addSelectedNode:'s type encoding is exactly \"B24@0:8@16\" (BOOL (id,SEL,id)); otherwise the tweak stays inactive. The hook calls %orig and, when a node was added on the main thread, fires a cached UISelectionFeedbackGenerator -selectionChanged followed by -prepare to keep the Taptic Engine warm for the next node.",
+    "call_flow": "%ctor -> main queue TryInstallHook -> (class missing) objc_addLoadImageFunc(ImageRegistered) -> image batch -> TryInstallHook -> encoding == B24@0:8@16 -> %init(LockDroidHooks) ; pattern drag -> -addSelectedNode: -> %orig YES -> UISelectionFeedbackGenerator selectionChanged + prepare",
+    "project": "dpakkia/lockdroidhaptics",
+    "commit": "07c58878cf76ca31af64f95bfc504ed6184e8e40",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-70",
+        "role": "whole tweak"
+      },
+      {
+        "path": "LockDroidHaptics.plist",
+        "lines": "1-13",
+        "role": "filter com.apple.springboard"
+      }
+    ],
+    "classes": [
+      "LockDroidSwipeLockView",
+      "UISelectionFeedbackGenerator"
+    ],
+    "methods": [
+      "-addSelectedNode:",
+      "-selectionChanged",
+      "-prepare"
+    ],
+    "functions": [
+      "objc_addLoadImageFunc",
+      "objc_lookUpClass",
+      "class_getInstanceMethod",
+      "method_getTypeEncoding"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:15.0; no runtime version gate (encoding check instead).",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README: tested iPhone 11 (A13), iOS 18.5 (22F76), Dopamine 3 rootless, ElleKit, LockDroid 0.0~beta8 (Alias20 rootless port)."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile THEOS_PACKAGE_SCHEME = rootless; control Architecture iphoneos-arm64."
+    },
+    "dependencies": [
+      "com.julioverne.lockdroid (>= 0.0~beta8)",
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE). The late-class + encoding-gated %init pattern is a good template for any 'add-on to another tweak'.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall the package (LockDroid is untouched).",
+    "test_method": "With LockDroid installed, drag across the pattern grid on the lock screen: one light tick per newly selected node, none when re-crossing a selected node.",
+    "known_issues": "Depends on LockDroid's private method signature; a changed encoding leaves the tweak silently inactive (by design).",
+    "alternatives": [
+      "IOS-HAPTICS-HAPTIX-ENGINE-001",
+      "IOS-HAPTICS-TAPTICBOARD-KEYHAPTIC-001"
+    ],
+    "comparison": "HaptiX ENGINE-001 is a general haptic helper with debounce and many system hook sites; this record is about attaching haptics to a third-party tweak safely (late load + ABI check), which HaptiX does not cover.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

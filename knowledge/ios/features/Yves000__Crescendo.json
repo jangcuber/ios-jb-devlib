@@ -1,0 +1,289 @@
+[
+  {
+    "id": "IOS-AUDIO-CRESCENDO-LSVOLUME-001",
+    "name_ko": "잠금화면 미디어 플레이어에 숨겨진 볼륨 슬라이더 다시 켜기 (iOS 16~26)",
+    "name_en": "Re-enable Apple's dormant lock-screen media volume slider (iOS 16-26)",
+    "category": "audio_media",
+    "subcategories": [
+      "lockscreen",
+      "music"
+    ],
+    "keywords": [
+      "잠금화면 볼륨 슬라이더",
+      "lock screen volume slider",
+      "MRUNowPlayingView",
+      "setShowVolumeControlsView:",
+      "MRULockscreenView",
+      "MRUNowPlayingVolumeControlsView",
+      "updatePreferredContentSize",
+      "MediaRemoteUI",
+      "iOS 16 볼륨 슬라이더 복원"
+    ],
+    "summary": "In the MediaRemoteUI process the lock-screen player still contains Apple's volume row behind showVolumeControlsView. iOS 16-17: -[MRUNowPlayingView setShowVolumeControlsView:] forces YES when the host is the lock screen (host kind stamped on the view via associated object), -updateVisibility re-asserts it; -[MRUNowPlayingViewController viewWillAppear:] runs Apple's wiring (-updateVolumeControls, volumeControlsView.onScreen=YES, -updateVolumeAnimated:) and then re-measures with -sizeThatFits:, sets preferredContentSize and calls -updatePreferredContentSize on the MRUCoverSheetViewController ancestor so SpringBoard grows the PLPlatterView across the scene boundary. iOS 18-26: same on MRULockscreenView/MRULockscreenViewController (Live Activity scene).",
+    "call_flow": "MediaRemoteUI LS scene -> MRUNowPlayingViewController -viewWillAppear: -> cr_stampHostAndForce -> npv.showVolumeControlsView=YES (forcing setter) -> updateVolumeControls -> cr_syncHeight -> preferredContentSize -> MRUCoverSheetViewController -updatePreferredContentSize -> SpringBoard resizes platter",
+    "project": "Yves000/Crescendo",
+    "commit": "33c60a69d76454c268709b381ad987832403e534",
+    "files": [
+      {
+        "path": "hooks/CRHooksLockScreen16.x",
+        "lines": "20-183",
+        "role": "iOS 16-17 hooks"
+      },
+      {
+        "path": "hooks/CRHooksLockScreen18.x",
+        "lines": "1-110",
+        "role": "iOS 18-26 hooks"
+      }
+    ],
+    "classes": [
+      "MRUNowPlayingView",
+      "MRUNowPlayingViewController",
+      "MRUNowPlayingVolumeControlsView",
+      "MRULockscreenView",
+      "MRULockscreenViewController",
+      "MRUCoverSheetViewController"
+    ],
+    "methods": [
+      "-setShowVolumeControlsView:",
+      "-updateVisibility",
+      "-viewDidLoad",
+      "-viewWillAppear:",
+      "-viewDidDisappear:",
+      "-updateVolumeControls",
+      "-updateVolumeAnimated:",
+      "-setOnScreen:",
+      "-sizeThatFits:",
+      "-updatePreferredContentSize"
+    ],
+    "functions": [
+      "objc_setAssociatedObject"
+    ],
+    "frameworks": [
+      "MediaRemoteUI",
+      "MediaControls"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.MediaRemoteUI",
+      "com.apple.springboard"
+    ],
+    "prefs": "CRShared prefs observer (CRObservePrefsChanged); live cross-process state via notify_set_state words (kCRVisibleNotify, kCRTouchNotify).",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=16.0, Makefile TARGET 16.0 with rootless/roothide schemes; code splits iOS 16-17 (MRUNowPlayingView) vs 18-26 (MRULockscreenView); README badge claims iOS 16-26."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL. Mechanisms (flip Apple's dormant flag, notify_set_state cross-process bits) are easy to re-implement.",
+    "reuse_value": 5,
+    "disable_method": "Disable in Crescendo prefs (CREnabled gate) or uninstall; hooks also no-op outside iOS 16-26.",
+    "test_method": "Play audio, lock the device: media card shows a volume slider that tracks hardware buttons.",
+    "known_issues": "Never call -updateContentAnimated: (author notes it recurses/crash-loops MediaRemoteUI). Relies on dormant Apple code that could be removed.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-CRESCENDO-HUDSUPPRESS-002",
+    "name_ko": "cross-process 상태(notify_set_state)로 시스템 볼륨 HUD 억제 및 다이내믹 아일랜드 제스처 차단",
+    "name_en": "Suppress system volume HUD and Dynamic Island gestures via cross-process notify state",
+    "category": "audio_media",
+    "subcategories": [
+      "springboard",
+      "dynamic_island",
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "볼륨 HUD 숨기기",
+      "suppress volume HUD",
+      "_presentVolumeHUDWithVolume:",
+      "SBVolumeControl",
+      "notify_set_state",
+      "notify_get_state",
+      "SBSystemApertureResizeGestureRecognizer",
+      "다이내믹 아일랜드 제스처",
+      "cross-process flag"
+    ],
+    "summary": "MediaRemoteUI publishes 'slider visible' bits and a 'slider touched' flag as 64-bit notify_set_state words (with timestamp/heartbeat so stale bits from a dead publisher expire). In SpringBoard, -[SBVolumeControl _presentVolumeHUDWithVolume:] returns early when a Crescendo slider is on screen (lock-screen bit only counts if SBLockScreenManager.isLockScreenVisible) or being touched, avoiding a duplicate volume ribbon. SBSystemApertureResizeGestureRecognizer / SBSystemApertureLongPressGestureRecognizer touches fail while the touch flag is raised so the Dynamic Island does not steal slider drags. State word is re-seeded on SpringBoard launch.",
+    "call_flow": "MediaRemoteUI slider visible/touched -> CRVisibleSetBit/CRTouchFlagSet -> notify_set_state + notify_post ; SpringBoard SBVolumeControl -_presentVolumeHUDWithVolume: -> CRVisibleGet()/CRTouchFlagDown() -> skip %orig",
+    "project": "Yves000/Crescendo",
+    "commit": "33c60a69d76454c268709b381ad987832403e534",
+    "files": [
+      {
+        "path": "hooks/CRHooksSpringBoard.x",
+        "lines": "1-80",
+        "role": "SpringBoard HUD + aperture hooks"
+      },
+      {
+        "path": "CRShared.m",
+        "lines": "148-255",
+        "role": "notify state helpers, settle ticks"
+      }
+    ],
+    "classes": [
+      "SBVolumeControl",
+      "SBSystemApertureResizeGestureRecognizer",
+      "SBSystemApertureLongPressGestureRecognizer",
+      "SBLockScreenManager"
+    ],
+    "methods": [
+      "-_presentVolumeHUDWithVolume:",
+      "-touchesBegan:withEvent:",
+      "-touchesMoved:withEvent:",
+      "+sharedInstanceIfExists",
+      "-isLockScreenVisible"
+    ],
+    "functions": [
+      "notify_register_check",
+      "notify_set_state",
+      "notify_get_state",
+      "notify_post"
+    ],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.MediaRemoteUI",
+      "com.apple.springboard"
+    ],
+    "prefs": "CRShared prefs observer (CRObservePrefsChanged); live cross-process state via notify_set_state words (kCRVisibleNotify, kCRTouchNotify).",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=16.0, Makefile TARGET 16.0 with rootless/roothide schemes; code splits iOS 16-17 (MRUNowPlayingView) vs 18-26 (MRULockscreenView); README badge claims iOS 16-26."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL. Mechanisms (flip Apple's dormant flag, notify_set_state cross-process bits) are easy to re-implement.",
+    "reuse_value": 5,
+    "disable_method": "Disable in Crescendo prefs (CREnabled gate) or uninstall; hooks also no-op outside iOS 16-26.",
+    "test_method": "With lock-screen slider visible, press volume buttons: no system ribbon appears; drag slider in DI without island collapsing.",
+    "alternatives": [
+      "IOS-AUDIO-SVC3-HUDREPLACE-001",
+      "IOS-AUDIO-VOLUMEBAR9-BANNER-001"
+    ],
+    "comparison": "Most modern and robust HUD suppression point (single SBVolumeControl method, iOS 16-26) and a clean pattern for cross-process booleans without IPC libraries.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DYNISLAND-CRESCENDO-DIVOLUME-003",
+    "name_ko": "다이내믹 아일랜드 확장 미디어 플레이어에 볼륨 슬라이더 추가",
+    "name_en": "Add a volume slider to the expanded Dynamic Island now-playing player",
+    "category": "dynamic_island",
+    "subcategories": [
+      "audio_media",
+      "music"
+    ],
+    "keywords": [
+      "다이내믹 아일랜드 볼륨",
+      "dynamic island volume slider",
+      "MRUActivityNowPlayingViewController",
+      "MRUSessionNowPlayingViewController",
+      "MRUVolumeController",
+      "MPVolumeControllerSystemDataSource",
+      "preferredHeightForBottomSafeArea",
+      "_dyld_register_func_for_add_image"
+    ],
+    "summary": "The DI player has no dormant volume row, so Crescendo builds Apple's MRUNowPlayingVolumeControlsView itself, wires it to a new MRUVolumeController with MPVolumeControllerSystemDataSource (safe only here since no Apple code owns that controller), copies the host stylingProvider and adds it as a subview. -preferredHeightForBottomSafeArea grows the island, -bounds is clamped during Apple's layout pass and the strip is placed in -layoutSubviews (above a NextUp row if present). Because MediaControls.framework loads lazily in SpringBoard, hooks are installed from a _dyld_register_func_for_add_image callback choosing MRUActivityNowPlaying* (iOS 17-26) or MRUSessionNowPlaying* (iOS 16).",
+    "call_flow": "dyld image added -> CRDIInitIfLoaded -> %init(CRDI | CRDI16) ; DI expanded -> MRUActivityNowPlayingViewController -viewWillAppear: -> CRDIEnsure -> CRDICreateVolume -> layoutSubviews placement",
+    "project": "Yves000/Crescendo",
+    "commit": "33c60a69d76454c268709b381ad987832403e534",
+    "files": [
+      {
+        "path": "hooks/CRHooksDynamicIsland.x",
+        "lines": "1-130",
+        "role": "volume view creation"
+      },
+      {
+        "path": "hooks/CRHooksDynamicIsland.x",
+        "lines": "231-388",
+        "role": "hook groups + lazy init"
+      }
+    ],
+    "classes": [
+      "MRUActivityNowPlayingViewController",
+      "MRUActivityNowPlayingView",
+      "MRUSessionNowPlayingViewController",
+      "MRUSessionNowPlayingView",
+      "MRUNowPlayingVolumeControlsView",
+      "MRUVolumeController",
+      "MPVolumeControllerSystemDataSource"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-viewWillAppear:",
+      "-viewDidDisappear:",
+      "-preferredHeightForBottomSafeArea",
+      "-bounds",
+      "-layoutSubviews",
+      "-setVolumeController:",
+      "-updateVolumeValue"
+    ],
+    "functions": [
+      "_dyld_register_func_for_add_image",
+      "objc_getClass"
+    ],
+    "frameworks": [
+      "MediaRemoteUI",
+      "MediaControls",
+      "MediaPlayer"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.MediaRemoteUI",
+      "com.apple.springboard"
+    ],
+    "prefs": "CRShared prefs observer (CRObservePrefsChanged); live cross-process state via notify_set_state words (kCRVisibleNotify, kCRTouchNotify).",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=16.0, Makefile TARGET 16.0 with rootless/roothide schemes; code splits iOS 16-17 (MRUNowPlayingView) vs 18-26 (MRULockscreenView); README badge claims iOS 16-26."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL. Mechanisms (flip Apple's dormant flag, notify_set_state cross-process bits) are easy to re-implement.",
+    "reuse_value": 4,
+    "disable_method": "Disable in Crescendo prefs (CREnabled gate) or uninstall; hooks also no-op outside iOS 16-26.",
+    "test_method": "iPhone with Dynamic Island: play music, long-press the island; slider appears under transport controls.",
+    "known_issues": "Pairing MRUVolumeController with system data source crashes if used on the lock screen VC (author note).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

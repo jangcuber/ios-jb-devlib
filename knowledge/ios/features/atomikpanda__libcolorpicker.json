@@ -1,0 +1,198 @@
+[
+  {
+    "id": "IOS-TWEAKPREFS-LIBCOLORPICKER-CELL-001",
+    "name_ko": "환경설정 색상 선택 셀 (PFSimpleLiteColorCell: plist에 hex:alpha 저장 + 알림)",
+    "name_en": "Preference color-picker cell (PFSimpleLiteColorCell: saves 'hex:alpha' to plist and posts notification)",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "libcolorpicker",
+      "PFSimpleLiteColorCell",
+      "color picker cell",
+      "색상 선택",
+      "설정 색상 피커",
+      "hex color prefs",
+      "PostNotification",
+      "PSLinkCell cellClass"
+    ],
+    "summary": "A specifier with cell PSLinkCell, cellClass PFSimpleLiteColorCell and a 'libcolorpicker' dict {defaults, key, fallback, alpha, PostNotification} renders a row with a circular color preview. Tapping opens PFColorAlert with the current color parsed from /var/mobile/Library/Preferences/<defaults>.plist; on close it writes '#rrggbb:alpha' back to the plist and posts the Darwin notification.",
+    "call_flow": "Root.plist specifier -> PFSimpleLiteColorCell -initWithStyle:reuseIdentifier:specifier: -> tap -> openColorAlert -> LCPParseColorString -> PFColorAlert displayWithCompletion: -> write plist -> CFNotificationCenterPostNotification",
+    "project": "atomikpanda/libcolorpicker",
+    "commit": "663cf59bc542aa4f2ed102010f3046f88e90d214",
+    "files": [
+      {
+        "path": "PFSimpleLiteColorCell.mm",
+        "lines": "1-116",
+        "role": "cell + persistence"
+      },
+      {
+        "path": "PFLiteColorCell.mm",
+        "lines": "1-60",
+        "role": "base cell + preview"
+      },
+      {
+        "path": "README.md",
+        "lines": "1-80",
+        "role": "specifier format"
+      }
+    ],
+    "classes": [
+      "PFSimpleLiteColorCell",
+      "PFLiteColorCell",
+      "PSSpecifier"
+    ],
+    "methods": [
+      "-openColorAlert",
+      "-previewColor",
+      "-updateCellDisplay"
+    ],
+    "functions": [
+      "CFNotificationCenterPostNotification"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoreGraphics",
+      "Preferences"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "6.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 6.0); Makefile TARGET iphone:clang:9.2:6.0 (armv7..arm64e) or 11.2; PFColorAlert uses initWithWindowScene: when available (iOS 13+). Hardcoded /var/mobile/Library/Preferences path, iphoneos-arm package (rootful). Last commit 2020-08.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "Preferences.framework"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright (c) 2014 PixelFireDev).",
+    "reuse_value": 3,
+    "disable_method": "n/a (library)",
+    "test_method": "Add a PFSimpleLiteColorCell specifier to a test prefs bundle; pick a color; check plist value 'hex:alpha' and Darwin notification.",
+    "known_issues": "Writes the plist file directly (bypasses cfprefsd; may be overwritten by cached prefs on iOS 8+ unless read with the same method). Rootful path hardcoded.",
+    "alternatives": [
+      "IOS-TWEAKPREFS-CEPHEI-HBPREFS-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-THEMING-LIBCOLORPICKER-ALERT-002",
+    "name_ko": "어디서나 띄우는 색상 선택 팝업 (PFColorAlert, 별도 UIWindow) 과 'hex:alpha' 파서",
+    "name_en": "Standalone color-picker popup (PFColorAlert in its own UIWindow) and 'hex:alpha' parser",
+    "category": "theming",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "PFColorAlert",
+      "LCPParseColorString",
+      "color picker popup",
+      "UIWindow alert level",
+      "hex alpha",
+      "색상 팝업",
+      "hue slider",
+      "PF_colorWithHex"
+    ],
+    "summary": "PFColorAlert creates a darkening UIWindow and a popup UIWindow (initWithWindowScene: on iOS 13+, else initWithFrame:) at UIWindowLevelAlert-2/-1 containing hue/saturation/brightness/alpha sliders and a preview; displayWithCompletion: makes it key and calls the block with the picked UIColor, close restores the previous key window. LCPParseColorString(value, fallback) parses '#hex' or '#hex:alpha' strings; UIColor (PFColor) adds hex conversion, lighten/darken/desaturate helpers.",
+    "call_flow": "[PFColorAlert colorAlertWithStartColor:c showAlpha:YES] -> displayWithCompletion:^(UIColor *picked){...} -> close -> previousKeyWindow makeKeyAndVisible",
+    "project": "atomikpanda/libcolorpicker",
+    "commit": "663cf59bc542aa4f2ed102010f3046f88e90d214",
+    "files": [
+      {
+        "path": "PFColorAlert.m",
+        "lines": "1-46",
+        "role": "popup windows"
+      },
+      {
+        "path": "PFColorAlertViewController.xm",
+        "lines": "1-46",
+        "role": "picker UI"
+      },
+      {
+        "path": "libcolorpicker.mm",
+        "lines": "138-46",
+        "role": "color string parsing"
+      },
+      {
+        "path": "UIColor+PFColor.m",
+        "lines": "1-46",
+        "role": "hex helpers"
+      },
+      {
+        "path": "libcolorpicker.h",
+        "lines": "1-46",
+        "role": "public API"
+      }
+    ],
+    "classes": [
+      "PFColorAlert",
+      "PFColorAlertViewController",
+      "UIColor"
+    ],
+    "methods": [
+      "+colorAlertWithStartColor:showAlpha:",
+      "-displayWithCompletion:",
+      "-close",
+      "+PF_colorWithHex:",
+      "+hexFromColor:"
+    ],
+    "functions": [
+      "LCPParseColorString"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoreGraphics",
+      "Preferences"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "any UIKit process (SpringBoard, apps, Preferences)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "6.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 6.0); Makefile TARGET iphone:clang:9.2:6.0 (armv7..arm64e) or 11.2; PFColorAlert uses initWithWindowScene: when available (iOS 13+). Hardcoded /var/mobile/Library/Preferences path, iphoneos-arm package (rootful). Last commit 2020-08.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "Preferences.framework"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright (c) 2014 PixelFireDev).",
+    "reuse_value": 3,
+    "disable_method": "n/a (library)",
+    "test_method": "Add a PFSimpleLiteColorCell specifier to a test prefs bundle; pick a color; check plist value 'hex:alpha' and Darwin notification.",
+    "known_issues": "LCPParseColorString's objectAtIndex:1 check is unsafe for malformed 'hex:' strings ending with a colon (index exists but empty → alpha 0).",
+    "alternatives": [
+      "IOS-THEMING-CEPHEI-APPEARANCE-006"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

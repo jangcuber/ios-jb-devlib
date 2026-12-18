@@ -1,0 +1,187 @@
+{
+  "id": "burc334/SwipeSelectionReborn",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-KEYBOARD-SWIPESEL-CARET-001"
+    ],
+    "categories": [
+      "keyboard",
+      "gestures",
+      "haptics"
+    ],
+    "ios_min": "16.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "16.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 16.0); TARGET latest:16.0; README tested on iOS 16 (palera1n roothide) and iOS 18 (Dopamine 3 roothide) — developer_claim."
+      }
+    ],
+    "rootful": false,
+    "rootless": true,
+    "roothide": true,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "package_ids": [
+      "com.burc334.swipeselectionreborn"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "SwipeSelection Reborn",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "active (last push 2026-11; iOS 16-18)",
+    "code_quality": "high",
+    "summary": "Swipe on keyboard to move caret, swipe from Shift/Delete to select; WKWebView JS fallback, haptics, QuickPath coexistence. MIT, rootless/roothide.",
+    "summary_ko": "키보드 스와이프로 커서 이동/Shift·Delete 스와이프로 선택. 웹뷰 JS 처리, 햅틱, QuickPath 공존. MIT, iOS 16-18 rootless/roothide.",
+    "related": [
+      "r-plus/SwipeShiftCaret"
+    ],
+    "alternatives": [
+      "r-plus/SwipeShiftCaret"
+    ],
+    "notes": "Best permissive base for keyboard gesture tweaks.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/burc334/SwipeSelectionReborn",
+      "owner": "burc334",
+      "description": "Swipe the keyboard to move the caret and select text.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-08T19:11:23Z",
+      "created_at": "2026-11-07T16:12:26Z",
+      "default_branch": "main",
+      "size_kb": 95,
+      "topics": [
+        "ios",
+        "ios16",
+        "ios18",
+        "jailbreak",
+        "keyboard",
+        "roothide",
+        "rootless",
+        "sileo",
+        "text-selection",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "6f0cd08e9fd5c6e6dd0fbb44506e13cf4a1ca8e3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 143,
+      "Objective-C": 1022,
+      "Logos": 610
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.burc334.swipeselectionreborn"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:16.0"
+      ],
+      "min_ios_from_target": [
+        "16.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS",
+        "com.apple.Preferences",
+        "com.apple.UIKit",
+        "com.apple.mobilenotes",
+        "com.apple.mobilesafari"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreGraphics",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "UIKeyboardImpl",
+      "UIKeyboardLayoutStar"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "keyboard",
+      "homescreen",
+      "gestures",
+      "animations",
+      "audio_media",
+      "settings_app"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "gestures": 1,
+      "keyboard": 6,
+      "animations": 1,
+      "audio_media": 1,
+      "settings_app": 1,
+      "external_input": 1,
+      "haptics": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

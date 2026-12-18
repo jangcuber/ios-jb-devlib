@@ -1,0 +1,186 @@
+{
+  "id": "tomaszpoliszuk/AppSwitcherController",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-MULTI-ASC-STYLE-001",
+      "IOS-MULTI-ASC-BGEFFECT-001",
+      "IOS-MULTI-ASC-CARDUI-001",
+      "IOS-DOCK-ASC-SWITCHERDOCK-001"
+    ],
+    "categories": [
+      "multitasking",
+      "animations",
+      "theming",
+      "statusbar",
+      "dock",
+      "ipados"
+    ],
+    "ios_min": "12.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "12.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 12.0); TARGET iphone:clang::12; code splits iOS12 vs iOS13+ groups (kCFCoreFoundationVersionNumber 1665.15) and checks iOS14 (1740) APIs. No upper bound."
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "package_ids": [
+      "com.tomaszpoliszuk.appswitchercontroller"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "App Switcher Controller",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "stale (last push 2021-04)",
+    "code_quality": "high",
+    "summary": "Configures the app switcher: style (deck/grid/minimal), background blur/effects, card UI elements (icons, titles, corner radius) and switcher dock. GPL-3.0.",
+    "summary_ko": "앱 전환기 스타일(덱/그리드), 배경 효과, 카드 UI(아이콘/제목/모서리), 전환기 독 설정. GPL-3.0.",
+    "related": [
+      "schlub51/iPadSwitcher-Revived",
+      "tomaszpoliszuk/KeyboardController"
+    ],
+    "alternatives": [
+      "schlub51/iPadSwitcher-Revived"
+    ],
+    "notes": "GPL: reuse only in GPL tweaks.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tomaszpoliszuk/AppSwitcherController",
+      "owner": "tomaszpoliszuk",
+      "description": "App Switcher Controller - Control your App Switcher",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 16,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-04-18T10:34:17Z",
+      "created_at": "2020-08-20T22:01:19Z",
+      "default_branch": "master",
+      "size_kb": 1731,
+      "topics": [
+        "ios",
+        "ipad",
+        "iphone",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "b940f55d990b798f4e01904864985f685bba065d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 350,
+      "Header": 43,
+      "Objective-C++": 137
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tomaszpoliszuk.appswitchercontroller"
+      ],
+      "theos_targets": [
+        "iphone:clang::12"
+      ],
+      "min_ios_from_target": [
+        "12"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "SBAppSwitcherSettings",
+      "SBDeckSwitcherModifier",
+      "SBDeckSwitcherPersonality",
+      "SBFluidSwitcherAnimationSettings",
+      "SBFluidSwitcherIconImageContainerView",
+      "SBFluidSwitcherItemContainer",
+      "SBGridSwitcherPersonality",
+      "SBGridSwitcherViewController",
+      "SBMainSwitcherViewController",
+      "SBSwitcherAppSuggestionViewController",
+      "_SBGridFloorSwitcherModifier"
+    ],
+    "hooked_class_count": 11,
+    "hook_method_count": 24,
+    "categories_auto": [
+      "multitasking",
+      "gestures",
+      "homescreen",
+      "animations",
+      "theming",
+      "dock"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "dock": 1,
+      "statusbar": 1,
+      "gestures": 4,
+      "multitasking": 23,
+      "animations": 2,
+      "theming": 2,
+      "settings_app": 1,
+      "ipados": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

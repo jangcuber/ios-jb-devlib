@@ -1,0 +1,336 @@
+[
+  {
+    "id": "IOS-AUDIO-BEGONECIA-MICZERO-001",
+    "name_ko": "마이크 입력 전역 무음화 (AudioUnitRender/AudioQueue 입력 버퍼 0으로)",
+    "name_en": "System-wide microphone mute by zeroing AudioUnit/AudioQueue input buffers",
+    "category": "audio_media",
+    "subcategories": [
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "마이크 차단",
+      "microphone mute",
+      "mic kill switch",
+      "AudioUnitRender",
+      "AudioUnitProcess",
+      "AudioQueueNewInput",
+      "RemoteIO bus 1",
+      "VoiceProcessingIO",
+      "mediaserverd",
+      "corespeechd",
+      "무음 처리",
+      "%hookf"
+    ],
+    "summary": "Silences the microphone without breaking apps: %hookf on C functions. AudioUnitProcess in mediaserverd/audiomxd zeroes the output of the AGC units ('agcc','agc2') that sit in every mic chain; AudioUnitRender in any process zeroes ioData when pulling bus 1 (input element) of kAudioUnitSubType_RemoteIO / VoiceProcessingIO; AudioQueueNewInput / ...WithDispatchQueue are wrapped with a trampoline/block that memsets 16-bit linear PCM input buffers before the app's callback; iOS 18 corespeechd -[CSAudioRecorder voiceControllerAudioCallback:forStream:buffer:] (Siri) is also silenced. Gate is a global bcActive updated from the live notify state.",
+    "call_flow": "app records -> AudioUnitRender(unit, bus 1) (hookf) -> %orig -> AudioComponentGetDescription -> RemoteIO/VPIO ? memset(ioData) ; AudioQueueNewInput -> wrapped callback -> memset PCM buffer -> original callback",
+    "project": "Jond-ie/begonecia",
+    "commit": "fb8e9795089215a43ff35a69bc2283e44eb9b28d",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "92-195",
+        "role": "AudioUnit + AudioQueue hooks"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "474-495",
+        "role": "Siri CSAudioRecorder (iOS 18)"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "592-630",
+        "role": "%ctor process gating"
+      },
+      {
+        "path": "Tweak/BegoneCIA.plist",
+        "lines": "1-1",
+        "role": "filter"
+      }
+    ],
+    "classes": [
+      "CSAudioRecorder",
+      "AVVCAudioBuffer"
+    ],
+    "methods": [
+      "-voiceControllerAudioCallback:forStream:buffer:"
+    ],
+    "functions": [
+      "AudioUnitProcess",
+      "AudioUnitRender",
+      "AudioQueueNewInput",
+      "AudioQueueNewInputWithDispatchQueue",
+      "AudioComponentGetDescription",
+      "AudioComponentInstanceGetComponent"
+    ],
+    "frameworks": [
+      "AudioToolbox",
+      "CoreSpeech"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard",
+      "mediaserverd",
+      "audiomxd",
+      "corespeechd",
+      "assistantd",
+      "UIKit apps"
+    ],
+    "prefs": "Cephei HBPreferences (enabled, per-app mode + AltList app list, disable-in-calls); live state mirrored in a Darwin notify state readable by sandboxed processes.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "27.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:15.0, ARCHS arm64 arm64e; control describes iOS 15-27 rootless/roothide port; version groups BCLocation15, BCSiri18 (corespeechd CSAudioRecorder) and iOS 27 WebKit-helper skip in %ctor."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.ccsupport",
+      "ws.hbang.common",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, original 2018 Nepeta; port by Jond-ie).",
+    "reuse_value": 5,
+    "disable_method": "CC toggle off (live, via notify state); uninstall. Tweak filter: mediaserverd, audiomxd, corespeechd, assistantd + all UIKit processes.",
+    "test_method": "Toggle on, record in Voice Memos: waveform flat; call Siri: no input. Toggle off: normal.",
+    "known_issues": "Compressed / float AudioQueue input formats are left alone. WebKit helper processes skipped on iOS 27 (killed when patched). KNOWN-ISSUES.md in repo.",
+    "alternatives": [
+      "IOS-AUDIO-VOLMIXER-AUDIOUNIT-002"
+    ],
+    "comparison": "VolumeMixer also hooks AudioUnit render to scale per-app output volume; BegoneCIA does the same at the input bus to zero microphone data.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CAMERA-BEGONECIA-CAMLOC-002",
+    "name_ko": "카메라 입력 제거 및 위치 델리게이트 차단 (AVCaptureSession/CLLocationManager)",
+    "name_en": "Drop camera inputs and withhold location delegates (AVCaptureSession / CLLocationManager)",
+    "category": "camera",
+    "subcategories": [
+      "location_time",
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "카메라 차단",
+      "camera block",
+      "위치 차단",
+      "GPS off",
+      "AVCaptureSession addInput:",
+      "CLLocationManager delegate",
+      "kCLErrorDenied",
+      "initWithEffectiveBundleIdentifier",
+      "NSHashTable weakObjectsHashTable",
+      "개인정보 보호"
+    ],
+    "summary": "In every UIKit process: -[AVCaptureSession addInput:] records inputs in a %property and skips %orig while active; a %new -bcUpdate removes/re-adds inputs when the state flips (re-adding only if canAddInput: to avoid NSInvalidArgumentException). CLLocationManager's designated initializers (iOS 14+ ...bundlePath:websiteIdentifier:delegate:silo:, iOS 15 ...bundle:delegate:silo:) and -setDelegate: swap in a BCLocationStub; the real delegate is kept and answered with kCLErrorDenied on the manager's own CLSilo (-async:) or main queue; -location and -requestLocation are also filtered. Live sessions/managers are tracked in weak NSHashTables so toggling applies immediately.",
+    "call_flow": "toggle -> Darwin notify -> HBCBPreferencesChanged -> for each tracked AVCaptureSession/CLLocationManager -> bcUpdate",
+    "project": "Jond-ie/begonecia",
+    "commit": "fb8e9795089215a43ff35a69bc2283e44eb9b28d",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "196-356",
+        "role": "CLLocationManager hooks"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "362-410",
+        "role": "AVCaptureSession hooks"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "455-472",
+        "role": "state change fan-out"
+      }
+    ],
+    "classes": [
+      "AVCaptureSession",
+      "CLLocationManager",
+      "CLLocationManagerInternal",
+      "BCLocationStub"
+    ],
+    "methods": [
+      "-addInput:",
+      "-removeInput:",
+      "-canAddInput:",
+      "-initWithEffectiveBundleIdentifier:bundlePath:websiteIdentifier:delegate:silo:",
+      "-initWithEffectiveBundleIdentifier:bundle:delegate:silo:",
+      "-setDelegate:",
+      "-delegate",
+      "-requestLocation",
+      "-location",
+      "-locationManager:didFailWithError:"
+    ],
+    "functions": [
+      "class_getInstanceVariable",
+      "objc_msgSend"
+    ],
+    "frameworks": [
+      "AVFoundation",
+      "CoreLocation"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard",
+      "mediaserverd",
+      "audiomxd",
+      "corespeechd",
+      "assistantd",
+      "UIKit apps"
+    ],
+    "prefs": "Cephei HBPreferences (enabled, per-app mode + AltList app list, disable-in-calls); live state mirrored in a Darwin notify state readable by sandboxed processes.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "27.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:15.0, ARCHS arm64 arm64e; control describes iOS 15-27 rootless/roothide port; version groups BCLocation15, BCSiri18 (corespeechd CSAudioRecorder) and iOS 27 WebKit-helper skip in %ctor."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.ccsupport",
+      "ws.hbang.common",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, original 2018 Nepeta; port by Jond-ie).",
+    "reuse_value": 4,
+    "disable_method": "CC toggle off (live, via notify state); uninstall. Tweak filter: mediaserverd, audiomxd, corespeechd, assistantd + all UIKit processes.",
+    "test_method": "Toggle on, open Camera (black preview) and Maps (location denied).",
+    "known_issues": "CMSampleBufferGetImageBuffer approach commented out ('kills the camera app'); MRC code (retain/release).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-BEGONECIA-TOGGLE-003",
+    "name_ko": "CC 토글 + 샌드박스 앱이 읽을 수 있는 notify 상태 공유 + 앱별·통화 중 예외",
+    "name_en": "CC toggle with sandbox-readable notify_set_state, per-app and in-call exceptions",
+    "category": "controlcenter",
+    "subcategories": [
+      "privacy_security_ux",
+      "actions_automation"
+    ],
+    "keywords": [
+      "제어센터 토글",
+      "CC toggle",
+      "CCUIToggleModule",
+      "notify_set_state",
+      "notify_get_state",
+      "Darwin notify state",
+      "sandbox prefs",
+      "TUCallCenter currentCalls",
+      "frontDisplayDidChange:",
+      "앱별 설정",
+      "Triggr action"
+    ],
+    "summary": "CCSupport toggle module (Module/Module.m) calls BCSetState: writes the Cephei pref and publishes the live state with notify_register_check + notify_set_state, because rootless /var/jb plists are unreadable from sandboxed apps/mediaserverd. SpringBoard seeds the live state at launch and recomputes it on -[SpringBoard frontDisplayDidChange:] (front bundle id vs AltList list, include/exclude modes) and on calls (SBTelephonyManager -callEventHandler:, TUCallCenterCallStatusChangedNotification, TUCall status 1-3). Optional Triggr automation actions are registered via dlopen(libtriggr) + TGActionInfo.",
+    "call_flow": "CC tap -> BCToggleModule -setSelected: -> BCSetState -> HBPreferences + notify_set_state + Darwin post -> SpringBoard BCRecompute -> other processes notify_get_state -> bcActive",
+    "project": "Jond-ie/begonecia",
+    "commit": "fb8e9795089215a43ff35a69bc2283e44eb9b28d",
+    "files": [
+      {
+        "path": "Module/Module.m",
+        "lines": "1-25",
+        "role": "CC module"
+      },
+      {
+        "path": "BCCommon.m",
+        "lines": "1-40",
+        "role": "state + notify"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "496-591",
+        "role": "effective state, SpringBoard + Triggr"
+      }
+    ],
+    "classes": [
+      "CCUIToggleModule",
+      "SpringBoard",
+      "SBTelephonyManager",
+      "TUCallCenter",
+      "TUCall",
+      "HBPreferences"
+    ],
+    "methods": [
+      "-iconGlyph",
+      "-selectedColor",
+      "-isSelected",
+      "-setSelected:",
+      "-refreshState",
+      "-frontDisplayDidChange:",
+      "-callEventHandler:",
+      "-currentCalls"
+    ],
+    "functions": [
+      "notify_register_check",
+      "notify_set_state",
+      "notify_get_state",
+      "CFNotificationCenterPostNotification",
+      "dlopen"
+    ],
+    "frameworks": [
+      "ControlCenterUIKit",
+      "TelephonyUtilities",
+      "Cephei"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard",
+      "mediaserverd",
+      "audiomxd",
+      "corespeechd",
+      "assistantd",
+      "UIKit apps"
+    ],
+    "prefs": "Cephei HBPreferences (enabled, per-app mode + AltList app list, disable-in-calls); live state mirrored in a Darwin notify state readable by sandboxed processes.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "27.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:15.0, ARCHS arm64 arm64e; control describes iOS 15-27 rootless/roothide port; version groups BCLocation15, BCSiri18 (corespeechd CSAudioRecorder) and iOS 27 WebKit-helper skip in %ctor."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.ccsupport",
+      "ws.hbang.common",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, original 2018 Nepeta; port by Jond-ie).",
+    "reuse_value": 5,
+    "disable_method": "CC toggle off (live, via notify state); uninstall. Tweak filter: mediaserverd, audiomxd, corespeechd, assistantd + all UIKit processes.",
+    "test_method": "Toggle from CC; check a sandboxed app sees the change without relaunch; start a call and verify mic works.",
+    "alternatives": [
+      "IOS-CONTROLCENTER-CCSUPPORT-LOADBUNDLES-001",
+      "IOS-DISPLAY-CONFIRMROTATE-ORLOCK-003"
+    ],
+    "comparison": "notify_set_state is the robust way to share a boolean with sandboxed processes on rootless; ConfirmRotate's toggle only needs SpringBoard so it uses CFPreferences.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

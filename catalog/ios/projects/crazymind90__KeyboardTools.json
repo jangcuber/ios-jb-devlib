@@ -1,0 +1,91 @@
+{
+  "id": "crazymind90/KeyboardTools",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/crazymind90/KeyboardTools",
+      "owner": "crazymind90",
+      "description": "A jailbreak tweak designed to enhance the text editing experience within iOS applications. This tweak adds a custom input accessory view to the keyboard, providing users with quick access to essential text editing tools",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 27,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-07-02T18:19:18Z",
+      "created_at": "2024-07-02T18:02:24Z",
+      "default_branch": "main",
+      "size_kb": 4,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "3c5d215bd0e5de556af597ef566a38a3c26b198e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 142
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.crazymind90.keyboardtools"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UITextField"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "keyboard",
+      "external_input",
+      "system_utility"
+    ],
+    "category_scores": {
+      "keyboard": 2,
+      "external_input": 1,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

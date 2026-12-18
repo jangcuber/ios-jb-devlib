@@ -1,0 +1,463 @@
+[
+  {
+    "id": "IOS-DEVRUNTIME-LOGOS-PREPROCESS-001",
+    "name_ko": "Logos 전처리기: %hook/%orig/%new/%group/%init/%ctor를 C/ObjC 코드로 변환",
+    "name_en": "Logos preprocessor: translate %hook/%orig/%new/%group/%init/%ctor into C/ObjC",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "logos.pl",
+      "Logos directives",
+      "%hook",
+      "%orig",
+      "%group",
+      "%init",
+      "%ctor",
+      "%new",
+      "%c()",
+      "로고스 전처리기",
+      "트윅 후킹 문법"
+    ],
+    "summary": "logos.pl scans each line with \\G-anchored regexes for directives (%hook, %subclass, %group, %class/%c, %new, %orig/&%orig, %log, %ctor/%dtor, %init, %end, %config, %property, %hookf), tracks nesting, and records Patch objects (line, range, generator source). %init(Group, Class=expr) initializes a group, optionally overriding the runtime class expression (used for Swift-mangled or renamed classes). After parsing, the selected generator renders declarations, hook functions (_logos_method$group$Class$sel) and initializers in %ctor; patches are applied to produce a .m/.mm with #line directives for correct compiler diagnostics.",
+    "call_flow": "Theos make -> logos.pl Tweak.x -> parse directives -> Patch list -> Logos::Generator::use(generator) -> apply patches -> Tweak.x.m -> clang",
+    "project": "theos/logos",
+    "commit": "365a4e7028234e90bc2cbc724e5c87607130d3b3",
+    "files": [
+      {
+        "path": "bin/logos.pl",
+        "lines": "1-120",
+        "role": "options + setup"
+      },
+      {
+        "path": "bin/logos.pl",
+        "lines": "240-835",
+        "role": "directive parser"
+      },
+      {
+        "path": "bin/logos.pl",
+        "lines": "836-1000",
+        "role": "generation + patch application"
+      }
+    ],
+    "classes": [
+      "Logos::Group",
+      "Logos::Class",
+      "Logos::Method",
+      "Logos::Patch"
+    ],
+    "methods": [
+      "%hook",
+      "%orig",
+      "%init(Group, Class=expr)",
+      "%new",
+      "%c(Class)"
+    ],
+    "functions": [
+      "matchedParenthesisSet",
+      "fileError",
+      "addPatch"
+    ],
+    "frameworks": [
+      "objc runtime"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "build host (code generator)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "Host-side preprocessor (Perl); generated code is iOS-version independent. Hook backend availability depends on the jailbreak's injection library (Substrate/Substitute/ElleKit/libhooker).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "theos",
+      "perl"
+    ],
+    "license": "GPL-3.0-or-later",
+    "reuse": "adapt",
+    "reuse_notes": "Logos itself is GPL-3.0-or-later, but LICENSE.md states projects created using Theos/Logos are not derivative works — using Logos to build a tweak is unrestricted. Copying the Perl generator code into another tool is GPL.",
+    "reuse_value": 5,
+    "disable_method": "n/a (build tool)",
+    "test_method": "Run `logos.pl Tweak.x > out.m` on the build host and inspect the generated C.",
+    "known_issues": "Directive regexes are line-oriented; macros hiding directives are not expanded. %init can be used only once per group.",
+    "alternatives": [
+      "IOS-DEVRUNTIME-ORION-CLASSHOOK-001",
+      "IOS-DEVRUNTIME-TWEAKGUIDE-LOGOS-003"
+    ],
+    "comparison": "Orion offers type-checked Swift hooks; Logos is the de-facto ObjC standard with the widest backend support.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-LOGOS-BACKENDS-002",
+    "name_ko": "Logos 생성기 백엔드 선택 (MobileSubstrate / libhooker / internal objc 런타임)",
+    "name_en": "Selectable Logos code-generation backends (MobileSubstrate, libhooker, internal objc runtime)",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "-c generator=internal",
+      "MSHookMessageEx",
+      "MSHookFunction",
+      "LBHookMessage",
+      "LHHookFunctions",
+      "class_addMethod",
+      "method_getImplementation",
+      "후킹 백엔드",
+      "substrate 없이 후킹",
+      "internal generator"
+    ],
+    "summary": "`-c generator=MobileSubstrate` (default) emits MSHookMessageEx(class, sel, new, &orig) and MSHookFunction and adds #include <substrate.h>. `libhooker` emits LBHookMessage and batches function hooks into LHHookFunctions(struct LHFunctionHook[]) with libhooker/libblackjack headers. `internal` needs no hooking library: a static register_hook() walks class_copyMethodList, saves method_getImplementation as orig and uses class_addMethod / method_setImplementation, so it works for app-bundled (sideloaded/own-app) hooks; it does not support %hookf. %new everywhere builds a type encoding string and class_addMethod.",
+    "call_flow": "logos.pl -c generator=internal -> Logos::Generator::internal::Generator staticDeclarations(register_hook) -> Method initializers -> register_hook(cls, sel, new, &orig)",
+    "project": "theos/logos",
+    "commit": "365a4e7028234e90bc2cbc724e5c87607130d3b3",
+    "files": [
+      {
+        "path": "bin/lib/Logos/Generator/MobileSubstrate/Method.pm",
+        "lines": "83-118",
+        "role": "MSHookMessageEx + %new"
+      },
+      {
+        "path": "bin/lib/Logos/Generator/MobileSubstrate/Function.pm",
+        "lines": "1-19",
+        "role": "MSHookFunction"
+      },
+      {
+        "path": "bin/lib/Logos/Generator/libhooker/Method.pm",
+        "lines": "77-112",
+        "role": "LBHookMessage"
+      },
+      {
+        "path": "bin/lib/Logos/Generator/libhooker/Group.pm",
+        "lines": "1-21",
+        "role": "LHHookFunctions batch"
+      },
+      {
+        "path": "bin/lib/Logos/Generator/internal/Generator.pm",
+        "lines": "1-47",
+        "role": "register_hook via runtime"
+      },
+      {
+        "path": "bin/lib/Logos/Generator/internal/Method.pm",
+        "lines": "86-121",
+        "role": "internal initializers"
+      }
+    ],
+    "classes": [
+      "Logos::Generator::MobileSubstrate::Method",
+      "Logos::Generator::internal::Method",
+      "Logos::Generator::libhooker::Method"
+    ],
+    "methods": [
+      "initializers",
+      "declarations",
+      "originalCall"
+    ],
+    "functions": [
+      "MSHookMessageEx",
+      "MSHookFunction",
+      "LBHookMessage",
+      "LHHookFunctions",
+      "class_addMethod",
+      "method_getImplementation"
+    ],
+    "frameworks": [
+      "objc runtime"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "build host (code generator)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "Host-side preprocessor (Perl); generated code is iOS-version independent. Hook backend availability depends on the jailbreak's injection library (Substrate/Substitute/ElleKit/libhooker).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "theos",
+      "perl"
+    ],
+    "license": "GPL-3.0-or-later",
+    "reuse": "adapt",
+    "reuse_notes": "Logos itself is GPL-3.0-or-later, but LICENSE.md states projects created using Theos/Logos are not derivative works — using Logos to build a tweak is unrestricted. Copying the Perl generator code into another tool is GPL.",
+    "reuse_value": 5,
+    "disable_method": "n/a (build tool)",
+    "test_method": "Run `logos.pl Tweak.x > out.m` on the build host and inspect the generated C.",
+    "known_issues": "On ElleKit/rootless the MobileSubstrate API is provided by ElleKit's libsubstrate shim; internal generator cannot hook C functions.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-LOGOS-PROPERTY-003",
+    "name_ko": "%property로 기존 클래스에 저장 프로퍼티 추가 (연관 객체)",
+    "name_en": "%property: add stored properties to hooked classes via associated objects",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "%property",
+      "objc_setAssociatedObject",
+      "objc_getAssociatedObject",
+      "associated object",
+      "NSValue boxing",
+      "프로퍼티 추가",
+      "class_addProperty",
+      "OBJC_ASSOCIATION_RETAIN_NONATOMIC"
+    ],
+    "summary": "Inside %hook/%subclass, `%property (nonatomic, retain) Type name;` generates getter/setter functions keyed by the getter function's address with objc_getAssociatedObject/objc_setAssociatedObject (policy from attributes: assign/retain/copy/atomic), boxes scalar types in NSValue (valueWithBytes:objCType:@encode), registers objc_property_attribute_t list with class_addProperty and adds the accessor methods with class_addMethod in the initializer.",
+    "call_flow": "%property (nonatomic, strong) UIView *myOverlay; -> Base::Property definition -> _logos_property getter/setter -> initializers class_addProperty + class_addMethod",
+    "project": "theos/logos",
+    "commit": "365a4e7028234e90bc2cbc724e5c87607130d3b3",
+    "files": [
+      {
+        "path": "bin/lib/Logos/Generator/Base/Property.pm",
+        "lines": "1-136",
+        "role": "property codegen"
+      },
+      {
+        "path": "bin/logos.pl",
+        "lines": "676-796",
+        "role": "%property parsing"
+      }
+    ],
+    "classes": [
+      "Logos::Property",
+      "Logos::Generator::Base::Property"
+    ],
+    "methods": [
+      "getterName",
+      "setterName",
+      "definition",
+      "initializers"
+    ],
+    "functions": [
+      "objc_setAssociatedObject",
+      "objc_getAssociatedObject",
+      "class_addProperty",
+      "class_addMethod"
+    ],
+    "frameworks": [
+      "objc runtime"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "build host (code generator)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "Host-side preprocessor (Perl); generated code is iOS-version independent. Hook backend availability depends on the jailbreak's injection library (Substrate/Substitute/ElleKit/libhooker).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "theos",
+      "perl"
+    ],
+    "license": "GPL-3.0-or-later",
+    "reuse": "adapt",
+    "reuse_notes": "Logos itself is GPL-3.0-or-later, but LICENSE.md states projects created using Theos/Logos are not derivative works — using Logos to build a tweak is unrestricted. Copying the Perl generator code into another tool is GPL.",
+    "reuse_value": 5,
+    "disable_method": "n/a (build tool)",
+    "test_method": "Run `logos.pl Tweak.x > out.m` on the build host and inspect the generated C.",
+    "known_issues": "Associated storage is not visible to KVC on the original class's ivars; 'weak', 'readwrite' and 'class' attributes are rejected with an error (bin/logos.pl 708-709).",
+    "alternatives": [
+      "IOS-DEVRUNTIME-ORION-PROPERTY-005",
+      "IOS-DEVRUNTIME-TWEAKGUIDE-MSHOOKIVAR-004"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-LOGOS-HOOKF-004",
+    "name_ko": "%hookf로 C 함수 후킹 (MSFindSymbol/dlsym 대상)",
+    "name_en": "%hookf: hook C functions with Logos",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "%hookf",
+      "MSHookFunction",
+      "C 함수 후킹",
+      "function hook",
+      "%init(func = MSFindSymbol)",
+      "LHHookFunctions",
+      "hook C function logos",
+      "dlsym"
+    ],
+    "summary": "%hookf(ReturnType, symbolOrExpr, args...) { ... %orig(...) } at file scope declares a function hook in the current group; the generator emits a replacement function and _logos_orig pointer and, in the group's initializer, MSHookFunction((void *)symbol, &replacement, (void **)&orig) (MobileSubstrate) or an LHFunctionHook entry (libhooker). The target can be a symbol name or an expression provided via %init(func = MSFindSymbol(...)).",
+    "call_flow": "%hookf(int, open, const char *p, int f, ...) { return %orig; } -> addFunction -> %ctor/%init -> MSHookFunction(open, ...)",
+    "project": "theos/logos",
+    "commit": "365a4e7028234e90bc2cbc724e5c87607130d3b3",
+    "files": [
+      {
+        "path": "bin/logos.pl",
+        "lines": "797-835",
+        "role": "%hookf parsing"
+      },
+      {
+        "path": "bin/lib/Logos/Function.pm",
+        "lines": "1-61",
+        "role": "function model"
+      },
+      {
+        "path": "bin/lib/Logos/Generator/MobileSubstrate/Function.pm",
+        "lines": "1-19",
+        "role": "MSHookFunction emit"
+      }
+    ],
+    "classes": [
+      "Logos::Function"
+    ],
+    "methods": [
+      "%hookf",
+      "%orig"
+    ],
+    "functions": [
+      "MSHookFunction",
+      "LHHookFunctions"
+    ],
+    "frameworks": [
+      "objc runtime"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "build host (code generator)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "Host-side preprocessor (Perl); generated code is iOS-version independent. Hook backend availability depends on the jailbreak's injection library (Substrate/Substitute/ElleKit/libhooker).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "theos",
+      "perl"
+    ],
+    "license": "GPL-3.0-or-later",
+    "reuse": "adapt",
+    "reuse_notes": "Logos itself is GPL-3.0-or-later, but LICENSE.md states projects created using Theos/Logos are not derivative works — using Logos to build a tweak is unrestricted. Copying the Perl generator code into another tool is GPL.",
+    "reuse_value": 5,
+    "disable_method": "n/a (build tool)",
+    "test_method": "Run `logos.pl Tweak.x > out.m` on the build host and inspect the generated C.",
+    "known_issues": "Not supported by the internal generator. Hooking functions in the dyld shared cache needs a backend that supports it (Substrate/ElleKit).",
+    "alternatives": [
+      "IOS-DEVRUNTIME-ORION-FUNCHOOK-002"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEBUG-LOGOS-LOGIFY-005",
+    "name_ko": "logify.pl: 클래스 헤더로부터 모든 메서드 로깅 훅 자동 생성",
+    "name_en": "logify.pl: generate %log hooks for every method of a class-dump header",
+    "category": "debugging",
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "keywords": [
+      "logify",
+      "logify.pl",
+      "%log",
+      "class-dump header",
+      "메서드 호출 로깅",
+      "method tracing",
+      "--include --exclude",
+      "호출 추적"
+    ],
+    "summary": "logify.pl reads an Objective-C header (e.g. class-dump output) and, for each @interface, prints %hook Class, then for every method declaration and @property (getter + setter unless readonly, honouring getter=/setter= attributes) a hook that calls %log and %orig (returning the original value via a variable for non-void). --include/--exclude regex filters limit which selectors are logged. The output is pasted into a Tweak.x for quick call tracing.",
+    "call_flow": "logify.pl SBIconView.h > Tweak.x -> %hook SBIconView - (void)foo { %log; %orig; } -> build -> syslog/oslog",
+    "project": "theos/logos",
+    "commit": "365a4e7028234e90bc2cbc724e5c87607130d3b3",
+    "files": [
+      {
+        "path": "bin/logify.pl",
+        "lines": "1-164",
+        "role": "generator"
+      }
+    ],
+    "classes": [
+      "Logos::Method",
+      "Logos::Util"
+    ],
+    "methods": [
+      "%log"
+    ],
+    "functions": [
+      "logLineForDeclaration",
+      "isLogged"
+    ],
+    "frameworks": [
+      "objc runtime"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "build host (code generator)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "Host-side preprocessor (Perl); generated code is iOS-version independent. Hook backend availability depends on the jailbreak's injection library (Substrate/Substitute/ElleKit/libhooker).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "theos",
+      "perl"
+    ],
+    "license": "GPL-3.0-or-later",
+    "reuse": "adapt",
+    "reuse_notes": "Logos itself is GPL-3.0-or-later, but LICENSE.md states projects created using Theos/Logos are not derivative works — using Logos to build a tweak is unrestricted. Copying the Perl generator code into another tool is GPL.",
+    "reuse_value": 5,
+    "disable_method": "n/a (build tool)",
+    "test_method": "Run `logos.pl Tweak.x > out.m` on the build host and inspect the generated C.",
+    "known_issues": "Hooking every method of hot classes (UIView subclasses) floods the log and can slow SpringBoard; restrict with --include.",
+    "alternatives": [
+      "IOS-DEBUG-FLEX-OSLOG-005"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

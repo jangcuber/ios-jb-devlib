@@ -1,0 +1,155 @@
+{
+  "id": "lwlsw/PerfectNotifications",
+  "platform": "ios",
+  "curated": {
+    "name": "PerfectNotifications",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "iOS 13-14 notification suite: icon-colour theming, one list, pull-to-clear, exact time, easy swiping, hide 'no older notifications'.",
+    "summary_ko": "iOS 13-14 알림 모음: 아이콘 색 테마, 단일 목록, 당겨서 전체 삭제, 정확한 시간, 쉬운 스와이프.",
+    "categories": [
+      "notifications"
+    ],
+    "ios_min": "13.0",
+    "rootful": true,
+    "package_ids": [
+      "com.johnzaro.perfectnotifications13"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "com.spark.libsparkcolourpicker",
+      "preferenceloader",
+      "ws.hbang.common"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-NOTIFICATIONS-PERFECTNOTIF-COLORIZE-001",
+      "IOS-NOTIFICATIONS-PERFECTNOTIF-ONELIST-002"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "936215ba37256f67aa31c8be53492eded1a5bf10"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/lwlsw/PerfectNotifications",
+      "owner": "lwlsw",
+      "description": "iOS 13 Tweak - Colorize Notifications, Show Exact Time Passed, Hide DND Notification, Easy Notification Swiping, One List Of Notifications and more!",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 2,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-06-17T10:54:19Z",
+      "created_at": "2020-06-17T01:13:44Z",
+      "default_branch": "master",
+      "size_kb": 476,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "936215ba37256f67aa31c8be53492eded1a5bf10",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 692,
+      "Header": 133,
+      "Objective-C": 50,
+      "Objective-C++": 37
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.johnzaro.perfectnotifications13"
+      ],
+      "theos_targets": [
+        "iphone:clang:11.2:11.2",
+        "iphone:clang:13.2:13.2"
+      ],
+      "min_ios_from_target": [
+        "11.2",
+        "13.2"
+      ],
+      "sdk_from_target": [
+        "11.2",
+        "13.2"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "com.spark.libsparkcolourpicker",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "sparkcolourpicker",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "CSCombinedListViewController",
+      "NCNotificationListCell",
+      "NCNotificationListCellActionButtonsView",
+      "NCNotificationListSectionRevealHintView",
+      "NCNotificationLongLookView",
+      "NCNotificationMasterList",
+      "NCNotificationShortLookView",
+      "PLPlatterHeaderContentView"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 16,
+    "categories_auto": [
+      "notifications",
+      "lockscreen",
+      "photos",
+      "display",
+      "theming"
+    ],
+    "category_scores": {
+      "lockscreen": 2,
+      "notifications": 15,
+      "display": 1,
+      "theming": 1,
+      "photos": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

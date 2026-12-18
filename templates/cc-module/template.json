@@ -1,0 +1,44 @@
+{
+  "id": "cc-module",
+  "platform": "ios",
+  "summary": "Control Center 1x1 toggle module (CCUIToggleModule) for CCSupport that flips a bool pref and posts '<id>/ReloadPrefs' + '<id>/toggled' (notify state)",
+  "summary_ko": "제어 센터 토글 모듈(CCSupport 필요). 설정 bool 을 뒤집고 Darwin 알림 전송",
+  "keywords": [
+    "control center",
+    "제어 센터",
+    "CC module",
+    "CCSupport",
+    "CCUIToggleModule",
+    "toggle",
+    "토글",
+    "ControlCenterUIKit",
+    "CCSModuleSize",
+    "Darwin notification"
+  ],
+  "language": "Logos/Objective-C",
+  "package_scheme": "rootless",
+  "theos_target": "iphone:clang:16.5:15.0",
+  "archs": "arm64 arm64e",
+  "based_on": "theos NIC iphone/control_center_module-11up (CC0); CCSupport (opa334/CCSupport, MIT) loads it",
+  "components": [
+    "jb-paths",
+    "prefs-manager",
+    "darwin-events"
+  ],
+  "runtime_dependencies": [
+    "com.opa334.ccsupport"
+  ],
+  "license": "MIT",
+  "build_status": "build_verified",
+  "build_log": "==> Merging bundle ProbeToggle…\n==> Signing ProbeToggle…\n> Making stage for bundle ProbeToggle…\ndm.pl: building package `com.devlib.probetoggle:iphoneos-arm64' in `./packages/com.devlib.probetoggle_0.0.1_iphoneos-arm64.deb'\n.deb files: ., var, var/jb, var/jb/Library, var/jb/Library/ControlCenter, var/jb/Library/ControlCenter/Bundles, var/jb/Library/ControlCenter/Bundles/ProbeToggle.bundle, var/jb/Library/ControlCenter/Bundles/ProbeToggle.bundle/Info.plist, var/jb/Library/ControlCenter/Bundles/ProbeToggle.bundle/ProbeToggle, var/jb/Library/ControlCenter/Bundles/ProbeToggle.bundle/icon.png, var/jb/Library/ControlCenter/Bundles/ProbeToggle.bundle/icon@2x.png, var/jb/Library/ControlCenter/Bundles/ProbeToggle.bundle/icon@3x.png",
+  "build_check": "python3 -I tools/new_project.py cc-module /private/tmp/claude-501/s/728566954520/scratchpad/t2/cc-module --name ProbeToggle && THEOS=~/theos make package FINALPACKAGE=1 -> .deb produced (-Werror, arm64+arm64e). Not installed on a device.",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "clang": "Apple clang 21.0.0 (clang-2100.5.3.3)"
+  },
+  "date": "2026-12-18",
+  "instantiate": "python3 -I tools/new_project.py cc-module <dest> --name MyName [--bundle-id com.me.myname] [--author Me]",
+  "next_steps": "cd <dest> && make package FINALPACKAGE=1 (THEOS must be set); see README.md (Korean) incl. 안전한 비활성화/제거"
+}

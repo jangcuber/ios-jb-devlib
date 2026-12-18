@@ -1,0 +1,108 @@
+[
+  {
+    "id": "IOS-AOD-STOPCHILLIN-SESSIONTIMER-001",
+    "name_ko": "화면 켜진 연속 사용 시간 알림(디지털 웰빙) — 백라이트 켜짐에서 타이머 시작, 잠금 시 취소, libbulletin 배너",
+    "name_en": "Continuous screen-on usage reminder — start a countdown on backlight-on, cancel on lock, post a libbulletin banner",
+    "category": "aod",
+    "subcategories": [
+      "notifications",
+      "lockscreen"
+    ],
+    "keywords": [
+      "screen time reminder",
+      "사용 시간 알림",
+      "폰 그만 보기",
+      "디지털 웰빙",
+      "continuous usage",
+      "turnOnScreenFullyWithBacklightSource:",
+      "SBBacklightController",
+      "lockUIFromSource:withOptions:",
+      "_lockUI",
+      "JBBulletinManager",
+      "libbulletin",
+      "performSelector:afterDelay:",
+      "화면 켜짐 감지"
+    ],
+    "summary": "Measures a continuous screen-on session without polling. %new methods on SpringBoard start/cancel a performSelector:afterDelay: countdown. SBBacklightController -turnOnScreenFullyWithBacklightSource: (screen woke) starts the countdown, except for source 26 which the author notes is used by screenshots on newer iOS; SBLockScreenManager -_lockUI and -lockUIFromSource:withOptions: cancel it, as does a pref change. When it fires, a localisable message with hours/minutes is posted through libbulletin's JBBulletinManager -showBulletinWithTitle:message:overrideBundleImage: and the countdown re-arms. The wake/lock hook group is only %init'd when enabled at load time.",
+    "call_flow": "wake -> SBBacklightController -turnOnScreenFullyWithBacklightSource:(source!=26) -> SpringBoard -startUsageNotificationCountdown -> performSelector:showUsageNotification: afterDelay:countdown -> JBBulletinManager -showBulletinWithTitle:message:overrideBundleImage: -> re-arm ; lock -> SBLockScreenManager -_lockUI / -lockUIFromSource:withOptions: -> -cancelUsageNotificationCountdown",
+    "project": "ArtikusHG/StopChillin",
+    "commit": "de11f2a238d7d42568352f8094fb34afd44d6fa7",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "34-81",
+        "role": "%new countdown start/cancel/show on SpringBoard"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "87-123",
+        "role": "wake/lock hooks (SBBacklightController, SBLockScreenManager)"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "127-169",
+        "role": "prefs plist load, Darwin notifications, %ctor"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBBacklightController",
+      "SBLockScreenManager",
+      "JBBulletinManager"
+    ],
+    "methods": [
+      "-turnOnScreenFullyWithBacklightSource:",
+      "-_lockUI",
+      "-lockUIFromSource:withOptions:",
+      "-applicationDidFinishLaunching:",
+      "-showBulletinWithTitle:message:overrideBundleImage:",
+      "-startUsageNotificationCountdown",
+      "-cancelUsageNotificationCountdown",
+      "-showUsageNotification:"
+    ],
+    "functions": [
+      "CFNotificationCenterAddObserver"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "/var/mobile/Library/Preferences/com.artikus.stopchillinprefs.plist (kEnabled, kNotificationInterval seconds, custom title/message/unit strings); Darwin notifications com.artikus.stopchillin.changed and com.artikus.stopchillin.testnotif.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "No TARGET in Makefile, no firmware dependency in control and no version gate in code; ARCHS armv7 arm64 arm64e suggests the iOS 11-13 era but is not a version bound."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "control Architecture iphoneos-arm and an absolute /var/mobile/... prefs path; no rootless scheme or jbroot handling."
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "net.limneos.libbulletin"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, 2019 ArtikusHG).",
+    "reuse_value": 2,
+    "disable_method": "Set kEnabled off in its prefs (cancels the countdown; wake hooks stay installed until respring) or uninstall.",
+    "test_method": "Set the interval to 60 s, enable, wake and keep the screen on for a minute: a banner appears; lock before 60 s and verify none appears.",
+    "known_issues": "Source 26 exclusion is a guess by the author; other wake sources (raise-to-wake, notifications) also start a session. The prefs-changed callback always posts a debug bulletin. Hook group not installed if disabled at boot (respring required after enabling).",
+    "alternatives": [
+      "IOS-AOD-TENDIESLEGACY-DISPLAYSTATE-001",
+      "IOS-AOD-LSTIMESEC-BACKLIGHT-003"
+    ],
+    "comparison": "Uses wake + lock hooks only; TendiesLegacy's display-state detection (fade-start hook + displayStatus notify state) is the more accurate signal if exact screen-on time matters.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

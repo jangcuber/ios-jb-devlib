@@ -1,0 +1,100 @@
+[
+  {
+    "project": "p-x9/ShowTouch",
+    "commit": "17e6a0d78c66e12de13499d6d9de84b978c17c09",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-DISPLAY-SHOWTOUCH-INDICATOR-001",
+    "name_ko": "화면 터치 위치 표시 (Orion Swift, UIWindow sendEvent 스위즐)",
+    "name_en": "Show touch indicators system-wide (Orion Swift tweak, UIWindow sendEvent swizzle)",
+    "category": "display",
+    "subcategories": [
+      "floating_windows",
+      "controlcenter"
+    ],
+    "keywords": [
+      "show touches",
+      "터치 표시",
+      "터치 위치",
+      "화면 녹화 터치",
+      "Orion",
+      "ClassHook",
+      "UIWindow sendEvent",
+      "TouchTracker",
+      "CADisplayLink",
+      "CCUIToggleModule"
+    ],
+    "summary": "Orion (Swift) tweak loaded into SpringBoard and all UIKit apps. ClassHook<UIViewController> viewDidLoad/viewDidAppear installs a TouchTrackView (subclass of the TouchTracker package's TouchTrackingUIView, hidden, pinned to the window, shouldPropagateEventAcrossWindows) at index 0 of the view's window if not present. The view swizzles UIWindow -sendEvent: once (hooked_sendEvent2) and forwards began/moved/ended touch sets to all TouchTrackable views, which draw configurable markers (radius, colour, border, shadow, image, coordinates) in separate point windows; a CADisplayLink re-reads settings each frame. Prefs: PropertyListDecoder Codable Configuration from /var/mobile/Library/Preferences/com.p-x9.showtouch.pref.plist + Darwin com.p-x9.showtouch.prefschanged. Includes a Control Center toggle module (CCUIToggleModule subclass in Swift).",
+    "call_flow": "VC viewDidLoad (Orion hook) -> window.install() -> TouchTrackView -> UIWindow.sendEvent swizzled -> touches -> TouchTrackingUIView markers",
+    "files": [
+      {
+        "path": "Sources/ShowTouch/Tweak.x.swift",
+        "lines": "1-217",
+        "role": "Orion hooks, install, sendEvent swizzle, prefs"
+      },
+      {
+        "path": "Sources/ShowTouch/Configuration.swift",
+        "lines": "1-86",
+        "role": "Codable settings"
+      },
+      {
+        "path": "CCToggle/Sources/CCToggle/CCToggle.swift",
+        "lines": "1-28",
+        "role": "CC toggle"
+      }
+    ],
+    "classes": [
+      "UIViewController",
+      "UIWindow",
+      "TouchTrackingUIView",
+      "CCUIToggleModule"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-viewDidAppear:",
+      "-sendEvent:",
+      "-isSelected",
+      "-iconGlyph"
+    ],
+    "frameworks": [
+      "UIKit",
+      "Orion",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard",
+      "all UIKit apps"
+    ],
+    "prefs": "/var/mobile/Library/Preferences/com.p-x9.showtouch.pref.plist (Codable), Darwin com.p-x9.showtouch.prefschanged; CC toggle writes isEnabled.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 14.0); TARGET latest:14.5.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "Orion runtime (dev.theos.orion14)",
+      "preferenceloader",
+      "TouchTracker (git submodule, MIT, p-x9)"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT; TouchTracker submodule is separate (check its license). Needs Orion toolchain.",
+    "reuse_value": 4,
+    "disable_method": "CC toggle off or prefs isEnabled false.",
+    "test_method": "Enable, touch screen: red circles follow fingers in SpringBoard and apps.",
+    "known_issues": "Hard-coded /var/mobile prefs path (no rootless prefix needed); per-window install relies on VC lifecycle.",
+    "alternatives": [
+      "IOS-DISPLAY-SHOWMYTOUCHES-INDICATOR-001"
+    ],
+    "comparison": "ShowTouch (Swift/Orion, all apps, per-window overlay + CC toggle); ShowMyTouches (ObjC/Logos, SpringBoard-only UIApplication sendEvent hook, associated-object per UITouch, 'only while recording' via RPScreenRecorder, liquid/comet effects).",
+    "functions": []
+  }
+]

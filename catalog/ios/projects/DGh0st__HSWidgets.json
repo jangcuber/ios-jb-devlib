@@ -1,0 +1,195 @@
+{
+  "id": "DGh0st/HSWidgets",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "HSWidgets",
+    "summary": "Pre-iOS 14 framework to place Today widgets and custom plugin widgets on Home Screen pages by reserving icon grid cells (iOS 10-13), with plugin API/docs.",
+    "summary_ko": "iOS 14 이전(10~13) 홈 화면 페이지에 Today 위젯·플러그인 위젯을 아이콘 칸을 확보해 배치하는 프레임워크, 플러그인 API/문서 포함.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "archived",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "build_notes": "Needs DGh0st/tbd fork per README; MRC.",
+    "verification": "source_analysis",
+    "ios_min": "10.0",
+    "ios_max": "13.x",
+    "ios_support": [
+      {
+        "range": "10-13 (hook comments)",
+        "evidence": "static_analysis",
+        "source": "Tweak.xm comments"
+      }
+    ],
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "com.dgh0st.hswidgets"
+    ],
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "widgets",
+      "homescreen"
+    ],
+    "features": [
+      "IOS-WIDGETS-HSWIDGETS-GRIDRESERVE-001",
+      "IOS-WIDGETS-HSWIDGETS-PLUGINAPI-002",
+      "IOS-WIDGETS-HSWIDGETS-TODAYHOST-003",
+      "IOS-WIDGETS-HSWIDGETS-EDITDRAG-004"
+    ],
+    "keywords": [
+      "HSWidgets",
+      "홈 화면 위젯"
+    ],
+    "related": [],
+    "alternatives": [
+      "owngoal-dev/RemoveWidgetBackground",
+      "kolbicz/SBTweaker"
+    ],
+    "notes": "MIT. Best reference for grid-cell reservation (icon coordinate remapping) — still applicable to custom non-widget overlays on iOS 14+ though selectors changed."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/DGh0st/HSWidgets",
+      "owner": "DGh0st",
+      "description": "Add options to display widgets right on your homescreen.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 38,
+      "forks": 12,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-02-01T01:16:27Z",
+      "created_at": "2019-04-14T02:39:03Z",
+      "default_branch": "master",
+      "size_kb": 4027,
+      "topics": [
+        "cydia-tweak",
+        "ios",
+        "jailbreak",
+        "logos",
+        "mobilesubstrate",
+        "objective-c",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "e36abcb90392da2af9d447350a07f604b4b9c319",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 5031,
+      "Header": 2115,
+      "Objective-C++": 3241,
+      "Objective-C": 138
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.dgh0st.hscustomwidget",
+        "com.dgh0st.hswidgets"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "CydiaSubstrate",
+        "HSWidgets",
+        "com.dgh0st.hswidgets",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreLocation",
+      "HSWidgets",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CCUIModuleInstanceManager",
+      "SBCenterIconZoomAnimator",
+      "SBCoverSheetPresentationManager",
+      "SBExpandBoxView",
+      "SBFLockScreenDateView",
+      "SBHIconManager",
+      "SBIconContentView",
+      "SBIconController",
+      "SBIconListModel",
+      "SBIconListView",
+      "SBMainSwitcherViewController",
+      "SBRootFolderController",
+      "SBRootFolderView",
+      "SBSettingsBoxView",
+      "SBShrinkBoxView",
+      "SBUIIconForceTouchController",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 17,
+    "hook_method_count": 69,
+    "categories_auto": [
+      "homescreen",
+      "springboard",
+      "lockscreen",
+      "controlcenter",
+      "multitasking",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 15,
+      "lockscreen": 2,
+      "controlcenter": 2,
+      "multitasking": 2,
+      "display": 1,
+      "animations": 2,
+      "widgets": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

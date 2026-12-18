@@ -1,0 +1,88 @@
+[
+  {
+    "project": "NightwindDev/MatchingIconLabels",
+    "commit": "f2b9f2d590e39fa02fabd5392b832a7c3abfb86e",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "CGBitmapContextCreate",
+      "CGContextDrawImage"
+    ],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-NEONBOARD-LABELS-004",
+      "IOS-HOMESCREEN-NOLABELSX-HIDE-001",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003",
+      "IOS-HOMESCREEN-COZYBADGES-LABELBADGE-001",
+      "IOS-THEMING-COZYBADGES-DOMINANT-002"
+    ],
+    "comparison": "Icon labels: _labelImageParameters/SBIconLabelImageParameters hooks (CozyBadges subclass, MatchingIconLabels textColor, NeonBoard rendering) are the clean way to restyle labels; setLabelHidden:/iconLabelAlpha hooks (Springlicious, RemoveWidgetBackground for widgets) are the clean way to hide them; NoLabelsX's recursive class-name walk works across versions but is brute-force. MatchingIconLabels (MIT, 1x1 bitmap average) is the smallest reusable color sampler; CozyBadges adds dominant-color + cache.",
+    "id": "IOS-THEMING-MATCHLABELS-AVGCOLOR-001",
+    "name_ko": "아이콘 평균색으로 라벨 글자색 맞추기",
+    "name_en": "Tint icon labels with the icon's average color",
+    "category": "theming",
+    "keywords": [
+      "label color",
+      "average color",
+      "라벨 색상",
+      "아이콘 색과 맞춤",
+      "평균색",
+      "_labelImageParameters",
+      "SBMutableIconLabelImageParameters",
+      "displayedImage"
+    ],
+    "summary": "Hooks -[SBIconView _labelImageParameters] and sets textColor on the returned SBMutableIconLabelImageParameters to the average color of _iconImageView.displayedImage, computed by drawing the image into a 1x1 RGBA bitmap context.",
+    "call_flow": "SBIconView -_labelImageParameters (hook) -> displayedImage -> 1x1 CGBitmapContext average -> parameters.textColor",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-59",
+        "role": "hook + average color"
+      }
+    ],
+    "classes": [
+      "SBIconView",
+      "SBIconImageView",
+      "SBMutableIconLabelImageParameters",
+      "SBIconLegibilityLabelView"
+    ],
+    "methods": [
+      "-_labelImageParameters",
+      "-displayedImage",
+      "-setTextColor:"
+    ],
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome",
+      "CoreGraphics"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control has no firmware bound; Makefile TARGET latest:14.0 (deployment 14.0)."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2025 Nightwind).",
+    "reuse_value": 4,
+    "disable_method": "Uninstall com.nightwind.matchingiconlabels.",
+    "test_method": "Respring: each label colored like its icon.",
+    "known_issues": "Average color may be low-contrast on some wallpapers."
+  }
+]

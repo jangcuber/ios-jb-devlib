@@ -1,0 +1,163 @@
+{
+  "id": "brendonjkding/VolumeMixer",
+  "platform": "ios",
+  "curated": {
+    "name": "VolumeMixer",
+    "tier": "core",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Per-app volume mixer: scales AVFoundation/AudioQueue volume and wraps AudioUnit render callbacks in target apps, controlled from a SpringBoard HUD over MRYIPC (also a CC module).",
+    "summary_ko": "앱별 볼륨 믹서. 대상 앱에서 AVFoundation/AudioQueue 볼륨을 스케일하고 AudioUnit 렌더 콜백을 래핑, SpringBoard HUD(및 CC 모듈)에서 MRYIPC로 제어.",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.brend0n.volumemixer"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "audio_media",
+      "controlcenter"
+    ],
+    "keywords": [
+      "앱별 볼륨",
+      "volume mixer",
+      "AudioUnit",
+      "MRYIPC"
+    ],
+    "related": [
+      "opa334/CCSupport"
+    ],
+    "notes": "Interesting low-level AudioUnit trampoline technique.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-AUDIO-VOLMIXER-PERAPP-001",
+      "IOS-AUDIO-VOLMIXER-AUDIOUNIT-002",
+      "IOS-AUDIO-VOLMIXER-HUDIPC-003"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/brendonjkding/VolumeMixer",
+      "owner": "brendonjkding",
+      "description": "iOS jailbreak Tweak that provide volume control for individual app",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 88,
+      "forks": 25,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-11-21T03:53:34Z",
+      "created_at": "2020-07-11T14:57:40Z",
+      "default_branch": "master",
+      "size_kb": 3810,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "volumemixerpref/Resources/licenses.txt": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "dd8a2de08ed6af01d37109db95ebb7d503fc0827",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 602,
+      "Header": 98,
+      "Objective-C": 1121,
+      "Objective-C++": 9
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.brend0n.ccvolumemixer",
+        "com.brend0n.volumemixer"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "AltList",
+        "com.opa334.altlist",
+        "mobilesubstrate",
+        "preferenceloader",
+        "substrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.WebKit.WebContent"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "AudioUnit",
+      "ControlCenterUIKit",
+      "Preferences",
+      "SpringBoard",
+      "UIKit",
+      "libactivator",
+      "mach",
+      "objc",
+      "sys",
+      "theos"
+    ],
+    "hooked_classes": [
+      "AVAudioPlayer",
+      "AVAudioSession",
+      "AVPlayer",
+      "AVSampleBufferAudioRenderer",
+      "SBMainDisplaySceneLayoutStatusBarView",
+      "SpringBoard",
+      "UIStatusBarWindow",
+      "VolumeControlClass"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 18,
+    "categories_auto": [
+      "audio_media",
+      "statusbar",
+      "springboard"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "statusbar": 4,
+      "audio_media": 7
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

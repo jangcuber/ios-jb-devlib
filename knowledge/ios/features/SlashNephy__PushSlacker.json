@@ -1,0 +1,84 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-PUSHSLACKER-WEBHOOK-001",
+    "name_ko": "받은 알림을 Slack 웹훅으로 전달",
+    "name_en": "Forward incoming notifications to a Slack incoming webhook",
+    "category": "notifications",
+    "subcategories": [
+      "connectivity",
+      "actions_automation"
+    ],
+    "keywords": [
+      "알림 전달",
+      "슬랙으로 알림",
+      "notification forwarding",
+      "Slack webhook",
+      "BBServer _publishBulletinRequest:forSectionID:forDestinations:",
+      "NSURLSession POST",
+      "itunes lookup icon",
+      "알림 미러링"
+    ],
+    "summary": "After %orig of -[BBServer _publishBulletinRequest:forSectionID:forDestinations:], on a background NSOperationQueue builds text from bulletin title/subtitle/message, username '<App> [device, iOS x]' (SBApplicationController displayName), icon from the iTunes lookup API (artworkUrl60, cached per bundle ID) and POSTs JSON to the configured webhook with NSURLSession. Optionally skips Slack's own notifications to avoid loops.",
+    "call_flow": "BBServer -_publishBulletinRequest:forSectionID:forDestinations: -> NSOperationQueue -> lookupBundle (iTunes) -> sendSlackMessage (NSURLSession POST)",
+    "project": "SlashNephy/PushSlacker",
+    "commit": "9820b0152554b78ef7a88eb95a76de2b05430e38",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-146",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "BBServer",
+      "BBBulletin",
+      "SBApplicationController",
+      "NSURLSession"
+    ],
+    "methods": [
+      "-_publishBulletinRequest:forSectionID:forDestinations:",
+      "-applicationWithBundleIdentifier:",
+      "-dataTaskWithRequest:completionHandler:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "BulletinBoard",
+      "Foundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "/private/var/mobile/Library/Preferences/jp.nephy.pushslacker.plist (enable, url = Slack incoming webhook, channel, ignoreSlack), re-read from disk on every bulletin.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": "12.4",
+      "notes": "control: '[iOS 11-12] Forward notifications to your Slack channel.'",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "enable switch off; uninstall.",
+    "test_method": "Set a test webhook URL, receive a notification: Slack message appears.",
+    "known_issues": "Sends full notification content off-device (user-configured destination only); leaks app bundle IDs to itunes.apple.com; synchronous dataWithContentsOfURL in lookup; prefs file read per bulletin.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-FORWARDNOTIFIER-FORWARD-001"
+    ],
+    "comparison": "HTTPS webhook from in-process NSURLSession (no helper binaries) vs ForwardNotifier which spawns ssh/sshpass/curl via NSTask.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

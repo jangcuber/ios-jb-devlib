@@ -1,0 +1,130 @@
+{
+  "id": "tr3tol/SiriAI",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/tr3tol/SiriAI",
+      "owner": "tr3tol",
+      "description": "Sends the questions Siri cannot answer to an LLM and speaks the reply in Siri's own voice, for iOS 18",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-24T18:50:55Z",
+      "created_at": "2026-08-13T00:18:13Z",
+      "default_branch": "main",
+      "size_kb": 63,
+      "topics": [
+        "ai",
+        "ios",
+        "ios18",
+        "jailbreak",
+        "llm",
+        "logos",
+        "rootless",
+        "sileo",
+        "siri",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "11be19b9ed2666b3e11459384e2477db09251070",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 264,
+      "Header": 427,
+      "C": 113,
+      "Objective-C": 109
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tr3tol.siriai"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.siri"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "UIKit",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "AFConversation",
+      "SiriSharedUICompactViewModelController"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "settings_app",
+      "files_packages",
+      "phone_messages",
+      "siri_search",
+      "location_time",
+      "tweak_prefs"
+    ],
+    "category_scores": {
+      "settings_app": 2,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "system_utility": 1,
+      "phone_messages": 2,
+      "siri_search": 2,
+      "location_time": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "dpakkia/lockdroidhaptics",
+  "platform": "ios",
+  "curated": {
+    "name": "LockDroidHaptics",
+    "summary": "Adds a selection haptic each time LockDroid's pattern lock accepts a node (add-on to another tweak).",
+    "summary_ko": "LockDroid 패턴 잠금 노드 선택 시 햅틱 추가(다른 트윅용 애드온). MIT.",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_support": [
+      {
+        "range": "18.5",
+        "evidence": "developer_claim",
+        "source": "README tested iPhone 11 / iOS 18.5 / Dopamine 3"
+      }
+    ],
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [],
+    "dependencies": [
+      "com.julioverne.lockdroid",
+      "mobilesubstrate"
+    ],
+    "categories": [
+      "haptics",
+      "lockscreen"
+    ],
+    "features": [
+      "IOS-HAPTICS-LOCKDROIDHAPTICS-NODE-001"
+    ],
+    "notes": "Template for late-loaded-class hooks (objc_addLoadImageFunc + type-encoding gate).",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/dpakkia/lockdroidhaptics",
+      "owner": "dpakkia",
+      "description": "Android-style haptic feedback for the LockDroid pattern lock screen. Rootless iOS jailbreak tweak (Dopamine, ElleKit).",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-11T10:31:55Z",
+      "created_at": "2026-12-10T21:48:38Z",
+      "default_branch": "main",
+      "size_kb": 15,
+      "topics": [
+        "dopamine",
+        "haptics",
+        "ios",
+        "jailbreak",
+        "lockscreen",
+        "rootless",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "07c58878cf76ca31af64f95bfc504ed6184e8e40",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 71
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "it.dpakkia.lockdroidhaptics"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "com.julioverne.lockdroid",
+        "mobilesubstrate",
+        "substrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "dispatch",
+      "objc"
+    ],
+    "hooked_classes": [
+      "LockDroidSwipeLockView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "files_packages",
+      "haptics",
+      "homescreen",
+      "lockscreen",
+      "audio_media",
+      "debugging"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "lockscreen": 1,
+      "audio_media": 1,
+      "files_packages": 3,
+      "debugging": 1,
+      "haptics": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

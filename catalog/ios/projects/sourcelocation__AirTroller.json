@@ -1,0 +1,109 @@
+{
+  "id": "sourcelocation/AirTroller",
+  "platform": "ios",
+  "curated": {
+    "summary": "AirDrop spammer that floods nearby devices with requests.",
+    "summary_ko": "근처 기기에 AirDrop 스팸 → 타인 대상 악용 도구, 제외.",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "connectivity"
+    ],
+    "notes": "POLICY: targets other people's devices (harassment/DoS). Outside 'own device customization'. No records.",
+    "verification": null,
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/sourcelocation/AirTroller",
+      "owner": "sourcelocation",
+      "description": "AirDrop spammer / flooder to troll friends",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 605,
+      "forks": 63,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-06-28T16:31:57Z",
+      "created_at": "2022-11-24T18:44:36Z",
+      "default_branch": "main",
+      "size_kb": 402,
+      "topics": [
+        "airdrop",
+        "cydia",
+        "ios",
+        "ipa",
+        "iphone",
+        "jailbreak",
+        "jb",
+        "objc",
+        "swift",
+        "trollstore",
+        "ts"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "c1bbda4c06fc48f91fca19b1c4ff652c3970b905",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 809,
+      "Header": 143,
+      "Objective-C": 181
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "arpa",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "actions_automation",
+      "app_tweaks_social",
+      "phone_messages",
+      "connectivity",
+      "location_time"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 1,
+      "connectivity": 1,
+      "location_time": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

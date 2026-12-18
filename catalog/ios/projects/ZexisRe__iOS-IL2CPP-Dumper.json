@@ -1,0 +1,93 @@
+{
+  "id": "ZexisRe/iOS-IL2CPP-Dumper",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/ZexisRe/iOS-IL2CPP-Dumper",
+      "owner": "ZexisRe",
+      "description": "iOS IL2CPP Dumper — on-device dump.cs for Unity games (jailbreak / TrollStore)",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-15T15:40:50Z",
+      "created_at": "2026-09-15T14:26:45Z",
+      "default_branch": "main",
+      "size_kb": 7757,
+      "topics": [
+        "game-hacking",
+        "il2cpp",
+        "ios",
+        "jailbreak",
+        "reverse-engineering",
+        "trollstore",
+        "unity"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a1edfea19ff59549e8e127bad40999b247d2ffd4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 14,
+      "Swift": 1638,
+      "Objective-C": 201
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "app_tweaks_social",
+      "homescreen",
+      "gestures",
+      "multitasking",
+      "tweak_prefs",
+      "app_dev"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "gestures": 1,
+      "multitasking": 1,
+      "tweak_prefs": 1,
+      "app_tweaks_social": 2,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

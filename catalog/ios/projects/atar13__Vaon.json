@@ -1,0 +1,170 @@
+{
+  "id": "atar13/Vaon",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-MULTI-VAON-BTBATTERY-001"
+    ],
+    "categories": [
+      "multitasking",
+      "battery_charging",
+      "connectivity"
+    ],
+    "ios_min": "13.0",
+    "ios_max": "15.x",
+    "ios_support": [
+      {
+        "range": "13.0-15.x",
+        "evidence": "source_analysis",
+        "source": "README 'Supports iOS 13-15'; %ctor sets ios13/ios14/ios15 flags and uses _sharedPowerSourceController on 15; Makefile TARGET 13.0 (rootful) / 14.0 (rootless)."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.alderis"
+    ],
+    "package_ids": [
+      "com.atar13.vaon"
+    ],
+    "archs": [],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "Vaon",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "stale (last push 2023-09; iOS 13-15)",
+    "code_quality": "medium",
+    "summary": "Adds an info panel to the app switcher showing Bluetooth device batteries, etc. MIT.",
+    "summary_ko": "앱 전환기에 블루투스 기기 배터리 등 정보 패널 추가. MIT.",
+    "related": [],
+    "alternatives": [],
+    "notes": "Good example of adding a custom view to SBDeckSwitcher.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/atar13/Vaon",
+      "owner": "atar13",
+      "description": "iOS Jailbreak tweak that adds convenient battery information for Bluetooth devices in the iOS app switcher.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 24,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-09-13T13:50:17Z",
+      "created_at": "2020-09-06T10:05:18Z",
+      "default_branch": "master",
+      "size_kb": 4677,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "jailbreak-tweak",
+        "objective-c",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a8233ce9b2a6a6a6a3fd1cf028b6d85ae626a5e5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1842,
+      "Header": 230,
+      "Objective-C": 333
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.atar13.vaon"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "colorpicker",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.alderis"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "QuartzCore",
+      "SpringBoard",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "BCBatteryDevice",
+      "BCBatteryDeviceController",
+      "SBAppSwitcherSettings",
+      "SBFluidSwitcherAnimationSettings",
+      "SBFluidSwitcherIconImageContainerView",
+      "SBFluidSwitcherItemContainer",
+      "SBMainSwitcherViewController",
+      "SBSwitcherAppSuggestionBannerView",
+      "SBSwitcherAppSuggestionContentView"
+    ],
+    "hooked_class_count": 9,
+    "hook_method_count": 20,
+    "categories_auto": [
+      "multitasking",
+      "battery_charging",
+      "animations",
+      "display",
+      "files_packages",
+      "theming"
+    ],
+    "category_scores": {
+      "multitasking": 16,
+      "battery_charging": 6,
+      "display": 2,
+      "animations": 3,
+      "theming": 1,
+      "files_packages": 2,
+      "ipados": 1,
+      "connectivity": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

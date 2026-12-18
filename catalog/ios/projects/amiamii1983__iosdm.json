@@ -1,0 +1,88 @@
+{
+  "id": "amiamii1983/iosdm",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/amiamii1983/iosdm",
+      "owner": "amiamii1983",
+      "description": "⚡ 轻量原生 iOS / iPadOS 多线程断点续传下载器 — 支持 MediaFire / Google Drive / GitHub 等海外网盘直链解析与 Shadowrocket / Surge / Clash 自动代理分流",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 32,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-29T02:36:25Z",
+      "created_at": "2026-11-22T12:35:13Z",
+      "default_branch": "main",
+      "size_kb": 857,
+      "topics": [
+        "downloader",
+        "ios",
+        "ipa",
+        "ipados",
+        "livecontainer",
+        "shadowrocket",
+        "sidestore",
+        "swift",
+        "trollstore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "1ada07ac004f00497b4cf0dff4eeca8366d00770",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 7043
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "ipados",
+      "homescreen",
+      "display",
+      "theming",
+      "audio_media"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "display": 1,
+      "theming": 1,
+      "audio_media": 1,
+      "ipados": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 1,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

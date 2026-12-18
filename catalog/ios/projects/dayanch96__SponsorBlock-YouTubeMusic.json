@@ -1,0 +1,108 @@
+{
+  "id": "dayanch96/SponsorBlock-YouTubeMusic",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/dayanch96/SponsorBlock-YouTubeMusic",
+      "owner": "dayanch96",
+      "description": "SponsorBlock for YouTube Music - Skip non-music segments",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 39,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-03-20T04:43:37Z",
+      "created_at": "2024-03-15T03:17:49Z",
+      "default_branch": "main",
+      "size_kb": 48,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "d279f8f63a64a5109c6165f4217501ce921358f4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 296,
+      "Header": 115,
+      "Objective-C": 47
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.dvntm.ytmsponsorblock"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtubemusic"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "YouTubeHeader",
+      "YouTubeMusicHeader"
+    ],
+    "hooked_classes": [
+      "YTMSettingsResponseViewController",
+      "YTPlayerViewController"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "app_tweaks_social",
+      "folders",
+      "audio_media",
+      "settings_app",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "folders": 1,
+      "audio_media": 1,
+      "settings_app": 1,
+      "app_tweaks_social": 5,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

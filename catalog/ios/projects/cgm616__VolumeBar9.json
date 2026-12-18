@@ -1,0 +1,156 @@
+{
+  "id": "cgm616/VolumeBar9",
+  "platform": "ios",
+  "curated": {
+    "name": "VolumeBar9",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "iOS 9 volume HUD replacement as a top banner slider; app-side helper via libobjcipc hides the app status bar.",
+    "summary_ko": "iOS 9용 볼륨 HUD를 상단 배너 슬라이더로 교체, libobjcipc로 앱 상태바 숨김 처리.",
+    "ios_min": "9.0",
+    "ios_max": "9.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "package_ids": [
+      "me.cgm616.volumebar9"
+    ],
+    "categories": [
+      "audio_media",
+      "statusbar"
+    ],
+    "keywords": [
+      "volume bar",
+      "SBHUDController"
+    ],
+    "notes": "MIT but legacy iOS 9 → reference-only for modern iOS.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-AUDIO-VOLUMEBAR9-BANNER-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/cgm616/VolumeBar9",
+      "owner": "cgm616",
+      "description": "A jailbreak tweak to change the stock volume HUD",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 15,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2016-09-08T04:39:26Z",
+      "created_at": "2016-08-28T02:06:09Z",
+      "default_branch": "master",
+      "size_kb": 705,
+      "topics": [
+        "banner",
+        "beta",
+        "ios-9",
+        "jailbreak",
+        "open-source",
+        "tweak",
+        "volume"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "065cacb317aa3b13b44f583d01cee9810eb657fc",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 237,
+      "Logos": 759,
+      "Objective-C": 262
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.cgm616.volumebar9"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "cc.tweak.libobjcipc",
+        "colorpicker",
+        "mobilesubstrate",
+        "objcipc",
+        "org.thebigboss.libcolorpicker"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "Celestial",
+      "CoreGraphics",
+      "CoreImage",
+      "FrontBoard",
+      "MediaPlayer",
+      "Preferences",
+      "SpringBoard",
+      "UIKit",
+      "libobjcipc"
+    ],
+    "hooked_classes": [
+      "MPVolumeController",
+      "SBHUDController",
+      "UIApplication",
+      "VolumeControl"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "audio_media",
+      "homescreen",
+      "hardware_buttons",
+      "files_packages",
+      "notifications",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "notifications": 1,
+      "hardware_buttons": 2,
+      "actions_automation": 1,
+      "display": 1,
+      "theming": 1,
+      "audio_media": 7,
+      "music": 1,
+      "files_packages": 2,
+      "ipados": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

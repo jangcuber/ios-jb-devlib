@@ -1,0 +1,129 @@
+{
+  "id": "mr1charles/SpotifyiPad",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "SpotifyiPad",
+    "summary": "iPad sidebar for Spotify app (MIT, rootless)",
+    "summary_ko": "Spotify 앱에 iPad 사이드바 추가(MIT, rootless).",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "categories": [
+      "ipados",
+      "app_tweaks_social"
+    ],
+    "notes": "iPad layout adaptation in a third-party app; worth deep analysis later.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/mr1charles/SpotifyiPad",
+      "owner": "mr1charles",
+      "description": "Rootless Theos tweak: persistent iPad sidebar for Spotify",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-26T21:12:32Z",
+      "created_at": "2026-11-26T21:12:23Z",
+      "default_branch": "master",
+      "size_kb": 40,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "52fd7d8b9cdc6f34b8d834e819272c2079de8ae8",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 192,
+      "Header": 14,
+      "Logos": 64
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mr1charles.spotifyipad"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.spotify.client"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "mach",
+      "objc"
+    ],
+    "hooked_classes": [
+      "MainWin",
+      "TabBarContainer"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "ipados",
+      "multitasking",
+      "floating_windows",
+      "audio_media",
+      "shortcuts",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "multitasking": 1,
+      "floating_windows": 1,
+      "audio_media": 1,
+      "ipados": 5,
+      "shortcuts": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 1,
+      "siri_search": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

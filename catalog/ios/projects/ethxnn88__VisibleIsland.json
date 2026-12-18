@@ -1,0 +1,142 @@
+{
+  "id": "ethxnn88/VisibleIsland",
+  "platform": "ios",
+  "curated": {
+    "name": "VisibleIsland",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "low",
+    "summary": "Placement/scale/colour fixes for a Dynamic Island on notched iPhones and banner repositioning (iOS 16+, roothide). No license.",
+    "summary_ko": "노치 아이폰의 다이내믹 아일랜드 위치·크기·색 보정과 배너 위치 수정 (iOS 16+, roothide). 라이선스 없음.",
+    "categories": [
+      "dynamic_island"
+    ],
+    "ios_min": "16.0",
+    "roothide": true,
+    "package_ids": [
+      "com.ethxnn88.visibleisland"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-DYNAMIC_ISLAND-VISIBLEISLAND-FIX-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "85b14f94eb5e9e671daac6454928a6d6164649eb"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ethxnn88/VisibleIsland",
+      "owner": "ethxnn88",
+      "description": "Fully fledged Dynamic Island customization",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 87,
+      "forks": 22,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-02-24T04:40:38Z",
+      "created_at": "2024-02-09T03:15:46Z",
+      "default_branch": "main",
+      "size_kb": 7261,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "85b14f94eb5e9e671daac6454928a6d6164649eb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 722,
+      "Header": 29,
+      "Objective-C": 369
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ethxnn88.visibleisland"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:12.0",
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "12.0",
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [
+        "roothide"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SBBannerWindow",
+      "SBFTouchPassThroughView",
+      "SBSystemApertureWindow",
+      "_SBGainMapView",
+      "_SBSystemApertureContainerViewContentView",
+      "_SBSystemApertureMagiciansCurtainView"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 7,
+    "categories_auto": [
+      "dynamic_island",
+      "notifications",
+      "display",
+      "theming"
+    ],
+    "category_scores": {
+      "notifications": 2,
+      "display": 1,
+      "theming": 1,
+      "dynamic_island": 7
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

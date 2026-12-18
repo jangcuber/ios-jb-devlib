@@ -1,0 +1,243 @@
+{
+  "id": "ArtikusHG/NeonBoard",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "NeonBoard",
+    "summary": "Lightweight theming engine for iOS 7-14: system-wide icon replacement by redirecting LaunchServices icon info (IconBundles), UIImage asset/SF Symbol theming, masks, labels, badges, page dots, dock and folder backgrounds, icon effect rendering, fonts.",
+    "summary_ko": "iOS 7~14용 경량 테마 엔진. LaunchServices 아이콘 정보를 가로채 시스템 전체 아이콘 교체(IconBundles), UIImage 에셋/SF 심볼 테마, 아이콘 마스크, 레이블, 배지, 페이지 점, 독·폴더 배경, 아이콘 효과 렌더링, 글꼴.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "stale",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "build_notes": "TARGET iphone:clang:14.4:7.0, ARCHS armv7 arm64 arm64e; rootful paths.",
+    "verification": "source_analysis",
+    "ios_min": "7.0",
+    "ios_max": "14.x",
+    "ios_support": [
+      {
+        "range": "7.0-14.x",
+        "evidence": "developer_claim",
+        "source": "control Description"
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "devices": "iPhone, iPad",
+    "archs": [
+      "armv7",
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "com.artikus.neonboard"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.rpetrich.rocketbootstrap"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 14.4 SDK"
+    ],
+    "categories": [
+      "theming",
+      "homescreen",
+      "dock",
+      "folders"
+    ],
+    "features": [
+      "IOS-THEMING-NEONBOARD-ICONBUNDLES-001",
+      "IOS-THEMING-NEONBOARD-ASSETS-002",
+      "IOS-THEMING-NEONBOARD-MASKS-003",
+      "IOS-HOMESCREEN-NEONBOARD-LABELS-004",
+      "IOS-HOMESCREEN-NEONBOARD-BADGES-005",
+      "IOS-HOMESCREEN-NEONBOARD-PAGEDOTS-006",
+      "IOS-DOCK-NEONBOARD-DOCKBG-007",
+      "IOS-FOLDERS-NEONBOARD-FOLDERBG-008",
+      "IOS-THEMING-NEONBOARD-ICONFX-009"
+    ],
+    "keywords": [
+      "NeonBoard",
+      "theme engine",
+      "테마 엔진",
+      "아이콘 테마",
+      "IconBundles",
+      "SnowBoard alternative"
+    ],
+    "risk": "Asset hooks run in every UIKit process; requires icon cache flush on install (Makefile after-install).",
+    "known_conflicts": "Declares Conflicts/Replaces with Anemone, WinterBoard, IconBundles, SnowBoard and its add-ons.",
+    "related": [
+      "AnemoneTeam/Anemone-OSS",
+      "NightwindDev/SnowBoard-iOS-16-Fix",
+      "Hmmzzz/MarkTheme"
+    ],
+    "alternatives": [
+      "AnemoneTeam/Anemone-OSS",
+      "Hmmzzz/MarkTheme",
+      "NoisyFlake/CozyBadges"
+    ],
+    "notes": "GPL-3.0 -> reference-only for non-GPL projects. Best open reference for LaunchServices-level icon theming across iOS 10-14 (_LSBoundIconInfo on 13+)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ArtikusHG/NeonBoard",
+      "owner": "ArtikusHG",
+      "description": "theming engine for ios",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 34,
+      "forks": 12,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-01-02T19:21:18Z",
+      "created_at": "2021-01-06T16:11:45Z",
+      "default_branch": "master",
+      "size_kb": 1155,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "668c27badd24048550a383e62b5e0bcdff9e89b9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 227,
+      "Logos": 2259,
+      "Objective-C": 1348
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.artikus.neonboard"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "MobileGestalt",
+        "com.rpetrich.rocketbootstrap",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.CalendarUIKit",
+        "com.apple.CoreGraphics",
+        "com.apple.IconServices",
+        "com.apple.Preferences",
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "fontservicesd",
+        "iconservicesagent",
+        "lsd"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AppSupport",
+      "Preferences",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CUIKCalendarApplicationIcon",
+      "CUIKIcon",
+      "CUINamedVectorGlyph",
+      "ISIconCacheClient",
+      "LSApplicationProxy",
+      "NSBundle",
+      "Neon",
+      "SBActivatorIconImageView",
+      "SBApplicationIcon",
+      "SBBookmarkIcon",
+      "SBCalendarApplicationIcon",
+      "SBClockApplicationIconImageView",
+      "SBDockView",
+      "SBFloatingDockPlatterView",
+      "SBFolderBackgroundView",
+      "SBFolderIconBackgroundView",
+      "SBFolderIconImageView",
+      "SBFolderIconView",
+      "SBIconBadgeView",
+      "SBIconImageCrossfadeView",
+      "SBIconImageView",
+      "SBIconLabelImage",
+      "SBIconListPageControl",
+      "SBIconView",
+      "SpringBoard",
+      "UIImage",
+      "UIImageView",
+      "UISlider",
+      "UISwitchModernVisualElement",
+      "UITraitCollection",
+      "WGCalendarWidgetInfo",
+      "WGWidgetInfo",
+      "_LSBoundIconInfo",
+      "_UIAssetManager",
+      "_UIBatteryView",
+      "_UIInteractivePageControlVisualProvider",
+      "_UIStaticBatteryView",
+      "_UIStatusBarCellularSignalView",
+      "_UIStatusBarSignalView",
+      "_UIStatusBarWifiSignalView"
+    ],
+    "hooked_class_count": 40,
+    "hook_method_count": 104,
+    "categories_auto": [
+      "homescreen",
+      "folders",
+      "statusbar",
+      "dock",
+      "battery_charging",
+      "widgets"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 14,
+      "dock": 4,
+      "folders": 8,
+      "statusbar": 6,
+      "floating_windows": 2,
+      "battery_charging": 4,
+      "ipados": 2,
+      "widgets": 4
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

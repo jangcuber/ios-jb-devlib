@@ -1,0 +1,141 @@
+{
+  "id": "castdrian/jb-p1lot",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Rootless iOS MCP bridge for tweak development: daemon (sessions, health, metrics, accessibility) + SpringBoard input injector.",
+    "summary_ko": "트윅 개발용 rootless iOS MCP 브리지 (입력 주입·접근성·메트릭)",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "categories": [
+      "debugging",
+      "dev_runtime"
+    ],
+    "license_verified": "GPL-3.0 (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "Remote control surface on device; keep bound to localhost/USB.",
+    "notes": "GPL ⇒ reference-only for code reuse; relevant to agent-driven device testing (device actions still require explicit approval).",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/castdrian/jb-p1lot",
+      "owner": "castdrian",
+      "description": "A rootless iOS MCP bridge for tweak development",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 20,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-20T16:58:41Z",
+      "created_at": "2026-08-31T14:49:39Z",
+      "default_branch": "main",
+      "size_kb": 1782,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "26e42f24926ea2226e52c771755a131905230fdb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 4424,
+      "Header": 110,
+      "Logos": 31
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.adrian.jb-p1lot"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "ldid"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "CoreGraphics",
+      "IOSurface",
+      "Network",
+      "QuartzCore",
+      "Security",
+      "UIKit",
+      "arpa",
+      "mach",
+      "net",
+      "netinet",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SpringBoard"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "springboard",
+      "system_utility",
+      "animations",
+      "shortcuts",
+      "debugging",
+      "connectivity"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "animations": 1,
+      "shortcuts": 1,
+      "system_utility": 3,
+      "debugging": 1,
+      "connectivity": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

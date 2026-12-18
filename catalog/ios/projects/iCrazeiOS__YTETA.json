@@ -1,0 +1,96 @@
+{
+  "id": "iCrazeiOS/YTETA",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/iCrazeiOS/YTETA",
+      "owner": "iCrazeiOS",
+      "description": "Jailbreak tweak: See exactly when a YouTube video will finish playing.",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 13,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-03-03T13:45:26Z",
+      "created_at": "2021-10-01T22:49:36Z",
+      "default_branch": "main",
+      "size_kb": 136,
+      "topics": [
+        "ios-tweak",
+        "jailbreak-tweak",
+        "objective-c",
+        "theos",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "05b1f3960517a518d0d225a052c61521174d22c7",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 77,
+      "Header": 8,
+      "Objective-C": 46
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.icraze.yteta"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "YTPlayerViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "app_tweaks_social": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "tomaszpoliszuk/ActivatorHapticFeedbackListener",
+  "platform": "ios",
+  "curated": {
+    "name": "ActivatorHapticFeedbackListener",
+    "summary": "Activator actions for all UIFeedbackGenerator haptic types.",
+    "summary_ko": "Activator용 햅틱 액션 9종(GPL-3.0). LAListener 등록 템플릿.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.tomaszpoliszuk.activatorhapticfeedbacklistener"
+    ],
+    "categories": [
+      "haptics",
+      "actions_automation"
+    ],
+    "features": [
+      "IOS-HAPTICS-AHFL-LISTENERS-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tomaszpoliszuk/ActivatorHapticFeedbackListener",
+      "owner": "tomaszpoliszuk",
+      "description": "Activator Haptic Feedback Listener - allows you to trigger Haptic Feedback while using Activator Events.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 6,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-12-10T23:24:20Z",
+      "created_at": "2020-05-28T08:59:05Z",
+      "default_branch": "master",
+      "size_kb": 34,
+      "topics": [
+        "activator",
+        "activator-listeners",
+        "ios",
+        "ipad",
+        "iphone",
+        "jailbreak",
+        "libactivator",
+        "libactivator-listeners",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "70ae26a481f567967d436600b0af98e32cfd3882",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 192
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tomaszpoliszuk.activatorhapticfeedbacklistener"
+      ],
+      "theos_targets": [
+        "iphone:clang::13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "gsc.home-button-type",
+        "libactivator",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit",
+      "libactivator"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "actions_automation",
+      "notifications",
+      "audio_media",
+      "haptics"
+    ],
+    "category_scores": {
+      "notifications": 1,
+      "actions_automation": 3,
+      "audio_media": 1,
+      "haptics": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

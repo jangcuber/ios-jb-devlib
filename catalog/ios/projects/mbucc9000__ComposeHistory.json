@@ -1,0 +1,113 @@
+{
+  "id": "mbucc9000/ComposeHistory",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/ComposeHistory",
+      "owner": "mbucc9000",
+      "description": "An iOS 7-style new message screen for iOS 6 Messages: pick someone you've texted before and your conversation shows right away.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:52:39Z",
+      "created_at": "2026-10-23T00:52:28Z",
+      "default_branch": "main",
+      "size_kb": 34,
+      "topics": [
+        "cydia",
+        "imessage",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "messages",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "889af4ef6523843b669f1c9c28c3d7160388006a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 500
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.composehistory"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CKConversation",
+      "CKMessagesController",
+      "CKTranscriptController"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 16,
+    "categories_auto": [
+      "phone_messages",
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "keyboard",
+      "theming"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "keyboard": 1,
+      "theming": 1,
+      "files_packages": 2,
+      "phone_messages": 7,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

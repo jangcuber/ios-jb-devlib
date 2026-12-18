@@ -1,0 +1,315 @@
+[
+  {
+    "id": "IOS-DISPLAY-CONFIRMROTATE-HOLD-001",
+    "name_ko": "화면 회전 보류: SpringBoard 방향 파이프라인에 고정 방향 주입 (iOS 15~26)",
+    "name_en": "Hold screen rotation by injecting a held orientation into SpringBoard's orientation pipeline (iOS 15-26)",
+    "category": "display",
+    "subcategories": [
+      "springboard",
+      "multitasking"
+    ],
+    "keywords": [
+      "화면 회전 고정",
+      "rotation hold",
+      "orientation lock",
+      "SBTraitsEmbeddedDisplayPipelineManager",
+      "TRAArbitrationInputs",
+      "TRAArbitrationDeviceOrientationInputs",
+      "accelerometer:didChangeDeviceOrientation:",
+      "_deviceOrientationChanged:",
+      "_noteInputsNeedUpdateAnimated:reason:",
+      "회전 확인"
+    ],
+    "summary": "Instead of using the system orientation lock, the tweak intercepts the physical orientation where SpringBoard consumes it and substitutes a 'held' orientation. iOS 17+: -[SBTraitsEmbeddedDisplayPipelineManager inputs] returns a rebuilt TRAArbitrationInputs whose deviceOrientationInputs is a new TRAArbitrationDeviceOrientationInputs (-initWithCurrentDeviceOrientation:nonFlatDeviceOrientation:, or an ivar-patched copy) using whichever TRAArbitrationInputs initializer exists (with/without userInterfaceStyle/ambient inputs); re-arbitration via -_noteInputsNeedUpdateAnimated:reason: or the TRAArbiter. iOS 16: -accelerometer:didChangeDeviceOrientation: passes gHeld to %orig. iOS 15: -[SpringBoard _deviceOrientationChanged:] drops non-held orientations. The raw orientation is recorded each time to drive the confirm UI; exceptions switch the hold off (gInputsBroken).",
+    "call_flow": "device turns -> SBTraitsEmbeddedDisplayPipelineManager -inputs (hook) -> record raw -> CRController deviceOrientationChanged -> if holding: CRInputsWithOrientation(inputs, gHeld) ; user confirms -> gHeld = new -> CRRequestArbitration -> _noteInputsNeedUpdateAnimated:reason:",
+    "project": "GoldenAppleGuy/confirmrotate-reborn",
+    "commit": "1649e3e5950e28a4f066e70053bbe943ed594394",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1393-1480",
+        "role": "Modern / PipelineEvents / Legacy hook groups"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1345-1375",
+        "role": "CRInputsWithOrientation"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "515-545",
+        "role": "CRRequestArbitration per iOS path"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1840-1860",
+        "role": "%init selection by method existence"
+      }
+    ],
+    "classes": [
+      "SBTraitsEmbeddedDisplayPipelineManager",
+      "TRAArbitrationInputs",
+      "TRAArbitrationDeviceOrientationInputs",
+      "TRAArbiter",
+      "SpringBoard",
+      "SBDeviceOrientationUpdateManager"
+    ],
+    "methods": [
+      "-inputs",
+      "-deviceOrientationInputs",
+      "-initWithCurrentDeviceOrientation:nonFlatDeviceOrientation:",
+      "-initWithInterfaceIdiomInputs:userInterfaceStyleInputs:deviceOrientationInputs:keyboardInputs:",
+      "-accelerometer:didChangeDeviceOrientation:",
+      "-_deviceOrientationChanged:",
+      "-_noteInputsNeedUpdateAnimated:reason:",
+      "-layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:"
+    ],
+    "functions": [
+      "class_getInstanceVariable",
+      "ivar_getOffset",
+      "objc_msgSend"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.goldenappleguy.confirmrotatereborn (Enabled, excluded/always-show app lists via AltList); Darwin notification com.goldenappleguy.confirmrotatereborn/changed.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=15.0; description claims iOS 15-26; code has three paths: iOS 15 (SpringBoard -_deviceOrientationChanged:), iOS 16 (SBTraitsEmbeddedDisplayPipelineManager -accelerometer:didChangeDeviceOrientation:), iOS 17+ (-inputs rewrite / _noteInputsNeedUpdateAnimated:reason:); chosen by method existence. Package scheme not stated in control/Makefile snippet read."
+    },
+    "version_differences": "iOS 15 SpringBoard -_deviceOrientationChanged:; iOS 16 pipeline accelerometer callback; iOS 17+ TRAArbitration inputs (Tweak.x 1393-1480 comments).",
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE).",
+    "reuse_value": 5,
+    "disable_method": "CC module or Settings 'Enabled' off (CREnabled gate, live); uninstall. Hooks are only %init'ed when target methods exist.",
+    "test_method": "Enable, rotate the phone in an app that supports landscape: screen stays, a rotated confirm button appears; tap it to rotate.",
+    "known_issues": "TRA* initializer selectors vary by version (multiple fallbacks). Tracing groups exist for debugging.",
+    "alternatives": [
+      "IOS-DISPLAY-CONFIRMROTATE-ORLOCK-003"
+    ],
+    "comparison": "Pipeline-level substitution keeps per-app supported orientations intact and lets the user lock still win, unlike forcing SBOrientationLockManager.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DISPLAY-CONFIRMROTATE-APPMASK-002",
+    "name_ko": "전면 앱의 지원 방향(supportedInterfaceOrientations) 조회 및 앱별 제외",
+    "name_en": "Query front app's supported orientations and per-app exclusion",
+    "category": "display",
+    "subcategories": [
+      "app_settings"
+    ],
+    "keywords": [
+      "앱 지원 방향",
+      "supportedInterfaceOrientations",
+      "FBScene clientSettings",
+      "SBSceneHandle",
+      "SBMainDisplaySceneManager",
+      "externalForegroundApplicationSceneHandles",
+      "앱별 회전",
+      "per-app rotation",
+      "UIInterfaceOrientationMask"
+    ],
+    "summary": "Before offering a rotation it asks whether the front app can actually rotate: SBMainDisplaySceneManager -externalForegroundApplicationSceneHandles -> SBSceneHandle -> FBScene -clientSettings -supportedInterfaceOrientations (fallback to the handle), testing mask & (1<<orientation). A just-opened iPhone app reporting UIInterfaceOrientationMaskAll is treated as 'not settled yet' and re-checked. The front bundle id (from SBLayoutState elements on transitions) is compared with AltList-chosen excluded/always-show lists (gExcluded).",
+    "call_flow": "layout transition / orientation change -> CRPrimaryScene(SBLayoutState) -> gFrontBundle -> CRIsExcluded ; evaluate -> scene handles -> clientSettings.supportedInterfaceOrientations -> show/hide confirm button",
+    "project": "GoldenAppleGuy/confirmrotate-reborn",
+    "commit": "1649e3e5950e28a4f066e70053bbe943ed594394",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "640-660",
+        "role": "mask check"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "395-410",
+        "role": "exclusion"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1255-1265",
+        "role": "primary scene from layout state"
+      }
+    ],
+    "classes": [
+      "SBMainDisplaySceneManager",
+      "SBSceneHandle",
+      "FBScene",
+      "SBApplication",
+      "SBLayoutState",
+      "SBLayoutElement"
+    ],
+    "methods": [
+      "+mainDisplaySceneManager",
+      "-externalForegroundApplicationSceneHandles",
+      "-scene",
+      "-clientSettings",
+      "-supportedInterfaceOrientations",
+      "-application",
+      "-bundleIdentifier",
+      "-elements",
+      "-uniqueIdentifier"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.goldenappleguy.confirmrotatereborn (Enabled, excluded/always-show app lists via AltList); Darwin notification com.goldenappleguy.confirmrotatereborn/changed.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=15.0; description claims iOS 15-26; code has three paths: iOS 15 (SpringBoard -_deviceOrientationChanged:), iOS 16 (SBTraitsEmbeddedDisplayPipelineManager -accelerometer:didChangeDeviceOrientation:), iOS 17+ (-inputs rewrite / _noteInputsNeedUpdateAnimated:reason:); chosen by method existence. Package scheme not stated in control/Makefile snippet read."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE).",
+    "reuse_value": 4,
+    "disable_method": "CC module or Settings 'Enabled' off (CREnabled gate, live); uninstall. Hooks are only %init'ed when target methods exist.",
+    "test_method": "Exclude an app in prefs; rotating in it behaves as stock.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DISPLAY-CONFIRMROTATE-ORLOCK-003",
+    "name_ko": "회전 확인 버튼 오버레이 창 + 회전 잠금 연동 + CC 토글",
+    "name_en": "Rotated confirm-button overlay window, orientation-lock interplay and CC toggle",
+    "category": "display",
+    "subcategories": [
+      "controlcenter",
+      "gestures"
+    ],
+    "keywords": [
+      "회전 확인 버튼",
+      "confirm rotate button",
+      "SBOrientationLockManager",
+      "lock",
+      "unlock",
+      "UIWindow windowLevel",
+      "CCUIToggleModule",
+      "회전 잠금 토글",
+      "rectangle.portrait.rotate"
+    ],
+    "summary": "A CRWindow (UIWindow subclass with pass-through hitTest) is attached to SpringBoard's UIWindowScene at UIWindowLevelAlert+3200 and shows a button rotated to the new orientation (tap = rotate, long-press/pan gestures). SBOrientationLockManager -unlock pins the current orientation first (so turning the user lock off doesn't rotate immediately) and -lock releases the hold and hides the button. A CCSupport CCUIToggleModule (ccmodule/CRModule.m) toggles Enabled through CFPreferences + Darwin notification and uses SF Symbol rectangle.portrait.rotate.",
+    "call_flow": "raw orientation != held -> show CRWindow button -> tap -> gHeld = raw -> CRRequestArbitration ; SBOrientationLockManager -unlock (hook) -> CRHold(active) ; CC toggle -> CFPreferencesSetAppValue Enabled -> notify",
+    "project": "GoldenAppleGuy/confirmrotate-reborn",
+    "commit": "1649e3e5950e28a4f066e70053bbe943ed594394",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "155-171",
+        "role": "CRWindow + controller interface"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "817-950",
+        "role": "gestures + window creation"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1240-1255",
+        "role": "SBOrientationLockManager hooks"
+      },
+      {
+        "path": "ccmodule/CRModule.m",
+        "lines": "1-42",
+        "role": "CC toggle module"
+      }
+    ],
+    "classes": [
+      "SBOrientationLockManager",
+      "UIWindow",
+      "UIWindowScene",
+      "CCUIToggleModule"
+    ],
+    "methods": [
+      "-lock",
+      "-unlock",
+      "-isUserLocked",
+      "-hitTest:withEvent:",
+      "-iconGlyph",
+      "-isSelected",
+      "-setSelected:",
+      "-refreshState"
+    ],
+    "functions": [
+      "CFPreferencesSetAppValue",
+      "CFNotificationCenterPostNotification"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "UIKit",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.goldenappleguy.confirmrotatereborn (Enabled, excluded/always-show app lists via AltList); Darwin notification com.goldenappleguy.confirmrotatereborn/changed.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=15.0; description claims iOS 15-26; code has three paths: iOS 15 (SpringBoard -_deviceOrientationChanged:), iOS 16 (SBTraitsEmbeddedDisplayPipelineManager -accelerometer:didChangeDeviceOrientation:), iOS 17+ (-inputs rewrite / _noteInputsNeedUpdateAnimated:reason:); chosen by method existence. Package scheme not stated in control/Makefile snippet read."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE).",
+    "reuse_value": 4,
+    "disable_method": "CC module or Settings 'Enabled' off (CREnabled gate, live); uninstall. Hooks are only %init'ed when target methods exist.",
+    "test_method": "Add the ConfirmRotate CC module; toggle it off and verify stock rotation; toggle system rotation lock and verify the hold releases.",
+    "alternatives": [
+      "IOS-DISPLAY-CONFIRMROTATE-HOLD-001"
+    ],
+    "comparison": "",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

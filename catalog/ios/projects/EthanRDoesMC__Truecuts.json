@@ -1,0 +1,113 @@
+{
+  "id": "EthanRDoesMC/Truecuts",
+  "platform": "ios",
+  "curated": {
+    "name": "Truecuts",
+    "summary": "Shortcuts automations run without confirmation; file sharing on.",
+    "summary_ko": "단축어 자동화 확인 없이 실행(MIT, iOS 13).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "low",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "com.ethanrdoesmc.truecuts"
+    ],
+    "categories": [
+      "shortcuts"
+    ],
+    "features": [
+      "IOS-SHORTCUTS-TRUECUTS-AUTORUN-001"
+    ],
+    "notes": "Tiny; MIT.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/EthanRDoesMC/Truecuts",
+      "owner": "EthanRDoesMC",
+      "description": "Allow all Shortcut automations to run without prompting the user",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 35,
+      "forks": 12,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-08-13T20:23:41Z",
+      "created_at": "2020-02-09T01:19:10Z",
+      "default_branch": "master",
+      "size_kb": 13,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "6344a2f9ea80d44d6710f38aa5039383007431fc",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 20
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ethanrdoesmc.truecuts"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.Shortcuts",
+        "com.apple.WorkflowKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "WFSharingSettings",
+      "WFTrigger"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "shortcuts",
+      "actions_automation",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 3,
+      "shortcuts": 5
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

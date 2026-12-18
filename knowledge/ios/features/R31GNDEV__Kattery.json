@@ -1,0 +1,93 @@
+[
+  {
+    "id": "IOS-THEMING-KATTERY-GLOW-001",
+    "name_ko": "상태바 배터리/Wi-Fi/셀룰러 아이콘 색상과 글로우(그림자) 커스터마이즈",
+    "name_en": "Custom colors and glow (layer shadow) for status bar battery / Wi-Fi / cellular glyphs",
+    "category": "theming",
+    "subcategories": [
+      "statusbar",
+      "battery_charging"
+    ],
+    "keywords": [
+      "status bar glow",
+      "상태바 아이콘 글로우",
+      "배터리 색상",
+      "_UIBatteryView fillColor",
+      "_batteryFillColor",
+      "_UIStatusBarWifiSignalView activeColor",
+      "_UIStatusBarCellularSignalView",
+      "CALayer shadow",
+      "hex color prefs"
+    ],
+    "summary": "Hooks -layer on _UIBatteryView, _UIStatusBarImageView, _UIStatusBarWifiSignalView, _UIStatusBarCellularSignalView to set shadowColor/Radius 6/Opacity (glow), and color getters (_UIBatteryView fillColor/_batteryColor/_batteryFillColor, signal activeColor/inactiveColor, _UIStatusBarImageView tintColor, _UIStatusBarStringView text color) from hex strings in NSUserDefaults suite online.transrights.kattery.",
+    "project": "R31GNDEV/Kattery",
+    "commit": "28ea6736f054511f888956d109e14b684dda9bb0",
+    "files": [
+      {
+        "path": "Battery.x",
+        "lines": "100-283",
+        "role": "battery/image/string hooks, ctor"
+      },
+      {
+        "path": "Cellular.x",
+        "lines": "58-147",
+        "role": "signal view hooks"
+      }
+    ],
+    "classes": [
+      "_UIBatteryView",
+      "_UIStatusBarImageView",
+      "_UIStatusBarStringView",
+      "_UIStatusBarWifiSignalView",
+      "_UIStatusBarCellularSignalView"
+    ],
+    "methods": [
+      "-layer",
+      "-fillColor",
+      "-_batteryColor",
+      "-_batteryFillColor",
+      "-activeColor",
+      "-inactiveColor",
+      "-tintColor",
+      "-setShowsPercentage:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite online.transrights.kattery.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "TARGET iphone:clang:12.0; rootless scheme commented out in Makefile."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-2.0: derived code must be GPL-2.0 compatible and source distributed.",
+    "reuse_value": 2,
+    "disable_method": "enabled pref.",
+    "test_method": "Set colors in prefs, respring.",
+    "known_issues": "Overriding -layer getter to mutate shadow on every access; NSLog spam.",
+    "alternatives": [
+      "IOS-STATUSBAR-SINGLEVPN-TINT-001"
+    ],
+    "comparison": "Status bar content customization approaches: (1) data layer - rewrite the data model before views render: SingleMute (_UIStatusBarData*Entry initFromData: on iOS<=16, STUIStatusBar _updateWithAggregatedData:/_updateWithData: + STStatusBarData dataByReplacingEntry:forKey: on iOS 17+), Quanta (_UIStatusBarData setMainBatteryEntry:), cate (SBStatusBarStateAggregator _sbCarrierNameForOperator:, legacy). (2) item/view layer - hook _UIStatusBar*Item applyUpdate:toDisplayItem: or view setters (SingleVPN, Kattery, CompactStatusBar). Data-layer edits are more robust: every status bar (SpringBoard, apps, lock screen) re-renders consistently and system animations keep working; view-layer edits are simpler for colors/glows but must be redone for STUIStatusBar* classes on iOS 17+ (SystemStatusUI). SingleMute/SingleVPN are the best references for iOS 15-17+ dual paths.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

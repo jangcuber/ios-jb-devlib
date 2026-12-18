@@ -1,0 +1,226 @@
+{
+  "id": "Yves000/NextUp3",
+  "platform": "ios",
+  "curated": {
+    "name": "NextUp 3",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Shows/skips the upcoming track in lock screen, CC and Dynamic Island players for Music, Podcasts, Spotify, YouTube (Music), SoundCloud via per-app providers, LightMessaging+libSandy IPC and MediaRemote.",
+    "summary_ko": "잠금화면·제어센터·다이내믹 아일랜드 플레이어에 다음 곡 표시/건너뛰기. 앱별 제공자 훅, LightMessaging+libSandy IPC, MediaRemote 사용 (Music, Podcasts, Spotify, YouTube 등).",
+    "ios_min": "14.2",
+    "ios_max": "26.x",
+    "ios_support": [
+      {
+        "range": "14.2-26.x",
+        "evidence": "source_analysis",
+        "source": "control + version comments"
+      },
+      {
+        "range": "14.2-26",
+        "evidence": "developer_claim",
+        "source": "README"
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": true,
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "com.opa334.libsandy",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "Xcode"
+    ],
+    "categories": [
+      "music",
+      "audio_media",
+      "lockscreen",
+      "controlcenter",
+      "dynamic_island"
+    ],
+    "keywords": [
+      "NextUp",
+      "다음 곡",
+      "MediaRemote",
+      "MPCQueueController",
+      "LightMessaging"
+    ],
+    "related": [
+      "Yves000/Crescendo"
+    ],
+    "notes": "GPL-3.0. Third-party app providers (Spotify/YouTube/SoundCloud) hook app internals only to read queue info; no premium/paid unlocking observed. iOS 16 TCC media-library authorization shim (hooks/NUHooksTCC.x) is scoped to MediaRemoteUI — review before reuse.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-MUSIC-NEXTUP3-QUEUE-001",
+      "IOS-AUDIO-NEXTUP3-IPC-002",
+      "IOS-AUDIO-NEXTUP3-MEDIAREMOTE-003",
+      "IOS-LOCKSCREEN-NEXTUP3-ROW-004"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Yves000/NextUp3",
+      "owner": "Yves000",
+      "description": "See and skip the upcoming track right from the Lock Screen, Control Center and Dynamic Island. iOS 14.2-26",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 15,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-01T03:51:19Z",
+      "created_at": "2026-07-07T12:08:04Z",
+      "default_branch": "main",
+      "size_kb": 8522,
+      "topics": [
+        "apple-music",
+        "apple-podcasts",
+        "control-center",
+        "dynamic-island",
+        "ios",
+        "jailbreak",
+        "lock-screen",
+        "soundcloud",
+        "spotify",
+        "theos",
+        "tweak",
+        "youtube",
+        "youtube-music"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "cc55de9d5bb47315987c5ac3538122add4461414",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 2777,
+      "Objective-C": 6825,
+      "Logos": 2569
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.yves.nextup3"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.opa334.libsandy",
+        "ellekit",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.MediaRemoteUI",
+        "com.apple.Music",
+        "com.apple.podcasts",
+        "com.apple.springboard",
+        "com.google.ios.youtube",
+        "com.google.ios.youtubemusic",
+        "com.soundcloud.TouchApp",
+        "com.spotify.client"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreGraphics",
+      "ImageIO",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "mach",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "ACUISActivityHostViewController",
+      "CSMediaControlsViewController",
+      "MPCPlayerResponseTracklist",
+      "MPCQueueController",
+      "MPMediaLibrary",
+      "MPNowPlayingInfoCenter",
+      "MRUActivityNowPlayingView",
+      "MRUActivityNowPlayingViewController",
+      "MRUControlCenterViewController",
+      "MRULockscreenView",
+      "MRUMediaControlsModuleNowPlayingView",
+      "MRUMediaControlsModuleNowPlayingViewController",
+      "MRUMediaControlsModuleViewController",
+      "MRUNowPlayingTransportControlsView",
+      "MRUNowPlayingView",
+      "MRUNowPlayingViewController",
+      "MRURoutingViewController",
+      "MRUSessionNowPlayingView",
+      "MRUSessionNowPlayingViewController",
+      "MTPlayerController",
+      "MTUpNextController",
+      "NSBundle",
+      "SBSystemApertureLongPressGestureRecognizer",
+      "SBSystemApertureResizeGestureRecognizer",
+      "SPTEsperantoPlayer",
+      "SPTPlayerServiceImplementation",
+      "UIScrollViewPagingSwipeGestureRecognizer",
+      "UIScrollViewPanGestureRecognizer",
+      "YTAutoplayAutonavController",
+      "YTQueueAutoplayController",
+      "YTQueueController",
+      "_TtC13MediaControls33MediaControlsModuleNowPlayingView",
+      "_TtC8Playback15PlaybackService"
+    ],
+    "hooked_class_count": 33,
+    "hook_method_count": 139,
+    "categories_auto": [
+      "audio_media",
+      "music",
+      "gestures",
+      "app_tweaks_social",
+      "controlcenter",
+      "dynamic_island"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "lockscreen": 1,
+      "controlcenter": 9,
+      "gestures": 10,
+      "audio_media": 26,
+      "music": 23,
+      "app_tweaks_social": 10,
+      "dynamic_island": 5
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

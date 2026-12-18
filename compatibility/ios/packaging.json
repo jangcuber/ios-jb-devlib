@@ -1,0 +1,722 @@
+[
+  {
+    "id": "IOS-PKG-SCHEME-001",
+    "topic": "packaging",
+    "subject": "Package schemes: rootful vs rootless vs roothide (overview)",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "rootful: files installed at / (e.g. /Library/MobileSubstrate/DynamicLibraries), dpkg Architecture iphoneos-arm, all pre-iOS-15 jailbreaks and rootful palera1n. rootless: everything under /var/jb (a symlink into /private/preboot on Dopamine), Architecture iphoneos-arm64, iOS 15+ only. roothide: rootless variant whose jailbreak root ('jbroot') gets a random name each jailbreak, no fixed /var/jb, libraries linked via @loader_path/.jbroot, Architecture iphoneos-arm64e.",
+    "details": "A single .deb cannot serve two schemes: paths, Architecture field and LC_LOAD_DYLIB load paths differ. Build one package per scheme (THEOS_PACKAGE_SCHEME unset / rootless / roothide). Details and evidence in IOS-PKG-ROOTLESS-002, IOS-PKG-ROOTHIDE-006, IOS-PKG-ARCH-008.",
+    "symbols": [
+      "THEOS_PACKAGE_SCHEME",
+      "THEOS_PACKAGE_INSTALL_PREFIX",
+      "/var/jb",
+      "jbroot",
+      "iphoneos-arm",
+      "iphoneos-arm64",
+      "iphoneos-arm64e"
+    ],
+    "keywords": [
+      "rootless",
+      "루트리스",
+      "rootful",
+      "루트풀",
+      "roothide",
+      "루트하이드",
+      "package scheme",
+      "패키지 방식",
+      "/var/jb",
+      "jbroot"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:vendor/mod/rootless/package.mk:1"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:vendor/mod/rootless/package/deb.mk:1"
+      },
+      {
+        "type": "repo",
+        "ref": "roothide/Developer@c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b:roothide.md:7"
+      },
+      {
+        "type": "url",
+        "ref": "https://theos.dev/docs/rootless"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/roothide/theos/blob/master/vendor/mod/roothide/package/deb.mk",
+        "note": "roothide Theos fork forces iphoneos-arm64e"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-ROOTLESS-002",
+    "topic": "packaging",
+    "subject": "Theos THEOS_PACKAGE_SCHEME=rootless: prefix /var/jb, Architecture iphoneos-arm64, iOS 15+",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Setting THEOS_PACKAGE_SCHEME=rootless loads Theos's vendor/mod/rootless module: THEOS_PACKAGE_INSTALL_PREFIX = /var/jb and the deb Architecture is forced to iphoneos-arm64. Theos docs state the rootless scheme only supports iOS 15+ (use a 15.0 deployment target) and that libroot is linked unconditionally.",
+    "details": "Rootless also links against $THEOS_LIBRARY_PATH/iphone/rootless (scheme-specific libs, see makefiles/common.mk). Common Makefile pattern: `ifeq ($(THEOS_PACKAGE_SCHEME),rootless) TARGET := iphone:clang:16.5:15.0 else TARGET := iphone:clang:14.5:<old min>`.",
+    "symbols": [
+      "THEOS_PACKAGE_SCHEME",
+      "THEOS_PACKAGE_INSTALL_PREFIX",
+      "THEOS_PACKAGE_ARCH",
+      "iphoneos-arm64"
+    ],
+    "keywords": [
+      "theos rootless build",
+      "테오스 루트리스 빌드",
+      "make package THEOS_PACKAGE_SCHEME=rootless",
+      "루트리스 패키지 만들기",
+      "deployment target 15"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:vendor/mod/rootless/package.mk:1"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:vendor/mod/rootless/package/deb.mk:2"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:makefiles/common.mk:140"
+      },
+      {
+        "type": "url",
+        "ref": "https://theos.dev/docs/rootless"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-ROOTLESS-003",
+    "topic": "packaging",
+    "subject": "Rootless linking: @rpath install names + rpaths (/var/jb/... and @loader_path/.jbroot/...)",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "In the rootless module Theos builds non-static libraries with -install_name @rpath/<name> and adds rpaths for both styles: v1 /var/jb/Library/Frameworks and /var/jb/usr/lib, v2 @loader_path/.jbroot/Library/Frameworks and @loader_path/.jbroot/usr/lib. The v2 rpaths are what make the same binary loadable under roothide's per-directory .jbroot symlink.",
+    "details": "Consequence: rootless libraries/frameworks you ship (or depend on) must use @rpath install names; absolute /Library/Frameworks/... or /usr/lib/... load commands break on rootless.",
+    "symbols": [
+      "-install_name",
+      "@rpath",
+      "-rpath",
+      "@loader_path/.jbroot",
+      "LC_RPATH",
+      "LC_LOAD_DYLIB"
+    ],
+    "keywords": [
+      "rpath",
+      "dylib load path",
+      "동적 라이브러리 경로",
+      "framework not found",
+      "프레임워크 못 찾음",
+      "image not found"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:vendor/mod/rootless/instance/rules.mk:1"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:vendor/mod/rootless/instance/rules.mk:2"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:vendor/mod/rootless/instance/library.mk:2"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-ROOTLESS-004",
+    "topic": "packaging",
+    "subject": "rootless.h: ROOT_PATH / ROOT_PATH_NS -> libroot JBROOT_PATH_*",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Theos's <rootless.h> maps ROOT_PATH(cPath)/ROOT_PATH_VAR to JBROOT_PATH_CSTRING and ROOT_PATH_NS/ROOT_PATH_NS_VAR to JBROOT_PATH_NSSTRING from <libroot/libroot.h> on device builds, so wrapped paths resolve to the real jailbreak root at runtime (rootful '/', rootless '/var/jb', other jbroots). XINA_SUPPORT is deprecated ('libroot will now handle this for you'). Without libroot (simulator) the macros prepend THEOS_PACKAGE_INSTALL_PREFIX at compile time.",
+    "details": "Usage: NSString *p = ROOT_PATH_NS(@\"/Library/Application Support/MyTweak\"). Only wrap jailbreak paths; system paths (/System, /var/mobile/Library/Preferences) stay unwrapped.",
+    "symbols": [
+      "ROOT_PATH",
+      "ROOT_PATH_NS",
+      "ROOT_PATH_VAR",
+      "ROOT_PATH_NS_VAR",
+      "JBROOT_PATH_CSTRING",
+      "JBROOT_PATH_NSSTRING",
+      "XINA_SUPPORT"
+    ],
+    "keywords": [
+      "rootless path macro",
+      "루트리스 경로 매크로",
+      "rootless.h",
+      "jailbreak path",
+      "탈옥 경로"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:rootless.h:11"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:rootless.h:8"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:rootless.md:27"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-LIBROOT-005",
+    "topic": "packaging",
+    "subject": "libroot (opa334): JBROOT_PATH_* macros, libroot_dyn_jbrootpath(), package libroot-dopamine",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "libroot provides JBROOT_PATH_CSTRING / JBROOT_PATH_NSSTRING / ROOTFS_PATH_* macros, JBRAND, and libroot_dyn_jbrootpath()/libroot_dyn_rootfspath() functions. Tweaks link the static libroot_dyn_<arch>.a; a jailbreak may ship <jbroot>/usr/lib/libroot.dylib to override, otherwise jbroot falls back to /var/jb (rootless) or / (rootful). Dopamine's package is libroot-dopamine.",
+    "details": "Used in this KB by CCSupport (#import <libroot.h>, JBROOT_PATH_NSSTRING for module and config paths) and Cylinder Reborn (libroot_dyn_jbrootpath for Lua script paths; comment: 'libroot resolves the jailbreak root on rootful, rootless and roothide').",
+    "symbols": [
+      "libroot",
+      "JBROOT_PATH_CSTRING",
+      "JBROOT_PATH_NSSTRING",
+      "ROOTFS_PATH_NSSTRING",
+      "JBRAND",
+      "libroot_dyn_jbrootpath",
+      "libroot_dyn_rootfspath",
+      "libroot-dopamine"
+    ],
+    "keywords": [
+      "libroot",
+      "jbroot path",
+      "탈옥 루트 경로",
+      "dynamic jailbreak root",
+      "rootful rootless 공용 경로"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Defines.h:1"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Defines.h:8"
+      },
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:tweak/luastuff.m:180"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/libroot"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/Dopamine/blob/main/Packages/libroot/control",
+        "note": "Package: libroot-dopamine"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-ROOTHIDE-006",
+    "topic": "packaging",
+    "subject": "roothide: random jbroot, @loader_path/.jbroot linking, jbroot()/rootfs() API, THEOS_PACKAGE_SCHEME=roothide",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "roothide installs the jailbreak into a randomly named jbroot on each jailbreak (no fixed /var/jb). Dependent libraries are linked as @loader_path/.jbroot/<abs path> (e.g. @loader_path/.jbroot/usr/lib/libsubstrate.dylib); every directory containing a Mach-O gets a .jbroot symlink (made by dpkg or the jailbreak). Code uses #include <roothide.h> jbroot(path) (jbroot-based -> real path) and rootfs(path) (reverse); both become empty stubs when building rootful/rootless. Build with roothide/theos and THEOS_PACKAGE_SCHEME=roothide.",
+    "details": "The roothide bootstrap treats jbroot as '/', exposing the real filesystem at /rootfs, so shell tools, plists and scripts must use jbroot-based paths. roothide/theos also accepts projects using rootless path macros (with a warning that can be disabled). Supported range per roothide Bootstrap README: iOS 15.0-17.0, A8-A17Pro and M1/M2.",
+    "symbols": [
+      "jbroot",
+      "rootfs",
+      "jbrand",
+      "roothide.h",
+      "@loader_path/.jbroot",
+      "THEOS_PACKAGE_SCHEME=roothide",
+      "/rootfs"
+    ],
+    "keywords": [
+      "roothide",
+      "루트하이드",
+      "jbroot",
+      "random jailbreak path",
+      "랜덤 탈옥 경로",
+      "탈옥 숨김"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "roothide/Developer@c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b:roothide.md:13"
+      },
+      {
+        "type": "repo",
+        "ref": "roothide/Developer@c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b:roothide.md:21"
+      },
+      {
+        "type": "repo",
+        "ref": "roothide/Developer@c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b:interface.md:16"
+      },
+      {
+        "type": "repo",
+        "ref": "roothide/Developer@c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b:README.md:14"
+      },
+      {
+        "type": "repo",
+        "ref": "roothide/Developer@c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b:roothide.md:35"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/roothide/Bootstrap"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-ROOTHIDE-007",
+    "topic": "packaging",
+    "subject": "roothide restrictions: no Mach-O in jbroot:/var or /tmp, reserved /System, app entitlements",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Under roothide, Mach-O files placed in jbroot:/var/ or jbroot:/tmp/ cannot be loaded (iOS security mechanism); /System in jbroot is reserved for mirrors of rootfs files; tweaks may be unable to write jailbreak dirs other than jbroot:/var. Jailbreak apps/executables need entitlements platform-application, com.apple.private.security.no-sandbox, com.apple.private.security.storage.AppBundles and ...AppDataContainers.",
+    "details": "Developer documentation from roothide/Developer.",
+    "symbols": [
+      "jbroot:/var",
+      "platform-application",
+      "com.apple.private.security.no-sandbox",
+      "com.apple.private.security.storage.AppBundles"
+    ],
+    "keywords": [
+      "roothide entitlements",
+      "루트하이드 엔타이틀먼트",
+      "dylib in var not loading",
+      "roothide 제한"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "roothide/Developer@c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b:entitlements.md:23"
+      },
+      {
+        "type": "repo",
+        "ref": "roothide/Developer@c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b:README.md:35"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-ARCH-008",
+    "topic": "packaging",
+    "subject": "dpkg Architecture field: iphoneos-arm / iphoneos-arm64 / iphoneos-arm64e",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Package manager filtering uses Architecture: iphoneos-arm = rootful (even for 64-bit-only builds; Procursus's 'iphoneos-arm64' MEMO_TARGET still emits DEB_ARCH iphoneos-arm), iphoneos-arm64 = rootless (/var/jb), iphoneos-arm64e = roothide in practice (roothide Theos fork), but Procursus also defines iphoneos-arm64e(-rootless) targets. This is a package-scheme tag, not the CPU slice: an iphoneos-arm64 deb normally contains arm64 + arm64e slices.",
+    "details": "Wrong Architecture => package not shown/installable on the target jailbreak. rootless-patcher rewrites iphoneos-arm -> iphoneos-arm64 when converting.",
+    "symbols": [
+      "Architecture",
+      "iphoneos-arm",
+      "iphoneos-arm64",
+      "iphoneos-arm64e",
+      "DEB_ARCH",
+      "MEMO_TARGET"
+    ],
+    "keywords": [
+      "deb architecture",
+      "데브 아키텍처",
+      "control file architecture",
+      "패키지 아키텍처",
+      "package not showing",
+      "패키지가 안 보임"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "ProcursusTeam/Procursus@b6185221bf1ce3dda8b4baeee61e75e3f7c7d399:Makefile:119"
+      },
+      {
+        "type": "repo",
+        "ref": "ProcursusTeam/Procursus@b6185221bf1ce3dda8b4baeee61e75e3f7c7d399:Makefile:140"
+      },
+      {
+        "type": "repo",
+        "ref": "ProcursusTeam/Procursus@b6185221bf1ce3dda8b4baeee61e75e3f7c7d399:Makefile:155"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:vendor/mod/rootless/package/deb.mk:1"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/roothide/theos/blob/master/vendor/mod/roothide/package/deb.mk"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-PATHS-009",
+    "topic": "packaging",
+    "subject": "Tweak dylib location: /Library/MobileSubstrate/DynamicLibraries -> /var/jb/usr/lib/TweakInject (+ compat symlink)",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Rootful tweaks install to /Library/MobileSubstrate/DynamicLibraries/<name>.dylib + .plist filter. On ElleKit rootless the real directory is /var/jb/usr/lib/TweakInject and /var/jb/Library/MobileSubstrate/DynamicLibraries is a symlink to it, so Theos rootless packages (which keep Library/MobileSubstrate/DynamicLibraries under /var/jb) work. ElleKit also symlinks CydiaSubstrate.framework, libsubstrate.dylib, libhooker.dylib, TweakInject.dylib and TweakLoader.dylib to itself.",
+    "details": "The Procursus-style repack scripts move Library/MobileSubstrate/DynamicLibraries to usr/lib/TweakInject. Code that dlopen()s other tweaks by absolute rootful path (e.g. DockController's IconSupport dlopen) breaks on rootless.",
+    "symbols": [
+      "/Library/MobileSubstrate/DynamicLibraries",
+      "/var/jb/usr/lib/TweakInject",
+      "TweakInject.dylib",
+      "libsubstrate.dylib",
+      "CydiaSubstrate.framework"
+    ],
+    "keywords": [
+      "tweak dylib path",
+      "트윅 dylib 경로",
+      "DynamicLibraries",
+      "TweakInject",
+      "plist filter",
+      "필터 plist"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/tealbathingsuit/ellekit/blob/main/Makefile",
+        "note": "ln -s ${INSTALL_PREFIX}/usr/lib/TweakInject .../Library/MobileSubstrate/DynamicLibraries (read by research agent, unpinned)"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:layout/Library/Application Support/rootless-patcher/repack-rootless.sh:60"
+      },
+      {
+        "type": "repo",
+        "ref": "tomaszpoliszuk/DockController@ebf23361b8686d3578af8c0a963705352e60c70f:DockController.xm:853"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-PATHS-010",
+    "topic": "packaging",
+    "subject": "Preference bundles: /Library/PreferenceBundles + /Library/PreferenceLoader/Preferences -> under /var/jb",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Rootful prefs: bundle in /Library/PreferenceBundles/<X>.bundle and entry plist in /Library/PreferenceLoader/Preferences. Rootless: same layout under /var/jb (e.g. /var/jb/Library/PreferenceBundles/). Upstream DHowett/preferenceloader (2.2.0, Architecture iphoneos-arm) hardcodes /Library/PreferenceLoader/Preferences and /Library/PreferenceBundles, so the rootless PreferenceLoader must be a patched build.",
+    "details": "/var/jb/Library/PreferenceBundles is stated by the Tweak-Tutorial; /var/jb/Library/PreferenceLoader/Preferences follows from the prefix (Theos packages it there) but no page stating it was fetched. Also control 'Icon: file:///Library/PreferenceBundles/...' (e.g. Cylinder Reborn's control) must be rewritten for rootless.",
+    "symbols": [
+      "PreferenceLoader",
+      "/Library/PreferenceLoader/Preferences",
+      "/Library/PreferenceBundles",
+      "PSListController",
+      "Icon:"
+    ],
+    "keywords": [
+      "preference bundle",
+      "설정 번들",
+      "tweak settings not showing",
+      "트윅 설정 안 보임",
+      "PreferenceLoader"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "DHowett/preferenceloader@c491bfaea2a73368f1b670b7114738e9762b34bd:Tweak.xm:57"
+      },
+      {
+        "type": "repo",
+        "ref": "DHowett/preferenceloader@c491bfaea2a73368f1b670b7114738e9762b34bd:control:5"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:rootless.md:7"
+      },
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:control:6"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-BREAK-011",
+    "topic": "packaging",
+    "subject": "What breaks when a rootful .deb is installed on rootless",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "(1) Hardcoded absolute paths in binaries, plists and maintainer scripts (/Library/..., /usr/lib/..., /etc/...). (2) LC_LOAD_DYLIB to /Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate, /usr/lib/Cephei.framework, /Library/MobileSubstrate/DynamicLibraries/*.dylib, /Library/Frameworks/*.framework, PreferenceBundles. (3) Architecture iphoneos-arm hides the package. (4) arm64e slices built with the old ABI don't load on iOS 15+ without 'Legacy arm64e Support'/oldabi. (5) Icon:/Depiction file:// paths.",
+    "details": "Exactly the list rootless-patcher's repack script fixes: install_name_tool -change for CydiaSubstrate -> @rpath/libsubstrate.dylib, CepheiPrefs/Cephei -> @rpath/..., PreferenceBundles, DynamicLibraries, /Library/Frameworks; then adds rpaths /var/jb/usr/lib, /var/jb/Library/Frameworks, ... and re-signs with ldid.",
+    "symbols": [
+      "LC_LOAD_DYLIB",
+      "install_name_tool",
+      "/Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate",
+      "@rpath/libsubstrate.dylib",
+      "/usr/lib/Cephei.framework"
+    ],
+    "keywords": [
+      "rootful to rootless",
+      "루트풀에서 루트리스",
+      "tweak not loading rootless",
+      "루트리스에서 트윅 안됨",
+      "dylib load error",
+      "포팅 체크리스트"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:layout/Library/Application Support/rootless-patcher/repack-rootless.sh:24"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:layout/Library/Application Support/rootless-patcher/repack-rootless.sh:32"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:layout/Library/Application Support/rootless-patcher/repack-rootless.sh:56"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:WRITEUP.md:17"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-CONVERT-012",
+    "topic": "packaging",
+    "subject": "Converting rootful deb -> rootless: NightwindDev/rootless-patcher method",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "rootless-patcher repacks the deb under /var/jb, thins FAT Mach-Os, saves entitlements and unsigns, adds a new __PATCH_ROOTLESS segment (with __cstring) before __LINKEDIT and repoints CFString / C string / some Swift string xrefs to rewritten paths (rules in ConversionRuleset.json), fixes load commands via repack-rootless.sh, re-signs with the old entitlements, converts plists/scripts, sets Architecture iphoneos-arm64, rewrites Icon:, and adds an old-ABI dependency if an old-ABI arm64e binary was found.",
+    "details": "Limitations stated by the author: obfuscated strings are not patched, false positives possible, Swift strings may be mis-patched. Prefer rebuilding from source with THEOS_PACKAGE_SCHEME=rootless when source is available. (Described only; not run here.)",
+    "symbols": [
+      "rootless-patcher",
+      "__PATCH_ROOTLESS",
+      "ConversionRuleset.json",
+      "repack-rootless.sh",
+      "ldid"
+    ],
+    "keywords": [
+      "deb converter",
+      "데브 변환",
+      "rootless patcher",
+      "루트리스 패처",
+      "convert tweak to rootless",
+      "트윅 루트리스 변환"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:WRITEUP.md:10"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:WRITEUP.md:24"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:WRITEUP.md:50"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:layout/Library/Application Support/rootless-patcher/repack-rootless.sh:11"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-CONVERT-013",
+    "topic": "packaging",
+    "subject": "Other converters: Derootifier (Procursus-style repack), RootHidePatcher (rootless -> roothide)",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Derootifier is a TrollStore app wrapping a 'Procursus rootless converter' and warns it does not work with all tweaks. The Procursus-style script changes iphoneos-arm -> iphoneos-arm64, moves files under var/jb, renames Library/MobileSubstrate/DynamicLibraries -> usr/lib/TweakInject, rewrites install names to @rpath (CydiaSubstrate -> @rpath/libsubstrate.dylib), adds rpaths and signs with ldid -Hsha256. RootHidePatcher converts rootless packages to roothide ('not work for all packages, in progress').",
+    "details": "That the referenced gist is exactly what Derootifier bundles is unverified. String paths inside binaries are NOT rewritten by the simple repack approach (unlike rootless-patcher).",
+    "symbols": [
+      "Derootifier",
+      "RootHidePatcher",
+      "install_name_tool",
+      "ldid -Hsha256"
+    ],
+    "keywords": [
+      "deb converter",
+      "데브 변환기",
+      "roothide patcher",
+      "루트하이드 변환"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/haxi0/Derootifier"
+      },
+      {
+        "type": "url",
+        "ref": "https://gist.github.com/Teutates/ee52995cee1e6a6ee5a5c61466471b1f"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/roothide/RootHidePatcher"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-DUAL-014",
+    "topic": "packaging",
+    "subject": "One source tree, several schemes: Makefile and code patterns",
+    "versions": {
+      "from": "11.0",
+      "to": null
+    },
+    "summary": "Projects in this KB build rootful + rootless (+ roothide) from one tree: Makefile switch on THEOS_PACKAGE_SCHEME choosing TARGET (rootless iphone:clang:16.5:15.0; rootful 14.5 SDK with min 7.0/11.0), or a ROOTFUL=1 switch (Cylinder Reborn). In code, `#ifndef THEOS_PACKAGE_INSTALL_PREFIX` excludes rootful-only (pre-15) hook groups from rootless builds; paths go through libroot/rootless.h so they resolve per scheme.",
+    "details": "CCSupport additionally defines XINA_SUPPORT=1 for non-rootless builds (legacy). SBTweaker defaults to rootless and documents overriding THEOS_PACKAGE_SCHEME=roothide.",
+    "symbols": [
+      "THEOS_PACKAGE_SCHEME",
+      "THEOS_PACKAGE_INSTALL_PREFIX",
+      "TARGET",
+      "ROOTFUL"
+    ],
+    "keywords": [
+      "build both rootful and rootless",
+      "루트풀 루트리스 동시 빌드",
+      "makefile template",
+      "메이크파일",
+      "multi scheme"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Makefile:1"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/AltList@9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7:Makefile:4"
+      },
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:Makefile:8"
+      },
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:tweak/tweak.x:189"
+      },
+      {
+        "type": "repo",
+        "ref": "kolbicz/SBTweaker@48adf01d6a3a311e4ee7e22769cce68fe52645e4:Makefile:2"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-DOPAMINE-015",
+    "topic": "packaging",
+    "subject": "Dopamine /var/jb is a symlink into /private/preboot/<boot-manifest-hash>/",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "On Dopamine the real jbroot is /private/preboot/<boot_manifest_hash>/dopamine-<6 random chars>/procursus (2.x; 1.x used jb-<random>/procursus and is migrated); /var/jb is created as a symlink to it and 'Hide jailbreak' deletes the symlink. Never resolve and store the real path; use /var/jb or libroot.",
+    "details": "Read from Dopamine's DOEnvironmentManager.m / DOBootstrapper.m on GitHub by a research agent (default branch, not pinned to a commit). Fugu15 similarly put Procursus in /private/preboot/jb with /var/jb symlinked.",
+    "symbols": [
+      "/var/jb",
+      "/private/preboot",
+      "jbroot",
+      "DOEnvironmentManager"
+    ],
+    "keywords": [
+      "Dopamine path",
+      "도파민 경로",
+      "/var/jb symlink",
+      "preboot",
+      "hide jailbreak"
+    ],
+    "evidence": "community_report",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/Dopamine/blob/main/Application/Dopamine/Jailbreak/DOEnvironmentManager.m"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/Dopamine/blob/main/Application/Dopamine/Jailbreak/DOBootstrapper.m"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/pinauten/Fugu15"
+      }
+    ]
+  },
+  {
+    "id": "IOS-PKG-PROCURSUS-016",
+    "topic": "packaging",
+    "subject": "Procursus bootstrap targets and prefixes",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Procursus (used by Odyssey, Taurine, Chimera 1.5+, Fugu15, Dopamine, palera1n) builds per MEMO_TARGET: iphoneos-arm64 (rootful, DEB_ARCH iphoneos-arm, empty prefix), iphoneos-arm64-rootless (DEB_ARCH iphoneos-arm64, MEMO_PREFIX /var/jb), iphoneos-arm64e-rootless and iphoneos-arm64e (DEB_ARCH iphoneos-arm64e). MEMO_CFVER selects the deployment target (1800 -> iOS 15, 1900 -> 16, 2000 -> 17, 3000 -> 18).",
+    "details": "Elucubratus (Telesphoreo/Cydia bootstrap) is used by checkra1n (secondary sources) and unc0ver (README). Packages built for Procursus may depend on Procursus package names.",
+    "symbols": [
+      "Procursus",
+      "MEMO_TARGET",
+      "MEMO_PREFIX",
+      "DEB_ARCH",
+      "MEMO_CFVER",
+      "Elucubratus"
+    ],
+    "keywords": [
+      "bootstrap",
+      "부트스트랩",
+      "Procursus",
+      "프로커서스",
+      "Elucubratus"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "ProcursusTeam/Procursus@b6185221bf1ce3dda8b4baeee61e75e3f7c7d399:Makefile:137"
+      },
+      {
+        "type": "repo",
+        "ref": "ProcursusTeam/Procursus@b6185221bf1ce3dda8b4baeee61e75e3f7c7d399:Makefile:146"
+      },
+      {
+        "type": "repo",
+        "ref": "ProcursusTeam/Procursus@b6185221bf1ce3dda8b4baeee61e75e3f7c7d399:Makefile:39"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/pwn20wndstuff/Undecimus",
+        "note": "unc0ver uses Elucubratus"
+      }
+    ]
+  }
+]

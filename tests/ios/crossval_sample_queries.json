@@ -1,0 +1,259 @@
+[
+ {
+  "id": "Q045",
+  "query": "아이패드 스플릿 뷰 / 슬라이드 오버 개선",
+  "expect_categories": [
+   "ipados",
+   "multitasking"
+  ],
+  "expect_class_re": [
+   "Medusa",
+   "SlideOver",
+   "Split"
+  ],
+  "expect_keywords": [
+   "ipad",
+   "split"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q028",
+  "query": "keyboard swipe to move cursor",
+  "expect_categories": [
+   "keyboard"
+  ],
+  "expect_class_re": [
+   "Keyboard"
+  ],
+  "expect_keywords": [
+   "cursor",
+   "swipe"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q022",
+  "query": "상태 표시줄에 네트워크 속도 표시",
+  "expect_categories": [
+   "statusbar",
+   "connectivity"
+  ],
+  "expect_class_re": [
+   "StatusBar"
+  ],
+  "expect_keywords": [
+   "speed",
+   "network"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q018",
+  "query": "알림 그룹화 강제 / 알림 숨기기",
+  "expect_categories": [
+   "notifications"
+  ],
+  "expect_class_re": [
+   "^NC"
+  ],
+  "expect_keywords": [
+   "notification"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q010",
+  "query": "상태 표시줄 두 번 탭하면 손전등 켜기",
+  "expect_categories": [
+   "statusbar",
+   "gestures",
+   "camera"
+  ],
+  "expect_class_re": [
+   "StatusBar",
+   "Flashlight"
+  ],
+  "expect_keywords": [
+   "tap",
+   "flashlight"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q014",
+  "query": "폴더 열 때 블러 배경 변경",
+  "expect_categories": [
+   "folders",
+   "theming"
+  ],
+  "expect_class_re": [
+   "Folder"
+  ],
+  "expect_keywords": [
+   "folder",
+   "blur"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q049",
+  "query": "리스프링 버튼 / 리스프링 하는 방법",
+  "expect_categories": [
+   "system_utility"
+  ],
+  "expect_class_re": [
+   "SpringBoard",
+   "FBSystemService"
+  ],
+  "expect_keywords": [
+   "respring"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q061",
+  "query": "액티베이터 같은 트리거/액션 시스템",
+  "expect_categories": [
+   "actions_automation"
+  ],
+  "expect_class_re": [
+   "Trigger",
+   "^LA",
+   "Action"
+  ],
+  "expect_keywords": [
+   "activator",
+   "trigger"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q007",
+  "query": "화면 가장자리에서 스와이프해 앱 런처 열기",
+  "expect_categories": [
+   "gestures",
+   "floating_windows"
+  ],
+  "expect_class_re": [
+   "Gesture",
+   "Edge"
+  ],
+  "expect_keywords": [
+   "edge",
+   "swipe"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q006",
+  "query": "잠금 화면에 커스텀 위젯 표시",
+  "expect_categories": [
+   "lockscreen",
+   "widgets"
+  ],
+  "expect_class_re": [
+   "^CS",
+   "DashBoard",
+   "Widget"
+  ],
+  "expect_keywords": [
+   "lock screen",
+   "widget"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q025",
+  "query": "app switcher card scale and corner radius",
+  "expect_categories": [
+   "multitasking"
+  ],
+  "expect_class_re": [
+   "Switcher"
+  ],
+  "expect_keywords": [
+   "switcher"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q055",
+  "query": "와이파이/블루투스 빠른 토글",
+  "expect_categories": [
+   "connectivity",
+   "controlcenter"
+  ],
+  "expect_class_re": [
+   "WiFi",
+   "Bluetooth"
+  ],
+  "expect_keywords": [
+   "wifi",
+   "bluetooth"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q023",
+  "query": "carrier text 변경",
+  "expect_categories": [
+   "statusbar"
+  ],
+  "expect_class_re": [
+   "StatusBar",
+   "Carrier"
+  ],
+  "expect_keywords": [
+   "carrier"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q051",
+  "query": "크래시 시 트윅 자동 비활성화 (safe mode)",
+  "expect_categories": [
+   "debugging",
+   "system_utility"
+  ],
+  "expect_class_re": [],
+  "expect_keywords": [
+   "safe mode",
+   "crash"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q039",
+  "query": "음악 앱 가사/플레이어 UI 변경",
+  "expect_categories": [
+   "music",
+   "audio_media"
+  ],
+  "expect_class_re": [
+   "Music",
+   "NowPlaying"
+  ],
+  "expect_keywords": [
+   "music"
+  ],
+  "note": null
+ },
+ {
+  "id": "Q017",
+  "query": "알림 배너 디자인 변경",
+  "expect_categories": [
+   "notifications"
+  ],
+  "expect_class_re": [
+   "^NC",
+   "Banner",
+   "Bulletin"
+  ],
+  "expect_keywords": [
+   "banner",
+   "notification"
+  ],
+  "note": null
+ }
+]

@@ -1,0 +1,148 @@
+{
+  "id": "xyaman/visualyzer",
+  "platform": "ios",
+  "curated": {
+    "name": "Visualyzer",
+    "summary": "Music visualizer in the status bar.",
+    "summary_ko": "음악 재생 시 상태바에 비주얼라이저(MIT). 재생 상태/화면 꺼짐 훅 참고.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.xyaman.visualyzer"
+    ],
+    "categories": [
+      "statusbar",
+      "audio_media"
+    ],
+    "features": [
+      "IOS-STATUSBAR-VISUALYZER-MUSICVIZ-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/xyaman/visualyzer",
+      "owner": "xyaman",
+      "description": "Simple status bar audio visualizer for iOS 13 & 14.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 20,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2021-08-08T22:44:37Z",
+      "created_at": "2021-07-06T15:51:56Z",
+      "default_branch": "main",
+      "size_kb": 175,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "82f129e66195a41f5519a06c1ae2281d372ba614",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 170,
+      "Objective-C": 111,
+      "Logos": 386
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.xyaman.visualyzer"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.mrgcgamer.libgcuniversal",
+        "com.ryannair05.audiosnapshotserver",
+        "com.xyaman.libkuro",
+        "com.xyaman.libsona",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "GcUniversal",
+      "Kuro",
+      "MediaRemote",
+      "Preferences",
+      "Sona",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetViewController",
+      "SBBacklightController",
+      "SBMediaController",
+      "_UIStatusBarCellularSignalView",
+      "_UIStatusBarStringView"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 20,
+    "categories_auto": [
+      "statusbar",
+      "audio_media",
+      "lockscreen",
+      "aod",
+      "files_packages"
+    ],
+    "category_scores": {
+      "lockscreen": 2,
+      "aod": 2,
+      "statusbar": 5,
+      "audio_media": 3,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

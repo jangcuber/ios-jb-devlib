@@ -1,0 +1,185 @@
+{
+  "id": "GoldenAppleGuy/confirmrotate-reborn",
+  "platform": "ios",
+  "curated": {
+    "name": "ConfirmRotate Reborn",
+    "tier": "core",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Asks before the screen rotates (iOS 15-26): holds orientation inside SpringBoard's traits pipeline, checks front-app supported orientations, shows a rotated confirm button, CC toggle.",
+    "summary_ko": "화면 회전 전 확인 (iOS 15~26): SpringBoard 방향 파이프라인에서 방향을 보류하고, 전면 앱 지원 방향 확인, 회전된 확인 버튼 표시, CC 토글 제공.",
+    "ios_min": "15.0",
+    "ios_max": "26.x",
+    "ios_support": [
+      {
+        "range": "15.0-26.x",
+        "evidence": "source_analysis",
+        "source": "three version paths in Tweak.x"
+      },
+      {
+        "range": "15-26",
+        "evidence": "developer_claim",
+        "source": "control Description"
+      }
+    ],
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.goldenappleguy.confirmrotatereborn"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "display",
+      "springboard",
+      "controlcenter"
+    ],
+    "keywords": [
+      "rotation",
+      "회전 잠금",
+      "SBTraitsEmbeddedDisplayPipelineManager",
+      "orientation"
+    ],
+    "related": [
+      "opa334/CCSupport"
+    ],
+    "notes": "Best reference for modern (iOS 16/17+) orientation interception. MIT.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-DISPLAY-CONFIRMROTATE-HOLD-001",
+      "IOS-DISPLAY-CONFIRMROTATE-APPMASK-002",
+      "IOS-DISPLAY-CONFIRMROTATE-ORLOCK-003"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/GoldenAppleGuy/confirmrotate-reborn",
+      "owner": "GoldenAppleGuy",
+      "description": "A jailbreak tweak that asks before the screen rotates. A modern take on ConfirmRotate for iOS 15–18.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-08T20:12:32Z",
+      "created_at": "2026-10-07T07:48:53Z",
+      "default_branch": "main",
+      "size_kb": 474,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "1649e3e5950e28a4f066e70053bbe943ed594394",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 92,
+      "Logos": 1877,
+      "Objective-C": 924
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.goldenappleguy.confirmrotatereborn"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0",
+        "simulator:clang:latest:15.0 iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0",
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "x86_64"
+      ],
+      "control_architectures": [],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.opa334.altlist",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "ControlCenterUIKit",
+      "Preferences",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SBDeviceOrientationUpdateManager",
+      "SBLayoutStateTransitionCoordinator",
+      "SBOrientationLockManager",
+      "SBTraitsEmbeddedDisplayPipelineManager",
+      "SBTraitsInputsOrientationLockValidator",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 15,
+    "categories_auto": [
+      "display",
+      "gestures",
+      "springboard",
+      "animations",
+      "audio_media",
+      "lockscreen"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "lockscreen": 1,
+      "gestures": 3,
+      "hardware_buttons": 1,
+      "app_settings": 1,
+      "display": 8,
+      "animations": 2,
+      "audio_media": 2,
+      "app_tweaks_social": 1,
+      "haptics": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

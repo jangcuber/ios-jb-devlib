@@ -1,0 +1,136 @@
+{
+  "id": "awolfafterdark/Vcam",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/awolfafterdark/Vcam",
+      "owner": "awolfafterdark",
+      "description": "Wam Bam A Free Cam — free iOS virtual camera tweak (iOS 15-26+, rootless/rootful/roothide)",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-07T09:45:33Z",
+      "created_at": "2026-12-07T06:01:45Z",
+      "default_branch": "main",
+      "size_kb": 221,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "8133dfea934e80796a3788e5b779912e8733a87a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 5502,
+      "Header": 1174,
+      "Logos": 2150,
+      "C": 401
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.yiffysec.wambamvcam"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootful",
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.opa334.libsandy",
+        "ellekit",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.AVFoundation"
+      ],
+      "target_executables": [
+        "SpringBoard",
+        "cameracaptured",
+        "mediaserverd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "CoreGraphics",
+      "CoreImage",
+      "CoreMedia",
+      "CoreVideo",
+      "Metal",
+      "PhotosUI",
+      "Preferences",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "dispatch",
+      "mach",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "AVCaptureSession",
+      "SBAppSwitcherViewController",
+      "SBLockScreenManager",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "dev_runtime",
+      "camera",
+      "springboard",
+      "lockscreen",
+      "multitasking",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "lockscreen": 2,
+      "multitasking": 2,
+      "theming": 1,
+      "camera": 3,
+      "audio_media": 1,
+      "photos": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "app_tweaks_social": 2,
+      "phone_messages": 1,
+      "dev_runtime": 4
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

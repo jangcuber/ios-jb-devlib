@@ -1,0 +1,151 @@
+{
+  "id": "Checkm8ra1n/QuickRefresh-Helper",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "QuickRefresh Helper",
+    "summary": "SpringBoard helper that performs respring/userspace reboot/restart/shutdown on Darwin notifications (rootless).",
+    "summary_ko": "Darwin 알림을 받아 리스프링/userspace 재부팅/재시작/종료를 실행하는 SpringBoard 헬퍼 (rootless).",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "maintenance": "new (2026-02)",
+    "code_quality": "low",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "rootful": false,
+    "rootless": true,
+    "roothide": false,
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "net.checkm8ra1n.quickrefresh"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "notifyutil"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "system_utility"
+    ],
+    "features": [
+      "IOS-SYSUTIL-QUICKREFRESH-NOTIFY-001"
+    ],
+    "keywords": [
+      "respring",
+      "reboot",
+      "리스프링",
+      "notify"
+    ],
+    "license_verified": "Custom MIT-like notice (LICENSE, not SPDX MIT; GitHub NOASSERTION)",
+    "risk": "Unauthenticated notifications can reboot/shut down the device.",
+    "related": [],
+    "alternatives": [
+      "zbrateam/Zebra"
+    ],
+    "notes": ""
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Checkm8ra1n/QuickRefresh-Helper",
+      "owner": "Checkm8ra1n",
+      "description": "Helper for my jailbroken tool for quickly making restart actions",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-02-13T17:02:36Z",
+      "created_at": "2026-02-13T16:26:22Z",
+      "default_branch": "main",
+      "size_kb": 3,
+      "topics": [
+        "ios",
+        "ios-tweak",
+        "jailbreak",
+        "rootless",
+        "springboard",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NOASSERTION",
+    "license_class": "unknown",
+    "license_files": {
+      "LICENSE": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "bd0cde5a84489a51c83247a912815627619e58a8",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 57
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "net.checkm8ra1n.quickrefresh"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "notifyutil"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "system_utility",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "system_utility": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

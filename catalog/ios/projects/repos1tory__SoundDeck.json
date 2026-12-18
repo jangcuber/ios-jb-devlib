@@ -1,0 +1,156 @@
+{
+  "id": "repos1tory/SoundDeck",
+  "platform": "ios",
+  "curated": {
+    "name": "SoundDeck",
+    "tier": "core",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Per-app audio mixer (iOS 15+, rootless): AudioUnit render wrapping + native AVPlayer/AudioQueue adapters, MixWithOthers, expandable CCSupport mixer.",
+    "summary_ko": "앱별 오디오 믹서 (iOS 15+, rootless): AudioUnit 렌더 래핑 + AVPlayer/AudioQueue 네이티브 어댑터, MixWithOthers, 확장형 CCSupport 믹서 모듈.",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.alsinas.sounddeck"
+    ],
+    "dependencies": [
+      "ellekit",
+      "uikittools",
+      "com.opa334.ccsupport"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "audio_media",
+      "controlcenter"
+    ],
+    "keywords": [
+      "per-app volume",
+      "앱별 볼륨",
+      "mixer"
+    ],
+    "related": [
+      "brendonjkding/VolumeMixer",
+      "opa334/CCSupport"
+    ],
+    "notes": "Modern, MIT, includes tests and tools; best per-app volume reference alongside VolumeMixer.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-AUDIO-SOUNDDECK-PCMGAIN-001",
+      "IOS-AUDIO-SOUNDDECK-NATIVEVOL-002",
+      "IOS-CONTROLCENTER-SOUNDDECK-MIXERMODULE-003"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/repos1tory/SoundDeck",
+      "owner": "repos1tory",
+      "description": "Automatic per-app audio mixer for rootless jailbroken iPads",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-27T00:47:52Z",
+      "created_at": "2026-10-22T04:40:53Z",
+      "default_branch": "main",
+      "size_kb": 2327,
+      "topics": [
+        "audio",
+        "control-center",
+        "ipados",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "0046129cdabb1236f6e1004660d108bccd4fe789",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 1235,
+      "Header": 147,
+      "Objective-C++": 482
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.alsinas.sounddeck"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "com.opa334.ccsupport",
+        "ellekit",
+        "firmware",
+        "uikittools"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "CoreMedia",
+      "MediaPlayer",
+      "UIKit",
+      "WebKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "audio_media",
+      "statusbar",
+      "controlcenter",
+      "app_settings",
+      "battery_charging",
+      "theming"
+    ],
+    "category_scores": {
+      "statusbar": 1,
+      "controlcenter": 1,
+      "app_settings": 1,
+      "battery_charging": 1,
+      "theming": 1,
+      "audio_media": 3,
+      "music": 1,
+      "files_packages": 1,
+      "ipados": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

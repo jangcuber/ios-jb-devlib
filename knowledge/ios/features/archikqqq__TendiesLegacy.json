@@ -1,0 +1,128 @@
+[
+  {
+    "id": "IOS-AOD-TENDIESLEGACY-DISPLAYSTATE-001",
+    "name_ko": "화면 켜짐/꺼짐 상태를 정확히 판별해 라이브 배경화면 재생 일시정지 — displayStatus notify 상태 + 백라이트 페이드 훅 + 시그니처 검사",
+    "name_en": "Robust display on/off detection to pause live wallpaper playback — iokit displayStatus notify state + backlight fade hooks with signature checks",
+    "category": "aod",
+    "subcategories": [
+      "theming",
+      "battery_charging",
+      "lockscreen"
+    ],
+    "keywords": [
+      "screen off detection",
+      "화면 꺼짐 감지",
+      "디스플레이 상태",
+      "backlight",
+      "백라이트",
+      "com.apple.iokit.hid.displayStatus",
+      "notify_get_state",
+      "turnOnScreenFullyWithBacklightSource:",
+      "_startFadeOutAnimationFromLockSource:",
+      "screenIsOn",
+      "라이브 배경화면 일시정지",
+      "low power mode pause",
+      "method_getArgumentType"
+    ],
+    "summary": "To stop video/Tendies wallpaper rendering while the panel is dark, TLDisplayOn() combines three signals: a flag set when SBBacklightController -_startFadeOutAnimationFromLockSource: starts (screen is fading out, treat as off), the uint64 state of the com.apple.iokit.hid.displayStatus notification read with notify_get_state on a token registered via notify_register_dispatch (non-zero = on), and as fallback [SBBacklightController sharedInstance] -screenIsOn. -turnOnScreenFullyWithBacklightSource: clears the fade flag and schedules a refresh. TLRefresh() pauses the overlay (setPlaybackActive:NO) when the display is off and removes it entirely in Low Power Mode (NSProcessInfoPowerStateDidChangeNotification). Every hook group is installed only after TLHasSourceMethod() validates argument count and type encodings (void return, integer source arg, id options) so a changed signature disables the hook instead of crashing; every hook body is wrapped in @try and calls TLDisable() on exception. The %ctor bails out unless majorVersion == 15.",
+    "call_flow": "lock/side button -> SBBacklightController -_startFadeOutAnimationFromLockSource: (hook: TLBacklightFadingOut=YES, TLRefresh) -> TLDisplayOn()=NO -> overlay setPlaybackActive:NO ; wake -> -turnOnScreenFullyWithBacklightSource: (hook: flag NO, TLScheduleRefresh) ; com.apple.iokit.hid.displayStatus notify -> TLRefresh -> notify_get_state(token) != 0 -> setPlaybackActive:YES",
+    "project": "archikqqq/TendiesLegacy",
+    "commit": "ebd39d5df7876c6122f4b6c6697ec143ea6663a3",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "57-64",
+        "role": "TLDisplayOn: fade flag, notify_get_state, screenIsOn fallback"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "88-152",
+        "role": "TLRefresh/TLScheduleRefresh: low power removal, pause when display off"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "171-180",
+        "role": "TLHasSourceMethod signature validation"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "282-356",
+        "role": "backlight hooks, %ctor gating, displayStatus/power-state observers"
+      }
+    ],
+    "classes": [
+      "SBBacklightController",
+      "SBLockScreenManager",
+      "NSProcessInfo"
+    ],
+    "methods": [
+      "-turnOnScreenFullyWithBacklightSource:",
+      "-_startFadeOutAnimationFromLockSource:",
+      "-screenIsOn",
+      "+sharedInstance",
+      "-isUILocked",
+      "-lowPowerModeEnabled"
+    ],
+    "functions": [
+      "notify_register_dispatch",
+      "notify_get_state",
+      "class_getInstanceMethod",
+      "method_getNumberOfArguments",
+      "method_getArgumentType",
+      "method_getReturnType"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Wallpaper assignment comes from the TendiesLegacy app library (TLLibrary.configuration); Darwin notification TLWallpaperPreferencesChanged triggers TLReloadConfiguration.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "15.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0, control 'firmware (>= 15.0)', and %ctor returns unless operatingSystemVersion.majorVersion == 15 (Tweak.xm:313).",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README: target iPhone 6s on iOS 15.8.x with palera1n rootful (docs/TESTING.md)."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "control Architecture iphoneos-arm (rootful package); no THEOS_PACKAGE_SCHEME in Makefile.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README: palera1n Rootful FakeFS; curated record says rootless false."
+        }
+      ]
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate | substitute",
+      "uikittools"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, 2026 TendiesLegacy contributors). TLDisplayOn + TLHasSourceMethod are small and self-contained; copy with the notice.",
+    "reuse_value": 4,
+    "disable_method": "In the TendiesLegacy app use 'SafeReset' (clears both wallpaper assignments) or uninstall (postrm resets assignments). Any exception in a hook calls TLDisable() and removes the overlay for the session.",
+    "test_method": "Assign a video wallpaper, lock the device: log/Instruments should show playback paused within the fade; wake: it resumes. Turn on Low Power Mode: the overlay is removed and the stock wallpaper shows.",
+    "known_issues": "Display state from the displayStatus notify key and from the backlight fade hook can briefly disagree during AOD-less fade transitions; the fade flag wins. iOS 15 only by design.",
+    "alternatives": [
+      "IOS-AOD-LSTIMESEC-BACKLIGHT-003",
+      "IOS-AOD-STOPCHILLIN-SESSIONTIMER-001"
+    ],
+    "comparison": "LSTimeSeconds BACKLIGHT-003 hooks -backlight:didCompleteUpdateToState:forEvent: and Darwin callbacks; TendiesLegacy is the more defensive variant: it reacts at fade start (so work stops before the panel is dark), uses the IOKit displayStatus notify state as ground truth, and validates method signatures before hooking. StopChillin only listens to wake events.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

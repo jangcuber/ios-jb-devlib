@@ -1,0 +1,179 @@
+{
+  "id": "eswick/osexperience",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Window manager / desktop-like switcher for iOS 6-7.",
+    "summary_ko": "iOS 6~7 윈도 매니저/데스크톱식 앱 전환기.",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "multitasking",
+      "floating_windows"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "6.0",
+    "ios_max": "7.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT; historical, misfiled (multitasking)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/eswick/osexperience",
+      "owner": "eswick",
+      "description": "iOS window manager and switcher",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 61,
+      "forks": 19,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2015-06-19T16:24:38Z",
+      "created_at": "2014-07-02T18:10:35Z",
+      "default_branch": "master",
+      "size_kb": 3058,
+      "topics": [
+        "ios",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "45d32b7e8d6788b91f71fe79428a877a148d63a6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 1443,
+      "Objective-C": 4167,
+      "Logos": 2217
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.eswick.osexperience"
+      ],
+      "theos_targets": [
+        "iphone:7.1:7.1"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "7.1"
+      ],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "MobileGestalt",
+        "cc.tweak.libobjcipc",
+        "com.rpetrich.rocketbootstrap",
+        "mobilesubstrate",
+        "objcipc",
+        "rocketbootstrap",
+        "substrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.backboardd",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "GraphicsServices",
+      "IOKit",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "dispatch",
+      "libactivator",
+      "mach",
+      "objc",
+      "objcipc"
+    ],
+    "hooked_classes": [
+      "BKApplication",
+      "BKEventFocusManager",
+      "BKSWorkspace",
+      "BKWorkspaceServer",
+      "BKWorkspaceServerManager",
+      "CAWindowServerDisplay",
+      "SBAppToAppWorkspaceTransaction",
+      "SBApplication",
+      "SBBacklightController",
+      "SBBulletinWindowController",
+      "SBHandMotionExtractor",
+      "SBIconController",
+      "SBIconListView",
+      "SBLockScreenViewController",
+      "SBPanGestureRecognizer",
+      "SBRootFolderController",
+      "SBScaleGestureRecognizer",
+      "SBSearchViewController",
+      "SBToAppWorkspaceTransaction",
+      "SBUIAnimationController",
+      "SBUIAnimationZoomUpAppFromHome",
+      "SBUIController",
+      "SBUIMainScreenAnimationController",
+      "SBWallpaperView",
+      "SBWindowContextHostManager",
+      "SpringBoard",
+      "UIApplication",
+      "UIDevice",
+      "UIStatusBar"
+    ],
+    "hooked_class_count": 29,
+    "hook_method_count": 76,
+    "categories_auto": [
+      "homescreen",
+      "animations",
+      "springboard",
+      "gestures",
+      "lockscreen",
+      "aod"
+    ],
+    "category_scores": {
+      "springboard": 4,
+      "homescreen": 6,
+      "lockscreen": 2,
+      "aod": 2,
+      "statusbar": 2,
+      "notifications": 2,
+      "gestures": 4,
+      "multitasking": 2,
+      "floating_windows": 1,
+      "animations": 6,
+      "theming": 2,
+      "phone_messages": 1,
+      "siri_search": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

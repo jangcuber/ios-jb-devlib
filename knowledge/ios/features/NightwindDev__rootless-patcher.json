@@ -1,0 +1,377 @@
+[
+  {
+    "id": "IOS-DEVRUNTIME-RPATCHER-STRINGREBASE-001",
+    "name_ko": "Mach-O 경로 문자열을 새 __PATCH_ROOTLESS 세그먼트로 옮기고 참조(xref) 재지정",
+    "name_en": "Relocate path strings into a new __PATCH_ROOTLESS segment and rebase their xrefs in Mach-O",
+    "category": "dev_runtime",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "rootless 변환",
+      "rootful to rootless",
+      "Mach-O patch",
+      "__PATCH_ROOTLESS",
+      "ADRP ADD rebase",
+      "CFString patch",
+      "chained fixups",
+      "/var/jb 경로 패치",
+      "segment 추가",
+      "xref patch"
+    ],
+    "summary": "RPStringScanner collects C strings from __TEXT,__cstring and __DATA,__data that the conversion ruleset wants changed. RPMachOModifier inserts a new __PATCH_ROOTLESS segment with its own __cstring section before __LINKEDIT (and __LLVM), shifting later load commands/offsets and fixing chained fixups. RPStringPatcher then rewrites references: CFString structs (pointer + length) in __cfstring, global C-string pointers in __DATA, and code xrefs found by a patchfinder over ADRP+ADD / ADR instructions (ADR followed by NOP is upgraded to ADRP+ADD because of ADR's ±1MB range); for short Swift strings it also patches the inline length immediate. Binaries are thinned first, unsigned, patched, re-merged into FAT and re-signed with saved entitlements.",
+    "call_flow": "main -> RPMachOThinner -> ldid -e (save ents) -> RPCodesignHandler remove -> RPStringScanner(stringMap) -> RPMachOModifier addSegment:section:stringMap: -> rebaseStringsWithStringMap -> RPStringPatcher patchString:toString: -> RPMachOMerger -> ldid -S",
+    "project": "NightwindDev/rootless-patcher",
+    "commit": "dc564b613421908bde2dd3d16ac120876adf3aeb",
+    "files": [
+      {
+        "path": "src/RPStringScanner.m",
+        "lines": "1-152",
+        "role": "string discovery"
+      },
+      {
+        "path": "src/RPMachOModifier.m",
+        "lines": "33-290",
+        "role": "segment insertion + offset/fixup shifts"
+      },
+      {
+        "path": "src/RPStringPatcher.m",
+        "lines": "54-207",
+        "role": "xref patching (CFString/global/ADRP/ADR/Swift)"
+      },
+      {
+        "path": "src/assembler.c",
+        "lines": "1-38",
+        "role": "ARM64 encoders"
+      },
+      {
+        "path": "main.m",
+        "lines": "60-170",
+        "role": "Mach-O pipeline"
+      }
+    ],
+    "classes": [
+      "RPStringScanner",
+      "RPMachOModifier",
+      "RPStringPatcher",
+      "RPMachOThinner",
+      "RPMachOMerger"
+    ],
+    "methods": [
+      "-addSegment:section:stringMap:",
+      "-rebaseStringsWithStringMap:originalOffsetMap:",
+      "-patchString:toString:",
+      "-_patchCString:replacementAddress:oldLength:newLength:",
+      "-_patchCFString:replacementAddress:newLength:"
+    ],
+    "functions": [
+      "ldid",
+      "otool"
+    ],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "rootless-patcher CLI (host or device)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "CLI tool that runs on iOS (rootful/rootless builds) or macOS; converts rootful .debs to rootless (/var/jb). Target iOS of the output = rootless jailbreaks (iOS 15+). control Depends odcctools, ldid.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "odcctools (otool, install_name_tool)",
+      "ldid",
+      "dpkg-deb"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright (c) 2024 Nightwind). Keep notice.",
+    "reuse_value": 4,
+    "disable_method": "n/a (CLI tool)",
+    "test_method": "Run on a copy of a simple rootful tweak .deb on a build Mac; inspect with `otool -L`, `strings`, `dpkg-deb -I` (do not install without approval).",
+    "known_issues": "Obfuscated or runtime-built strings are not patched; Swift strings may be mis-patched (WRITEUP limitations). Not a substitute for rebuilding from source with THEOS_PACKAGE_SCHEME=rootless.",
+    "alternatives": [],
+    "comparison": "Unlike Xina-style /var/jb symlinks, the binary itself references rootless paths, so it works on jailbreaks without root-path symlinks.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-RPATCHER-RULESET-002",
+    "name_ko": "rootless 경로 변환 규칙(블랙리스트/부트스트랩 목록)과 control·plist·스크립트 변환",
+    "name_en": "Rootless path conversion ruleset (blacklist/bootstrap list) applied to control, plists and scripts",
+    "category": "files_packages",
+    "subcategories": [],
+    "keywords": [
+      "ConversionRuleset.json",
+      "rootless 경로 규칙",
+      "iphoneos-arm64",
+      "control Architecture 변환",
+      "postinst 경로 변환",
+      "plist path convert",
+      "/var/jb prefix",
+      "deb repack",
+      "dpkg-deb -b"
+    ],
+    "summary": "ConversionRuleset.json lists bootstrap top-level dirs to convert, a blacklist of paths that must stay (e.g. /System, /usr/lib/system, Apple /var/mobile/Library/Preferences/com.apple.* files) and special cases. RPConversionHandler.shouldConvertString: requires the first path component to be in the bootstrap list, honours special cases/file:// URLs, rejects blacklisted substrings; convertedStringForString: prefixes /var/jb. The .deb is extracted to a temp dir and moved under var/jb; RPControlHandler changes Architecture to iphoneos-arm64, converts Icon:, adds an old-ABI dependency when needed; plists (RPPlistHandler) and non-Mach-O scripts (RPScriptHandler) are path-converted with permissions preserved; DEBIAN layout is normalized and the package rebuilt with dpkg-deb.",
+    "call_flow": "main -> RPRepackHandler repackFile:toDirectory: -> RPDirectoryScanner (machO/plist/script/control) -> RPConversionHandler -> RPControlHandler/RPPlistHandler/RPScriptHandler -> dpkg-deb -b",
+    "project": "NightwindDev/rootless-patcher",
+    "commit": "dc564b613421908bde2dd3d16ac120876adf3aeb",
+    "files": [
+      {
+        "path": "layout/Library/Application Support/rootless-patcher/ConversionRuleset.json",
+        "lines": "1-55",
+        "role": "ruleset"
+      },
+      {
+        "path": "src/RPConversionHandler.m",
+        "lines": "1-93",
+        "role": "convert decision"
+      },
+      {
+        "path": "src/RPControlHandler.m",
+        "lines": "1-85",
+        "role": "control edits"
+      },
+      {
+        "path": "src/RPPlistHandler.m",
+        "lines": "1-68",
+        "role": "plist conversion"
+      },
+      {
+        "path": "src/RPScriptHandler.m",
+        "lines": "1-69",
+        "role": "script conversion"
+      },
+      {
+        "path": "src/RPRepackHandler.m",
+        "lines": "1-84",
+        "role": "deb extract/restructure"
+      },
+      {
+        "path": "main.m",
+        "lines": "185-352",
+        "role": "non-Mach-O pipeline + repack"
+      }
+    ],
+    "classes": [
+      "RPConversionHandler",
+      "RPControlHandler",
+      "RPPlistHandler",
+      "RPScriptHandler",
+      "RPRepackHandler",
+      "RPDirectoryScanner"
+    ],
+    "methods": [
+      "-shouldConvertString:",
+      "-convertedStringForString:",
+      "-setControlValue:forKey:",
+      "+repackFile:toDirectory:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "rootless-patcher CLI (host or device)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "CLI tool that runs on iOS (rootful/rootless builds) or macOS; converts rootful .debs to rootless (/var/jb). Target iOS of the output = rootless jailbreaks (iOS 15+). control Depends odcctools, ldid.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "odcctools (otool, install_name_tool)",
+      "ldid",
+      "dpkg-deb"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright (c) 2024 Nightwind). Keep notice.",
+    "reuse_value": 4,
+    "disable_method": "n/a (CLI tool)",
+    "test_method": "Run on a copy of a simple rootful tweak .deb on a build Mac; inspect with `otool -L`, `strings`, `dpkg-deb -I` (do not install without approval).",
+    "known_issues": "Possible false positives/negatives for unusual paths (WRITEUP).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-RPATCHER-LOADCMDS-003",
+    "name_ko": "로드 커맨드를 @rpath로 재작성 (CydiaSubstrate→libsubstrate, Cephei 프레임워크)",
+    "name_en": "Rewrite dylib load commands to @rpath (CydiaSubstrate -> libsubstrate, Cephei, bundles)",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "install_name_tool -change",
+      "@rpath",
+      "libsubstrate.dylib",
+      "CydiaSubstrate.framework",
+      "otool -L",
+      "load command rootless",
+      "rpath 변환",
+      "LC_LOAD_DYLIB"
+    ],
+    "summary": "repack-rootless.sh (invoked by RPLoadCommandsHandler) reads `otool -L`/`otool -D`, sets the install name to @rpath/<basename> and rewrites dependencies: /Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate → @rpath/libsubstrate.dylib, /usr/lib/Cephei(Prefs).framework → @rpath/..., /Library/MobileSubstrate/DynamicLibraries and other jailbreak dylibs/frameworks/bundles → @rpath equivalents, so the rootless loader's rpath (/var/jb/usr/lib etc.) resolves them.",
+    "call_flow": "RPLoadCommandsHandler handleLoadCommandsForFile: -> spawn repack-rootless.sh <file> -> otool -L -> install_name_tool -id/-change",
+    "project": "NightwindDev/rootless-patcher",
+    "commit": "dc564b613421908bde2dd3d16ac120876adf3aeb",
+    "files": [
+      {
+        "path": "layout/Library/Application Support/rootless-patcher/repack-rootless.sh",
+        "lines": "1-61",
+        "role": "load command rewrite"
+      },
+      {
+        "path": "src/RPLoadCommandsHandler.m",
+        "lines": "1-26",
+        "role": "script invocation"
+      }
+    ],
+    "classes": [
+      "RPLoadCommandsHandler"
+    ],
+    "methods": [
+      "+handleLoadCommandsForFile:"
+    ],
+    "functions": [
+      "install_name_tool",
+      "otool"
+    ],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "rootless-patcher CLI (host or device)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "CLI tool that runs on iOS (rootful/rootless builds) or macOS; converts rootful .debs to rootless (/var/jb). Target iOS of the output = rootless jailbreaks (iOS 15+). control Depends odcctools, ldid.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "odcctools (otool, install_name_tool)",
+      "ldid",
+      "dpkg-deb"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright (c) 2024 Nightwind). Keep notice.",
+    "reuse_value": 4,
+    "disable_method": "n/a (CLI tool)",
+    "test_method": "Run on a copy of a simple rootful tweak .deb on a build Mac; inspect with `otool -L`, `strings`, `dpkg-deb -I` (do not install without approval).",
+    "known_issues": "install_name_tool needs header padding; changes invalidate the signature (re-signed afterwards).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-RPATCHER-OLDABI-004",
+    "name_ko": "arm64e 구 ABI(PAC ABI 플래그 없음) 바이너리 감지",
+    "name_en": "Detect old-ABI arm64e Mach-O slices (missing CPU_SUBTYPE_PTRAUTH_ABI)",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "arm64e old ABI",
+      "CPU_SUBTYPE_PTRAUTH_ABI",
+      "cpusubtype",
+      "oldabi",
+      "arm64e ABI 감지",
+      "FAT slice",
+      "Xcode 11 arm64e",
+      "PAC ABI"
+    ],
+    "summary": "RPOldABIChecker.containsOldABI: returns YES when an arm64e slice's cpusubtype lacks the CPU_SUBTYPE_PTRAUTH_ABI bit (binaries built with the pre-iOS 14 arm64e ABI, e.g. Xcode 11 toolchains); main.m then adds an old-ABI support dependency to control. main.m also normalizes FAT files that contain two arm64e slices (old+new ABI) which standard tools reject.",
+    "call_flow": "main -> RPOldABIChecker containsOldABI:(data) -> containsOldABI=YES -> RPControlHandler adds dependency",
+    "project": "NightwindDev/rootless-patcher",
+    "commit": "dc564b613421908bde2dd3d16ac120876adf3aeb",
+    "files": [
+      {
+        "path": "src/RPOldABIChecker.m",
+        "lines": "1-34",
+        "role": "ABI check"
+      },
+      {
+        "path": "main.m",
+        "lines": "110-140",
+        "role": "ABI flag + FAT dedupe"
+      }
+    ],
+    "classes": [
+      "RPOldABIChecker"
+    ],
+    "methods": [
+      "+containsOldABI:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "rootless-patcher CLI (host or device)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "CLI tool that runs on iOS (rootful/rootless builds) or macOS; converts rootful .debs to rootless (/var/jb). Target iOS of the output = rootless jailbreaks (iOS 15+). control Depends odcctools, ldid.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "odcctools (otool, install_name_tool)",
+      "ldid",
+      "dpkg-deb"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright (c) 2024 Nightwind). Keep notice.",
+    "reuse_value": 3,
+    "disable_method": "n/a (CLI tool)",
+    "test_method": "Run on a copy of a simple rootful tweak .deb on a build Mac; inspect with `otool -L`, `strings`, `dpkg-deb -I` (do not install without approval).",
+    "known_issues": "FAT branch uses typed pointer arithmetic (`fatHeader + sizeof(struct fat_header)` and `fatHeader + offset` on a struct fat_header *) which scales by the struct size, so FAT inputs are mis-parsed; it is effectively correct only for thin inputs (main.m thins first). Fix with (const uint8_t *) casts if reused.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

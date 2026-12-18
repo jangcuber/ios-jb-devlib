@@ -1,0 +1,106 @@
+[
+  {
+    "id": "IOS-PRIVACY_SECURITY_UX-CHUSMA-LOCATEALERT-001",
+    "name_ko": "누군가 '나의 찾기'로 내 위치를 조회하면 알림 받기",
+    "name_en": "Notify the owner when Find My / Find My Friends locates this device",
+    "category": "privacy_security_ux",
+    "subcategories": [
+      "notifications",
+      "location_time"
+    ],
+    "keywords": [
+      "위치 조회 알림",
+      "나의 찾기 알림",
+      "누가 내 위치 확인",
+      "find my locate alert",
+      "FMDCommandHandlerLocate _sendCurrentLocation",
+      "FindBaseServiceProvider sendCurrentLocation",
+      "rocketbootstrap CPDistributedMessagingCenter",
+      "BBDataProvider"
+    ],
+    "summary": "One dylib loaded into findmydeviced, fmflocatord and SpringBoard; %ctor picks the %group by process name. In findmydeviced, FMDCommandHandlerLocate -_sendCurrentLocation:isFinished:forCmd:withReason:andAccuracyChange: (Find My iPhone) and in fmflocatord FindBaseServiceProvider -sendCurrentLocation:… (Find My Friends) send 'showNotification' to SpringBoard via a rocketbootstrap-enabled CPDistributedMessagingCenter, once per command id and at most once per minute; the location is still sent (%orig) — alert only. SpringBoard runs the server and posts a bulletin from ChusmaBulletinProvider (BBDataProvider) which is registered by re-calling BBServer -dpManager:addDataProvider:withSectionInfo: once.",
+    "call_flow": "findmydeviced: FMDCommandHandlerLocate -_sendCurrentLocation… -> CPDistributedMessagingCenter sendMessageName:showNotification -> SpringBoard _chusma_showNotification:userInfo: -> ChusmaBulletinProvider showBulletin: -> BBDataProviderAddBulletin",
+    "project": "itaybre/Chusma",
+    "commit": "d80ee19728ab11727eff6bc0be95aec68bad6e5c",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-151",
+        "role": "per-process hooks, IPC, provider insertion"
+      },
+      {
+        "path": "ChusmaBulletinProvider.x",
+        "lines": "1-123",
+        "role": "data provider + bulletin"
+      },
+      {
+        "path": "Chusma.plist",
+        "lines": "1-6",
+        "role": "process filter"
+      }
+    ],
+    "classes": [
+      "FMDCommandHandlerLocate",
+      "FindBaseServiceProvider",
+      "CPDistributedMessagingCenter",
+      "BBServer",
+      "BBDataProvider",
+      "BBBulletinRequest",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-_sendCurrentLocation:isFinished:forCmd:withReason:andAccuracyChange:",
+      "-sendCurrentLocation:isFinished:forCmd:withReason:andAccuracyChange:",
+      "-dpManager:addDataProvider:withSectionInfo:",
+      "-registerForMessageName:target:selector:",
+      "-runServerOnCurrentThread",
+      "-sendMessageName:userInfo:"
+    ],
+    "functions": [
+      "rocketbootstrap_distributedmessagingcenter_apply",
+      "BBDataProviderAddBulletin"
+    ],
+    "frameworks": [
+      "BulletinBoard",
+      "AppSupport",
+      "FindMyDevice (private)",
+      "FMF (private)"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.itaysoft.chusma (enabled); Darwin com.itaysoft.chusma/ReloadPrefs.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "TARGET iphone:13.3:12.0; hooks findmydeviced / fmflocatord classes of iOS 12-13 (Find My split in 13).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.rpetrich.rocketbootstrap",
+      "ws.hbang.common (>= 1.11)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0.",
+    "reuse_value": 4,
+    "disable_method": "enabled switch; uninstall.",
+    "test_method": "From iCloud.com Find My, locate the device: a 'Chusma' notification appears on the phone.",
+    "known_issues": "Daemon class names differ on iOS 14+ (unverified); rocketbootstrap required for IPC from daemons.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-JIKAN-DATAPROVIDER-002"
+    ],
+    "comparison": "Daemon -> SpringBoard IPC (rocketbootstrap) feeding a tweak-owned BBDataProvider; Jikan registers its provider via BBDataProviderConnection instead of injecting into dpManager.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

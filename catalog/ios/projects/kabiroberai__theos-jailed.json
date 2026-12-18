@@ -1,0 +1,117 @@
+{
+  "id": "kabiroberai/theos-jailed",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Theos module to build jailed (sideloaded, injected) tweaks for iOS 8+.",
+    "summary_ko": "탈옥 없이(jailed) 앱에 트윅 주입하는 Theos 모듈",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "categories": [
+      "dev_runtime",
+      "app_dev"
+    ],
+    "license_verified": "GPL-3.0 (LICENSE.md, with Theos-style preface)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "Archived-era tool; modern alternatives: Lessica/TrollFools, Azule.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/kabiroberai/theos-jailed",
+      "owner": "kabiroberai",
+      "description": "A Theos module to develop jailed tweaks for iOS 8 and up",
+      "language": "Shell",
+      "license": "NOASSERTION",
+      "stars": 410,
+      "forks": 74,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-12-25T23:00:04Z",
+      "created_at": "2016-11-09T10:29:43Z",
+      "default_branch": "master",
+      "size_kb": 4374,
+      "topics": [
+        "ios",
+        "reverse-engineering",
+        "theos",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NOASSERTION",
+    "license_class": "unknown",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "8b6a2fb91f3994e600626180acfffe514fa31ad9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 87,
+      "Header": 36
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "c++",
+        "sqlite3",
+        "z"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cycript",
+      "FLEX"
+    ],
+    "hooked_classes": [
+      "ClassName",
+      "UIWindow"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "dev_runtime",
+      "display",
+      "theming",
+      "tweak_prefs",
+      "files_packages",
+      "debugging"
+    ],
+    "category_scores": {
+      "display": 2,
+      "theming": 1,
+      "tweak_prefs": 1,
+      "files_packages": 1,
+      "debugging": 1,
+      "phone_messages": 1,
+      "dev_runtime": 4
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

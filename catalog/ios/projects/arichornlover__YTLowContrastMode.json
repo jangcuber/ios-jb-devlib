@@ -1,0 +1,147 @@
+{
+  "id": "arichornlover/YTLowContrastMode",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "YTLowContrastMode",
+    "summary": "Dimmer YouTube UI colours (MIT)",
+    "summary_ko": "YouTube UI 저대비 모드(MIT).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "app_tweaks_social",
+      "theming"
+    ],
+    "notes": "",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/arichornlover/YTLowContrastMode",
+      "owner": "arichornlover",
+      "description": "YTLowContrastMode is a Tweak to make an App’s Interface Low Contrast as possible and Easy on the eyes. (App Compatibility: YouTube v17.33.2-17.38.10 + YouTube Music v4.47.2-present)",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 8,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-02-25T22:07:54Z",
+      "created_at": "2022-05-17T20:10:19Z",
+      "default_branch": "main",
+      "size_kb": 82,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "tweak",
+        "ui",
+        "youtube"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "e5bd917049c6ae4bb6169102640b0526d25cef8a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 335,
+      "Header": 32
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.arichornlover.lowcontrastmode"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "ASButtonNode",
+      "ASTextFieldNode",
+      "ASTextNode",
+      "ASTextView",
+      "CATextLayer",
+      "NSAttributedString",
+      "QTMColorGroup",
+      "UIBarButtonItem",
+      "UIButton",
+      "UIColor",
+      "UIControl",
+      "UIExtendedGrayColorSpace",
+      "UIExtendedSRGBColorSpace",
+      "UIExtendedSRGColorSpace",
+      "UILabel",
+      "UISearchBar",
+      "UISegmentedControl",
+      "UITextField",
+      "UITextView",
+      "VideoTitleLabel",
+      "YTColor",
+      "YTCommonColorPalette",
+      "YTQTMButton",
+      "_ASDisplayView"
+    ],
+    "hooked_class_count": 24,
+    "hook_method_count": 65,
+    "categories_auto": [
+      "app_tweaks_social",
+      "theming",
+      "homescreen",
+      "display",
+      "audio_media"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "display": 2,
+      "theming": 3,
+      "audio_media": 1,
+      "app_tweaks_social": 7
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

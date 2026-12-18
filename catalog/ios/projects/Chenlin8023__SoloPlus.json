@@ -1,0 +1,115 @@
+{
+  "id": "Chenlin8023/SoloPlus",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Chenlin8023/SoloPlus",
+      "owner": "Chenlin8023",
+      "description": "Unofficial Solo 1.0.1 runtime enhancements: status bar, Duo, Dock 6 icons, carousel fill",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-24T21:11:12Z",
+      "created_at": "2026-11-23T09:02:52Z",
+      "default_branch": "main",
+      "size_kb": 143,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "solo",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "4b10f31acc61a2f194fe114875568c1431fbdd09",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 2821
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.chenlin8023.soloplus"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "com.oakstheawesome.solo",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "dock",
+      "label",
+      "plc"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "dock",
+      "statusbar",
+      "connectivity",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "dock": 1,
+      "statusbar": 1,
+      "connectivity": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

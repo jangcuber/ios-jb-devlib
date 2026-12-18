@@ -1,0 +1,209 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-SELENIUM-SNOOZE-001",
+    "name_ko": "개별 알림 스누즈 (숨긴 후 지정 시간에 BBServer로 재발행)",
+    "name_en": "Snooze an individual notification and re-publish it later via BBServer",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen",
+      "location_time"
+    ],
+    "keywords": [
+      "알림 스누즈",
+      "알림 나중에 다시",
+      "snooze notification",
+      "remind later",
+      "PCSimpleTimer",
+      "publishBulletin:destinations:",
+      "__BBServerQueue",
+      "NCNotificationListCellActionButtonsView",
+      "swipe action button",
+      "알림 다시 알림"
+    ],
+    "summary": "NCNotificationListCellActionButtonsView -layoutSubviews retitles one of the swipe action buttons to 'Snooze' and retargets it to %new -didTapSnooze:, which posts an in-process notification; SpringBoard's -showSeleniumMenu: presents durations / date picker. On choice the request is hidden from the list (Axon-derived AXNManager hideNotificationRequest:), its header gets ' • Snoozed' (content _header via KVC), state is persisted, and a PCSimpleTimer (PersistentConnection, setDisableSystemWaking:YES) is scheduled. On fire, -timerOperations: re-publishes request.bulletin with -[BBServer publishBulletin:destinations:14] synchronously on extern __BBServerQueue (BBServer instance captured in -initWithQueue:). CSNotificationDispatcher -postNotificationRequest: re-applies the snooze to re-delivered requests that match stored entries.",
+    "call_flow": "swipe cell -> Snooze button -> NSNotification com.miwix.selenium.menu -> SpringBoard -showSeleniumMenu: -> hide request + processEntry + PCSimpleTimer -> -timerOperations: -> dispatch_sync(__BBServerQueue) publishBulletin:destinations:14",
+    "project": "lgariv/Selenium",
+    "commit": "a5c925b5ad78dc1d3862740b8ef516b33d57bf57",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "17-29",
+        "role": "BBServer capture"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "234-278",
+        "role": "snooze button injection"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "280-380",
+        "role": "persisted entries"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "2195-2240",
+        "role": "PCSimpleTimer scheduling"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "2399-2431",
+        "role": "timer fire -> republish"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "2473-2575",
+        "role": "CSNotificationDispatcher re-snooze"
+      }
+    ],
+    "classes": [
+      "BBServer",
+      "NCNotificationListCellActionButtonsView",
+      "NCNotificationListCellActionButton",
+      "CSNotificationDispatcher",
+      "PCSimpleTimer",
+      "NCNotificationRequest",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-initWithQueue:",
+      "-publishBulletin:destinations:",
+      "-layoutSubviews",
+      "-configureCellActionButtonsForNotificationRequest:sectionSettings:cell:",
+      "-postNotificationRequest:",
+      "-initWithFireDate:serviceIdentifier:target:selector:userInfo:",
+      "-scheduleInRunLoop:",
+      "-setDisableSystemWaking:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "BulletinBoard",
+      "PersistentConnection",
+      "UserNotificationsUIKit",
+      "CoreLocation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.miwix.seleniumprefs.plist read in loadPrefs; snooze state in /var/mobile/Library/Selenium/manager.plist (entries/snoozedCache keyed by request description).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); TARGET 14.4:11.0. Hooks iOS 13/14 NC classes (CSNotificationDispatcher, NCNotificationListCellActionButtonsView).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0. Also embeds Axon (AXNManager/AXNView) code. Do NOT reuse the auth-state line in -didTapSnooze: (see known_issues).",
+    "reuse_value": 3,
+    "disable_method": "Toggle enabled in prefs and respring; uninstall deb.",
+    "test_method": "Swipe a notification left, tap Snooze > 15 minutes: it disappears and returns as a new banner with '• Snoozed' after 15 minutes.",
+    "known_issues": "-didTapSnooze: forces -[SBFUserAuthenticationController _setAuthState:3] when the device is not authenticated to show the menu on the lock screen — this manipulates the lock/auth state and must not be reused (security-weakening). Matching by request description string is fragile.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-QUIETDOWN-MUTE-001",
+      "IOS-NOTIFICATIONS-CUCU-TESTBULLETIN-003"
+    ],
+    "comparison": "PCSimpleTimer survives sleep better than NSTimer for long snoozes; re-publishing the original BBBulletin reuses Apple's pipeline (sounds, banners) instead of faking UI.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-SELENIUM-QUIETMEDIA-002",
+    "name_ko": "음악 재생 중 알림 소리·배너·화면켜짐 억제",
+    "name_en": "Deliver notifications quietly while media is playing",
+    "category": "notifications",
+    "subcategories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "음악 재생 중 알림 무음",
+      "미디어 재생 중 알림",
+      "quiet while playing",
+      "SBMediaController isPlaying",
+      "SBNCSoundController",
+      "SBNCScreenController",
+      "SBNotificationBannerDestination postNotificationRequest:",
+      "알림 소리 끄기"
+    ],
+    "summary": "Optional %group deliverQuietly (initialised only when the pref is on): -[SBNCScreenController turnOnScreenForNotificationRequest:], -[SBNCSoundController playSoundForNotificationRequest:presentingDestination:] and -[SBNotificationBannerDestination postNotificationRequest:] return early when +[SBMediaController sharedInstance].isPlaying, so the request still lands in Notification Center silently.",
+    "call_flow": "notification -> SBNCSoundController/-ScreenController/BannerDestination -> SBMediaController isPlaying ? return : %orig",
+    "project": "lgariv/Selenium",
+    "commit": "a5c925b5ad78dc1d3862740b8ef516b33d57bf57",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "2725-2770",
+        "role": "deliverQuietly group and conditional init"
+      }
+    ],
+    "classes": [
+      "SBNCScreenController",
+      "SBNCSoundController",
+      "SBNotificationBannerDestination",
+      "SBMediaController"
+    ],
+    "methods": [
+      "-turnOnScreenForNotificationRequest:",
+      "-playSoundForNotificationRequest:presentingDestination:",
+      "-postNotificationRequest:",
+      "-isPlaying"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "BulletinBoard",
+      "PersistentConnection",
+      "UserNotificationsUIKit",
+      "CoreLocation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.miwix.seleniumprefs.plist read in loadPrefs; snooze state in /var/mobile/Library/Selenium/manager.plist (entries/snoozedCache keyed by request description).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); TARGET 14.4:11.0. Hooks iOS 13/14 NC classes (CSNotificationDispatcher, NCNotificationListCellActionButtonsView).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0. Also embeds Axon (AXNManager/AXNView) code. Do NOT reuse the auth-state line in -didTapSnooze: (see known_issues).",
+    "reuse_value": 4,
+    "disable_method": "Toggle enabled in prefs and respring; uninstall deb.",
+    "test_method": "Play music, send a message: no banner/sound; it appears in Notification Center.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-NOTIFICATIONS-SILENTNOTIFS-MEDIA-001",
+      "IOS-NOTIFICATIONS-QUIETDOWN-MUTE-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

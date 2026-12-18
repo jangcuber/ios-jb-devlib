@@ -1,0 +1,128 @@
+[
+  {
+    "id": "IOS-CONNECTIVITY-AUTOHOTSPOT-BTPROXIMITY-001",
+    "name_ko": "내 다른 기기가 블루투스로 근처에 있고 Wi-Fi 미연결일 때 개인용 핫스팟 자동 켜기/끄기 — launchd 데몬, MISManager + SCDynamicStore + CoreBluetooth",
+    "name_en": "Auto Personal Hotspot when your own device is nearby (BLE) and no Wi-Fi — launchd daemon using MISManager, SCDynamicStore and CoreBluetooth",
+    "category": "connectivity",
+    "subcategories": [
+      "actions_automation",
+      "system_utility",
+      "battery_charging"
+    ],
+    "keywords": [
+      "auto hotspot",
+      "자동 핫스팟",
+      "핫스팟 자동 켜기",
+      "블루투스 근접",
+      "personal hotspot automation",
+      "MISManager",
+      "setState:",
+      "WFClient setMISDiscoveryState:immediateDisable:",
+      "WiFiManagerClientSetPower",
+      "SCDynamicStore",
+      "com.apple.MobileInternetSharing",
+      "CBCentralManager",
+      "launch daemon",
+      "IOPSCopyPowerSourcesInfo"
+    ],
+    "summary": "A root launchd daemon (autohotspotd, platform-application entitlements incl. com.apple.MobileInternetSharing.allow and com.apple.wifi.manager-access) with three parts. AHSSystem: dlopens MobileWiFi/WiFiKit/WirelessModemSettings, uses WiFiManagerClientCreate/GetPower/SetPower/GetMISDiscoveryState (dlsym), MISManager -setState:1023/1022 for the hotspot service and WFClient -setMISDiscoveryState:immediateDisable: for discoverability (set 2 s after misd reports running); subscribes via SCDynamicStore to State:/Network/Interface/en0/{Link,IPv4,IPv6,AirPort} and com.apple.MobileInternetSharing (State, Hosts.Current) and treats Wi-Fi as connected only with a non-169.254 IPv4 or non-fe80 IPv6; battery via IOPSCopyPowerSourcesInfo and com.apple.system.powersources/lowpowermode notifications. AHSScanner: CBCentralManager with private privileged-daemon options scans with duplicates and matches the learned peripheral UUID by RSSI. AHSController: a phase machine (disabled, on Wi-Fi with 10 s debounce, low battery, outside schedule, serving, waiting, foreign hotspot, cooldown, BT off) turns the hotspot on when the target is seen and no Wi-Fi (powering the Wi-Fi radio first if allowed), off when the device leaves, Wi-Fi connects, battery is low or nobody joins within an idle timeout (then cooldown), and backs off if the user changed the hotspot manually.",
+    "call_flow": "SCDynamicStore / BLE sighting / power notify -> AHSController -evaluate -> -phaseAt: -> Searching & target seen & no Wi-Fi -> -turnOnHotspotAt: (WiFiManagerClientSetPower if needed) -> AHSSystem -setHotspotEnabled:YES (MISManager setState:1023 -> +2 s WFClient setMISDiscoveryState:YES) ; Waiting -> -handleWaitingAt: -> target gone / idle timeout -> -turnOffHotspot:cooldown: -> setState:1022 -> -restoreWiFiPower",
+    "project": "27445688/AutoHotspot",
+    "commit": "b1cf27b2db3aa38b833dd325991e4c31ea8baba2",
+    "files": [
+      {
+        "path": "daemon/AHSSystem.m",
+        "lines": "1-184",
+        "role": "Wi-Fi/MIS/discovery/battery system layer"
+      },
+      {
+        "path": "daemon/AHSScanner.m",
+        "lines": "35-75",
+        "role": "privileged CBCentralManager scan"
+      },
+      {
+        "path": "daemon/AHSController.m",
+        "lines": "364-514",
+        "role": "phase machine, on/off/cooldown, Wi-Fi radio restore"
+      },
+      {
+        "path": "daemon/Makefile",
+        "lines": "1-11",
+        "role": "tool build, entitlements"
+      }
+    ],
+    "classes": [
+      "MISManager",
+      "WFClient",
+      "CBCentralManager",
+      "AHSController",
+      "AHSSystem",
+      "AHSScanner"
+    ],
+    "methods": [
+      "-setState:",
+      "-getState:andReason:",
+      "+sharedManager",
+      "-setMISDiscoveryState:immediateDisable:",
+      "-scanForPeripheralsWithServices:options:",
+      "-centralManager:didDiscoverPeripheral:advertisementData:RSSI:",
+      "-evaluate",
+      "-turnOnHotspotAt:",
+      "-turnOffHotspot:cooldown:"
+    ],
+    "functions": [
+      "WiFiManagerClientCreate",
+      "WiFiManagerClientGetPower",
+      "WiFiManagerClientSetPower",
+      "WiFiManagerClientGetMISDiscoveryState",
+      "SCDynamicStoreCopyValue",
+      "SCDynamicStoreSetNotificationKeys",
+      "IOPSCopyPowerSourcesInfo",
+      "notify_register_dispatch",
+      "dlsym"
+    ],
+    "frameworks": [
+      "MobileWiFi",
+      "WiFiKit",
+      "SystemConfiguration",
+      "CoreBluetooth",
+      "IOKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "autohotspotd (launchd daemon)"
+    ],
+    "prefs": "/var/mobile/Library/Preferences/com.xcode.autohotspot.plist (enabled, schedule, battery threshold, auto Wi-Fi power, timeouts) via the prefs bundle; settingsChanged re-evaluates.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "scheme.mk TARGET iphone:clang:latest:15.0 and control 'firmware (>= 15.0)'; no runtime version gate (missing symbols abort start)."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true,
+      "evidence": "source_analysis",
+      "notes": "scheme.mk: THEOS_PACKAGE_SCHEME ?= roothide (arm64e, -lroothide), rootless supported by override (arm64 arm64e); Makefile patches the LaunchDaemon ProgramArguments to the install prefix."
+    },
+    "dependencies": [
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, 2026 张小生). AHSSystem is a compact, reusable Wi-Fi/hotspot/battery state layer for daemons.",
+    "reuse_value": 4,
+    "disable_method": "Turn the feature off in its Settings pane (phase Disabled turns off a hotspot it owns) or uninstall (removes the LaunchDaemon). launchctl unload the daemon plist for a quick stop.",
+    "test_method": "Pair/learn your other device, disconnect from Wi-Fi and bring it near: within a scan window the hotspot turns on and is discoverable; walk away or join Wi-Fi: it turns off. Turn the hotspot off manually: daemon enters cooldown and does not fight you.",
+    "known_issues": "Needs strong private entitlements (platform-application, no-sandbox, tcc.allow) — the signing step is essential. BLE identity via peripheral UUID can change after Bluetooth resets (learning handles it). Battery cost of continuous BLE scanning.",
+    "alternatives": [
+      "IOS-CONNECTIVITY-XRKIT-HOTSPOT-006",
+      "IOS-CONNECTIVITY-VPNSHARE-PFRULES-001"
+    ],
+    "comparison": "xrkit flips the hotspot from SpringBoard via Netrb like the stock CC button; AutoHotspot must run outside SpringBoard so it uses MISManager/WFClient with its own entitlements and adds the state monitoring (SCDynamicStore MIS key, host count) needed for automation.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

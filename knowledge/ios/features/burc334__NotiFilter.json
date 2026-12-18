@@ -1,0 +1,280 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-NOTIFILTER-INTERCEPT-001",
+    "name_ko": "수신 알림 가로채서 차단/무음 처리 (BBServer·NCNotificationDispatcher·AlertQueue)",
+    "name_en": "Intercept incoming notifications to block or mute (BBServer, dispatcher, alert queue)",
+    "category": "notifications",
+    "subcategories": [
+      "springboard"
+    ],
+    "keywords": [
+      "알림 차단",
+      "알림 무음",
+      "알림 필터",
+      "block notifications",
+      "mute notification",
+      "BBServer publishBulletin:destinations:",
+      "NCNotificationDispatcher postNotificationWithRequest:",
+      "NCNotificationAlertQueue",
+      "_clearUnsafeNotification:",
+      "bulletin intercept",
+      "iOS 18 notifications"
+    ],
+    "summary": "Three layers in SpringBoard: (1) -[BBServer publishBulletin:destinations:] builds a context from the BBBulletin (sectionID, title, subtitle, message, hasCriticalIcon) and returns without %orig on 'block' so the bulletin is never stored or sent to any feed; (2) -[NCNotificationDispatcher postNotificationWithRequest:] blocks via -_clearUnsafeNotification: or, for 'mute', posts a mutableCopy of the NCNotificationRequest whose options have canPlaySound/canTurnOnDisplay/alertsWhenLocked = NO; (3) -[NCNotificationAlertQueue postNotificationRequest:] drops the alert (banner/sound) for mute/block while keeping the Notification Center entry. Critical alerts are never filtered (unknown critical state treated as critical). Every hook is @try and fails open.",
+    "call_flow": "BBServer -publishBulletin:destinations: -> NFNotificationContext contextWithBulletin -> NFFilterEngine decision -> block: record history + return | else %orig -> NCNotificationDispatcher -postNotificationWithRequest: -> mute: options copy -> %orig(mutable) -> NCNotificationAlertQueue -postNotificationRequest: -> drop alert",
+    "project": "burc334/NotiFilter",
+    "commit": "d67d554b015894939992b1f5a2f64a83ec0cd57c",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-182",
+        "role": "all hooks"
+      },
+      {
+        "path": "NFNotificationContext.m",
+        "lines": "1-91",
+        "role": "BBBulletin / NCNotificationRequest field extraction"
+      }
+    ],
+    "classes": [
+      "BBServer",
+      "BBBulletin",
+      "NCNotificationDispatcher",
+      "NCNotificationAlertQueue",
+      "NCNotificationRequest",
+      "NCMutableNotificationRequest",
+      "NCMutableNotificationOptions"
+    ],
+    "methods": [
+      "-publishBulletin:destinations:",
+      "-postNotificationWithRequest:",
+      "-_clearUnsafeNotification:",
+      "-postNotificationRequest:",
+      "-setCanPlaySound:",
+      "-setCanTurnOnDisplay:",
+      "-setAlertsWhenLocked:",
+      "-isCriticalAlert",
+      "-hasCriticalIcon"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation",
+      "BulletinBoard",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain (NF_DOMAIN) keys Enabled/Filters/History; Darwin com.burc334.notifilter/preferencesChanged rebuilds an immutable NFFilterEngine swapped under os_unfair_lock.",
+    "ios_versions": {
+      "min": "18.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 18.0); TARGET iphone:clang:latest:18.0.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT, clean modular code (engine separated from hooks, unit tests). Good base to copy.",
+    "reuse_value": 5,
+    "disable_method": "Toggle Enabled in Settings > NotiFilter (live, no respring); uninstall deb. All hooks fail open on exception.",
+    "test_method": "Create a block rule for an app (e.g. Reminders) and trigger a reminder: no banner and no NC entry; a mute rule: entry appears silently without waking the screen. TESTING.md in repo lists device steps.",
+    "known_issues": "Hooking publishBulletin also affects apps' own badge/feeds for blocked items (intended).",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-QUIETDOWN-MUTE-001",
+      "IOS-NOTIFICATIONS-NOTIBLOCK-FILTER-001",
+      "IOS-NOTIFICATIONS-SILENTNOTIFS-MEDIA-001"
+    ],
+    "comparison": "Most complete and modern (iOS 18) interception: distinguishes block vs mute at the right layer, protects critical alerts, fails open. Older tweaks (QuietDown iOS 11-13) hook a single layer.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-NOTIFILTER-ENGINE-002",
+    "name_ko": "알림 필터 규칙 엔진 (앱·내용·정규식·요일/시간대 스케줄)",
+    "name_en": "Notification filter rule engine (app, content, regex, weekday/time schedule)",
+    "category": "notifications",
+    "subcategories": [
+      "location_time",
+      "actions_automation"
+    ],
+    "keywords": [
+      "알림 규칙",
+      "시간대별 알림 차단",
+      "정규식 필터",
+      "notification filter rules",
+      "schedule filter",
+      "overnight window",
+      "NSRegularExpression",
+      "NFFilterEngine",
+      "allow block mute priority"
+    ],
+    "summary": "NFFilterEngine is pure Foundation: rules are precompiled (regex), matched per bundle ID, optional weekday+minute schedule (overnight windows attributed to the start day: (selected[today] && minute>=start) || (selected[yesterday] && minute<end)), and content field (title/subtitle/message/any) with match types. Priority: first Allow wins, then Block, then Mute, else Allow. Has standalone unit tests (tests/NFFilterEngineTests.m).",
+    "call_flow": "NFReloadSettings -> NFSettingsFilters() -> [[NFFilterEngine alloc] initWithFilters:] -> decisionForContext:atDate:calendar: -> rule loop -> NFDecision",
+    "project": "burc334/NotiFilter",
+    "commit": "d67d554b015894939992b1f5a2f64a83ec0cd57c",
+    "files": [
+      {
+        "path": "NFFilterEngine.m",
+        "lines": "1-253",
+        "role": "engine"
+      },
+      {
+        "path": "NFFilter.m",
+        "lines": "1-197",
+        "role": "filter model + plist (de)serialisation"
+      },
+      {
+        "path": "tests/NFFilterEngineTests.m",
+        "lines": "1-341",
+        "role": "unit tests"
+      }
+    ],
+    "classes": [
+      "NFFilterEngine",
+      "NFFilter",
+      "NSRegularExpression",
+      "NSCalendar"
+    ],
+    "methods": [
+      "-decisionForContext:atDate:calendar:",
+      "-scheduleIsActiveForFilter:date:calendar:",
+      "-contentMatchesFilter:rule:context:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation",
+      "BulletinBoard",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard",
+      "macOS unit tests"
+    ],
+    "prefs": "CFPreferences domain (NF_DOMAIN) keys Enabled/Filters/History; Darwin com.burc334.notifilter/preferencesChanged rebuilds an immutable NFFilterEngine swapped under os_unfair_lock.",
+    "ios_versions": {
+      "min": "18.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 18.0); TARGET iphone:clang:latest:18.0.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT, clean modular code (engine separated from hooks, unit tests). Good base to copy.",
+    "reuse_value": 5,
+    "disable_method": "Toggle Enabled in Settings > NotiFilter (live, no respring); uninstall deb. All hooks fail open on exception.",
+    "test_method": "Run tests/run-tests.sh on macOS (not executed here).",
+    "known_issues": "None found; schedule rejects malformed weekday arrays by returning NO.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-NOTIFILTER-HISTORY-003",
+    "name_ko": "차단된 알림 기록 저장 (개수·보관일 제한)",
+    "name_en": "Blocked-notification history with count/retention limits",
+    "category": "notifications",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "차단 알림 기록",
+      "알림 로그",
+      "blocked notification history",
+      "notification log",
+      "CFPreferencesCopyAppValue",
+      "retention days",
+      "NFHistoryStore",
+      "history limit"
+    ],
+    "summary": "NFHistoryStore keeps an array of dictionaries (timestamp, section, matched filter, text lengths/content as configured) in the tweak's own CFPreferences domain under 'History', pruned by NFSettingsHistoryLimit and retention days on each write; the prefs bundle shows it (NotiFilterHistoryController).",
+    "call_flow": "block decision -> +recordBlockedContext:filter: -> read History -> prepend -> prune -> CFPreferencesSetAppValue + synchronize",
+    "project": "burc334/NotiFilter",
+    "commit": "d67d554b015894939992b1f5a2f64a83ec0cd57c",
+    "files": [
+      {
+        "path": "NFHistoryStore.m",
+        "lines": "1-97",
+        "role": "store"
+      },
+      {
+        "path": "prefs/NotiFilterHistoryController.m",
+        "lines": "1-245",
+        "role": "UI"
+      }
+    ],
+    "classes": [
+      "NFHistoryStore",
+      "PSListController"
+    ],
+    "methods": [
+      "+recordBlockedContext:filter:"
+    ],
+    "functions": [
+      "CFPreferencesCopyAppValue",
+      "CFPreferencesSetAppValue"
+    ],
+    "frameworks": [
+      "Foundation",
+      "BulletinBoard",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain (NF_DOMAIN) keys Enabled/Filters/History; Darwin com.burc334.notifilter/preferencesChanged rebuilds an immutable NFFilterEngine swapped under os_unfair_lock.",
+    "ios_versions": {
+      "min": "18.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 18.0); TARGET iphone:clang:latest:18.0.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT, clean modular code (engine separated from hooks, unit tests). Good base to copy.",
+    "reuse_value": 3,
+    "disable_method": "Toggle Enabled in Settings > NotiFilter (live, no respring); uninstall deb. All hooks fail open on exception.",
+    "test_method": null,
+    "known_issues": "Writing CFPreferences from SpringBoard on each block; fine for low volume.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

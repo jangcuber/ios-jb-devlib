@@ -1,0 +1,115 @@
+{
+  "id": "noahsaso/LockScreenHeySiri",
+  "platform": "ios",
+  "curated": {
+    "name": "LockScreenHeySiri",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "low",
+    "summary": "Enables Hey Siri without charger while the lock screen is visible (iOS 8/9) via VTPreferences.",
+    "summary_ko": "잠금화면이 켜져 있는 동안 충전 없이 '시리야' 활성화 (iOS 8/9, VTPreferences).",
+    "categories": [
+      "siri_search",
+      "lockscreen"
+    ],
+    "rootful": true,
+    "package_ids": [
+      "com.noahsaso.lockscreenheysiri"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-SIRI_SEARCH-LSHEYSIRI-VOICETRIGGER-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "49f8a0b0260baf20618ba4e1952bca7f81fa40c5"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/noahsaso/LockScreenHeySiri",
+      "owner": "noahsaso",
+      "description": "Cydia tweak to enable Hey Siri on lockscreen when not charging",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-07-05T13:28:03Z",
+      "created_at": "2015-10-16T23:09:47Z",
+      "default_branch": "master",
+      "size_kb": 23,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "49f8a0b0260baf20618ba4e1952bca7f81fa40c5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 47
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.noahsaso.lockscreenheysiri"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "SBLockScreenView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "lockscreen",
+      "battery_charging",
+      "files_packages",
+      "siri_search"
+    ],
+    "category_scores": {
+      "lockscreen": 3,
+      "battery_charging": 1,
+      "files_packages": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

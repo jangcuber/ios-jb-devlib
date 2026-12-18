@@ -1,0 +1,108 @@
+{
+  "id": "mbucc9000/KeepCydia",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/KeepCydia",
+      "owner": "mbucc9000",
+      "description": "Cydia stays open in the background on iOS 6 instead of quitting when you press Home, using the background mode Cydia already has for iOS 8.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-11T01:32:44Z",
+      "created_at": "2026-11-11T01:32:31Z",
+      "default_branch": "main",
+      "size_kb": 27,
+      "topics": [
+        "background",
+        "cydia",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "multitasking",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "5226fbba16662ab8ee8a048f0702fae30c0432d8",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 112
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.keepcydia"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "com.mbucc9000.vnodelimit",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "Cydia"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "Cydia"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "files_packages",
+      "multitasking",
+      "dev_runtime",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "multitasking": 2,
+      "files_packages": 4,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

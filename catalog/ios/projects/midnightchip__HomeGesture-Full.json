@@ -1,0 +1,206 @@
+{
+  "id": "midnightchip/HomeGesture-Full",
+  "platform": "ios",
+  "curated": {
+    "name": "HomeGesture (Full)",
+    "summary": "Configurable iPhone X gestures/status bar/home bar for Home-button devices, iOS 11-13.",
+    "summary_ko": "홈 버튼 기기에 iPhone X 제스처·상태바·홈바를 적용하는 설정형 트윅(iOS 11-13, GPL). 다수의 prefs 라이브러리 의존.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "11.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "package_ids": [
+      "com.vitataf.homegesture"
+    ],
+    "categories": [
+      "gestures",
+      "statusbar",
+      "hardware_buttons"
+    ],
+    "features": [
+      "IOS-GESTURES-HGFULL-ENABLE-001",
+      "IOS-STATUSBAR-HGFULL-MODERNSB-002",
+      "IOS-GESTURES-HGFULL-HOMEBAR-003"
+    ],
+    "alternatives": [
+      "duraidabdul/Neptune",
+      "VitaTaf/HomeGesture"
+    ],
+    "notes": "Continuation of VitaTaf's HomeGesture by MidnightChips/PINPAL; borrows Neptune status bar code.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/midnightchip/HomeGesture-Full",
+      "owner": "midnightchip",
+      "description": "Standard HomeGesture",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 43,
+      "forks": 18,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-04-23T22:18:19Z",
+      "created_at": "2018-07-13T19:38:25Z",
+      "default_branch": "master",
+      "size_kb": 7943,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "3ec159f7556db39b13d727dc25db1d7188d72968",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 157,
+      "Objective-C": 197,
+      "Logos": 4206
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.vitataf.homegesture"
+      ],
+      "theos_targets": [
+        "iphone:clang:11.2:10.0"
+      ],
+      "min_ios_from_target": [
+        "10.0"
+      ],
+      "sdk_from_target": [
+        "11.2"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.creaturecoding.libcspreferences",
+        "com.creaturesurvive.libcscolorpicker",
+        "firmware",
+        "mobilesubstrate",
+        "org.thebigboss.libcolorpicker",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "CSColorPicker",
+      "CSPreferences",
+      "SpringBoard",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "BSPlatform",
+      "CCUIHeaderPocketView",
+      "CCUIOverlayStatusBarPresentationProvider",
+      "CCUIScrollView",
+      "MTLumaDodgePillView",
+      "MTStaticColorPillView",
+      "MediaControlsRoutingButtonView",
+      "NCNotificationListSectionRevealHintView",
+      "NCToggleControl",
+      "SBAppSwitcherPageView",
+      "SBAppSwitcherSettings",
+      "SBClickGestureRecognizer",
+      "SBCoverSheetSlidingViewController",
+      "SBDashBoardPageControl",
+      "SBDashBoardQuickActionsView",
+      "SBDashBoardQuickActionsViewController",
+      "SBDashBoardTeachableMomentsContainerView",
+      "SBDashBoardTeachableMomentsContainerViewController",
+      "SBDashBoardView",
+      "SBDashBoardViewController",
+      "SBDashboardHomeAffordanceView",
+      "SBEditingDoneButton",
+      "SBFluidSwitcherViewController",
+      "SBGridSwitcherPersonality",
+      "SBHomeGestureSettings",
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions",
+      "SBIconView",
+      "SBIdleTimerDefaults",
+      "SBLockHardwareButtonActions",
+      "SBPressGestureRecognizer",
+      "SBReachabilityBackgroundView",
+      "SBReachabilitySettings",
+      "SBSceneHandle",
+      "SBVolumeHardwareButton",
+      "SBWorkspaceDefaults",
+      "SpringBoard",
+      "UIApplicationSceneSettings",
+      "UIInputWindowController",
+      "UIKeyboardDockView",
+      "UIKeyboardImpl",
+      "UIRemoteKeyboardWindowHosted",
+      "UIStatusBar",
+      "UIStatusBarServiceItemView",
+      "UIStatusBarWindow",
+      "UIStatusBar_Base",
+      "UITabBar",
+      "UITraitCollection",
+      "_UIStatusBar",
+      "_UIStatusBarData",
+      "_UIStatusBarVisualProvider_iOS"
+    ],
+    "hooked_class_count": 51,
+    "hook_method_count": 186,
+    "categories_auto": [
+      "statusbar",
+      "lockscreen",
+      "hardware_buttons",
+      "multitasking",
+      "gestures",
+      "controlcenter"
+    ],
+    "category_scores": {
+      "springboard": 4,
+      "homescreen": 2,
+      "dock": 2,
+      "lockscreen": 14,
+      "statusbar": 16,
+      "controlcenter": 6,
+      "notifications": 4,
+      "gestures": 7,
+      "hardware_buttons": 12,
+      "multitasking": 8,
+      "keyboard": 6,
+      "audio_media": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

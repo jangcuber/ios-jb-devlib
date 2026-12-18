@@ -1,0 +1,85 @@
+{
+  "id": "powenn/permasigneriOS",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/powenn/permasigneriOS",
+      "owner": "powenn",
+      "description": "permasigner on iOS",
+      "language": "Swift",
+      "license": "NONE",
+      "stars": 298,
+      "forks": 26,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-03-23T08:17:58Z",
+      "created_at": "2022-07-07T09:19:04Z",
+      "default_branch": "main",
+      "size_kb": 2889,
+      "topics": [
+        "ios",
+        "jailbreak-tweak",
+        "swift",
+        "swiftui"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "7b63215da3dbe054a45feb1fe49f1fc94ce1c98a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 826
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.powen.permasignerios",
+        "{APP_BUNDLE}"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "bash",
+        "com.bingner.plutil",
+        "dpkg",
+        "firmware",
+        "ldid",
+        "plutil"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages"
+    ],
+    "category_scores": {
+      "files_packages": 2
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

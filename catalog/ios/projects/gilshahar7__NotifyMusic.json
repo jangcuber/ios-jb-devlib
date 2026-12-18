@@ -1,0 +1,138 @@
+{
+  "id": "gilshahar7/NotifyMusic",
+  "platform": "ios",
+  "curated": {
+    "name": "NotifyMusic",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Banner notification with song metadata/artwork on track change via libbulletin.",
+    "summary_ko": "곡이 바뀌면 libbulletin으로 곡 정보·아트워크 배너 알림.",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "categories": [
+      "notifications",
+      "music"
+    ],
+    "keywords": [
+      "now playing notification",
+      "곡 알림"
+    ],
+    "related": [
+      "Skittyblock/Sushi"
+    ],
+    "notes": "GPL-3.0.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-NOTIF-NOTIFYMUSIC-TRACKBULLETIN-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/gilshahar7/NotifyMusic",
+      "owner": "gilshahar7",
+      "description": "Tweakbounty Tweak: Creates a banner notification with song metadata when song is changed. (Using libbulletin)",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 24,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-08-26T13:34:41Z",
+      "created_at": "2017-02-18T10:42:56Z",
+      "default_branch": "master",
+      "size_kb": 84,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "42154ff7ec8c0ec4450b8f0a740d854e613b7168",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 282,
+      "Objective-C": 14,
+      "Header": 6
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.gilshahar7.notifymusic"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "bulletin",
+        "mobilesubstrate",
+        "net.limneos.libbulletin"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "MediaRemote",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "MPUNowPlayingController",
+      "SBMediaController"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "audio_media",
+      "notifications",
+      "music",
+      "files_packages",
+      "app_tweaks_social",
+      "siri_search"
+    ],
+    "category_scores": {
+      "notifications": 3,
+      "audio_media": 5,
+      "music": 2,
+      "files_packages": 2,
+      "app_tweaks_social": 2,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

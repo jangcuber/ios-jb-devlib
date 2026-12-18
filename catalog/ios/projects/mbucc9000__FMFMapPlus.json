@@ -1,0 +1,109 @@
+{
+  "id": "mbucc9000/FMFMapPlus",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/FMFMapPlus",
+      "owner": "mbucc9000",
+      "description": "Satellite view and name tags for Find My Friends on iOS 6. The map opens in Satellite with a button to switch map types, and every friend gets a little name tag above their dot.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-28T21:57:19Z",
+      "created_at": "2026-10-28T21:57:09Z",
+      "default_branch": "main",
+      "size_kb": 45,
+      "topics": [
+        "cydia",
+        "find-my-friends",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "maps",
+        "satellite",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "78b9a8dacef1135afde31253198a2718a7193e4b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 630
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.fmfmapplus"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.mobileme.fmf1"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "MapKit",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "FMFMapView",
+      "FenceMapViewController",
+      "MapViewController"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 13,
+    "categories_auto": [
+      "files_packages",
+      "dev_runtime",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "files_packages": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

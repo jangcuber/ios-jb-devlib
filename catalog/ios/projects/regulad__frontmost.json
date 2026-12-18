@@ -1,0 +1,133 @@
+{
+  "id": "regulad/frontmost",
+  "platform": "ios",
+  "curated": {
+    "name": "frontmost",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "CLI printing the frontmost app (bundleId/name/pid) as JSON on jailbroken iOS 15+.",
+    "summary_ko": "최전면 앱을 JSON으로 출력하는 CLI.",
+    "categories": [
+      "system_utility"
+    ],
+    "code_quality": "medium",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "AGPL-3.0; off-area.",
+    "ios_min": "15.0",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "27680580af0b9ccd429b5c211862684a66ace8f3"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/regulad/frontmost",
+      "owner": "regulad",
+      "description": "Prints the foreground app on a jailbroken iOS device as one line of JSON",
+      "language": "Objective-C",
+      "license": "AGPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-12T03:05:28Z",
+      "created_at": "2026-08-30T02:43:22Z",
+      "default_branch": "master",
+      "size_kb": 36,
+      "topics": [
+        "arm64e",
+        "backboardservices",
+        "cli",
+        "dopamine",
+        "foreground-app",
+        "ios",
+        "ios15",
+        "jailbreak",
+        "roothide",
+        "springboardservices",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "27680580af0b9ccd429b5c211862684a66ace8f3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 167
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.regulad.frontmost"
+      ],
+      "theos_targets": [
+        "iphone:latest:15.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "15.0"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "lockscreen",
+      "multitasking",
+      "safari",
+      "springboard",
+      "homescreen",
+      "display"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 1,
+      "lockscreen": 2,
+      "multitasking": 2,
+      "display": 1,
+      "animations": 1,
+      "safari": 2,
+      "files_packages": 1,
+      "system_utility": 1,
+      "debugging": 1,
+      "phone_messages": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

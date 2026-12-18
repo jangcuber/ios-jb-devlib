@@ -1,0 +1,118 @@
+{
+  "id": "mbucc9000/MessageWallpapers",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/MessageWallpapers",
+      "owner": "mbucc9000",
+      "description": "Per-conversation chat wallpapers for iOS 6 Messages, with a floating iOS 7-style text box. 12 presets, or your own photos.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:53:54Z",
+      "created_at": "2026-10-23T00:53:44Z",
+      "default_branch": "main",
+      "size_kb": 475,
+      "topics": [
+        "cydia",
+        "imessage",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "messages",
+        "theos",
+        "wallpaper"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "1d539fddc22eb8681c75a9b77e913615794e6a44",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 68,
+      "Objective-C": 784,
+      "Logos": 990
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.messagewallpapers"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "QuartzCore",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CKTranscriptController",
+      "UITableViewCell",
+      "entryClass"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "phone_messages",
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "theming",
+      "camera"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "theming": 1,
+      "camera": 1,
+      "photos": 1,
+      "files_packages": 2,
+      "phone_messages": 3,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

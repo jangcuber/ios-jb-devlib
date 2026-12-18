@@ -1,0 +1,126 @@
+{
+  "id": "ipadkid358/FlexToTheos",
+  "platform": "ios",
+  "curated": {
+    "name": "FlexToTheos",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "summary": "CLI converting Flex 3 patches into Theos projects.",
+    "summary_ko": "Flex 3 패치를 Theos 프로젝트로 변환하는 CLI.",
+    "categories": [
+      "dev_runtime"
+    ],
+    "code_quality": "medium",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Dev tool; CC-BY-4.0.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "e89a9e941b6b6e90dcf22c3f5c269c09d72aaac0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ipadkid358/FlexToTheos",
+      "owner": "ipadkid358",
+      "description": "Turn Flex patches into Theos projects",
+      "language": "Objective-C",
+      "license": "CC-BY-4.0",
+      "stars": 93,
+      "forks": 23,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-12-13T17:32:41Z",
+      "created_at": "2017-06-03T09:36:27Z",
+      "default_branch": "master",
+      "size_kb": 50,
+      "topics": [
+        "command-line",
+        "flex",
+        "ios",
+        "jailbreak",
+        "theos",
+        "theos-command-line"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "CC-BY-4.0",
+    "license_class": "permissive-attribution",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "e89a9e941b6b6e90dcf22c3f5c269c09d72aaac0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 575
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ipadkid.ftt"
+      ],
+      "theos_targets": [
+        "macosx:clang::10.10 iphone:clang:11.2:10.00"
+      ],
+      "min_ios_from_target": [
+        "10.10 iphone"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "i386",
+        "x86_64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "MobileCoreServices",
+      "UIKit"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "lockscreen",
+      "files_packages",
+      "dev_runtime",
+      "folders",
+      "display",
+      "theming"
+    ],
+    "category_scores": {
+      "folders": 1,
+      "lockscreen": 2,
+      "display": 1,
+      "theming": 1,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "ipados": 1,
+      "debugging": 1,
+      "dev_runtime": 2,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

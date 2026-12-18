@@ -1,0 +1,996 @@
+{
+ "version": 1,
+ "platform": "ios",
+ "queries": [
+  {
+   "id": "Q001",
+   "query": "상태 표시줄에 실시간 배터리 정보 표시",
+   "expect_categories": [
+    "statusbar",
+    "battery_charging"
+   ],
+   "expect_class_re": [
+    "StatusBar",
+    "Battery"
+   ],
+   "expect_keywords": [
+    "battery"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q002",
+   "query": "볼륨 버튼 길게 눌러 앱 실행",
+   "expect_categories": [
+    "hardware_buttons",
+    "actions_automation"
+   ],
+   "expect_class_re": [
+    "Volume",
+    "HardwareButton"
+   ],
+   "expect_keywords": [
+    "volume"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q003",
+   "query": "홈 화면 아이콘 배열 변경 (행/열 개수)",
+   "expect_categories": [
+    "homescreen"
+   ],
+   "expect_class_re": [
+    "SBIconList",
+    "GridLayout",
+    "SBIcon"
+   ],
+   "expect_keywords": [
+    "rows",
+    "columns",
+    "icon"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q004",
+   "query": "제어 센터에 새로운 토글 추가",
+   "expect_categories": [
+    "controlcenter"
+   ],
+   "expect_class_re": [
+    "^CCUI",
+    "ControlCenter"
+   ],
+   "expect_keywords": [
+    "module",
+    "toggle"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q005",
+   "query": "특정 앱에서 화면 자동 회전 강제",
+   "expect_categories": [
+    "display",
+    "app_settings"
+   ],
+   "expect_class_re": [
+    "Orientation",
+    "Rotat"
+   ],
+   "expect_keywords": [
+    "rotation",
+    "orientation"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q006",
+   "query": "잠금 화면에 커스텀 위젯 표시",
+   "expect_categories": [
+    "lockscreen",
+    "widgets"
+   ],
+   "expect_class_re": [
+    "^CS",
+    "DashBoard",
+    "Widget"
+   ],
+   "expect_keywords": [
+    "lock screen",
+    "widget"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q007",
+   "query": "화면 가장자리에서 스와이프해 앱 런처 열기",
+   "expect_categories": [
+    "gestures",
+    "floating_windows"
+   ],
+   "expect_class_re": [
+    "Gesture",
+    "Edge"
+   ],
+   "expect_keywords": [
+    "edge",
+    "swipe"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q008",
+   "query": "여러 기존 트윅의 기능을 하나로 조합",
+   "expect_categories": [
+    "actions_automation"
+   ],
+   "expect_class_re": [],
+   "expect_keywords": [
+    "combine"
+   ],
+   "note": "meta request: should surface skills/templates"
+  },
+  {
+   "id": "Q009",
+   "query": "구형 트윅을 Rootless 환경으로 이식",
+   "expect_categories": [
+    "system_utility"
+   ],
+   "expect_class_re": [],
+   "expect_keywords": [
+    "rootless",
+    "jbroot"
+   ],
+   "note": "compat"
+  },
+  {
+   "id": "Q010",
+   "query": "상태 표시줄 두 번 탭하면 손전등 켜기",
+   "expect_categories": [
+    "statusbar",
+    "gestures",
+    "camera"
+   ],
+   "expect_class_re": [
+    "StatusBar",
+    "Flashlight"
+   ],
+   "expect_keywords": [
+    "tap",
+    "flashlight"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q011",
+   "query": "double tap status bar to lock device",
+   "expect_categories": [
+    "statusbar",
+    "gestures"
+   ],
+   "expect_class_re": [
+    "StatusBar"
+   ],
+   "expect_keywords": [
+    "tap",
+    "lock"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q012",
+   "query": "독 배경 숨기기",
+   "expect_categories": [
+    "dock"
+   ],
+   "expect_class_re": [
+    "Dock"
+   ],
+   "expect_keywords": [
+    "dock",
+    "background"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q013",
+   "query": "hide dock background",
+   "expect_categories": [
+    "dock"
+   ],
+   "expect_class_re": [
+    "Dock"
+   ],
+   "expect_keywords": [
+    "dock"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q014",
+   "query": "폴더 열 때 블러 배경 변경",
+   "expect_categories": [
+    "folders",
+    "theming"
+   ],
+   "expect_class_re": [
+    "Folder"
+   ],
+   "expect_keywords": [
+    "folder",
+    "blur"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q015",
+   "query": "아이콘 레이블 숨기기",
+   "expect_categories": [
+    "homescreen"
+   ],
+   "expect_class_re": [
+    "Label",
+    "SBIcon"
+   ],
+   "expect_keywords": [
+    "label"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q016",
+   "query": "앱 아이콘 배지 색상 바꾸기",
+   "expect_categories": [
+    "homescreen",
+    "theming"
+   ],
+   "expect_class_re": [
+    "Badge"
+   ],
+   "expect_keywords": [
+    "badge"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q017",
+   "query": "알림 배너 디자인 변경",
+   "expect_categories": [
+    "notifications"
+   ],
+   "expect_class_re": [
+    "^NC",
+    "Banner",
+    "Bulletin"
+   ],
+   "expect_keywords": [
+    "banner",
+    "notification"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q018",
+   "query": "알림 그룹화 강제 / 알림 숨기기",
+   "expect_categories": [
+    "notifications"
+   ],
+   "expect_class_re": [
+    "^NC"
+   ],
+   "expect_keywords": [
+    "notification"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q019",
+   "query": "잠금 화면 시계 폰트/위치 변경",
+   "expect_categories": [
+    "lockscreen"
+   ],
+   "expect_class_re": [
+    "DateView",
+    "Clock",
+    "^CS",
+    "Time"
+   ],
+   "expect_keywords": [
+    "clock"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q020",
+   "query": "Always On Display 커스터마이징",
+   "expect_categories": [
+    "aod",
+    "lockscreen"
+   ],
+   "expect_class_re": [
+    "AlwaysOn",
+    "Backlight"
+   ],
+   "expect_keywords": [
+    "always on",
+    "aod"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q021",
+   "query": "상태 표시줄 시계에 초 단위 표시",
+   "expect_categories": [
+    "statusbar"
+   ],
+   "expect_class_re": [
+    "StatusBar",
+    "Time"
+   ],
+   "expect_keywords": [
+    "seconds",
+    "time"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q022",
+   "query": "상태 표시줄에 네트워크 속도 표시",
+   "expect_categories": [
+    "statusbar",
+    "connectivity"
+   ],
+   "expect_class_re": [
+    "StatusBar"
+   ],
+   "expect_keywords": [
+    "speed",
+    "network"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q023",
+   "query": "carrier text 변경",
+   "expect_categories": [
+    "statusbar"
+   ],
+   "expect_class_re": [
+    "StatusBar",
+    "Carrier"
+   ],
+   "expect_keywords": [
+    "carrier"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q024",
+   "query": "앱 전환기에서 모든 앱 한 번에 종료",
+   "expect_categories": [
+    "multitasking"
+   ],
+   "expect_class_re": [
+    "Switcher",
+    "AppLayout"
+   ],
+   "expect_keywords": [
+    "kill",
+    "switcher"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q025",
+   "query": "app switcher card scale and corner radius",
+   "expect_categories": [
+    "multitasking"
+   ],
+   "expect_class_re": [
+    "Switcher"
+   ],
+   "expect_keywords": [
+    "switcher"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q026",
+   "query": "플로팅 윈도우로 앱 띄우기",
+   "expect_categories": [
+    "floating_windows",
+    "multitasking"
+   ],
+   "expect_class_re": [
+    "Window",
+    "Scene",
+    "PIP"
+   ],
+   "expect_keywords": [
+    "floating",
+    "window"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q027",
+   "query": "키보드 높이/테마 변경",
+   "expect_categories": [
+    "keyboard"
+   ],
+   "expect_class_re": [
+    "Keyboard",
+    "^UIKB"
+   ],
+   "expect_keywords": [
+    "keyboard"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q028",
+   "query": "keyboard swipe to move cursor",
+   "expect_categories": [
+    "keyboard"
+   ],
+   "expect_class_re": [
+    "Keyboard"
+   ],
+   "expect_keywords": [
+    "cursor",
+    "swipe"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q029",
+   "query": "충전 시 애니메이션 표시",
+   "expect_categories": [
+    "battery_charging",
+    "animations"
+   ],
+   "expect_class_re": [
+    "Charging",
+    "Battery"
+   ],
+   "expect_keywords": [
+    "charging"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q030",
+   "query": "배터리 80% 충전 제한",
+   "expect_categories": [
+    "battery_charging"
+   ],
+   "expect_class_re": [
+    "Battery"
+   ],
+   "expect_keywords": [
+    "charge limit",
+    "battery"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q031",
+   "query": "화면 밝기 슬라이더 세분화",
+   "expect_categories": [
+    "display"
+   ],
+   "expect_class_re": [
+    "Brightness"
+   ],
+   "expect_keywords": [
+    "brightness"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q032",
+   "query": "시스템 애니메이션 속도 빠르게",
+   "expect_categories": [
+    "animations"
+   ],
+   "expect_class_re": [
+    "Animat"
+   ],
+   "expect_keywords": [
+    "animation",
+    "speed"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q033",
+   "query": "앱 아이콘 테마 적용",
+   "expect_categories": [
+    "theming",
+    "homescreen"
+   ],
+   "expect_class_re": [
+    "Icon"
+   ],
+   "expect_keywords": [
+    "theme",
+    "icon"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q034",
+   "query": "카메라 앱 셔터 소리 끄기",
+   "expect_categories": [
+    "camera",
+    "audio_media"
+   ],
+   "expect_class_re": [
+    "^CAM",
+    "Camera",
+    "Shutter"
+   ],
+   "expect_keywords": [
+    "shutter",
+    "camera"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q035",
+   "query": "볼륨 HUD 디자인 변경",
+   "expect_categories": [
+    "audio_media",
+    "hardware_buttons"
+   ],
+   "expect_class_re": [
+    "Volume",
+    "HUD"
+   ],
+   "expect_keywords": [
+    "volume",
+    "hud"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q036",
+   "query": "now playing 위젯 잠금 화면 커스터마이징",
+   "expect_categories": [
+    "audio_media",
+    "lockscreen"
+   ],
+   "expect_class_re": [
+    "NowPlaying",
+    "^MR",
+    "Media"
+   ],
+   "expect_keywords": [
+    "now playing",
+    "media"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q037",
+   "query": "사파리 탭 제한 늘리기 / 사파리 기능 개선",
+   "expect_categories": [
+    "safari"
+   ],
+   "expect_class_re": [
+    "Tab",
+    "Browser"
+   ],
+   "expect_keywords": [
+    "safari",
+    "tab"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q038",
+   "query": "사진 앱에 기능 추가",
+   "expect_categories": [
+    "photos"
+   ],
+   "expect_class_re": [
+    "^PU",
+    "^PX",
+    "Photo"
+   ],
+   "expect_keywords": [
+    "photos"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q039",
+   "query": "음악 앱 가사/플레이어 UI 변경",
+   "expect_categories": [
+    "music",
+    "audio_media"
+   ],
+   "expect_class_re": [
+    "Music",
+    "NowPlaying"
+   ],
+   "expect_keywords": [
+    "music"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q040",
+   "query": "설정 앱 항목 숨기기",
+   "expect_categories": [
+    "settings_app"
+   ],
+   "expect_class_re": [
+    "^PS",
+    "Prefs"
+   ],
+   "expect_keywords": [
+    "settings"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q041",
+   "query": "트윅 설정 화면 만들기 (PSListController)",
+   "expect_categories": [
+    "tweak_prefs"
+   ],
+   "expect_class_re": [
+    "ListController",
+    "^PS",
+    "^HB"
+   ],
+   "expect_keywords": [
+    "preference"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q042",
+   "query": "앱별로 다른 설정 적용 (앱 선택 화면)",
+   "expect_categories": [
+    "app_settings",
+    "tweak_prefs"
+   ],
+   "expect_class_re": [
+    "^ATL",
+    "AppList",
+    "Application"
+   ],
+   "expect_keywords": [
+    "app"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q043",
+   "query": "패키지 관리자 소스 코드 (deb 설치)",
+   "expect_categories": [
+    "files_packages"
+   ],
+   "expect_class_re": [
+    "Package",
+    "^ZB"
+   ],
+   "expect_keywords": [
+    "package",
+    "dpkg"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q044",
+   "query": "트윅 목록 백업 및 복원",
+   "expect_categories": [
+    "backup_restore"
+   ],
+   "expect_class_re": [],
+   "expect_keywords": [
+    "backup",
+    "restore"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q045",
+   "query": "아이패드 스플릿 뷰 / 슬라이드 오버 개선",
+   "expect_categories": [
+    "ipados",
+    "multitasking"
+   ],
+   "expect_class_re": [
+    "Medusa",
+    "SlideOver",
+    "Split"
+   ],
+   "expect_keywords": [
+    "ipad",
+    "split"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q046",
+   "query": "외부 키보드 단축키로 앱 실행",
+   "expect_categories": [
+    "external_input",
+    "actions_automation"
+   ],
+   "expect_class_re": [
+    "KeyCommand",
+    "Keyboard",
+    "HID"
+   ],
+   "expect_keywords": [
+    "keyboard",
+    "shortcut"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q047",
+   "query": "트랙패드 포인터 커서 커스터마이징",
+   "expect_categories": [
+    "external_input"
+   ],
+   "expect_class_re": [
+    "Pointer"
+   ],
+   "expect_keywords": [
+    "pointer",
+    "cursor"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q048",
+   "query": "단축어 앱에서 트윅 액션 실행",
+   "expect_categories": [
+    "shortcuts",
+    "actions_automation"
+   ],
+   "expect_class_re": [
+    "^WF",
+    "Intent"
+   ],
+   "expect_keywords": [
+    "shortcuts"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q049",
+   "query": "리스프링 버튼 / 리스프링 하는 방법",
+   "expect_categories": [
+    "system_utility"
+   ],
+   "expect_class_re": [
+    "SpringBoard",
+    "FBSystemService"
+   ],
+   "expect_keywords": [
+    "respring"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q050",
+   "query": "FLEX 같은 런타임 디버깅 도구",
+   "expect_categories": [
+    "debugging"
+   ],
+   "expect_class_re": [
+    "^FLEX"
+   ],
+   "expect_keywords": [
+    "flex",
+    "runtime"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q051",
+   "query": "크래시 시 트윅 자동 비활성화 (safe mode)",
+   "expect_categories": [
+    "debugging",
+    "system_utility"
+   ],
+   "expect_class_re": [],
+   "expect_keywords": [
+    "safe mode",
+    "crash"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q052",
+   "query": "다이내믹 아일랜드 커스터마이징",
+   "expect_categories": [
+    "dynamic_island"
+   ],
+   "expect_class_re": [
+    "Aperture",
+    "^SA"
+   ],
+   "expect_keywords": [
+    "dynamic island"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q053",
+   "query": "홈 화면 페이지 전환 애니메이션 (cube 효과)",
+   "expect_categories": [
+    "animations",
+    "homescreen"
+   ],
+   "expect_class_re": [
+    "Scroll",
+    "IconList",
+    "Animat"
+   ],
+   "expect_keywords": [
+    "page",
+    "animation"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q054",
+   "query": "진동(햅틱) 피드백 추가",
+   "expect_categories": [
+    "haptics"
+   ],
+   "expect_class_re": [
+    "Haptic",
+    "Feedback"
+   ],
+   "expect_keywords": [
+    "haptic"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q055",
+   "query": "와이파이/블루투스 빠른 토글",
+   "expect_categories": [
+    "connectivity",
+    "controlcenter"
+   ],
+   "expect_class_re": [
+    "WiFi",
+    "Bluetooth"
+   ],
+   "expect_keywords": [
+    "wifi",
+    "bluetooth"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q056",
+   "query": "앱 잠금 (Face ID로 앱 열기 보호)",
+   "expect_categories": [
+    "privacy_security_ux"
+   ],
+   "expect_class_re": [
+    "Biometric",
+    "LAContext"
+   ],
+   "expect_keywords": [
+    "lock",
+    "biometric"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q057",
+   "query": "Orion으로 Swift 트윅 작성 예제",
+   "expect_categories": [
+    "dev_runtime"
+   ],
+   "expect_class_re": [
+    "ClassHook"
+   ],
+   "expect_keywords": [
+    "orion"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q058",
+   "query": "rootless 경로 처리 jbroot",
+   "expect_categories": [
+    "system_utility",
+    "dev_runtime"
+   ],
+   "expect_class_re": [],
+   "expect_keywords": [
+    "rootless",
+    "jbroot"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q059",
+   "query": "SBIconView 훅 예제",
+   "expect_categories": [
+    "homescreen"
+   ],
+   "expect_class_re": [
+    "^SBIconView$"
+   ],
+   "expect_keywords": [
+    "SBIconView"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q060",
+   "query": "CCSupport 모듈 로딩 원리",
+   "expect_categories": [
+    "controlcenter"
+   ],
+   "expect_class_re": [
+    "^CCUI",
+    "CCS"
+   ],
+   "expect_keywords": [
+    "ccsupport"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q061",
+   "query": "액티베이터 같은 트리거/액션 시스템",
+   "expect_categories": [
+    "actions_automation"
+   ],
+   "expect_class_re": [
+    "Trigger",
+    "^LA",
+    "Action"
+   ],
+   "expect_keywords": [
+    "activator",
+    "trigger"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q062",
+   "query": "스크린샷 찍을 때 소리/미리보기 끄기",
+   "expect_categories": [
+    "system_utility"
+   ],
+   "expect_class_re": [
+    "Screenshot"
+   ],
+   "expect_keywords": [
+    "screenshot"
+   ],
+   "note": null
+  },
+  {
+   "id": "Q063",
+   "query": "lock screen passcode UI customization",
+   "expect_categories": [
+    "lockscreen"
+   ],
+   "expect_class_re": [
+    "Passcode"
+   ],
+   "expect_keywords": [
+    "passcode"
+   ],
+   "note": null
+  }
+ ]
+}

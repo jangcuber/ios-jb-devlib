@@ -1,0 +1,107 @@
+{
+  "id": "verygenericname/InternalStorageSettings",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "InternalStorageSettings",
+    "summary": "Enable hidden internal storage settings (BSD-3)",
+    "summary_ko": "숨겨진 내부 저장공간 설정 활성화(BSD-3).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "settings_app"
+    ],
+    "notes": "",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "BSD-3-Clause"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/verygenericname/InternalStorageSettings",
+      "owner": "verygenericname",
+      "description": "tweak to enable the internal storage settings in the settings app on ios.",
+      "language": "C",
+      "license": "BSD-3-Clause",
+      "stars": 12,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-09-01T02:23:59Z",
+      "created_at": "2024-09-01T02:19:54Z",
+      "default_branch": "main",
+      "size_kb": 7,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "BSD-3-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "BSD-3-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "bd50a8685efa620bf66fc8871bd4466a498c5927",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 16,
+      "C": 278,
+      "Header": 77
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nathan.internalstoragesettings"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:14.5"
+      ],
+      "min_ios_from_target": [
+        "14.5"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "library"
+      ],
+      "dependencies": [],
+      "target_bundles": [
+        "com.apple.Preferences"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "settings_app"
+    ],
+    "category_scores": {
+      "settings_app": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

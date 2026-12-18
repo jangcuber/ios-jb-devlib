@@ -1,0 +1,101 @@
+{
+  "id": "shiftcmdk/AutoAlerts",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/shiftcmdk/AutoAlerts",
+      "owner": "shiftcmdk",
+      "description": "Automate alert actions on iOS.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 33,
+      "forks": 19,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-05-27T19:21:56Z",
+      "created_at": "2019-07-28T16:45:19Z",
+      "default_branch": "master",
+      "size_kb": 377,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "aa6faf605ee44b7b16c446815d79382194c53306",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 169,
+      "Objective-C": 453,
+      "Logos": 1594
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.shiftcmdk.autoalerts"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreData",
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "UIAlertController",
+      "UIViewController"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "folders",
+      "actions_automation",
+      "settings_app",
+      "files_packages",
+      "app_dev"
+    ],
+    "category_scores": {
+      "folders": 1,
+      "actions_automation": 1,
+      "settings_app": 1,
+      "files_packages": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

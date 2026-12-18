@@ -1,0 +1,46 @@
+{
+  "id": "common-library",
+  "platform": "ios",
+  "summary": "Theos framework bundling devlib runtime components (prefs-manager, darwin-events, custom-actions, overlay-window, hw-buttons, gesture-kit, DLAppProfiles, jb-paths) for reuse across tweaks; SDK copy kept inside the project (.theos/sdk), Theos untouched",
+  "summary_ko": "devlib 런타임 컴포넌트 공유 프레임워크 (Theos framework). 소비 트윅은 -F<project>/.theos/sdk/iphone/rootless + EXTRA_FRAMEWORKS",
+  "keywords": [
+    "framework",
+    "library",
+    "공용 라이브러리",
+    "shared",
+    "devlib",
+    "framework.mk",
+    "EXTRA_FRAMEWORKS",
+    "@rpath",
+    "reuse"
+  ],
+  "language": "Logos/Objective-C",
+  "package_scheme": "rootless",
+  "theos_target": "iphone:clang:16.5:15.0",
+  "archs": "arm64 arm64e",
+  "based_on": "theos NIC iphone/framework (CC0)",
+  "components": [
+    "jb-paths",
+    "prefs-manager",
+    "darwin-events",
+    "custom-actions",
+    "overlay-window",
+    "hw-buttons",
+    "gesture-kit",
+    "app-picker"
+  ],
+  "license": "MIT",
+  "build_status": "build_verified",
+  "build_log": "==> Signing ProbeLib…\n> Making stage for framework ProbeLib…\n==> Installing framework to /private/tmp/claude-501/s/728566954520/scratchpad/t2/common-library/.theos/sdk/iphone/rootless…\ndm.pl: building package `com.devlib.probelib:iphoneos-arm64' in `./packages/com.devlib.probelib_0.0.1_iphoneos-arm64.deb'\n.deb files: ., var, var/jb, var/jb/Library, var/jb/Library/Frameworks, var/jb/Library/Frameworks/ProbeLib.framework, var/jb/Library/Frameworks/ProbeLib.framework/Headers, var/jb/Library/Frameworks/ProbeLib.framework/Headers/DLActions.h, var/jb/Library/Frameworks/ProbeLib.framework/Headers/DLAppProfiles.h, var/jb/Library/Frameworks/ProbeLib.framework/Headers/DLDarwinEvents.h, var/jb/Library/Frameworks/ProbeLib.framework/Headers/DLGestureKit.h, var/jb/Library/Frameworks/ProbeLib.framework/Headers/DLHardwareButtons.h, var/jb/Library/Frameworks/ProbeLib.framework/Headers/DLOverlayWindow.h, var/jb/Library/Frameworks/ProbeLib.framework/Headers/DLPaths.h, var/jb/Library/Frameworks/ProbeLib.framework/Headers/DLPreferences.h, var/jb/Library/Frameworks/ProbeLib.framework/Headers/DLPressStateMachine.h, var/jb/Library/Frameworks/ProbeLib.framework/Headers/ProbeLib.h, var/jb/Library/Frameworks/ProbeLib.framework/Info.plist, var/jb/Library/Frameworks/ProbeLib.framework/ProbeLib",
+  "build_check": "python3 -I tools/new_project.py common-library /private/tmp/claude-501/s/728566954520/scratchpad/t2/common-library --name ProbeLib && THEOS=~/theos make package FINALPACKAGE=1 -> .deb produced (-Werror, arm64+arm64e). Not installed on a device.",
+  "consumer_check": "2026-12-18: a consumer tweak built with -F<ProbeLib>/.theos/sdk/iphone/rootless and _EXTRA_FRAMEWORKS=ProbeLib; otool -L shows @rpath/ProbeLib.framework/ProbeLib",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "clang": "Apple clang 21.0.0 (clang-2100.5.3.3)"
+  },
+  "date": "2026-12-18",
+  "instantiate": "python3 -I tools/new_project.py common-library <dest> --name MyName [--bundle-id com.me.myname] [--author Me]",
+  "next_steps": "cd <dest> && make package FINALPACKAGE=1 (THEOS must be set); see README.md (Korean) incl. 안전한 비활성화/제거"
+}

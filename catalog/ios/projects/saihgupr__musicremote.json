@@ -1,0 +1,142 @@
+{
+  "id": "saihgupr/musicremote",
+  "platform": "ios",
+  "curated": {
+    "name": "MusicRemote",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "CLI-driven Music app control (queue album/artist/store IDs, play, seek, love) through a JSON file + Darwin notification bridge; mostly public MediaPlayer API.",
+    "summary_ko": "CLI로 음악 앱 제어(앨범/아티스트/스토어ID 큐잉, 재생, 탐색, 좋아요): JSON 파일 + Darwin 알림 브리지, 대부분 공개 MediaPlayer API.",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "categories": [
+      "music",
+      "actions_automation"
+    ],
+    "keywords": [
+      "music CLI",
+      "음악 큐"
+    ],
+    "related": [
+      "Yves000/NextUp3"
+    ],
+    "notes": "Good IPC pattern for sandboxed app <-> CLI.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-MUSIC-MUSICREMOTE-QUEUE-001",
+      "IOS-MUSIC-MUSICREMOTE-LOVE-002"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/saihgupr/musicremote",
+      "owner": "saihgupr",
+      "description": "CLI and RemoteCompanion add-on to drive the iOS 15 Music app queue.",
+      "language": "C",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-14T17:34:34Z",
+      "created_at": "2026-11-25T15:25:18Z",
+      "default_branch": "main",
+      "size_kb": 1414,
+      "topics": [
+        "cli",
+        "ios",
+        "jailbreak",
+        "music",
+        "remotecompanion",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "94353c8603f77a7e423e4a20cac9c859c106c007",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1206,
+      "C": 3391
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.saihgupr.musicremote"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "firmware",
+        "sqlite3"
+      ],
+      "target_bundles": [
+        "com.apple.SpringBoard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "MediaPlayer",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "music",
+      "audio_media",
+      "springboard",
+      "homescreen",
+      "notifications",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 1,
+      "notifications": 1,
+      "actions_automation": 1,
+      "animations": 1,
+      "audio_media": 2,
+      "music": 3,
+      "settings_app": 1,
+      "files_packages": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "NightwindDev/MatchingIconLabels",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "MatchingIconLabels",
+    "summary": "Colors each icon label with the icon's average color via _labelImageParameters (MIT, ~60 lines).",
+    "summary_ko": "_labelImageParameters 후킹으로 아이콘 평균색을 라벨 글자색에 적용(MIT, 약 60줄).",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "active",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.nightwind.matchingiconlabels"
+    ],
+    "categories": [
+      "theming",
+      "homescreen"
+    ],
+    "features": [
+      "IOS-THEMING-MATCHLABELS-AVGCOLOR-001"
+    ],
+    "keywords": [
+      "MatchingIconLabels",
+      "라벨 색"
+    ],
+    "related": [
+      "NoisyFlake/CozyBadges"
+    ],
+    "alternatives": [
+      "NoisyFlake/CozyBadges",
+      "ArtikusHG/NeonBoard"
+    ],
+    "notes": "Clean minimal label-color template."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/MatchingIconLabels",
+      "owner": "NightwindDev",
+      "description": "Match icon labels' colors with their icons.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 6,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-03-29T20:55:05Z",
+      "created_at": "2025-03-29T20:53:15Z",
+      "default_branch": "main",
+      "size_kb": 666,
+      "topics": [
+        "icons",
+        "ios",
+        "iphone",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "f2b9f2d590e39fa02fabd5392b832a7c3abfb86e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 59
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.matchingiconlabels"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBIconView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "homescreen",
+      "display",
+      "theming",
+      "files_packages",
+      "app_tweaks_social",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 4,
+      "display": 1,
+      "theming": 1,
+      "files_packages": 1,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

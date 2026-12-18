@@ -1,0 +1,204 @@
+{
+  "id": "aydenp/TranslucentMessages",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-PHONE-TRANSMSG-TRANSLUCENT-001",
+      "IOS-ANIM-TRANSMSG-NAVTRANSITION-001"
+    ],
+    "categories": [
+      "phone_messages",
+      "theming",
+      "keyboard",
+      "animations",
+      "gestures"
+    ],
+    "ios_min": "10.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "10.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 10.0); Makefile TARGET iphone:clang (no version). 2017 project; ChatKit class names changed heavily after iOS 13-14 (untested beyond)."
+      }
+    ],
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "package_ids": [
+      "applebetas.ios.tweak.translucentmessages"
+    ],
+    "archs": [
+      "arm64",
+      "armv7"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "TranslucentMessages",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "abandoned (last push 2018-01; iOS 10-12)",
+    "code_quality": "high",
+    "summary": "Translucent Messages app showing wallpaper behind UI (UIApplication _setBackgroundStyle:), theme colour overrides and custom interactive navigation transitions. MIT.",
+    "summary_ko": "메시지 앱 반투명(배경화면 보이기), 테마 색 재정의, 커스텀 전환 애니메이션. MIT, iOS 10-12.",
+    "related": [],
+    "alternatives": [],
+    "notes": "ChatKit hooks need updating for modern iOS; techniques still valid.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/aydenp/TranslucentMessages",
+      "owner": "aydenp",
+      "description": "Make the iOS Messages app translucent!",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 19,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-01-13T15:15:42Z",
+      "created_at": "2017-02-11T13:03:21Z",
+      "default_branch": "ios-master",
+      "size_kb": 506,
+      "topics": [
+        "cydia",
+        "ios",
+        "iphone",
+        "jailbreak",
+        "logos",
+        "messages",
+        "mobilesms",
+        "mobilesubstrate",
+        "objective-c",
+        "springboard",
+        "substrate",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "aaee9fe67acb84728a6bf2e00b75b963d1d63fdd",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 839,
+      "Objective-C++": 100,
+      "Header": 608,
+      "Objective-C": 644
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "applebetas.ios.tweak.translucentmessages"
+      ],
+      "theos_targets": [
+        "iphone:clang:9.2:10.0"
+      ],
+      "min_ios_from_target": [
+        "10.0"
+      ],
+      "sdk_from_target": [
+        "9.2"
+      ],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CKAvatarCollectionViewCell",
+      "CKAvatarNavigationBar",
+      "CKBalloonView",
+      "CKBrowserFooterTransitionView",
+      "CKChatController",
+      "CKConversationListCell",
+      "CKConversationListController",
+      "CKConversationListTableView",
+      "CKEntryViewButton",
+      "CKMessageEntryView",
+      "CKMessagesController",
+      "CKUIBehavior",
+      "CKUIThemeDark",
+      "CKUIThemeLight",
+      "CKViewController",
+      "GMEmptyView",
+      "PRMonogramView",
+      "SMSApplication",
+      "UIKBRenderConfig",
+      "UIKBRenderFactory",
+      "UIKeyboardPredictionView",
+      "UISearchBar",
+      "UIViewController",
+      "_UIBackdropView",
+      "_UIBarBackground"
+    ],
+    "hooked_class_count": 25,
+    "hook_method_count": 103,
+    "categories_auto": [
+      "phone_messages",
+      "keyboard",
+      "theming",
+      "animations",
+      "files_packages",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "keyboard": 6,
+      "animations": 2,
+      "theming": 5,
+      "files_packages": 2,
+      "phone_messages": 31
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "Nocebook/LiquidGlass",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Nocebook/LiquidGlass",
+      "owner": "Nocebook",
+      "description": "iOS liquid glass theme tweak (roothide / iOS 16.x): Control Center, Dock, folders, notifications and home screen widgets",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-09T05:21:45Z",
+      "created_at": "2026-11-05T09:40:16Z",
+      "default_branch": "main",
+      "size_kb": 806,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "9933978c327bc3c44a7714af8cbd655ed9dec65d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 3616,
+      "Header": 523,
+      "Logos": 479
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.heli.liquid"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0 iphone:clang:16.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "roothide"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "substrate"
+      ],
+      "target_bundles": [
+        "com.apple.ClockAngel",
+        "com.apple.InCallService",
+        "com.apple.MediaRemoteUI",
+        "com.apple.chrono.WidgetRenderer-CarPlay",
+        "com.apple.chrono.WidgetRenderer-Default",
+        "com.apple.chronod",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "UIVisualEffectView",
+      "backdropClass",
+      "badgeClass",
+      "settingsClass"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "tweak_prefs",
+      "settings_app",
+      "dev_runtime",
+      "springboard",
+      "homescreen",
+      "dock"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 1,
+      "dock": 1,
+      "folders": 1,
+      "lockscreen": 1,
+      "controlcenter": 1,
+      "notifications": 1,
+      "floating_windows": 1,
+      "animations": 1,
+      "theming": 1,
+      "audio_media": 1,
+      "settings_app": 2,
+      "tweak_prefs": 3,
+      "system_utility": 1,
+      "widgets": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

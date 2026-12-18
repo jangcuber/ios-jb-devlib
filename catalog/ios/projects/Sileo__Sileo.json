@@ -1,0 +1,171 @@
+{
+  "id": "Sileo/Sileo",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "Sileo",
+    "summary": "Modern Swift APT frontend: repo refresh with GPG/hash verification, apt JSON simulation, root spawn (persona / setuid helper), Status-Fd progress, finish protocol, rootless/rootful bootstrap detection.",
+    "summary_ko": "Swift로 작성된 APT 패키지 매니저. 저장소 새로고침(GPG/해시 검증), apt JSON 시뮬레이션, root 실행(persona/setuid 헬퍼), 설치 진행률·finish 프로토콜, rootless/rootful 감지.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "active",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "build_notes": "Makefile + xcodebuild; Procursus deps (zstd, lzma, lz4); rootless PREFIX=/var/jb.",
+    "verification": "source_analysis",
+    "ios_min": "12.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "11.0/12.x deployment targets; rootful & rootless builds",
+        "evidence": "source_analysis",
+        "source": "Sileo.xcodeproj, Makefile"
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "devices": "iPhone, iPad, Mac",
+    "archs": [
+      "arm64"
+    ],
+    "package_ids": [
+      "org.coolstar.sileo"
+    ],
+    "dependencies": [
+      "apt",
+      "dpkg"
+    ],
+    "toolchain": [
+      "Xcode",
+      "Swift 5"
+    ],
+    "categories": [
+      "files_packages",
+      "system_utility"
+    ],
+    "features": [
+      "IOS-FILESPKG-SILEO-APTINSTALL-001",
+      "IOS-FILESPKG-SILEO-APTSIMULATE-002",
+      "IOS-FILESPKG-SILEO-REPOREFRESH-003",
+      "IOS-FILESPKG-SILEO-CONTROLPARSE-004",
+      "IOS-SYSUTIL-SILEO-ROOTSPAWN-005",
+      "IOS-SYSUTIL-SILEO-BOOTSTRAP-006",
+      "IOS-SYSUTIL-SILEO-UICACHE-007",
+      "IOS-FILESPKG-SILEO-URLSCHEME-008"
+    ],
+    "keywords": [
+      "Sileo",
+      "APT",
+      "package manager",
+      "패키지 매니저",
+      "apt-get",
+      "rootless"
+    ],
+    "license_verified": "BSD-4-Clause (LICENSE: 4-clause with advertising acknowledgement clause)",
+    "risk": "Root spawn helpers; payment/keychain code not analysed.",
+    "related": [
+      "zbrateam/Zebra",
+      "NightwindDev/SileoRespringFix"
+    ],
+    "alternatives": [
+      "zbrateam/Zebra"
+    ],
+    "notes": "Payment manager/keychain parts intentionally not recorded. package_ids from Makefile SILEO_ID default; verify per build flavor."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Sileo/Sileo",
+      "owner": "Sileo",
+      "description": "A modern package manager for iOS 11 and higher.",
+      "language": "Swift",
+      "license": "BSD-4-Clause",
+      "stars": 1496,
+      "forks": 219,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-12-08T20:34:01Z",
+      "created_at": "2019-05-12T10:53:31Z",
+      "default_branch": "main",
+      "size_kb": 33828,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "BSD-4-Clause",
+    "license_class": "permissive-attribution",
+    "license_files": {
+      "LICENSE": "BSD-3-Clause",
+      "Sileo/UI/SettingsViewController/Licenses/Licenses.plist": "MIT",
+      "Sileo/UI/SettingsViewController/Licenses/LicenseViewController.swift": "UNKNOWN",
+      "Sileo/UI/SettingsViewController/Licenses/LicensesTableViewController.swift": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "c9f70158a037dc76b91c450e72af2de0514dd3ee",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 863,
+      "Header": 8439,
+      "Objective-C": 1210,
+      "Swift": 25542
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [
+        "giveMeRoot"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "swiftpm"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "Security",
+      "ServiceManagement",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "TARGET_CLASS"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "app_tweaks_social",
+      "homescreen",
+      "actions_automation",
+      "tweak_prefs",
+      "shortcuts"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "tweak_prefs": 1,
+      "files_packages": 3,
+      "shortcuts": 1,
+      "app_tweaks_social": 2,
+      "location_time": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

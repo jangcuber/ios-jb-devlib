@@ -1,0 +1,146 @@
+{
+  "id": "ipadkid358/DarkSuite",
+  "platform": "ios",
+  "curated": {
+    "name": "DarkSuite",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Dark styled alerts/action sheets and system elements (targeted hooks vs Noctis-style global UIView hooks).",
+    "summary_ko": "알림창·액션시트 다크 스타일.",
+    "categories": [
+      "theming"
+    ],
+    "code_quality": "medium",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "CC-BY-4.0.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "41aa687c35daf7550e1ea4ee47131e596f0409c7"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ipadkid358/DarkSuite",
+      "owner": "ipadkid358",
+      "description": "Dark styled system elements",
+      "language": "Logos",
+      "license": "CC-BY-4.0",
+      "stars": 1,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-05-26T14:26:08Z",
+      "created_at": "2018-05-26T14:24:50Z",
+      "default_branch": "master",
+      "size_kb": 16,
+      "topics": [
+        "dark",
+        "dark-mode",
+        "dark-theme",
+        "ios",
+        "ios-tweak",
+        "springboard",
+        "system-wide",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "CC-BY-4.0",
+    "license_class": "permissive-attribution",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "41aa687c35daf7550e1ea4ee47131e596f0409c7",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 534
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ipadkid.darkalerts",
+        "com.ipadkid.darkcenter",
+        "com.ipadkid.darkfolders",
+        "com.ipadkid.darknotifs"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Flipswitch",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CCUIControlCenterLabel",
+      "CCUIControlCenterPagePlatterView",
+      "CCUIControlCenterVisualEffect",
+      "MPAVRoutingSheet",
+      "MPAVRoutingViewController",
+      "MPUControlCenterMediaControlsView",
+      "NCLookHeaderContentView",
+      "NCMaterialView",
+      "NCNotificationListCellActionButton",
+      "NCNotificationLongLookView",
+      "NCNotificationShortLookView",
+      "SBFolderBackgroundView",
+      "SBFolderIconBackgroundView",
+      "UIAlertControllerVisualStyleActionSheet",
+      "UIAlertControllerVisualStyleAlert",
+      "_FSSwitchButton",
+      "_UIAlertControllerInterfaceActionGroupView",
+      "_UIAlertControlleriOSActionSheetCancelBackgroundView"
+    ],
+    "hooked_class_count": 18,
+    "hook_method_count": 21,
+    "categories_auto": [
+      "notifications",
+      "controlcenter",
+      "folders",
+      "display",
+      "theming",
+      "audio_media"
+    ],
+    "category_scores": {
+      "folders": 4,
+      "controlcenter": 8,
+      "notifications": 10,
+      "display": 2,
+      "theming": 2,
+      "audio_media": 2,
+      "files_packages": 2,
+      "ipados": 1,
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

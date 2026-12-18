@@ -1,0 +1,202 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-AXON16-GROUPING-001",
+    "name_ko": "잠금화면 알림을 앱별로 묶고 앱 아이콘으로 필터링 (Priority Hub 방식)",
+    "name_en": "Group lock screen notifications by app with an icon filter bar (Priority Hub style)",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "앱별 알림 그룹",
+      "알림 정리",
+      "group notifications by app",
+      "Priority Hub",
+      "Axon",
+      "NCNotificationStructuredListViewController insertNotificationRequest:",
+      "removeNotificationRequest:",
+      "AXNManager",
+      "notification filter by app"
+    ],
+    "summary": "-[NCNotificationStructuredListViewController insertNotificationRequest:/removeNotificationRequest:/modifyNotificationRequest:] are intercepted: the request is recorded in AXNManager (per bulletin.sectionID array of weak wrappers, counts, latest request) and %orig is only called when the request's app is the one selected in the icon bar. Showing/hiding later re-enters the same methods with a %property axnAllowChanges=YES guard so the real list is updated. Older iOS variants hook NCNotificationCombinedListViewController -…forCoalescedNotification:. Compatibility: -[NCNotificationListViewController hasVisibleContent] returns YES while hidden notifications exist (FastUnlockX) and SparkAutoUnlockX -externalBlocksUnlock blocks auto-unlock then; 'No older notifications' hint hidden via MSHookIvar; Darwin com.apple.iokit.hid.displayStatus resets selection on screen change.",
+    "call_flow": "new request -> NCNotificationStructuredListViewController -insertNotificationRequest: -> AXNManager insert (count/icon) -> AXNView refresh -> %orig only for selected app; tap icon -> AXNManager showNotificationRequestsForBundleIdentifier: -> axnAllowChanges=YES -> insert -> NO",
+    "project": "dakotadawolfe/axon-ios16-compatibility",
+    "commit": "5de63de57c2ccb0fdefb33e374c59e1517b0c040",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "257-359",
+        "role": "iOS 16 list controller interception"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "360-418",
+        "role": "compat hooks"
+      },
+      {
+        "path": "Tweak/AXNManager.m",
+        "lines": "160-378",
+        "role": "request store, show/hide via guarded re-entry"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "707-750",
+        "role": "prefs + %ctor"
+      }
+    ],
+    "classes": [
+      "NCNotificationStructuredListViewController",
+      "NCNotificationCombinedListViewController",
+      "NCNotificationListViewController",
+      "NCNotificationListSectionRevealHintView",
+      "SparkAutoUnlockX",
+      "NCNotificationMasterList",
+      "NCNotificationRequest"
+    ],
+    "methods": [
+      "-insertNotificationRequest:",
+      "-removeNotificationRequest:",
+      "-modifyNotificationRequest:",
+      "-revealNotificationHistory:animated:",
+      "-hasVisibleContent",
+      "-externalBlocksUnlock",
+      "-viewDidAppear:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsUIKit",
+      "CoverSheet"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/me.nepeta.axon.plist read in loadPrefs (not jbroot-aware); Darwin me.nepeta.axon/ReloadPrefs. Groups AxonHorizontal/AxonVertical chosen at launch.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.x",
+      "notes": "control Depends firmware (>= 16.0); README targets iOS 16 roothide. Code keeps iOS 12-15 class variants (SBDashBoard*, NCNotificationCombinedListViewController).",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (Axon by Nepeta & Baw Appie). Copy only into GPL projects.",
+    "reuse_value": 4,
+    "disable_method": "Enabled=false in prefs + respring; uninstall deb.",
+    "test_method": "Receive notifications from two apps while locked: only icons appear; tapping an icon shows that app's notifications.",
+    "known_issues": "Prefs path not jbroot-relative (roothide build may not read it). Weak wrappers can drop requests.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-PRIORITYHUB-GROUPING-001",
+      "IOS-NOTIFICATIONS-LSRESTORE-TOPDOWN-006"
+    ],
+    "comparison": "Axon's guarded re-entry into the system insert/remove methods keeps Apple's own list consistent; PriorityHub (iOS 7-9 era) replaced the list UI instead.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-AXON16-ICONBAR-002",
+    "name_ko": "잠금화면 알림 영역에 커스텀 뷰(앱 아이콘 바) 추가",
+    "name_en": "Add a custom view (app icon bar) into the lock screen notification area",
+    "category": "lockscreen",
+    "subcategories": [
+      "notifications",
+      "widgets"
+    ],
+    "keywords": [
+      "잠금화면 뷰 추가",
+      "알림 위 커스텀 뷰",
+      "add view to lock screen",
+      "CSCombinedListViewController viewDidLoad",
+      "CSNotificationAdjunctListViewController",
+      "_stackView addArrangedSubview",
+      "AXNView",
+      "adjunct list"
+    ],
+    "summary": "Horizontal mode: -[CSNotificationAdjunctListViewController viewDidLoad] gets its private _stackView via KVC and adds AXNView (a UICollectionView of app icons) as an arranged subview; -_updatePresentingContent and -_insertItem:animated: re-append it to stay last, and -isPresentingContent returns YES so the adjunct area is laid out. Alternative (location=1/autoLayout off) adds it to CSCombinedListViewController.view with fixed Y. Vertical mode pins a 90pt column to the leading/trailing safe area of CSCombinedListViewController.view and adjusts list insetMargins.",
+    "call_flow": "CSNotificationAdjunctListViewController -viewDidLoad -> _stackView addArrangedSubview:AXNView -> -_updatePresentingContent -> re-append",
+    "project": "dakotadawolfe/axon-ios16-compatibility",
+    "commit": "5de63de57c2ccb0fdefb33e374c59e1517b0c040",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "424-529",
+        "role": "vertical layout"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "536-706",
+        "role": "horizontal layout (adjunct stack view)"
+      },
+      {
+        "path": "Tweak/AXNView.m",
+        "lines": "1-269",
+        "role": "icon collection view"
+      }
+    ],
+    "classes": [
+      "CSNotificationAdjunctListViewController",
+      "CSCombinedListViewController",
+      "SBDashBoardNotificationAdjunctListViewController",
+      "AXNView"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-_updatePresentingContent",
+      "-_insertItem:animated:",
+      "-isPresentingContent",
+      "-insetMargins"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsUIKit",
+      "CoverSheet"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/me.nepeta.axon.plist read in loadPrefs (not jbroot-aware); Darwin me.nepeta.axon/ReloadPrefs. Groups AxonHorizontal/AxonVertical chosen at launch.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.x",
+      "notes": "control Depends firmware (>= 16.0); README targets iOS 16 roothide. Code keeps iOS 12-15 class variants (SBDashBoard*, NCNotificationCombinedListViewController).",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (Axon by Nepeta & Baw Appie). Copy only into GPL projects.",
+    "reuse_value": 4,
+    "disable_method": "Enabled=false in prefs + respring; uninstall deb.",
+    "test_method": "Lock with notifications pending: icon row appears below media/adjunct items; play music and ensure order is kept.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-LOCKSCREEN-SOKO-WIDGETS-001",
+      "IOS-LOCKSCREEN-SIMPLELOCKCLOCK-STYLE-001"
+    ],
+    "comparison": "Using the adjunct list's stack view integrates with the system layout (moves with media player); overlaying on CoverSheet view is simpler but needs manual positioning.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

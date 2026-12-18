@@ -1,0 +1,112 @@
+[
+  {
+    "id": "IOS-STATUSBAR-BBI-OVERLAY-001",
+    "name_ko": "상태바 영역에 블루투스 기기 배터리 오버레이 창 (탭하면 다음 기기, BCBatteryDevice 갱신)",
+    "name_en": "Bluetooth device battery overlay window in the status bar area (tap to cycle devices, BCBatteryDevice updates)",
+    "category": "statusbar",
+    "subcategories": [
+      "battery_charging",
+      "connectivity",
+      "springboard"
+    ],
+    "keywords": [
+      "bluetooth battery status bar",
+      "블루투스 배터리 상태바",
+      "에어팟 배터리 표시",
+      "BCBatteryDeviceController connectedDevices",
+      "BCBatteryDevice setPercentCharge",
+      "secure UIWindow _setSecure",
+      "_UIStatusBar setForegroundColor styleAttributes",
+      "frontDisplayDidChange blacklist",
+      "com.apple.springboard.screenchanged"
+    ],
+    "summary": "Creates a secure (_setSecure:YES) UIWindow in SpringBoard with glyph, percentage and name labels and a tap recognizer that cycles connected devices; observes BCBatteryDeviceControllerConnectedDevicesDidChange, com.apple.springboard.screenchanged and UIWindowDidRotateNotification. Hooks BCBatteryDevice setCharging:/setPercentCharge:/setBatterySaverModeActive: for live updates, -[_UIStatusBar setForegroundColor:] to follow status bar tint (styleAttributes.imageTintColor), SpringBoard frontDisplayDidChange: for per-app blacklist and SBCoverSheetPresentationManager isPresented to hide on lock screen. Optional group replaces the headphone glyph by device type.",
+    "project": "lwlsw/BluetoothBatteryInfo",
+    "commit": "a3fbfd3dcd88f7d7e35f46ccfbf80f0faa362137",
+    "files": [
+      {
+        "path": "BluetoothBatteryInfo.xm",
+        "lines": "85-125",
+        "role": "overlay window setup"
+      },
+      {
+        "path": "BluetoothBatteryInfo.xm",
+        "lines": "565-633",
+        "role": "hooks"
+      },
+      {
+        "path": "BluetoothBatteryInfo.xm",
+        "lines": "635-760",
+        "role": "dynamic headphone icon group"
+      },
+      {
+        "path": "BluetoothBatteryInfo.xm",
+        "lines": "811-860",
+        "role": "ctor"
+      }
+    ],
+    "classes": [
+      "BCBatteryDeviceController",
+      "BCBatteryDevice",
+      "_UIStatusBar",
+      "SpringBoard",
+      "SBCoverSheetPresentationManager",
+      "UIWindow"
+    ],
+    "methods": [
+      "-connectedDevices",
+      "-setPercentCharge:",
+      "-setCharging:",
+      "-setBatterySaverModeActive:",
+      "-setForegroundColor:",
+      "-styleAttributes",
+      "-frontDisplayDidChange:",
+      "-isPresented",
+      "-_setSecure:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "BatteryCenter",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei + libspark pickers.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 13."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.spark.libsparkapplist",
+      "com.spark.libsparkcolourpicker",
+      "preferenceloader",
+      "ws.hbang.common"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: derived code must stay GPL-3.0 with source; re-implement for other licences.",
+    "reuse_value": 3,
+    "disable_method": "Prefs / uninstall.",
+    "test_method": "Connect AirPods: percentage appears near status bar.",
+    "known_issues": "Overlay must be positioned per device model (screen dimension tables).",
+    "alternatives": [
+      "IOS-STATUSBAR-AIRPODSGLYPH-BTGLYPH-001",
+      "IOS-BATTERY-QUANTA-CASEPCT-001"
+    ],
+    "comparison": "Status bar overlays: separate secure UIWindow placed in the status bar area (BluetoothBatteryInfo; simple, but must track orientation, lock screen and blacklisted apps itself) vs. replacing the item image inside the real status bar (AirPodsGlyph _UIStatusBarBluetoothItem imageForUpdate:; inherits layout, tint and all processes) vs. data-entry replacement (SingleMute). Prefer in-bar item/data hooks for glyphs; use an overlay window only for rich content.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,847 @@
+[
+  {
+    "project": "khanhduytran0/TrollPad",
+    "commit": "3a841b3aa26d96df2acbcdb129dcfddf69a62b06",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 (build min 15.0); control Depends firmware (>= 14.0); README: Stage Manager requires iOS 16+, floating keyboard iOS 16+; code comments reference iOS 16.0/16.1 and iOS 18 (SBSwitcherController fix).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": ".github/workflows/build.yml builds THEOS_PACKAGE_SCHEME=rootless; roothide line commented out"
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation",
+      "UIKit",
+      "MobileGestalt"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 5,
+    "dependencies": [
+      "mobilesubstrate",
+      "plistbuddy"
+    ],
+    "reuse_notes": "No license file: reference-only. Most hooks are one-line return overrides and easy to re-implement independently.",
+    "prefs": "TPPrefsObserver KVO-observes NSUserDefaults.standardUserDefaults keys TP* inside SpringBoard (prefs bundle writes into SpringBoard's domain); UI part reads /var/mobile/Library/Preferences/com.kdt.trollpad.plist (ROOT_PATH) with Darwin notification com.kdt.trollpad/saved.",
+    "disable_method": "Uninstall com.kdt.trollpad and respring; if Stage Manager causes a respring loop boot safe mode (README recommends toggling Stage Manager only via the CC module).",
+    "id": "IOS-IPADOS-TROLLPAD-IDIOM-001",
+    "name_ko": "특정 SpringBoard 코드 경로에서만 iPad idiom 위장",
+    "name_en": "Scoped iPad idiom spoofing around selected SpringBoard methods",
+    "category": "ipados",
+    "subcategories": [
+      "springboard"
+    ],
+    "keywords": [
+      "iPad idiom",
+      "아이패드 모드",
+      "아이폰을 아이패드처럼",
+      "userInterfaceIdiom",
+      "UIUserInterfaceIdiomPad",
+      "forcePadIdiom",
+      "idiom spoof",
+      "SBMainSwitcherControllerCoordinator"
+    ],
+    "summary": "Instead of globally returning iPad from -[UIDevice userInterfaceIdiom] (which breaks layouts), a counter forcePadIdiom is incremented around %orig of specific methods that branch on idiom: SBFullScreenSwitcherLiveContentOverlayCoordinator layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext: (multitasking '...' button), SBMainSwitcherControllerCoordinator _loadContentViewControllerIfNecessaryForWindowScene: (iOS 16 split/slide/stage), SBSwitcherController _updateContentViewControllerIfNeeded (iOS 18), SBTraitsSceneParticipantDelegate _orientationMode, SBTraitsPipelineManager, UIApplication _defaultSupportedInterfaceOrientations. The UIDevice hook returns Pad while the counter > 0. A DEBUG_LOG_IDIOM build logs every caller's symbolicated stack to find such call sites. For the external display, the screen's traitCollection idiom field is patched directly at offset 8 before _UIStatusBar prepares its visual provider.",
+    "call_flow": "SpringBoard method X -> hook: forcePadIdiom++ -> %orig -> (internal) UIDevice userInterfaceIdiom -> Pad -> forcePadIdiom-- -> return",
+    "files": [
+      {
+        "path": "TweakSB.x",
+        "lines": "20-153,184-207,270-277",
+        "role": "counter + scoped hooks + status bar fix"
+      }
+    ],
+    "classes": [
+      "UIDevice",
+      "SBFullScreenSwitcherLiveContentOverlayCoordinator",
+      "SBMainSwitcherControllerCoordinator",
+      "SBSwitcherController",
+      "SBTraitsSceneParticipantDelegate",
+      "SBTraitsPipelineManager",
+      "_UIStatusBar",
+      "UIStatusBarWindow"
+    ],
+    "methods": [
+      "-userInterfaceIdiom",
+      "-layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:",
+      "-_loadContentViewControllerIfNecessaryForWindowScene:",
+      "-_updateContentViewControllerIfNeeded",
+      "-_orientationMode",
+      "-_defaultSupportedInterfaceOrientations",
+      "-_prepareVisualProviderIfNeeded"
+    ],
+    "test_method": "Install on iPhone, open an app: the '...' multitasking button appears at top; rest of SpringBoard keeps iPhone layout.",
+    "known_issues": "Not thread-safe (global counter); directly writing into UITraitCollection memory (collection[1]) is layout-dependent and can crash on a different iOS build.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "khanhduytran0/TrollPad",
+    "commit": "3a841b3aa26d96df2acbcdb129dcfddf69a62b06",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 (build min 15.0); control Depends firmware (>= 14.0); README: Stage Manager requires iOS 16+, floating keyboard iOS 16+; code comments reference iOS 16.0/16.1 and iOS 18 (SBSwitcherController fix).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation",
+      "UIKit",
+      "MobileGestalt"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "plistbuddy"
+    ],
+    "reuse_notes": "No license file: reference-only. Most hooks are one-line return overrides and easy to re-implement independently.",
+    "prefs": "TPPrefsObserver KVO-observes NSUserDefaults.standardUserDefaults keys TP* inside SpringBoard (prefs bundle writes into SpringBoard's domain); UI part reads /var/mobile/Library/Preferences/com.kdt.trollpad.plist (ROOT_PATH) with Darwin notification com.kdt.trollpad/saved.",
+    "disable_method": "Uninstall com.kdt.trollpad and respring; if Stage Manager causes a respring loop boot safe mode (README recommends toggling Stage Manager only via the CC module).",
+    "id": "IOS-IPADOS-TROLLPAD-MEDUSA-001",
+    "name_ko": "아이폰에서 Split View/Slide Over 활성화",
+    "name_en": "Enable Split View and Slide Over on iPhone (Medusa capabilities)",
+    "category": "ipados",
+    "subcategories": [
+      "multitasking",
+      "floating_windows"
+    ],
+    "keywords": [
+      "split view iphone",
+      "아이폰 화면 분할",
+      "slide over",
+      "슬라이드 오버",
+      "Medusa",
+      "medusaCapabilities",
+      "isMedusaEnabled",
+      "isMedusaCapable",
+      "DeviceSupportsEnhancedMultitasking",
+      "MGGetBoolAnswer"
+    ],
+    "summary": "Unlocks SpringBoard's iPad multitasking ('Medusa') stack: MGGetBoolAnswer is hooked (%hookf) to return YES for DeviceSupportsEnhancedMultitasking; SBPlatformController -medusaCapabilities returns 2 and -isHomeGestureEnabled YES; SBMainWorkspace -isMedusaEnabled YES; SBApplication -isMedusaCapable returns YES for apps supporting portrait (or all if pref) and -_supportsApplicationType: YES; SBMedusaConfigurationUsageMetric -_isFloatingActive YES; UISApplicationInitializationContext init is forced to supportAppSceneRequests:YES so apps can open multiple scenes.",
+    "call_flow": "SpringBoard multitasking gate -> MGGetBoolAnswer(DeviceSupportsEnhancedMultitasking)=YES / medusaCapabilities=2 / isMedusaEnabled=YES -> SBApplication isMedusaCapable -> drag app from dock/'...' menu into split view",
+    "files": [
+      {
+        "path": "TweakSB.x",
+        "lines": "293-338,390-397",
+        "role": "Medusa enablement hooks"
+      }
+    ],
+    "classes": [
+      "SBPlatformController",
+      "SBMainWorkspace",
+      "SBApplication",
+      "SBMedusaConfigurationUsageMetric",
+      "UISApplicationInitializationContext"
+    ],
+    "methods": [
+      "-medusaCapabilities",
+      "-isMedusaEnabled",
+      "-isMedusaCapable",
+      "-_supportsApplicationType:",
+      "-_isFloatingActive",
+      "-initWithMainDisplayContext:launchDisplayContext:deviceContext:persistedSceneIdentifiers:supportAppSceneRequests:"
+    ],
+    "functions": [
+      "MGGetBoolAnswer"
+    ],
+    "test_method": "Open an app, tap '...' -> Split View; drag a second app; check Slide Over works.",
+    "known_issues": "Landscape safe-area margins affect split layout on notched iPhones (README side effects).",
+    "alternatives": [
+      "IOS-IPADOS-MILKYWAY-MEDUSA-001",
+      "IOS-IPADOS-SPLITVIEWENABLER-MEDUSA-001"
+    ],
+    "comparison": "TrollPad enables the whole Medusa stack system-wide for modern iOS (15-18); SplitViewEnabler targets iOS 12 by other flags; MilkyWay only overrides per-app isMedusaCapable."
+  },
+  {
+    "project": "khanhduytran0/TrollPad",
+    "commit": "3a841b3aa26d96df2acbcdb129dcfddf69a62b06",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 (build min 15.0); control Depends firmware (>= 14.0); README: Stage Manager requires iOS 16+, floating keyboard iOS 16+; code comments reference iOS 16.0/16.1 and iOS 18 (SBSwitcherController fix).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation",
+      "UIKit",
+      "MobileGestalt"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "plistbuddy"
+    ],
+    "reuse_notes": "No license file: reference-only. Most hooks are one-line return overrides and easy to re-implement independently.",
+    "prefs": "TPPrefsObserver KVO-observes NSUserDefaults.standardUserDefaults keys TP* inside SpringBoard (prefs bundle writes into SpringBoard's domain); UI part reads /var/mobile/Library/Preferences/com.kdt.trollpad.plist (ROOT_PATH) with Darwin notification com.kdt.trollpad/saved.",
+    "disable_method": "Uninstall com.kdt.trollpad and respring; if Stage Manager causes a respring loop boot safe mode (README recommends toggling Stage Manager only via the CC module).",
+    "id": "IOS-MULTI-TROLLPAD-GRIDSWITCHER-001",
+    "name_ko": "iPad식 그리드 앱 전환기 (크기/간격 조정)",
+    "name_en": "iPad-style grid app switcher with scaled cards",
+    "category": "multitasking",
+    "subcategories": [
+      "ipados",
+      "animations"
+    ],
+    "keywords": [
+      "grid switcher",
+      "그리드 앱 전환기",
+      "앱 스위처 격자",
+      "effectiveSwitcherStyle",
+      "SBAppSwitcherSettings",
+      "setGridSwitcherPageScale:",
+      "isDevicePad",
+      "SBFluidSwitcherViewController",
+      "app switcher style"
+    ],
+    "summary": "-[SBAppSwitcherSettings effectiveSwitcherStyle] returns 2 (grid). Optional scaling overrides setter defaults: setGridSwitcherPageScale:0.38, vertical natural spacing 65/40 and horizontal interpage spacing 30/10 (portrait/landscape). -[SBFluidSwitcherViewController isDevicePad] returns a pref to use iPad app-switching animations; -[SBAppSwitcherSettings setDefaultValues] zeroes icon/label spacing to fix truncated names.",
+    "call_flow": "switcher open -> SBAppSwitcherSettings effectiveSwitcherStyle=2 -> grid layout uses overridden scale/spacing setters",
+    "files": [
+      {
+        "path": "TweakSB.x",
+        "lines": "247-268,346-372",
+        "role": "switcher style + grid metrics"
+      }
+    ],
+    "classes": [
+      "SBAppSwitcherSettings",
+      "SBFluidSwitcherViewController"
+    ],
+    "methods": [
+      "-effectiveSwitcherStyle",
+      "-setGridSwitcherPageScale:",
+      "-setGridSwitcherVerticalNaturalSpacingPortrait:",
+      "-setGridSwitcherHorizontalInterpageSpacingLandscape:",
+      "-isDevicePad",
+      "-setDefaultValues"
+    ],
+    "test_method": "Swipe up and hold: switcher shows a grid of small cards like iPadOS.",
+    "known_issues": "Forced style 2 is required for TrollPad's other features; non-grid style breaks.",
+    "alternatives": [
+      "IOS-MULTI-IPADSWITCHER-STYLE-001"
+    ],
+    "comparison": "Same SBAppSwitcherSettings mechanism as iPadSwitcher-Revived; TrollPad additionally tunes grid scale/spacing.",
+    "functions": []
+  },
+  {
+    "project": "khanhduytran0/TrollPad",
+    "commit": "3a841b3aa26d96df2acbcdb129dcfddf69a62b06",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "notes": "README: Stage Manager requires iOS 16+; symbol names for 16.0 and 16.1.x in %ctor.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation",
+      "UIKit",
+      "MobileGestalt"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 5,
+    "dependencies": [
+      "mobilesubstrate",
+      "plistbuddy"
+    ],
+    "reuse_notes": "No license file: reference-only. Most hooks are one-line return overrides and easy to re-implement independently.",
+    "prefs": "TPPrefsObserver KVO-observes NSUserDefaults.standardUserDefaults keys TP* inside SpringBoard (prefs bundle writes into SpringBoard's domain); UI part reads /var/mobile/Library/Preferences/com.kdt.trollpad.plist (ROOT_PATH) with Darwin notification com.kdt.trollpad/saved.",
+    "disable_method": "Uninstall com.kdt.trollpad and respring; if Stage Manager causes a respring loop boot safe mode (README recommends toggling Stage Manager only via the CC module).",
+    "id": "IOS-IPADOS-TROLLPAD-STAGEMGR-001",
+    "name_ko": "아이폰 Stage Manager 활성화 + 외부 디스플레이",
+    "name_en": "Enable Stage Manager (Chamois) on iPhone incl. external display",
+    "category": "ipados",
+    "subcategories": [
+      "multitasking",
+      "external_input",
+      "floating_windows"
+    ],
+    "keywords": [
+      "stage manager",
+      "스테이지 매니저",
+      "Chamois",
+      "Ensemble",
+      "_os_feature_enabled_impl",
+      "SBChamoisExternalDisplayControllerIsEnabled",
+      "SBExternalDisplayRuntimeAvailabilitySettings",
+      "외부 디스플레이",
+      "maximumNumberOfAppsOnStage"
+    ],
+    "summary": "Stage Manager (internal 'Chamois'/'Ensemble') is unlocked by: %hookf _os_feature_enabled_impl returning true for domain Ensemble / feature Enabled (in prefs bundle for the Settings pane); MSHookFunction on SpringBoardFoundation's SBChamoisExternalDisplayControllerIsEnabled (16.0) or SBFIsChamoisExternalDisplayControllerAvailable (16.1) via dlsym to return 1; SBExternalDisplayRuntimeAvailabilitySettings -setDefaultValues drops requireHardwareKeyboard/requirePointer; SBSwitcherChamoisSettings -maximumNumberOfAppsOnStage = 5; SBSwitcherChamoisLayoutAttributes grid widths/heights start at 150 pt; SBFluidSwitcherItemContainer -setAllowedTouchResizeCorners: forced to all corners on external screens. NSUserDefaults SBChamois* keys are transparently renamed to TPSBChamois* (and SBChamoisHideDock never set) to avoid boot/respring loops; postinst clones the ContinuousExposeModule CC bundle with UIDeviceFamily 1 so the CC toggle appears on iPhone.",
+    "call_flow": "CC toggle -> NSUserDefaults setBool:forKey:(SBChamois*) -> renamed TP key -> SpringBoard Chamois gate (_os_feature_enabled_impl/Ensemble, SBChamoisExternalDisplayControllerIsEnabled=1) -> Stage Manager layout with patched limits",
+    "files": [
+      {
+        "path": "TweakSB.x",
+        "lines": "154-182,226-245,374-411",
+        "role": "Chamois limits, resize corners, external display gates"
+      },
+      {
+        "path": "TrollPadPrefs/NSUserDefaults+hook.x",
+        "lines": "1-47",
+        "role": "SBChamois key redirection"
+      },
+      {
+        "path": "TrollPadPrefs/libfeatureflags+hook.x",
+        "lines": "1-9",
+        "role": "feature flag override"
+      },
+      {
+        "path": "layout/DEBIAN/postinst",
+        "lines": "1-30",
+        "role": "CC module clone"
+      }
+    ],
+    "classes": [
+      "SBSwitcherChamoisSettings",
+      "SBSwitcherChamoisLayoutAttributes",
+      "SBExternalDisplayRuntimeAvailabilitySettings",
+      "SBFluidSwitcherItemContainer",
+      "NSUserDefaults",
+      "SBAppResizeGrabberView"
+    ],
+    "methods": [
+      "-maximumNumberOfAppsOnStage",
+      "-setGridWidths:",
+      "-setGridHeights:",
+      "-setDefaultValues",
+      "-setAllowedTouchResizeCorners:",
+      "-setBool:forKey:",
+      "-boolForKey:"
+    ],
+    "functions": [
+      "_os_feature_enabled_impl",
+      "SBChamoisExternalDisplayControllerIsEnabled",
+      "SBFIsChamoisExternalDisplayControllerAvailable",
+      "MSHookFunction",
+      "dlsym"
+    ],
+    "test_method": "Add Stage Manager CC module, enable it: apps open as resizable stage windows; plug HDMI/AirPlay display -> extended desktop.",
+    "known_issues": "Known respring loop risk if SBChamoisHideDock is set (explicitly blocked). Comment notes clang may not PAC the replacement function (dummy printf workaround).",
+    "alternatives": []
+  },
+  {
+    "project": "khanhduytran0/TrollPad",
+    "commit": "3a841b3aa26d96df2acbcdb129dcfddf69a62b06",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 (build min 15.0); control Depends firmware (>= 14.0); README: Stage Manager requires iOS 16+, floating keyboard iOS 16+; code comments reference iOS 16.0/16.1 and iOS 18 (SBSwitcherController fix).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation",
+      "UIKit",
+      "MobileGestalt"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "plistbuddy"
+    ],
+    "reuse_notes": "No license file: reference-only. Most hooks are one-line return overrides and easy to re-implement independently.",
+    "prefs": "TPPrefsObserver KVO-observes NSUserDefaults.standardUserDefaults keys TP* inside SpringBoard (prefs bundle writes into SpringBoard's domain); UI part reads /var/mobile/Library/Preferences/com.kdt.trollpad.plist (ROOT_PATH) with Darwin notification com.kdt.trollpad/saved.",
+    "disable_method": "Uninstall com.kdt.trollpad and respring; if Stage Manager causes a respring loop boot safe mode (README recommends toggling Stage Manager only via the CC module).",
+    "id": "IOS-DOCK-TROLLPAD-FLOATDOCK-001",
+    "name_ko": "아이폰에서 iPad 플로팅 독 활성화",
+    "name_en": "Enable iPad floating dock on iPhone",
+    "category": "dock",
+    "subcategories": [
+      "ipados"
+    ],
+    "keywords": [
+      "floating dock",
+      "플로팅 독",
+      "아이패드 독",
+      "isFloatingDockSupported",
+      "SBFloatingDockController",
+      "recent apps dock",
+      "App Library dock"
+    ],
+    "summary": "+[SBFloatingDockController isFloatingDockSupported] returns YES when the pref is on, so SpringBoard builds the iPad floating dock (with recents and App Library button) instead of the iPhone dock. A commented-out SBFloatingDockView contentHeightForBounds: hook shows an attempted landscape height fix.",
+    "call_flow": "SpringBoard dock setup -> +[SBFloatingDockController isFloatingDockSupported] -> YES -> floating dock view hierarchy",
+    "files": [
+      {
+        "path": "TweakSB.x",
+        "lines": "71-82,340-344",
+        "role": "floating dock gate"
+      }
+    ],
+    "classes": [
+      "SBFloatingDockController"
+    ],
+    "methods": [
+      "+isFloatingDockSupported"
+    ],
+    "test_method": "Enable 'Floating dock' and respring: dock floats and shows recent apps; swipe up in apps shows the dock.",
+    "known_issues": "Needs respring; dock height in landscape not adjusted.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "khanhduytran0/TrollPad",
+    "commit": "3a841b3aa26d96df2acbcdb129dcfddf69a62b06",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 (build min 15.0); control Depends firmware (>= 14.0); README: Stage Manager requires iOS 16+, floating keyboard iOS 16+; code comments reference iOS 16.0/16.1 and iOS 18 (SBSwitcherController fix).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation",
+      "UIKit",
+      "MobileGestalt"
+    ],
+    "target_processes": [
+      "all UIKit apps (Filter com.apple.UIKit)"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "plistbuddy"
+    ],
+    "reuse_notes": "No license file: reference-only. Most hooks are one-line return overrides and easy to re-implement independently.",
+    "prefs": "/var/mobile/Library/Preferences/com.kdt.trollpad.plist key TPShowShortcutButtonsOnKeyboard; Darwin notify com.kdt.trollpad/saved.",
+    "disable_method": "Uninstall com.kdt.trollpad and respring; if Stage Manager causes a respring loop boot safe mode (README recommends toggling Stage Manager only via the CC module).",
+    "id": "IOS-KEYBOARD-TROLLPAD-PADKB-001",
+    "name_ko": "아이폰에서 iPad 키보드/플로팅 키보드 사용",
+    "name_en": "iPad keyboard layout and floating keyboard on iPhone",
+    "category": "keyboard",
+    "subcategories": [
+      "ipados"
+    ],
+    "keywords": [
+      "ipad keyboard",
+      "아이패드 키보드",
+      "플로팅 키보드",
+      "floating keyboard",
+      "UIKeyboardGetSafeDeviceIdiom",
+      "UIKeyboardImpl",
+      "deviceSpecificPaddingForInterfaceOrientation:inputMode:",
+      "UISystemInputAssistantViewController",
+      "UIKeyboardDockView"
+    ],
+    "summary": "A UIKit-wide dylib hooks the C function UIKeyboardGetSafeDeviceIdiom (%hookf) to return Pad, which switches UIKit's keyboard to the iPad layout and enables the floating keyboard. Side effects are fixed by temporarily turning the override off (flag) around +[UIKeyboardImpl deviceSpecificPaddingForInterfaceOrientation:inputMode:] and -[UISystemInputAssistantViewController _centerViewWidthForTraitCollection:interfaceOrientation:]; assistant (shortcut) buttons are shown only if pref; bottom padding for floating mode is adjusted in UIKeyboardDockView -bounds and UIInputWindowControllerHosting -_inputViewPadding on Face ID devices.",
+    "call_flow": "any app keyboard -> UIKeyboardGetSafeDeviceIdiom() -> Pad -> iPad keyboard; padding queries -> flag off -> %orig -> flag on",
+    "files": [
+      {
+        "path": "TweakUI.x",
+        "lines": "1-92",
+        "role": "keyboard idiom + padding fixes + prefs"
+      }
+    ],
+    "classes": [
+      "UIKeyboardImpl",
+      "UIKeyboardDockView",
+      "UISystemInputAssistantViewController",
+      "UIInputWindowControllerHosting"
+    ],
+    "methods": [
+      "+deviceSpecificPaddingForInterfaceOrientation:inputMode:",
+      "-bounds",
+      "-_centerViewWidthForTraitCollection:interfaceOrientation:",
+      "-setInputAssistantButtonItemsForResponder:",
+      "-_inputViewPadding"
+    ],
+    "functions": [
+      "UIKeyboardGetSafeDeviceIdiom"
+    ],
+    "test_method": "Open Notes: keyboard shows iPad layout; pinch keyboard to make it float.",
+    "known_issues": "README: floating keyboard only works on iOS 16+; injected into every UIKit process.",
+    "alternatives": []
+  },
+  {
+    "project": "khanhduytran0/TrollPad",
+    "commit": "3a841b3aa26d96df2acbcdb129dcfddf69a62b06",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 (build min 15.0); control Depends firmware (>= 14.0); README: Stage Manager requires iOS 16+, floating keyboard iOS 16+; code comments reference iOS 16.0/16.1 and iOS 18 (SBSwitcherController fix).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation",
+      "UIKit",
+      "MobileGestalt"
+    ],
+    "target_processes": [
+      "all UIKit apps"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "plistbuddy"
+    ],
+    "reuse_notes": "No license file: reference-only. Most hooks are one-line return overrides and easy to re-implement independently.",
+    "prefs": "TPPrefsObserver KVO-observes NSUserDefaults.standardUserDefaults keys TP* inside SpringBoard (prefs bundle writes into SpringBoard's domain); UI part reads /var/mobile/Library/Preferences/com.kdt.trollpad.plist (ROOT_PATH) with Darwin notification com.kdt.trollpad/saved.",
+    "disable_method": "Uninstall com.kdt.trollpad and respring; if Stage Manager causes a respring loop boot safe mode (README recommends toggling Stage Manager only via the CC module).",
+    "id": "IOS-EXTINPUT-TROLLPAD-POINTER-001",
+    "name_ko": "아이폰에서 포인터(마우스/트랙패드) 인터랙션·호버 활성화",
+    "name_en": "Enable UIPointerInteraction / hover effects on iPhone",
+    "category": "external_input",
+    "subcategories": [
+      "ipados"
+    ],
+    "keywords": [
+      "pointer interaction",
+      "마우스 포인터",
+      "트랙패드",
+      "hover",
+      "UIPointerInteraction",
+      "_updateInteractionIsEnabled",
+      "UIHoverGestureRecognizer",
+      "_UIPointerInteractionDriver",
+      "pointer effect"
+    ],
+    "summary": "UIPointerInteraction normally enables its drivers only on iPad idiom. -[UIPointerInteraction _updateInteractionIsEnabled] is re-implemented: drivers get view = enabled ? self.view : nil without the idiom check; when disabled it removes the presentation-transition observer and clears the private _observingPresentationNotification BOOL via a cached ivar offset (ivar_getOffset) for speed.",
+    "call_flow": "UIView addInteraction:(UIPointerInteraction) -> _updateInteractionIsEnabled (replaced) -> driver.view = view -> pointer hover effects work with a mouse",
+    "files": [
+      {
+        "path": "TweakUI.x",
+        "lines": "12-32",
+        "role": "pointer interaction enablement"
+      }
+    ],
+    "classes": [
+      "UIPointerInteraction"
+    ],
+    "methods": [
+      "-_updateInteractionIsEnabled",
+      "-drivers"
+    ],
+    "functions": [
+      "ivar_getOffset",
+      "class_getInstanceVariable"
+    ],
+    "test_method": "Connect a Bluetooth mouse (AssistiveTouch pointer) and hover over buttons in apps: iPadOS-style hover highlights appear.",
+    "known_issues": "Full replacement (no %orig): any Apple changes to the method's logic are lost.",
+    "alternatives": []
+  },
+  {
+    "project": "khanhduytran0/TrollPad",
+    "commit": "3a841b3aa26d96df2acbcdb129dcfddf69a62b06",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 (build min 15.0); control Depends firmware (>= 14.0); README: Stage Manager requires iOS 16+, floating keyboard iOS 16+; code comments reference iOS 16.0/16.1 and iOS 18 (SBSwitcherController fix).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "Preferences"
+    ],
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 3,
+    "dependencies": [
+      "mobilesubstrate",
+      "plistbuddy"
+    ],
+    "reuse_notes": "No license file: reference-only. Most hooks are one-line return overrides and easy to re-implement independently.",
+    "prefs": "TPPrefsObserver KVO-observes NSUserDefaults.standardUserDefaults keys TP* inside SpringBoard (prefs bundle writes into SpringBoard's domain); UI part reads /var/mobile/Library/Preferences/com.kdt.trollpad.plist (ROOT_PATH) with Darwin notification com.kdt.trollpad/saved.",
+    "disable_method": "Uninstall com.kdt.trollpad and respring; if Stage Manager causes a respring loop boot safe mode (README recommends toggling Stage Manager only via the CC module).",
+    "id": "IOS-SETTINGS-TROLLPAD-SPECREDIRECT-001",
+    "name_ko": "Apple 설정 패널의 스펙 키를 리다이렉트/비활성화",
+    "name_en": "Redirect keys / disable rows of a stock Settings pane (PSListController specifiers)",
+    "category": "settings_app",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "settings pane hook",
+      "설정 앱 항목 수정",
+      "PSSpecifier",
+      "specifiers",
+      "DBSMultitaskingContinuousExposeController",
+      "PSListController",
+      "key redirect",
+      "설정 키 변경"
+    ],
+    "summary": "The prefs bundle (loaded into Settings) hooks Apple's Display & Brightness multitasking pane DBSMultitaskingContinuousExposeController -specifiers: every PSSpecifier whose properties[key] starts with SBChamois gets 'TP' prefixed so toggling writes harmless shadow keys; DBSContinuousExposeLayoutTableViewCell -dockOptionView is dimmed and made non-interactive. Combined with the NSUserDefaults key-renaming hook this lets the stock UI drive the tweak safely.",
+    "call_flow": "Settings opens multitasking pane -> -specifiers -> %orig -> rewrite specifier.properties[key] -> PSListController reads/writes TP keys",
+    "files": [
+      {
+        "path": "TrollPadPrefs/DBSMultitaskingContinuousExposeController+hook.x",
+        "lines": "1-27",
+        "role": "specifier rewrite + cell disable"
+      }
+    ],
+    "classes": [
+      "DBSMultitaskingContinuousExposeController",
+      "PSSpecifier",
+      "DBSContinuousExposeLayoutTableViewCell"
+    ],
+    "methods": [
+      "-specifiers",
+      "-dockOptionView"
+    ],
+    "test_method": "Open Settings > Multitasking/Stage Manager: toggles work, dock option is greyed out.",
+    "known_issues": "Pane class names change between iOS versions.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "khanhduytran0/TrollPad",
+    "commit": "3a841b3aa26d96df2acbcdb129dcfddf69a62b06",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 (build min 15.0); control Depends firmware (>= 14.0); README: Stage Manager requires iOS 16+, floating keyboard iOS 16+; code comments reference iOS 16.0/16.1 and iOS 18 (SBSwitcherController fix).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation",
+      "UIKit",
+      "MobileGestalt"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "plistbuddy"
+    ],
+    "reuse_notes": "No license file: reference-only. Most hooks are one-line return overrides and easy to re-implement independently.",
+    "prefs": "TPPrefsObserver KVO-observes NSUserDefaults.standardUserDefaults keys TP* inside SpringBoard (prefs bundle writes into SpringBoard's domain); UI part reads /var/mobile/Library/Preferences/com.kdt.trollpad.plist (ROOT_PATH) with Darwin notification com.kdt.trollpad/saved.",
+    "disable_method": "Uninstall com.kdt.trollpad and respring; if Stage Manager causes a respring loop boot safe mode (README recommends toggling Stage Manager only via the CC module).",
+    "id": "IOS-DISPLAY-TROLLPAD-ROTATE-001",
+    "name_ko": "홈 화면/잠금 화면 가로·뒤집기 회전 허용",
+    "name_en": "Allow landscape / upside-down Home Screen and Lock Screen",
+    "category": "display",
+    "subcategories": [
+      "homescreen",
+      "lockscreen"
+    ],
+    "keywords": [
+      "landscape home screen",
+      "홈 화면 가로 모드",
+      "upside down",
+      "화면 뒤집기",
+      "homeScreenRotationStyle",
+      "supportedInterfaceOrientations",
+      "_isAllowedToHavePortraitUpsideDown",
+      "SBHomeScreenViewController",
+      "SBCoverSheetPrimarySlidingViewController"
+    ],
+    "summary": "-[SpringBoard homeScreenRotationStyle] returns 1 (rotate) when the pref is on; SBHomeScreenViewController and SBCoverSheetPrimarySlidingViewController -supportedInterfaceOrientations OR in UIInterfaceOrientationMaskPortraitUpsideDown; SBTraitsSceneParticipantDelegate -_isAllowedToHavePortraitUpsideDown YES.",
+    "call_flow": "device rotates -> SpringBoard homeScreenRotationStyle / VC supportedInterfaceOrientations -> rotation allowed",
+    "files": [
+      {
+        "path": "TweakSB.x",
+        "lines": "194-198,279-305",
+        "role": "rotation overrides"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBHomeScreenViewController",
+      "SBCoverSheetPrimarySlidingViewController",
+      "SBTraitsSceneParticipantDelegate"
+    ],
+    "methods": [
+      "-homeScreenRotationStyle",
+      "-supportedInterfaceOrientations",
+      "-_isAllowedToHavePortraitUpsideDown"
+    ],
+    "test_method": "Rotate device with rotation lock off on home screen -> icons rotate to landscape / upside down.",
+    "known_issues": "Upside-down on Face ID iPhones overlaps the notch area.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "khanhduytran0/TrollPad",
+    "commit": "3a841b3aa26d96df2acbcdb129dcfddf69a62b06",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 (build min 15.0); control Depends firmware (>= 14.0); README: Stage Manager requires iOS 16+, floating keyboard iOS 16+; code comments reference iOS 16.0/16.1 and iOS 18 (SBSwitcherController fix).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation",
+      "UIKit",
+      "MobileGestalt"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 3,
+    "dependencies": [
+      "mobilesubstrate",
+      "plistbuddy"
+    ],
+    "reuse_notes": "No license file: reference-only. Most hooks are one-line return overrides and easy to re-implement independently.",
+    "prefs": "TPPrefsObserver KVO-observes NSUserDefaults.standardUserDefaults keys TP* inside SpringBoard (prefs bundle writes into SpringBoard's domain); UI part reads /var/mobile/Library/Preferences/com.kdt.trollpad.plist (ROOT_PATH) with Darwin notification com.kdt.trollpad/saved.",
+    "disable_method": "Uninstall com.kdt.trollpad and respring; if Stage Manager causes a respring loop boot safe mode (README recommends toggling Stage Manager only via the CC module).",
+    "id": "IOS-CC-TROLLPAD-HOMEBTNCC-001",
+    "name_ko": "홈 버튼 아이폰에서 iPad식 제스처/제어 센터 위치 강제",
+    "name_en": "Force home gesture and top-edge Control Center presentation on home-button iPhones",
+    "category": "controlcenter",
+    "subcategories": [
+      "gestures"
+    ],
+    "keywords": [
+      "control center top edge",
+      "제어 센터 위치",
+      "홈 제스처 강제",
+      "isHomeGestureEnabled",
+      "_defaultPresentationGesture",
+      "presentingEdge",
+      "CCSControlCenterDefaults",
+      "SBHomeGestureSettings"
+    ],
+    "summary": "Because iPad multitasking assumes gesture navigation, home-button devices get SBHomeGestureSettings -isHomeGestureEnabled YES (and SBPlatformController), CCSControlCenterDefaults -_defaultPresentationGesture 1 and SBControlCenterController -presentingEdge 1 so Control Center is pulled from the top edge instead of the bottom (which is now the home gesture).",
+    "call_flow": "system gesture setup -> SBHomeGestureSettings isHomeGestureEnabled=YES; CC presentation -> presentingEdge=1 (top)",
+    "files": [
+      {
+        "path": "TweakSB.x",
+        "lines": "209-224,313-317",
+        "role": "gesture/CC overrides"
+      }
+    ],
+    "classes": [
+      "CCSControlCenterDefaults",
+      "SBHomeGestureSettings",
+      "SBControlCenterController",
+      "SBPlatformController"
+    ],
+    "methods": [
+      "-_defaultPresentationGesture",
+      "-isHomeGestureEnabled",
+      "-presentingEdge"
+    ],
+    "test_method": "On an iPhone 8/SE: swipe up from bottom goes home, swipe down from top-right opens Control Center.",
+    "known_issues": "Unconditional (no pref).",
+    "functions": [],
+    "alternatives": []
+  }
+]

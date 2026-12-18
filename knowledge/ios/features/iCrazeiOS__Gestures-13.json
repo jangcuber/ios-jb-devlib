@@ -1,0 +1,101 @@
+[
+  {
+    "id": "IOS-GESTURES-GESTURES13-ENABLE-001",
+    "name_ko": "iOS 13 홈버튼 기기에 iPhone X 제스처 (홈바 숨김, 홈버튼 Siri 유지, 스크린샷 조합 복원)",
+    "name_en": "iPhone X gestures on iOS 13 home-button devices (hidden home bar, keep home-button Siri, restore screenshot combo)",
+    "category": "gestures",
+    "subcategories": [
+      "hardware_buttons",
+      "controlcenter"
+    ],
+    "keywords": [
+      "iPhone X gestures",
+      "아이폰X 제스처",
+      "홈 제스처",
+      "BSPlatform homeButtonType 2",
+      "MTLumaDodgePillSettings",
+      "SBPressGestureRecognizer setAllowedPressTypes",
+      "SBClickGestureRecognizer addShortcutWithPressTypes",
+      "initWithScreenshotGestureRecognizer:homeButtonType:",
+      "CSQuickActionsViewController deviceSupportsButtons"
+    ],
+    "summary": "BSPlatform homeButtonType -> 2; feeds type 1 back into SBLockHardwareButtonActions initWithHomeButtonType:proximitySensorManager:, SBHomeHardwareButtonActions init and SBHomeHardwareButton initWithScreenshotGestureRecognizer:homeButtonType: so the physical home button keeps Siri/home. Screenshot: the first SBPressGestureRecognizer setAllowedPressTypes:@[104,102,103] after launch is replaced by @[104,101] (lock+home) and the next SBClickGestureRecognizer addShortcutWithPressTypes: is skipped (counter from applicationDidFinishLaunching). Zero-size MTLumaDodgePillSettings hides the home bar; hides lock-screen quick actions, keyboard bottom padding and CC overlay status bar.",
+    "project": "iCrazeiOS/Gestures-13",
+    "commit": "6880a8b47265f8ba7c6eed8ac0ed39ec9cdb7e54",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-96",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "BSPlatform",
+      "MTLumaDodgePillSettings",
+      "SBLockHardwareButtonActions",
+      "SBHomeHardwareButtonActions",
+      "SBHomeHardwareButton",
+      "SBPressGestureRecognizer",
+      "SBClickGestureRecognizer",
+      "CSQuickActionsViewController",
+      "UIKeyboardImpl",
+      "CCUIModularControlCenterOverlayViewController"
+    ],
+    "methods": [
+      "-homeButtonType",
+      "-setHeight:",
+      "-setMinWidth:",
+      "-initWithHomeButtonType:proximitySensorManager:",
+      "-initWithScreenshotGestureRecognizer:homeButtonType:",
+      "-setAllowedPressTypes:",
+      "-addShortcutWithPressTypes:",
+      "+deviceSupportsButtons",
+      "+deviceSpecificPaddingForInterfaceOrientation:inputMode:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "BaseBoard",
+      "MaterialKit",
+      "CoverSheet"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "apps (keyboard)"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "13.99",
+      "evidence": "source_analysis",
+      "notes": "Name/README target iOS 13; no firmware constraint in control."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: code reused must be released under GPL-3.0 with source; re-implement the idea if you want another licence.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Swipe up from bottom on iPhone 8: home gesture; lock+home screenshot.",
+    "known_issues": "HomeButtonActions hook misspelled selector 'initWitHomeButtonType:' (never matches). Counter-based skip is order-dependent.",
+    "alternatives": [
+      "IOS-GESTURES-NEPTUNE-FLUID-001",
+      "IOS-GESTURES-HGFULL-ENABLE-001",
+      "IOS-GESTURES-HOMEGESTURE-ENABLE-001",
+      "IOS-GESTURES-HOMEDOCKX-REGION-001",
+      "IOS-HWBTN-TRIGGR-HOMEBUTTONTYPE-028"
+    ],
+    "comparison": "Same gesture-enabler family (BSPlatform homeButtonType=2). Gestures-13 is the smallest complete iOS 13 variant including the screenshot remap trick; Neptune remains the most complete; Triggr's HOMEBUTTONTYPE record shows the modern (iOS 15+) equivalent.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,166 @@
+{
+  "id": "xxhhlk/TapticBoard",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-HAPTICS-TAPTICBOARD-KEYHAPTIC-001"
+    ],
+    "categories": [
+      "haptics",
+      "keyboard"
+    ],
+    "ios_min": "13.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "13.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 13.0); TARGET 13.7:13.0 (needs iOS 16+ for system keyboard haptics setting? not stated)."
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "package_ids": [
+      "com.xxhhlk.tapticboard"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "TapticBoard",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "maintenance": "active (last push 2026-03)",
+    "code_quality": "medium",
+    "summary": "Custom haptic style on keyboard key presses via _UIKeyboardFeedbackGenerator. MIT.",
+    "summary_ko": "키보드 타이핑 햅틱 스타일 변경. MIT.",
+    "related": [
+      "burc334/SwipeSelectionReborn"
+    ],
+    "alternatives": [],
+    "notes": "Adds haptic on top of stock; no filter plist in repo.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/xxhhlk/TapticBoard",
+      "owner": "xxhhlk",
+      "description": "iOS tweak that adds lag-free haptic feedback to keyboard. / iOS 越狱插件 - 为键盘添加零延迟触觉反馈。",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 0,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-03-21T15:16:03Z",
+      "created_at": "2026-03-21T14:00:10Z",
+      "default_branch": "master",
+      "size_kb": 23,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "78b160f4809a172e22998173433d44532d05a80a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 119,
+      "Header": 5,
+      "Objective-C": 73
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.xxhhlk.tapticboard"
+      ],
+      "theos_targets": [
+        "iphone:clang:13.7:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "13.7"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "_UIKeyboardFeedbackGenerator"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "keyboard",
+      "tweak_prefs",
+      "haptics",
+      "dev_runtime",
+      "springboard",
+      "homescreen"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 1,
+      "keyboard": 3,
+      "animations": 1,
+      "audio_media": 1,
+      "settings_app": 1,
+      "tweak_prefs": 2,
+      "files_packages": 1,
+      "system_utility": 1,
+      "haptics": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

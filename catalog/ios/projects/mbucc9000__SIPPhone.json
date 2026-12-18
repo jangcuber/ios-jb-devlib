@@ -1,0 +1,130 @@
+{
+  "id": "mbucc9000/SIPPhone",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/SIPPhone",
+      "owner": "mbucc9000",
+      "description": "Make and receive VoIP.ms calls through the stock iOS 6 Phone app, with a stock-style call screen and your own ringtone. Optional encrypted calls (SIP over TLS + SRTP).",
+      "language": "C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-24T01:07:42Z",
+      "created_at": "2026-10-23T00:54:34Z",
+      "default_branch": "main",
+      "size_kb": 160,
+      "topics": [
+        "cydia",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "phone",
+        "sip",
+        "theos",
+        "voip",
+        "voipms"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ad7dcec0bed948ef5a499037a06c5e304eaec829",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1140,
+      "C": 7694,
+      "Header": 800,
+      "Objective-C": 237
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.sipphone"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7",
+        "armv7s"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.mobilephone",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AddressBook",
+      "AudioToolbox",
+      "AudioUnit",
+      "CoreFoundation",
+      "Security",
+      "UIKit",
+      "arpa",
+      "mach",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [
+      "PhoneApplication",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "springboard",
+      "audio_media",
+      "phone_messages",
+      "homescreen",
+      "theming",
+      "settings_app"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "theming": 1,
+      "audio_media": 2,
+      "settings_app": 1,
+      "phone_messages": 2,
+      "connectivity": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "mbucc9000/MessageSearch",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/MessageSearch",
+      "owner": "mbucc9000",
+      "description": "Newer-iOS search for iOS 6 Messages: every matching message shows with your words in bold, and tapping one jumps right to it in the chat. It keeps its own index on the phone, so results show as you type.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-22T20:29:00Z",
+      "created_at": "2026-11-22T20:28:45Z",
+      "default_branch": "main",
+      "size_kb": 52,
+      "topics": [
+        "cydia",
+        "imessage",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "messages",
+        "search",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "75ad60070167cb0eb4db130f946f87c8ee445ac5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 679,
+      "Logos": 599,
+      "Header": 38
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.messagesearch"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate",
+        "sqlite3"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CKConversationListController",
+      "CKConversationSearcher",
+      "CKSummaryLabel"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "phone_messages",
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "siri_search"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "files_packages": 2,
+      "phone_messages": 7,
+      "siri_search": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

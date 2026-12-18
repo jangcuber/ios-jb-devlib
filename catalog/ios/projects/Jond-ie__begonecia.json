@@ -1,0 +1,201 @@
+{
+  "id": "Jond-ie/begonecia",
+  "platform": "ios",
+  "curated": {
+    "name": "BegoneCIA (rootless port)",
+    "tier": "core",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "CC privacy kill switch (iOS 15-27, rootless/roothide): zeroes mic input in mediaserverd/apps/Siri, drops camera inputs, denies location; state shared via notify_set_state.",
+    "summary_ko": "CC 개인정보 킬스위치 (iOS 15~27, rootless/roothide): mediaserverd·앱·Siri의 마이크 입력을 0으로, 카메라 입력 제거, 위치 거부. notify_set_state로 상태 공유.",
+    "ios_min": "15.0",
+    "ios_max": "27.x",
+    "rootful": null,
+    "rootless": true,
+    "roothide": true,
+    "package_ids": [
+      "com.johndie.begonecia"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.ccsupport",
+      "ws.hbang.common",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "controlcenter",
+      "audio_media",
+      "camera",
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "mic mute",
+      "마이크 차단",
+      "privacy toggle"
+    ],
+    "related": [
+      "opa334/CCSupport",
+      "Yousef-Dev921/MuteLock"
+    ],
+    "notes": "Privacy for the owner's device (not a bypass). Good pattern for cross-process state on rootless.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-AUDIO-BEGONECIA-MICZERO-001",
+      "IOS-CAMERA-BEGONECIA-CAMLOC-002",
+      "IOS-CONTROLCENTER-BEGONECIA-TOGGLE-003"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Jond-ie/begonecia",
+      "owner": "Jond-ie",
+      "description": "BegoneCIA by Nepeta, ported to Rootless and RootHide (iOS 15–27): silence camera, mic and location system-wide",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 5,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-11T03:51:56Z",
+      "created_at": "2026-09-30T01:10:59Z",
+      "default_branch": "main",
+      "size_kb": 653,
+      "topics": [
+        "dopamine",
+        "ios-tweak",
+        "jailbreak",
+        "roothide",
+        "rootless",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "layout/usr/share/doc/com.johndie.begonecia/LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "fb8e9795089215a43ff35a69bc2283e44eb9b28d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 290,
+      "Objective-C": 214,
+      "Logos": 636
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.johndie.begonecia"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "AltList",
+        "Cephei",
+        "CepheiPrefs",
+        "com.opa334.altlist",
+        "com.opa334.ccsupport",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [
+        "assistantd",
+        "audiomxd",
+        "corespeechd",
+        "mediaserverd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AltList",
+      "AudioToolbox",
+      "Cephei",
+      "CepheiPrefs",
+      "CoreLocation",
+      "CoreMedia",
+      "CoreVideo",
+      "MobileCoreServices",
+      "Preferences",
+      "UIKit",
+      "objc",
+      "os"
+    ],
+    "hooked_classes": [
+      "AVAudioEngine",
+      "AVAudioInputNode",
+      "AVAudioRecorder",
+      "AVCaptureSession",
+      "CLLocationManager",
+      "CSAudioRecorder",
+      "SBTelephonyManager",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 16,
+    "categories_auto": [
+      "audio_media",
+      "camera",
+      "location_time",
+      "springboard",
+      "connectivity",
+      "homescreen"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "controlcenter": 1,
+      "camera": 3,
+      "audio_media": 6,
+      "settings_app": 1,
+      "files_packages": 1,
+      "phone_messages": 1,
+      "connectivity": 2,
+      "location_time": 3
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

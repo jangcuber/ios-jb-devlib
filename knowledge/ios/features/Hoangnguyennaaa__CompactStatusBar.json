@@ -1,0 +1,310 @@
+[
+  {
+    "id": "IOS-STATUSBAR-COMPACTSB-GAUGE-001",
+    "name_ko": "배터리/셀룰러/Wi-Fi를 하나의 원형 게이지로 합치기 (STUIStatusBar + _UIStatusBar 뷰 트리 탐색)",
+    "name_en": "Merge battery / cellular / Wi-Fi into one circular gauge view (walks STUIStatusBar and _UIStatusBar view trees)",
+    "category": "statusbar",
+    "subcategories": [
+      "battery_charging",
+      "connectivity",
+      "controlcenter"
+    ],
+    "keywords": [
+      "compact status bar",
+      "상태바 원형 게이지",
+      "배터리 와이파이 합치기",
+      "_UIBatteryView didMoveToWindow",
+      "STUIStatusBar",
+      "status bar subview injection",
+      "상태바 뷰 주입",
+      "IOPSNotificationCreateRunLoopSource",
+      "control center status bar",
+      "iOS 17 18 status bar"
+    ],
+    "summary": "Swizzles didMoveToWindow/layoutSubviews of _UIBatteryView and both STUIStatusBar* (iOS 17+) and _UIStatusBar* Wi-Fi/cellular/string/image views plus the status bar hitTest/layout/updateWithData:. On battery view attach it hides the stock glyph and adds a tagged CompactStatusView (tag 998811) next to it; CSBWalkStatusBar walks the host bar's subviews by class-name prefix (STUIStatusBar/_STUIStatusBar/_UIStatusBar) to find the right-side cluster frame and colors, so one implementation covers both status bar stacks and the Control Center status bar. Battery data via dlsym'd IOPS functions with IOPSNotificationCreateRunLoopSource for change events; network via SBWiFiManager/SBTelephonyManager/CTTelephonyNetworkInfo fallbacks.",
+    "call_flow": "ctor: dlopen SystemStatusUI -> SafeSwizzle(_UIBatteryView didMoveToWindow) -> add CompactStatusView -> layoutSubviews -> CSBWalkStatusBar -> position",
+    "project": "Hoangnguyennaaa/CompactStatusBar",
+    "commit": "04366dbfbbc764dfce9369f771a7fc01d1449537",
+    "files": [
+      {
+        "path": "Tweak/Tweak.m",
+        "lines": "18-60",
+        "role": "IOPS battery via dlsym"
+      },
+      {
+        "path": "Tweak/Tweak.m",
+        "lines": "3496-3520",
+        "role": "status bar walker class prefixes"
+      },
+      {
+        "path": "Tweak/Tweak.m",
+        "lines": "3755-3800",
+        "role": "battery view hooks"
+      },
+      {
+        "path": "Tweak/Tweak.m",
+        "lines": "4141-4330",
+        "role": "constructor, swizzle installation"
+      }
+    ],
+    "classes": [
+      "_UIBatteryView",
+      "STUIStatusBar",
+      "_UIStatusBar",
+      "STUIStatusBarWifiSignalView",
+      "_UIStatusBarStringView",
+      "SBWiFiManager",
+      "SBTelephonyManager",
+      "CTTelephonyNetworkInfo"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-layoutSubviews",
+      "-hitTest:withEvent:",
+      "-updateWithData:",
+      "-setForegroundColor:",
+      "-setText:",
+      "-setImage:"
+    ],
+    "functions": [
+      "IOPSCopyPowerSourcesInfo",
+      "IOPSNotificationCreateRunLoopSource",
+      "getifaddrs",
+      "dlopen",
+      "dlsym"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SystemStatusUI",
+      "IOKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Preferences bundle + NSUserDefaults; PSListController respring injected.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET 15.0; README/control claim iOS 15-18.6.2 (developer_claim, not verified). Makefile builds Tweak.x (45 lines) while the release workflow ships a dylib from Tweak.m (4348 lines)."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Status bar shows a single ring gauge; also in Control Center.",
+    "known_issues": "Very large single file; view-layer approach repositions on every layout pass. Makefile/Tweak.x vs Tweak.m build mismatch. Overrides respring on NSObject/UIViewController globally.",
+    "alternatives": [
+      "IOS-STATUSBAR-SINGLEMUTE-MUTEICON-001",
+      "IOS-STATUSBAR-SINGLEVPN-TINT-001",
+      "IOS-BATTERY-QUANTA-CASEPCT-001",
+      "IOS-STATUSBAR-CATE-CARRIERDATE-001"
+    ],
+    "comparison": "Status bar content customization approaches: (1) data layer - rewrite the data model before views render: SingleMute (_UIStatusBarData*Entry initFromData: on iOS<=16, STUIStatusBar _updateWithAggregatedData:/_updateWithData: + STStatusBarData dataByReplacingEntry:forKey: on iOS 17+), Quanta (_UIStatusBarData setMainBatteryEntry:), cate (SBStatusBarStateAggregator _sbCarrierNameForOperator:, legacy). (2) item/view layer - hook _UIStatusBar*Item applyUpdate:toDisplayItem: or view setters (SingleVPN, Kattery, CompactStatusBar). Data-layer edits are more robust: every status bar (SpringBoard, apps, lock screen) re-renders consistently and system animations keep working; view-layer edits are simpler for colors/glows but must be redone for STUIStatusBar* classes on iOS 17+ (SystemStatusUI). SingleMute/SingleVPN are the best references for iOS 15-17+ dual paths.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-COMPACTSB-SAFESWIZZLE-002",
+    "name_ko": "MSHookMessageEx 동적 해석 + ObjC 런타임 폴백 스위즐 (Logos 없이, ElleKit/Substrate 경로 탐색)",
+    "name_en": "Logos-free safe swizzle: resolve MSHookMessageEx at runtime (ElleKit/Substrate paths) with ObjC runtime fallback",
+    "category": "dev_runtime",
+    "subcategories": [
+      "app_dev"
+    ],
+    "keywords": [
+      "MSHookMessageEx dlsym",
+      "ElleKit",
+      "libellekit",
+      "swizzle without Logos",
+      "Logos 없이 훅",
+      "method_setImplementation fallback",
+      "class_addMethod",
+      "standalone dylib injection",
+      "탈옥 없이 dylib 주입"
+    ],
+    "summary": "getCSBMSHookMessageEx(): dlsym(RTLD_DEFAULT, MSHookMessageEx), else dlopen /var/jb/usr/lib/libellekit.dylib, /var/jb/usr/lib/libsubstrate.dylib, CydiaSubstrate framework (rootless then rootful) and dlsym. SafeSwizzle(cls, sel, newImp, &orig) skips if already swizzled, uses the hooker when present, otherwise class_addMethod (inherited method -> subclass override) or method_setImplementation. Lets one dylib work both as a tweak and via a plain dylib injector.",
+    "project": "Hoangnguyennaaa/CompactStatusBar",
+    "commit": "04366dbfbbc764dfce9369f771a7fc01d1449537",
+    "files": [
+      {
+        "path": "Tweak/Tweak.m",
+        "lines": "1209-1261",
+        "role": "hooker resolution + SafeSwizzle"
+      },
+      {
+        "path": "Tweak/Tweak.m",
+        "lines": "4141-4330",
+        "role": "SafeSwizzle call sites (classes it is applied to)"
+      }
+    ],
+    "classes": [
+      "_UIBatteryView",
+      "STUIStatusBar",
+      "_UIStatusBarStringView",
+      "PSListController"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-layoutSubviews",
+      "-setText:",
+      "-hitTest:withEvent:"
+    ],
+    "functions": [
+      "MSHookMessageEx",
+      "dlopen",
+      "dlsym",
+      "class_getInstanceMethod",
+      "class_addMethod",
+      "method_setImplementation"
+    ],
+    "frameworks": [
+      "objc"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Preferences bundle + NSUserDefaults; PSListController respring injected.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET 15.0; README/control claim iOS 15-18.6.2 (developer_claim, not verified). Makefile builds Tweak.x (45 lines) while the release workflow ships a dylib from Tweak.m (4348 lines)."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 4,
+    "disable_method": "Uninstall.",
+    "test_method": "Load dylib with and without substrate present; hooks fire in both.",
+    "known_issues": "method_setImplementation fallback on arm64e is fine (ObjC IMPs are not PAC-signed for this path) but no %orig-style super handling for inherited methods beyond class_addMethod.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-STATUSBAR-COMPACTSB-NETSPEED-003",
+    "name_ko": "상태바 네트워크 속도(다운/업로드) 표시 — getifaddrs AF_LINK if_data 바이트 카운터 1초 샘플링",
+    "name_en": "Status bar network speed (down/up) — 1 s sampling of getifaddrs AF_LINK if_data byte counters",
+    "category": "statusbar",
+    "subcategories": [
+      "connectivity"
+    ],
+    "keywords": [
+      "network speed",
+      "네트워크 속도",
+      "인터넷 속도 표시",
+      "net speed status bar",
+      "getifaddrs",
+      "if_data ifi_ibytes ifi_obytes",
+      "pdp_ip en0",
+      "bytes per second",
+      "KB/s MB/s",
+      "상태바 속도계",
+      "traffic meter"
+    ],
+    "summary": "Reads per-interface byte counters with getifaddrs(): for AF_LINK entries named en* (Wi-Fi/Ethernet) or pdp_ip* (cellular) it casts ifa_data to a locally declared if_data layout (<net/if_var.h> is missing from the iOS SDK) and sums ifi_ibytes/ifi_obytes. CompactStatusView samples once per second (NSTimer in NSRunLoopCommonModes), computes (cur-last)/dt for down and up, and shows the formatted value (\"%.1fM\"/\"%dK\") in its center label or a separate speed label when above a user threshold (off / >50 KB/s / >100 KB/s / always). Pure public BSD API; no private hooks are needed for the measurement itself—only the view placement uses the status-bar swizzles of IOS-STATUSBAR-COMPACTSB-GAUGE-001.",
+    "call_flow": "CompactStatusView init -> getNetworkTrafficBytes(&lastDown,&lastUp) -> NSTimer 1.0s -> updateStats -> getNetworkTrafficBytes(&cur) -> speed=(cur-last)/dt (skip if counter went backwards) -> threshold check (p_speedThreshold) -> formatSpeedCompact -> _centerLabel / _networkSpeedLabel",
+    "project": "Hoangnguyennaaa/CompactStatusBar",
+    "commit": "04366dbfbbc764dfce9369f771a7fc01d1449537",
+    "files": [
+      {
+        "path": "Tweak/Tweak.m",
+        "lines": "239-259",
+        "role": "local if_data layout"
+      },
+      {
+        "path": "Tweak/Tweak.m",
+        "lines": "708-738",
+        "role": "getNetworkTrafficBytes + formatSpeedCompact"
+      },
+      {
+        "path": "Tweak/Tweak.m",
+        "lines": "1440-1455",
+        "role": "initial sample + 1 s NSTimer"
+      },
+      {
+        "path": "Tweak/Tweak.m",
+        "lines": "2565-2586",
+        "role": "delta computation and display threshold"
+      }
+    ],
+    "classes": [
+      "CompactStatusView",
+      "NSTimer"
+    ],
+    "methods": [
+      "-updateStats",
+      "getifaddrs()",
+      "freeifaddrs()"
+    ],
+    "functions": [
+      "getNetworkTrafficBytes",
+      "formatSpeedCompact",
+      "getifaddrs",
+      "freeifaddrs"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "speedThreshold (0 off, 1 >50K, 2 >100K, 3 always) in com.hoangnguyen.compactstatusbar via CFPreferences (Tweak.m:502-504).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "getifaddrs/if_data are stable BSD APIs on all iOS versions; min taken from the project's Makefile TARGET. View placement depends on the status-bar swizzles (see GAUGE-001)."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "control Architecture iphoneos-arm64 (project level)."
+    },
+    "dependencies": [],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (LICENSE, 2026 Hoangnguyen). The measurement helpers (struct + getNetworkTrafficBytes + formatSpeedCompact, ~50 lines) are self-contained and can be copied with the notice.",
+    "known_issues": "if_data counters are 32-bit and wrap at 4 GiB; the code skips the sample when cur < last (one blank second) rather than handling wrap. Summing en* includes non-Wi-Fi en interfaces (e.g. USB Ethernet), and VPN (utun*) traffic is excluded. Note: Makefile builds the 45-line Tweak.x, while the release workflow ships Tweak.m (see GAUGE-001).",
+    "disable_method": "Set speedThreshold=0 or disable the tweak in its preferences; uninstall the package to remove completely.",
+    "test_method": "Start a download; the status bar label should show ↓ value in K/M within 1-2 s and drop to hidden below the threshold.",
+    "alternatives": [
+      "IOS-STATUSBAR-STATUSBARIP-TAPIP-001",
+      "IOS-STATUSBAR-COMPACTSB-GAUGE-001"
+    ],
+    "comparison": "StatusBarIp also uses getifaddrs but only for the en0 IPv4 address; this record is the only analysed implementation of throughput measurement. Alternative not yet analysed: xrkit NetSpeed module.",
+    "evidence": "source_analysis",
+    "analyzed_at": "2026-12-18",
+    "analyzed_by": "coordinator (gap fill after crossval)"
+  }
+]

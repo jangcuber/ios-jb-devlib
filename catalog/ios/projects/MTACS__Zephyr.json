@@ -1,0 +1,125 @@
+{
+  "id": "MTACS/Zephyr",
+  "platform": "ios",
+  "curated": {
+    "name": "Zephyr",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "summary": "macOS 15+ Dock tweak for ammonia (not iOS).",
+    "summary_ko": "macOS Dock 트윅 (iOS 아님).",
+    "categories": [
+      "dock",
+      "theming"
+    ],
+    "notes": "Out of iOS scope (macOS). MIT. Uses ZKSwizzle.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/MTACS/Zephyr",
+      "owner": "MTACS",
+      "description": "Zephyr tweak for macOS Dock",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 20,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-11-13T05:35:03Z",
+      "created_at": "2025-11-06T04:24:31Z",
+      "default_branch": "main",
+      "size_kb": 3952,
+      "topics": [
+        "macos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "adfcae759dc69d7ac6a199a43aef789fdc0e7a2f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 683,
+      "Objective-C": 2310
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "-arch",
+        "arm64",
+        "arm64e",
+        "x86_64"
+      ],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AppKit",
+      "Cocoa",
+      "CoreImage",
+      "QuartzCore",
+      "UniformTypeIdentifiers",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "DOCKTileLayer",
+      "DOCKTrashTile",
+      "DockBar",
+      "DockGlobals",
+      "ECSBGroupLayer",
+      "ECSBItemLayer",
+      "ECSBLayer",
+      "ECStatusLabelLayer",
+      "FloorLayer",
+      "NSMenu",
+      "TARGET_CLASS",
+      "Tile",
+      "_TtC8DockCore16ModernFloorLayer"
+    ],
+    "hooked_class_count": 13,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "display",
+      "theming",
+      "homescreen",
+      "dock",
+      "folders",
+      "floating_windows"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "dock": 1,
+      "folders": 1,
+      "floating_windows": 1,
+      "display": 3,
+      "theming": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

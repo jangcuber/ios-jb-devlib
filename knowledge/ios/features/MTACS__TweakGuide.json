@@ -1,0 +1,489 @@
+[
+  {
+    "id": "IOS-TWEAKPREFS-TWEAKGUIDE-NSUD-001",
+    "name_ko": "트윅에서 설정 읽기: NSUserDefaults objectForKey:inDomain: + Darwin 알림 콜백 (가이드 10장)",
+    "name_en": "Read tweak prefs with NSUserDefaults -objectForKey:inDomain: and a Darwin notification callback (guide ch.10)",
+    "category": "tweak_prefs",
+    "subcategories": [],
+    "keywords": [
+      "objectForKey:inDomain:",
+      "NSUserDefaults inDomain",
+      "CFNotificationCenterAddObserver",
+      "Darwin notification",
+      "설정 연동",
+      "preferences.changed",
+      "PostNotification",
+      "트윅 설정 읽기",
+      "%ctor prefs"
+    ],
+    "summary": "Chapter 10 declares the private NSUserDefaults category -objectForKey:inDomain:/-setObject:forKey:inDomain:, a domain string and a notification name '<domain>/preferences.changed'. notificationCallback() re-reads `enabled` from the domain; %ctor calls it once, registers it with CFNotificationCenterAddObserver on the Darwin center (Coalesce), and %init(Tweak) only when enabled. The preference specifier's PostNotification must match the name.",
+    "call_flow": "Settings switch (defaults=domain, PostNotification=domain/preferences.changed) -> Darwin notify -> notificationCallback -> [[NSUserDefaults standardUserDefaults] objectForKey:@\"enabled\" inDomain:domain] -> static BOOL enabled ; %ctor -> if (enabled) %init(Tweak)",
+    "project": "MTACS/TweakGuide",
+    "commit": "37802701b02513f67160d64788521478a7ed4bf6",
+    "files": [
+      {
+        "path": "chapters/10.md",
+        "lines": "1-49",
+        "role": "prefs linking code"
+      }
+    ],
+    "classes": [
+      "NSUserDefaults"
+    ],
+    "methods": [
+      "-objectForKey:inDomain:",
+      "-setObject:forKey:inDomain:"
+    ],
+    "functions": [
+      "CFNotificationCenterAddObserver",
+      "CFNotificationCenterGetDarwinNotifyCenter"
+    ],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "Guide text says it is based on iOS 13 (chapters/3.md). Examples use Architecture: iphoneos-arm and absolute rootful paths (/Library/PreferenceLoader), i.e. pre-rootless; for iOS 15+ rootless add THEOS_PACKAGE_SCHEME=rootless and use jbroot paths.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "theos",
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "Guide repo has no license file → reference only. The snippets are standard Theos/Logos boilerplate that can be rewritten from Theos' own NIC templates.",
+    "reuse_value": 3,
+    "disable_method": "n/a (documentation)",
+    "test_method": "Follow the chapter with a Theos install; build with `make package`.",
+    "known_issues": "%init only runs at load, so toggling 'enabled' off later does not unhook — hooks must also check the flag. objectForKey:inDomain: can't read prefs from inside sandboxed apps without a cfprefsd exception.",
+    "alternatives": [
+      "IOS-TWEAKPREFS-CEPHEI-HBPREFS-001"
+    ],
+    "comparison": "Dependency-free; Cephei's HBPreferences adds typed defaults, change diffing and sandboxed-app support.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-TWEAKPREFS-TWEAKGUIDE-PREFBUNDLE-002",
+    "name_ko": "환경설정 번들 만들기: PreferenceLoader entry.plist, NSPrincipalClass, Root.plist (가이드 9장)",
+    "name_en": "Preference bundle setup: PreferenceLoader entry.plist, NSPrincipalClass, Root.plist specifiers (guide ch.9)",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "settings_app"
+    ],
+    "keywords": [
+      "preference bundle",
+      "entry.plist",
+      "PreferenceLoader",
+      "Root.plist",
+      "PSSwitchCell",
+      "NSPrincipalClass",
+      "PSListController",
+      "환경설정 번들",
+      "설정 앱에 트윅 메뉴",
+      "nic.pl preference_bundle_modern"
+    ],
+    "summary": "Chapter 9: create a preference bundle subproject with NIC, rename the RootListController class, set Info.plist NSPrincipalClass to it, keep layout/Library/PreferenceLoader/Preferences/<name>.plist with entry {bundle, cell=PSLinkCell, detail=<class>, isController, icon, label}, and define Root.plist items (PSGroupCell, PSSwitchCell with defaults domain, key, default) returned by -specifiers via loadSpecifiersFromPlistName.",
+    "call_flow": "Settings -> PreferenceLoader reads /Library/PreferenceLoader/Preferences/<name>.plist -> loads bundle -> NSPrincipalClass (PSListController subclass) -> -specifiers -> Root.plist",
+    "project": "MTACS/TweakGuide",
+    "commit": "37802701b02513f67160d64788521478a7ed4bf6",
+    "files": [
+      {
+        "path": "chapters/9.md",
+        "lines": "1-116",
+        "role": "bundle + plists"
+      }
+    ],
+    "classes": [
+      "PSListController",
+      "PSSpecifier"
+    ],
+    "methods": [
+      "-specifiers",
+      "-loadSpecifiersFromPlistName:target:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "Guide text says it is based on iOS 13 (chapters/3.md). Examples use Architecture: iphoneos-arm and absolute rootful paths (/Library/PreferenceLoader), i.e. pre-rootless; for iOS 15+ rootless add THEOS_PACKAGE_SCHEME=rootless and use jbroot paths.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "theos",
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "Guide repo has no license file → reference only. The snippets are standard Theos/Logos boilerplate that can be rewritten from Theos' own NIC templates.",
+    "reuse_value": 3,
+    "disable_method": "n/a (documentation)",
+    "test_method": "Follow the chapter with a Theos install; build with `make package`.",
+    "known_issues": "Paths shown are rootful; rootless installs under /var/jb/Library/PreferenceLoader (Theos handles with THEOS_PACKAGE_SCHEME=rootless).",
+    "alternatives": [
+      "IOS-TWEAKPREFS-CEPHEI-HBLIST-004",
+      "IOS-TWEAKPREFS-ALTLIST-BUNDLELESS-006"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-TWEAKGUIDE-LOGOS-003",
+    "name_ko": "Logos 기본: %hook/%end, %group, %ctor/%init, %orig (가이드 5-6장)",
+    "name_en": "Logos basics: %hook/%end, %group, %ctor + %init, %orig (guide ch.5-6)",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "Logos",
+      "%hook",
+      "%orig",
+      "%group",
+      "%ctor",
+      "%init",
+      "로고스 문법",
+      "트윅 후킹 기초",
+      "didMoveToWindow",
+      "Tweak.x"
+    ],
+    "summary": "Chapter 5 explains %hook ClassName ... %end, %group for conditional hook sets and %ctor { %init(GroupName); } to activate them at load; chapter 6 shows finding the class to hook with FLEXing (SBDockView), declaring @interface for ivars/properties, preferring -didMoveToWindow/-layoutSubviews choice carefully and calling %orig to keep Apple's original behaviour.",
+    "call_flow": "Tweak.x: %group Tweak %hook SBDockView -(void)didMoveToWindow { %orig; ... } %end %end ; %ctor { if (enabled) %init(Tweak); }",
+    "project": "MTACS/TweakGuide",
+    "commit": "37802701b02513f67160d64788521478a7ed4bf6",
+    "files": [
+      {
+        "path": "chapters/5.md",
+        "lines": "1-51",
+        "role": "Logos directives"
+      },
+      {
+        "path": "chapters/6.md",
+        "lines": "1-44",
+        "role": "writing hooks, %orig, finding classes"
+      }
+    ],
+    "classes": [
+      "SBDockView",
+      "UIView"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-layoutSubviews"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "Guide text says it is based on iOS 13 (chapters/3.md). Examples use Architecture: iphoneos-arm and absolute rootful paths (/Library/PreferenceLoader), i.e. pre-rootless; for iOS 15+ rootless add THEOS_PACKAGE_SCHEME=rootless and use jbroot paths.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "theos",
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "Guide repo has no license file → reference only. The snippets are standard Theos/Logos boilerplate that can be rewritten from Theos' own NIC templates.",
+    "reuse_value": 3,
+    "disable_method": "n/a (documentation)",
+    "test_method": "Follow the chapter with a Theos install; build with `make package`.",
+    "known_issues": "Beginner level; no Logos %property/%new/%c coverage.",
+    "alternatives": [
+      "IOS-DEVRUNTIME-ORION-CLASSHOOK-001",
+      "IOS-DEVRUNTIME-ORION-GROUP-003"
+    ],
+    "comparison": "Orion provides the same concepts in Swift (ClassHook ≈ %hook, HookGroup ≈ %group, orig ≈ %orig).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-TWEAKGUIDE-MSHOOKIVAR-004",
+    "name_ko": "MSHookIvar로 인스턴스 변수 접근해 독 배경 숨기기 (가이드 7장)",
+    "name_en": "Access instance variables with MSHookIvar (hide dock background, guide ch.7)",
+    "category": "dev_runtime",
+    "subcategories": [
+      "dock"
+    ],
+    "keywords": [
+      "MSHookIvar",
+      "ivar 접근",
+      "인스턴스 변수",
+      "Tweak.xm",
+      "_backgroundView",
+      "독 배경 숨기기",
+      "hide dock background",
+      "object_getIvar"
+    ],
+    "summary": "Rename Tweak.x to Tweak.xm (Objective-C++) so the C++ template MSHookIvar<T>(object, \"_ivar\") from substrate.h compiles; inside the SBDockView hook, UIView *bgView = MSHookIvar<UIView *>(self, \"_backgroundView\"); bgView.hidden = YES.",
+    "call_flow": "%hook SBDockView -didMoveToWindow -> %orig -> MSHookIvar<UIView *>(self, \"_backgroundView\").hidden = YES",
+    "project": "MTACS/TweakGuide",
+    "commit": "37802701b02513f67160d64788521478a7ed4bf6",
+    "files": [
+      {
+        "path": "chapters/7.md",
+        "lines": "1-17",
+        "role": "MSHookIvar"
+      },
+      {
+        "path": "chapters/3.md",
+        "lines": "1-40",
+        "role": "Tweak.xm rename + Makefile"
+      }
+    ],
+    "classes": [
+      "SBDockView"
+    ],
+    "methods": [
+      "-didMoveToWindow"
+    ],
+    "functions": [
+      "MSHookIvar"
+    ],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "Guide text says it is based on iOS 13 (chapters/3.md). Examples use Architecture: iphoneos-arm and absolute rootful paths (/Library/PreferenceLoader), i.e. pre-rootless; for iOS 15+ rootless add THEOS_PACKAGE_SCHEME=rootless and use jbroot paths.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "theos",
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "Guide repo has no license file → reference only. The snippets are standard Theos/Logos boilerplate that can be rewritten from Theos' own NIC templates.",
+    "reuse_value": 3,
+    "disable_method": "n/a (documentation)",
+    "test_method": "Follow the chapter with a Theos install; build with `make package`.",
+    "known_issues": "MSHookIvar crashes if the ivar name changes across iOS versions; prefer KVC with try/catch or object_getIvar after class_getInstanceVariable null-check.",
+    "alternatives": [
+      "IOS-DEVRUNTIME-ORION-PROPERTY-005"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-TWEAKGUIDE-THEOS-005",
+    "name_ko": "Theos 설치·NIC 템플릿·Makefile(ARCHS, THEOS_DEVICE_IP, install.exec sbreload)·패키징 (가이드 1-3, 8장)",
+    "name_en": "Theos setup, NIC tweak template, Makefile (ARCHS, THEOS_DEVICE_IP, after-install sbreload) and packaging (guide ch.1-3, 8)",
+    "category": "dev_runtime",
+    "subcategories": [
+      "app_dev"
+    ],
+    "keywords": [
+      "Theos 설치",
+      "nic.pl",
+      "iphone/tweak",
+      "MobileSubstrate Bundle filter",
+      "THEOS_DEVICE_IP",
+      "ARCHS arm64 arm64e",
+      "install.exec sbreload",
+      "make package install",
+      "make do",
+      "patched SDK"
+    ],
+    "summary": "Ch1: install Xcode CLT, brew ldid xz, clone theos recursively to $THEOS, add patched SDKs, shell aliases (tweak=nic.pl, install='make clean; make package install'). Ch2: nic.pl iphone/tweak, bundle id, author, MobileSubstrate Bundle filter (com.apple.springboard), processes to kill. Ch3: Makefile with ARCHS = arm64 arm64e, THEOS_DEVICE_IP, TWEAK_NAME_FILES, after-install:: install.exec \"sbreload\". Ch8: `make do` builds, packages and installs.",
+    "call_flow": "nic.pl iphone/tweak -> edit Tweak.xm/Makefile/control -> make do (build -> package .deb -> ssh install -> sbreload)",
+    "project": "MTACS/TweakGuide",
+    "commit": "37802701b02513f67160d64788521478a7ed4bf6",
+    "files": [
+      {
+        "path": "chapters/1.md",
+        "lines": "1-101",
+        "role": "environment"
+      },
+      {
+        "path": "chapters/2.md",
+        "lines": "1-27",
+        "role": "NIC"
+      },
+      {
+        "path": "chapters/3.md",
+        "lines": "1-74",
+        "role": "Makefile"
+      },
+      {
+        "path": "chapters/8.md",
+        "lines": "1-11",
+        "role": "build/package"
+      }
+    ],
+    "classes": [
+      "NIC template iphone/tweak (Theos)"
+    ],
+    "methods": [
+      "make package install",
+      "after-install:: install.exec \"sbreload\""
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "build host"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "Guide text says it is based on iOS 13 (chapters/3.md). Examples use Architecture: iphoneos-arm and absolute rootful paths (/Library/PreferenceLoader), i.e. pre-rootless; for iOS 15+ rootless add THEOS_PACKAGE_SCHEME=rootless and use jbroot paths.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "theos",
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "Guide repo has no license file → reference only. The snippets are standard Theos/Logos boilerplate that can be rewritten from Theos' own NIC templates.",
+    "reuse_value": 3,
+    "disable_method": "n/a (documentation)",
+    "test_method": "Follow the chapter with a Theos install; build with `make package`.",
+    "known_issues": "Rootful-era instructions (no THEOS_PACKAGE_SCHEME=rootless); installing to a device requires SSH access — only with explicit user approval in this library.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-TWEAKGUIDE-CONTROL-006",
+    "name_ko": "deb control 파일 필드 설명 (Package, Depends, Architecture, Section) (가이드 4장)",
+    "name_en": "Debian control file fields for tweaks (Package, Depends, Architecture, Section) (guide ch.4)",
+    "category": "files_packages",
+    "subcategories": [],
+    "keywords": [
+      "control file",
+      "Depends mobilesubstrate",
+      "Architecture iphoneos-arm",
+      "Package identifier",
+      "컨트롤 파일",
+      "패키지 정보",
+      "Section Tweaks",
+      "dpkg control"
+    ],
+    "summary": "Explains each control field: Package (reverse-DNS id, lower case, stable), Name, Depends (mobilesubstrate; add preferenceloader / libraries), Version (monotonic), Architecture (iphoneos-arm in the guide; rootless uses iphoneos-arm64), Description, Maintainer, Author, Section (Tweaks/Utilities/System/Development) and how package managers display them.",
+    "call_flow": "control -> dpkg-deb packaging (make package) -> package manager listing",
+    "project": "MTACS/TweakGuide",
+    "commit": "37802701b02513f67160d64788521478a7ed4bf6",
+    "files": [
+      {
+        "path": "chapters/4.md",
+        "lines": "1-53",
+        "role": "control fields"
+      }
+    ],
+    "classes": [
+      "DEBIAN/control (dpkg metadata file)"
+    ],
+    "methods": [
+      "dpkg-deb -b (via make package)"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "package managers (Sileo/Zebra)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "Guide text says it is based on iOS 13 (chapters/3.md). Examples use Architecture: iphoneos-arm and absolute rootful paths (/Library/PreferenceLoader), i.e. pre-rootless; for iOS 15+ rootless add THEOS_PACKAGE_SCHEME=rootless and use jbroot paths.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "theos",
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "Guide repo has no license file → reference only. The snippets are standard Theos/Logos boilerplate that can be rewritten from Theos' own NIC templates.",
+    "reuse_value": 3,
+    "disable_method": "n/a (documentation)",
+    "test_method": "Follow the chapter with a Theos install; build with `make package`.",
+    "known_issues": "Architecture must be iphoneos-arm64 for rootless packages.",
+    "alternatives": [
+      "IOS-FILESPKG-SILEO-CONTROLPARSE-004"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

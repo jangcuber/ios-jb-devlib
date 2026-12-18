@@ -1,0 +1,420 @@
+[
+  {
+    "project": "Hoangdus/Speedster",
+    "commit": "b1bbbf98ac5607ff3280e7568d892ac5b31bdd94",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "multitasking"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-SBTWEAKER-DRAGCOEF-013",
+      "IOS-ANIMATIONS-SBTWEAKER-FASTTRANS-015",
+      "IOS-ANIMATIONS-SPEEDSTER-INAPP-003",
+      "IOS-ANIMATIONS-NOSLOWANIM-FACTOR-001",
+      "IOS-FOLDERS-SPEEDSTER-FOLDERANIM-002"
+    ],
+    "comparison": "Animation speed: SBTweaker uses the global UIAnimationDragCoefficient (iOS 17+ decoder, MIT) - one knob for everything, most robust on modern iOS. Speedster (iOS 13+, GPL) tunes individual spring settings (SBFFluidBehaviorSettings response/damping, SBFAnimationSettings mass, CASpringAnimation in apps) - finer control but setter hooks are global and need respring. NoSlowAnimations (MIT) uses SB(F)AnimationFactorySettings slowDownFactor which only exists on iOS 7-9.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardFoundation",
+      "SpringBoard"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "SpringBoard: [NSUserDefaults persistentDomainForName:@\"com.hoangdus.speedsterprefs\"], reloaded on Darwin notification com.hoangdus.speedsterprefs-updated (Speedster.x 45-79, 417-426). Apps: plist read directly from /var/jb/var/mobile/Library/Preferences/com.hoangdus.speedsterprefs.plist at %ctor (81-93). Settings objects are configured at SpringBoard launch, so most changes need respring (after-install sbreload).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>=13.0); built against iPhoneOS13.7 SDK. /var/jb path implies rootless use for in-app part. Max unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (LICENSE). The values/selectors are facts you can re-implement; don't copy code into non-GPL tweaks.",
+    "disable_method": "Turn switches off in Speedster prefs and respring; uninstall com.hoangdus.speedster.",
+    "id": "IOS-ANIMATIONS-SPEEDSTER-APPLAUNCH-001",
+    "name_ko": "앱 열기/닫기 애니메이션 속도·바운스 조절 (SBFFluidBehaviorSettings)",
+    "name_en": "App open/close animation speed and bounce via SBFFluidBehaviorSettings response/dampingRatio",
+    "category": "animations",
+    "keywords": [
+      "app launch animation speed",
+      "app close speed",
+      "앱 실행 애니메이션 속도",
+      "앱 닫기 빠르게",
+      "바운스",
+      "SBFFluidBehaviorSettings",
+      "setResponse:",
+      "setDampingRatio:",
+      "emptySwitcherDismissDelay",
+      "SBFluidSwitcherAnimationSettings"
+    ],
+    "summary": "SpringBoard's fluid (spring) animation settings for app zoom are SBFFluidBehaviorSettings objects configured via setters. Speedster hooks -setResponse: (spring response; presets 0.37/0.25/0.19/0.1/0.07 or a reversed slider) and -setDampingRatio: (0.9..0.2 or slider) and passes new values to %orig; because a fast response breaks the empty-switcher dismissal timing, -[SBFluidSwitcherAnimationSettings emptySwitcherDismissDelay] is shortened to a matching value (0.2..0.1).",
+    "call_flow": "SpringBoard loads animation settings -> SBFFluidBehaviorSettings -setResponse:(x) (hook) -> %orig(preset) ; empty switcher -> SBFluidSwitcherAnimationSettings -emptySwitcherDismissDelay (hook)",
+    "files": [
+      {
+        "path": "Speedster/Speedster.x",
+        "lines": "95-212",
+        "role": "slider helpers + fluid behavior hooks"
+      },
+      {
+        "path": "Speedster/Speedster.x",
+        "lines": "386-392",
+        "role": "switcher dismiss delay"
+      }
+    ],
+    "classes": [
+      "SBFFluidBehaviorSettings",
+      "SBFluidSwitcherAnimationSettings"
+    ],
+    "methods": [
+      "-setResponse:",
+      "-setDampingRatio:",
+      "-emptySwitcherDismissDelay"
+    ],
+    "reuse_value": 4,
+    "test_method": "Speed preset 5, respring; open/close apps -> noticeably faster zoom; bounce 5 -> visible overshoot.",
+    "known_issues": "Comment: damping change has a side effect on stock volume HUD (iOS 13+); setter hooks affect every SBFFluidBehaviorSettings instance, not only app launch."
+  },
+  {
+    "project": "Hoangdus/Speedster",
+    "commit": "b1bbbf98ac5607ff3280e7568d892ac5b31bdd94",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "animations"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-SBTWEAKER-DRAGCOEF-013",
+      "IOS-ANIMATIONS-SBTWEAKER-FASTTRANS-015",
+      "IOS-ANIMATIONS-SPEEDSTER-APPLAUNCH-001",
+      "IOS-ANIMATIONS-SPEEDSTER-INAPP-003",
+      "IOS-ANIMATIONS-NOSLOWANIM-FACTOR-001"
+    ],
+    "comparison": "Animation speed: SBTweaker uses the global UIAnimationDragCoefficient (iOS 17+ decoder, MIT) - one knob for everything, most robust on modern iOS. Speedster (iOS 13+, GPL) tunes individual spring settings (SBFFluidBehaviorSettings response/damping, SBFAnimationSettings mass, CASpringAnimation in apps) - finer control but setter hooks are global and need respring. NoSlowAnimations (MIT) uses SB(F)AnimationFactorySettings slowDownFactor which only exists on iOS 7-9.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardFoundation",
+      "SpringBoard"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "SpringBoard: [NSUserDefaults persistentDomainForName:@\"com.hoangdus.speedsterprefs\"], reloaded on Darwin notification com.hoangdus.speedsterprefs-updated (Speedster.x 45-79, 417-426). Apps: plist read directly from /var/jb/var/mobile/Library/Preferences/com.hoangdus.speedsterprefs.plist at %ctor (81-93). Settings objects are configured at SpringBoard launch, so most changes need respring (after-install sbreload).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>=13.0); built against iPhoneOS13.7 SDK. /var/jb path implies rootless use for in-app part. Max unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (LICENSE). The values/selectors are facts you can re-implement; don't copy code into non-GPL tweaks.",
+    "disable_method": "Turn switches off in Speedster prefs and respring; uninstall com.hoangdus.speedster.",
+    "id": "IOS-FOLDERS-SPEEDSTER-FOLDERANIM-002",
+    "name_ko": "폴더 열기/닫기 애니메이션 속도 (즉시 열기)",
+    "name_en": "Folder open/close animation speed (instant folder) via SBFAnimationSettings mass/damping",
+    "category": "folders",
+    "keywords": [
+      "folder animation speed",
+      "instant folder",
+      "폴더 열기 빠르게",
+      "폴더 애니메이션",
+      "SBFAnimationSettings",
+      "setMass:",
+      "setDamping:"
+    ],
+    "summary": "Scales the spring mass (and optionally damping) passed to -[SBFAnimationSettings setMass:]/-setDamping:; 'Instant Folder' multiplies mass by 0.0001 so springs settle immediately. Applies to all SBFAnimationSettings springs in SpringBoard (comment: mostly folders).",
+    "call_flow": "SpringBoard settings init -> SBFAnimationSettings -setMass:(m) (hook) -> %orig(m*factor)",
+    "files": [
+      {
+        "path": "Speedster/Speedster.x",
+        "lines": "214-271",
+        "role": "SBFAnimationSettings hooks"
+      }
+    ],
+    "classes": [
+      "SBFAnimationSettings"
+    ],
+    "methods": [
+      "-setMass:",
+      "-setDamping:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Enable Instant Folder, respring, tap a folder: opens without zoom.",
+    "known_issues": "Global: other SpringBoard spring animations configured through SBFAnimationSettings are affected too."
+  },
+  {
+    "project": "Hoangdus/Speedster",
+    "commit": "b1bbbf98ac5607ff3280e7568d892ac5b31bdd94",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "app_tweaks_social"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-SBTWEAKER-DRAGCOEF-013",
+      "IOS-ANIMATIONS-SBTWEAKER-FASTTRANS-015",
+      "IOS-ANIMATIONS-SPEEDSTER-APPLAUNCH-001",
+      "IOS-ANIMATIONS-NOSLOWANIM-FACTOR-001",
+      "IOS-FOLDERS-SPEEDSTER-FOLDERANIM-002"
+    ],
+    "comparison": "Animation speed: SBTweaker uses the global UIAnimationDragCoefficient (iOS 17+ decoder, MIT) - one knob for everything, most robust on modern iOS. Speedster (iOS 13+, GPL) tunes individual spring settings (SBFFluidBehaviorSettings response/damping, SBFAnimationSettings mass, CASpringAnimation in apps) - finer control but setter hooks are global and need respring. NoSlowAnimations (MIT) uses SB(F)AnimationFactorySettings slowDownFactor which only exists on iOS 7-9.",
+    "api_visibility": "public",
+    "frameworks": [
+      "QuartzCore"
+    ],
+    "target_processes": [
+      "all UIKit apps"
+    ],
+    "prefs": "SpringBoard: [NSUserDefaults persistentDomainForName:@\"com.hoangdus.speedsterprefs\"], reloaded on Darwin notification com.hoangdus.speedsterprefs-updated (Speedster.x 45-79, 417-426). Apps: plist read directly from /var/jb/var/mobile/Library/Preferences/com.hoangdus.speedsterprefs.plist at %ctor (81-93). Settings objects are configured at SpringBoard launch, so most changes need respring (after-install sbreload).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>=13.0); built against iPhoneOS13.7 SDK. /var/jb path implies rootless use for in-app part. Max unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (LICENSE). The values/selectors are facts you can re-implement; don't copy code into non-GPL tweaks.",
+    "disable_method": "Turn switches off in Speedster prefs and respring; uninstall com.hoangdus.speedster.",
+    "id": "IOS-ANIMATIONS-SPEEDSTER-INAPP-003",
+    "name_ko": "앱 내부 스프링 애니메이션 속도 (CASpringAnimation mass/damping)",
+    "name_en": "In-app spring animation speed by scaling CASpringAnimation mass/damping",
+    "category": "animations",
+    "keywords": [
+      "in-app animation speed",
+      "spring animation",
+      "앱 내부 애니메이션 속도",
+      "스프링 애니메이션",
+      "CASpringAnimation",
+      "setMass:",
+      "setDamping:"
+    ],
+    "summary": "Injected into all UIKit apps (filter com.apple.UIKit + SpringBoard). Outside SpringBoard, -[CASpringAnimation setMass:] is multiplied by (1 - slider) so springs complete faster; -setDamping: optionally scaled. Prefs are read from the rootless plist path directly at %ctor (sandboxed apps may be denied).",
+    "call_flow": "app creates spring animation -> CASpringAnimation -setMass: (hook, !isOnSpringBoard) -> %orig(mass*k)",
+    "files": [
+      {
+        "path": "Speedster/Speedster.x",
+        "lines": "81-93",
+        "role": "in-app prefs read"
+      },
+      {
+        "path": "Speedster/Speedster.x",
+        "lines": "273-341",
+        "role": "CASpringAnimation hooks (CAAnimation duration variant commented out)"
+      },
+      {
+        "path": "Speedster/Speedster.plist",
+        "lines": "1-1",
+        "role": "filter"
+      }
+    ],
+    "classes": [
+      "CASpringAnimation"
+    ],
+    "methods": [
+      "-setMass:",
+      "-setDamping:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Enable in-app speed, relaunch an app; sheet/spring animations faster.",
+    "known_issues": "Sandboxed apps can't read the prefs plist -> feature silently off there; hard-coded /var/jb path."
+  },
+  {
+    "project": "Hoangdus/Speedster",
+    "commit": "b1bbbf98ac5607ff3280e7568d892ac5b31bdd94",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "lockscreen",
+      "display"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-SBTWEAKER-WAKE-014",
+      "IOS-ANIMATIONS-SPEEDSTER-EXTRAS-005"
+    ],
+    "comparison": "Wake/sleep and unlock fly-in: SBTweaker (MIT, iOS 15+) is direction-aware for backlight fade; Speedster (GPL, iOS 13+) returns one value for SBFWakeAnimationSettings backlightFadeDuration and also offers speedMultiplierForWake; both disable CSCoverSheetTransitionSettings iconsFlyIn.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardFoundation",
+      "SpringBoard"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "SpringBoard: [NSUserDefaults persistentDomainForName:@\"com.hoangdus.speedsterprefs\"], reloaded on Darwin notification com.hoangdus.speedsterprefs-updated (Speedster.x 45-79, 417-426). Apps: plist read directly from /var/jb/var/mobile/Library/Preferences/com.hoangdus.speedsterprefs.plist at %ctor (81-93). Settings objects are configured at SpringBoard launch, so most changes need respring (after-install sbreload).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>=13.0); built against iPhoneOS13.7 SDK. /var/jb path implies rootless use for in-app part. Max unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (LICENSE). The values/selectors are facts you can re-implement; don't copy code into non-GPL tweaks.",
+    "disable_method": "Turn switches off in Speedster prefs and respring; uninstall com.hoangdus.speedster.",
+    "id": "IOS-ANIMATIONS-SPEEDSTER-WAKE-004",
+    "name_ko": "화면 켜짐/꺼짐 속도 조절",
+    "name_en": "Screen wake/sleep animation speed",
+    "category": "animations",
+    "keywords": [
+      "screen wake speed",
+      "screen off speed",
+      "화면 켜짐 속도",
+      "화면 꺼짐 속도",
+      "SBFWakeAnimationSettings",
+      "backlightFadeDuration",
+      "speedMultiplierForWake",
+      "speedMultiplierForLiftToWake"
+    ],
+    "summary": "Returns a user value from -[SBFWakeAnimationSettings backlightFadeDuration] (sleep fade) and -speedMultiplierForWake / -speedMultiplierForLiftToWake (wake). Unlike SBTweaker, the fade getter is not direction-aware, so the same value applies to wake fade too.",
+    "call_flow": "side button -> SBFWakeAnimationSettings -backlightFadeDuration (hook) / -speedMultiplierForWake (hook)",
+    "files": [
+      {
+        "path": "Speedster/Speedster.x",
+        "lines": "343-366",
+        "role": "wake settings hooks"
+      }
+    ],
+    "classes": [
+      "SBFWakeAnimationSettings"
+    ],
+    "methods": [
+      "-backlightFadeDuration",
+      "-speedMultiplierForWake",
+      "-speedMultiplierForLiftToWake"
+    ],
+    "reuse_value": 3,
+    "test_method": "Enable screen-off speed 0.9: screen turns off immediately.",
+    "known_issues": "Author notes wake speed 'might be glitchy'."
+  },
+  {
+    "project": "Hoangdus/Speedster",
+    "commit": "b1bbbf98ac5607ff3280e7568d892ac5b31bdd94",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "multitasking",
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-SBTWEAKER-WAKE-014",
+      "IOS-ANIMATIONS-SPEEDSTER-WAKE-004"
+    ],
+    "comparison": "Wake/sleep and unlock fly-in: SBTweaker (MIT, iOS 15+) is direction-aware for backlight fade; Speedster (GPL, iOS 13+) returns one value for SBFWakeAnimationSettings backlightFadeDuration and also offers speedMultiplierForWake; both disable CSCoverSheetTransitionSettings iconsFlyIn.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardFoundation",
+      "SpringBoard"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "SpringBoard: [NSUserDefaults persistentDomainForName:@\"com.hoangdus.speedsterprefs\"], reloaded on Darwin notification com.hoangdus.speedsterprefs-updated (Speedster.x 45-79, 417-426). Apps: plist read directly from /var/jb/var/mobile/Library/Preferences/com.hoangdus.speedsterprefs.plist at %ctor (81-93). Settings objects are configured at SpringBoard launch, so most changes need respring (after-install sbreload).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>=13.0); built against iPhoneOS13.7 SDK. /var/jb path implies rootless use for in-app part. Max unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (LICENSE). The values/selectors are facts you can re-implement; don't copy code into non-GPL tweaks.",
+    "disable_method": "Turn switches off in Speedster prefs and respring; uninstall com.hoangdus.speedster.",
+    "id": "IOS-ANIMATIONS-SPEEDSTER-EXTRAS-005",
+    "name_ko": "앱 전환기 배경/홈 화면 축소 제거, 잠금해제 아이콘 날아오기·편집 모드 흔들림 제거",
+    "name_en": "No switcher wallpaper/home zoom, no unlock icon fly-in, no jiggle",
+    "category": "animations",
+    "keywords": [
+      "switcher zoom",
+      "icon jiggle",
+      "앱 전환기 배경 확대 제거",
+      "아이콘 흔들림 제거",
+      "편집 모드 흔들림",
+      "setWallpaperScaleInSwitcher:",
+      "setHomeScreenScaleInSwitcher:",
+      "iconsFlyIn",
+      "setEditingAnimationStrength:"
+    ],
+    "summary": "Forces 1.0 into -[SBFluidSwitcherAnimationSettings setWallpaperScaleInSwitcher:] and -setHomeScreenScaleInSwitcher: (no zoom-out behind the switcher), returns NO from -[CSCoverSheetTransitionSettings iconsFlyIn] (no icon fly-in after unlock) and 0 to -[SBIconView setEditingAnimationStrength:] (no jiggle in edit mode).",
+    "call_flow": "settings init -> SBFluidSwitcherAnimationSettings -setWallpaperScaleInSwitcher:(1) ; unlock -> CSCoverSheetTransitionSettings -iconsFlyIn (NO) ; edit mode -> SBIconView -setEditingAnimationStrength:(0)",
+    "files": [
+      {
+        "path": "Speedster/Speedster.x",
+        "lines": "368-415",
+        "role": "extra hooks"
+      }
+    ],
+    "classes": [
+      "SBFluidSwitcherAnimationSettings",
+      "CSCoverSheetTransitionSettings",
+      "SBIconView"
+    ],
+    "methods": [
+      "-setWallpaperScaleInSwitcher:",
+      "-setHomeScreenScaleInSwitcher:",
+      "-iconsFlyIn",
+      "-setEditingAnimationStrength:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Enable all; open switcher: wallpaper not shrunk; unlock: icons static; long-press edit: icons don't jiggle.",
+    "known_issues": "-iconsFlyIn returns literal 1 when off instead of %orig (Speedster.x 396-402)."
+  }
+]

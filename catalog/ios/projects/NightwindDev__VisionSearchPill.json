@@ -1,0 +1,129 @@
+{
+  "id": "NightwindDev/VisionSearchPill",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "visionOS-style restyle of the iOS 16+ Home Screen search pill (Orion/Swift).",
+    "summary_ko": "iOS 16+ 홈 화면 검색 알약을 visionOS 스타일로(Orion/Swift).",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "categories": [
+      "homescreen",
+      "theming"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "16.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT; Orion Swift example. Related to SearchDots (iOS 15 port)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/VisionSearchPill",
+      "owner": "NightwindDev",
+      "description": "Add a flare of visionOS to your search pill!",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 6,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-05-04T17:26:46Z",
+      "created_at": "2024-05-04T17:17:40Z",
+      "default_branch": "main",
+      "size_kb": 190,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "swift",
+        "tweak",
+        "visionos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "95bd26281fd2704840999b01269b5c3dac8001bb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 681,
+      "Objective-C": 8,
+      "Header": 37
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.visionsearchpill"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "${ORION}",
+        "firmware",
+        "gcuniversal"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": true,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Orion",
+      "Preferences",
+      "SpringBoard",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBFolderScrollAccessoryView",
+      "SBHSearchPillView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "folders",
+      "homescreen",
+      "actions_automation",
+      "settings_app",
+      "tweak_prefs",
+      "siri_search"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "folders": 2,
+      "actions_automation": 1,
+      "settings_app": 1,
+      "tweak_prefs": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

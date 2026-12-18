@@ -1,0 +1,157 @@
+{
+  "id": "Akebu/Nocturne",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Akebu/Nocturne",
+      "owner": "Akebu",
+      "description": "iPhone night mode for iOS 7 to iOS 11",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 7,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-06-24T11:17:26Z",
+      "created_at": "2017-04-10T21:13:32Z",
+      "default_branch": "master",
+      "size_kb": 49,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "e931159792fd21f1c0f5981f6c5f705d2135e5a9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 130,
+      "Logos": 1266,
+      "Objective-C": 136
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tonyciroussel.nocturne"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.ContactsUI",
+        "com.apple.PhotosUI",
+        "com.apple.Preferences",
+        "com.apple.UIKit",
+        "com.apple.ios.StoreKitUI",
+        "com.apple.mobilephone"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreGraphics",
+      "CoreImage",
+      "QuartzCore",
+      "objc"
+    ],
+    "hooked_classes": [
+      "ACUIAppInstallCell",
+      "APTableCell",
+      "AlertStyleView",
+      "CNContactListBannerView",
+      "CNContactListTableViewCell",
+      "CNContactListViewController",
+      "FailureBarView",
+      "PHHandsetDialerLCDView",
+      "PHHandsetDialerView",
+      "PHVoicemailCell",
+      "PHVoicemailSlider",
+      "PINView",
+      "PSListController",
+      "PSPasscodeField",
+      "PSUIPrefsListController",
+      "PUPhotosGlobalFooterView",
+      "SKUIAccountButtonsView",
+      "SKUIButtonCollectionViewCell",
+      "SKUILinkButton",
+      "SKUILoadingDocumentViewController",
+      "SKUIPageDividerCollectionViewCell",
+      "SKUIRoundedRectButton",
+      "SKUISectionHeaderView",
+      "SKUIVerticalLockupView",
+      "SKUIViewElementText",
+      "SetupView",
+      "TPDialerNumberPad",
+      "TPNumberPadButton",
+      "TPPathView",
+      "TPRevealingRingView",
+      "TPSuperBottomBarButton",
+      "TetheringSwitchFooterView",
+      "UIActivityIndicatorView",
+      "UIApplication",
+      "UICollectionView",
+      "UIKBRenderConfig",
+      "UINavigationBar",
+      "UINavigationTransitionView",
+      "UITabBar",
+      "UITableView",
+      "UITableViewCell",
+      "UITableViewIndex",
+      "UITextField",
+      "UIViewController",
+      "WallpaperMagicTableCategoryLabel",
+      "_UIContentUnavailableView",
+      "delegate"
+    ],
+    "hooked_class_count": 47,
+    "hook_method_count": 88,
+    "categories_auto": [
+      "phone_messages",
+      "photos",
+      "settings_app",
+      "keyboard",
+      "animations",
+      "theming"
+    ],
+    "category_scores": {
+      "keyboard": 2,
+      "animations": 2,
+      "theming": 2,
+      "photos": 10,
+      "settings_app": 6,
+      "tweak_prefs": 2,
+      "files_packages": 2,
+      "phone_messages": 14
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

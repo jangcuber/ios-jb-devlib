@@ -1,0 +1,188 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-KUMQUAT-PLAYERLAYOUT-001",
+    "name_ko": "잠금화면 음악 플레이어 레이아웃·크기·아트워크 사용자화 (iOS 14~15)",
+    "name_en": "Customise lock-screen music player layout, frame and artwork (iOS 14-15)",
+    "category": "lockscreen",
+    "subcategories": [
+      "audio_media",
+      "music"
+    ],
+    "keywords": [
+      "잠금화면 음악 플레이어",
+      "lockscreen music player",
+      "CSMediaControlsViewController",
+      "_suggestedFrameForMediaControls",
+      "MRUNowPlayingView",
+      "setContext:",
+      "MRUArtworkView",
+      "아트워크 크기",
+      "플레이어 크기 변경"
+    ],
+    "summary": "-[MRUNowPlayingView setContext:] with context 2 (= cover sheet) applies one of five layouts by setting the view's layout (1 compact / 2 large artwork), showTimeControlsView, volumeControlsView.hidden, separator and artwork visibility; -setShowSuggestionsView: forced NO. -[CSMediaControlsViewController _suggestedFrameForMediaControls] returns a per-layout or user-defined rect (absolute or relative to stock) and resizes the platter's superview; MRUArtworkView -setFrame:/-setArtworkImage: centre a 298pt artwork, custom corner radius and hide the app icon badge; header/marquee/controls views get offset frames.",
+    "call_flow": "CoverSheet -> CSMediaControlsViewController -_suggestedFrameForMediaControls (hook) -> custom rect ; MRUNowPlayingView -setContext:2 -> layout/visibility ; MRUArtworkView -setFrame: -> custom frame",
+    "project": "Galactic-Dev/Kumquat",
+    "commit": "31d4dd7476c83929a51d8278c00244e3ca64c3f7",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "20-75",
+        "role": "MRUNowPlayingView layout"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "132-208",
+        "role": "platter frame"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "323-436",
+        "role": "artwork/header/control frames"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "475-486",
+        "role": "ctor"
+      }
+    ],
+    "classes": [
+      "MRUNowPlayingView",
+      "CSMediaControlsViewController",
+      "MRUArtworkView",
+      "MRUNowPlayingHeaderView",
+      "MRUNowPlayingVolumeControlsView",
+      "MRUNowPlayingTimeControlsView",
+      "MRUNowPlayingTransportControlsView",
+      "MPUMarqueeView"
+    ],
+    "methods": [
+      "-setContext:",
+      "-setShowSuggestionsView:",
+      "-_suggestedFrameForMediaControls",
+      "-setFrame:",
+      "-setArtworkImage:",
+      "-setShowRoutingButton:",
+      "-viewDidLayoutSubviews"
+    ],
+    "functions": [],
+    "frameworks": [
+      "CoverSheet",
+      "MediaControls",
+      "MediaPlayerUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Darwin notification com.galacticdev.kumquatprefs.changed -> loadPrefs -> local KumquatStyleChange.",
+    "ios_versions": {
+      "min": "14.2",
+      "max": "15.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=14.2; uses CSMediaControlsViewController/MRUNowPlayingView (in SpringBoard) which moved to the MediaRemoteUI process on iOS 16, so <=15 inferred from class usage (not explicitly gated)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "isEnabled pref (checked at %ctor, respring) or uninstall.",
+    "test_method": "Pick the 'large artwork' layout, play music, lock the device.",
+    "alternatives": [
+      "IOS-AUDIO-CRESCENDO-LSVOLUME-001"
+    ],
+    "comparison": "On iOS 14-15 the LS player lives in SpringBoard and can be re-laid out directly; on iOS 16+ it is a remote MediaRemoteUI scene and size must be pushed via preferredContentSize (Crescendo/NextUp3).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-KUMQUAT-NOTIFADAPT-002",
+    "name_ko": "알림 유무에 따라 잠금화면 플레이어 레이아웃 자동 전환",
+    "name_en": "Switch lock-screen player layout automatically when notifications are present",
+    "category": "lockscreen",
+    "subcategories": [
+      "notifications",
+      "audio_media"
+    ],
+    "keywords": [
+      "알림 있을 때 플레이어 축소",
+      "notification count",
+      "NCNotificationMasterList",
+      "notificationCount",
+      "AXNView",
+      "Axon",
+      "잠금화면 알림 감지",
+      "layout switch"
+    ],
+    "summary": "-[NCNotificationMasterList notificationCount] is hooked as a cheap observer: when the count crosses 0 it flips a global and posts a local KumquatStyleChange notification so MRUNowPlayingView re-applies the 'with notifications' layout. If the Axon tweak is installed (dlopen probe of Axon.dylib) its AXNView -refresh visible cell count is used instead.",
+    "call_flow": "NCNotificationMasterList -notificationCount (hook) -> count 0<->n -> post KumquatStyleChange -> MRUNowPlayingView -kumquatStyleChanged -> setContext: re-apply",
+    "project": "Galactic-Dev/Kumquat",
+    "commit": "31d4dd7476c83929a51d8278c00244e3ca64c3f7",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "439-475",
+        "role": "notification count observers"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "61-130",
+        "role": "style change handler"
+      }
+    ],
+    "classes": [
+      "NCNotificationMasterList",
+      "AXNView",
+      "MRUNowPlayingView"
+    ],
+    "methods": [
+      "-notificationCount",
+      "-refresh",
+      "-kumquatStyleChanged"
+    ],
+    "functions": [
+      "dlopen"
+    ],
+    "frameworks": [
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Darwin notification com.galacticdev.kumquatprefs.changed -> loadPrefs -> local KumquatStyleChange.",
+    "ios_versions": {
+      "min": "14.2",
+      "max": "15.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=14.2; uses CSMediaControlsViewController/MRUNowPlayingView (in SpringBoard) which moved to the MediaRemoteUI process on iOS 16, so <=15 inferred from class usage (not explicitly gated)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "isEnabled pref (checked at %ctor, respring) or uninstall.",
+    "test_method": "Enable 'switch if notifications', receive a notification on the lock screen: player shrinks.",
+    "known_issues": "Using dlopen to detect another tweak actually loads it if not loaded yet.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

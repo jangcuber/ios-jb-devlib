@@ -1,0 +1,166 @@
+{
+  "id": "NightwindDev/PowerSettings",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-SETTINGS-POWERSETTINGS-NAVBTN-001",
+      "IOS-SYSUTIL-POWERSETTINGS-POWER-001"
+    ],
+    "categories": [
+      "settings_app",
+      "tweak_prefs",
+      "dev_runtime",
+      "system_utility",
+      "debugging"
+    ],
+    "ios_min": "13.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "13.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 13.0); TARGET latest:13.0; #available(iOS 18) branch chooses SwiftUI host class."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "libroot"
+    ],
+    "package_ids": [
+      "com.nightwind.powersettings"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "PowerSettings",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "recent (last push 2025-03; iOS 13-18)",
+    "code_quality": "high",
+    "summary": "Pure-Swift tweak adding a power menu (respring/safe mode/userspace reboot/reboot/shutdown) button to the Settings root, with iOS 18 SwiftUI host class handling. MIT.",
+    "summary_ko": "순수 Swift 트윅: 설정 앱 루트에 전원 메뉴 버튼(리스프링/안전모드/재부팅) 추가, iOS 18 SwiftUI 설정 대응. MIT.",
+    "related": [
+      "NightwindDev/SettingsWiFiPassword",
+      "NightwindDev/CallEndTime"
+    ],
+    "alternatives": [
+      "AnthoPakPak/QuickPrefs"
+    ],
+    "notes": "Good template for Swift + MSHookMessageEx tweaks.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/PowerSettings",
+      "owner": "NightwindDev",
+      "description": "A simple tweak to add power settings to the Settings app.",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 14,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-03-02T20:33:32Z",
+      "created_at": "2025-02-28T07:06:22Z",
+      "default_branch": "main",
+      "size_kb": 430,
+      "topics": [
+        "ios",
+        "ipados",
+        "jailbreak",
+        "powersettings",
+        "swift",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "7e53cbf086c0babf5fbd1875314787afda986022",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 199
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.powersettings"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "settings_app",
+      "homescreen",
+      "battery_charging",
+      "files_packages",
+      "ipados",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "battery_charging": 1,
+      "settings_app": 2,
+      "files_packages": 1,
+      "ipados": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

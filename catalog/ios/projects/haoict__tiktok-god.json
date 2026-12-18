@@ -1,0 +1,135 @@
+{
+  "id": "haoict/tiktok-god",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/haoict/tiktok-god",
+      "owner": "haoict",
+      "description": "🎶 The best free & open source tweak for TikTok app on iOS",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 276,
+      "forks": 67,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2022-06-27T23:48:05Z",
+      "created_at": "2020-05-02T10:15:13Z",
+      "default_branch": "master",
+      "size_kb": 1675,
+      "topics": [
+        "cydia",
+        "ios",
+        "ios-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "ef22b0147b6114c7edbc7afbe160046065d9febe",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 391,
+      "Header": 70,
+      "Objective-C": 23
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.haoict.tiktokgod"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.haoict.libhdev",
+        "firmware",
+        "libhdev",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.ss.iphone.ugc.Ame",
+        "com.zhiliaoapp.musically"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "libhdev"
+    ],
+    "hooked_classes": [
+      "AWEAPMManager",
+      "AWEAwemeModel",
+      "AWEFavoriteAwemeViewController",
+      "AWEFeedContainerViewController",
+      "AWEPlayInteractionViewController",
+      "AWEPlayVideoPlayerController",
+      "AWESecurity",
+      "AppsFlyerUtils",
+      "BDADeviceHelper",
+      "BDInstallNetworkUtility",
+      "CTCarrier",
+      "FBSDKAppEventsUtility",
+      "GULAppEnvironmentUtil",
+      "IESLiveDeviceInfo",
+      "MSConfigOV",
+      "MSManagerOV",
+      "NSBundle",
+      "NSFileManager",
+      "PIPOIAPStoreManager",
+      "PIPOStoreKitHelper",
+      "TTAdSplashDeviceHelper",
+      "TTInstallUtil",
+      "UIDevice"
+    ],
+    "hooked_class_count": 23,
+    "hook_method_count": 36,
+    "categories_auto": [
+      "files_packages",
+      "app_tweaks_social",
+      "connectivity",
+      "dev_runtime",
+      "notifications",
+      "tweak_prefs"
+    ],
+    "category_scores": {
+      "notifications": 1,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "ipados": 1,
+      "debugging": 1,
+      "app_tweaks_social": 2,
+      "connectivity": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

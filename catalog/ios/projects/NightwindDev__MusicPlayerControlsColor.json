@@ -1,0 +1,162 @@
+{
+  "id": "NightwindDev/MusicPlayerControlsColor",
+  "platform": "ios",
+  "curated": {
+    "name": "MusicPlayerControlsColor",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Colorizes iOS 16 media player elements (labels, transport glyphs, waveform, sliders) by stubbing updateVisualStyling.",
+    "summary_ko": "iOS 16 미디어 플레이어 요소(라벨, 재생 버튼 글리프, 파형, 슬라이더) 색상 지정. updateVisualStyling 무력화 방식.",
+    "ios_min": "16.0",
+    "ios_max": "16.x",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "dependencies": [
+      "com.mrgcgamer.libgcuniversal",
+      "preferenceloader"
+    ],
+    "categories": [
+      "audio_media",
+      "music",
+      "theming"
+    ],
+    "keywords": [
+      "music player color",
+      "MRUCAPackageView"
+    ],
+    "related": [
+      "NightwindDev/MusicPlayerColor",
+      "NoisyFlake/MagmaEvo"
+    ],
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-AUDIO-MPCC-COLOR-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/MusicPlayerControlsColor",
+      "owner": "NightwindDev",
+      "description": "Colorize the various elements of the music player on iOS 16!",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-07-25T16:34:25Z",
+      "created_at": "2024-07-25T16:32:51Z",
+      "default_branch": "main",
+      "size_kb": 90,
+      "topics": [
+        "ios",
+        "ios16",
+        "jailbreak",
+        "music",
+        "player",
+        "rootful",
+        "roothide",
+        "rootless",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "fadeefed42acf94b9c26b55197c1679d551cfa40",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 70,
+      "Logos": 216,
+      "Objective-C": 84
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.musicplayercontrolscolor"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.mrgcgamer.libgcuniversal",
+        "firmware",
+        "gcuniversal",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.MediaRemoteUI",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "GcUniversal",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "MRUCAPackageView",
+      "MRUControlCenterView",
+      "MRUNowPlayingLabelView",
+      "MRUNowPlayingTimeControlsView",
+      "MRUNowPlayingTransportControlsView",
+      "MRUNowPlayingVolumeControlsView",
+      "MRUSlider",
+      "MRUTransportButton",
+      "MRUWaveformView"
+    ],
+    "hooked_class_count": 9,
+    "hook_method_count": 16,
+    "categories_auto": [
+      "audio_media",
+      "controlcenter",
+      "music",
+      "files_packages",
+      "homescreen",
+      "display"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "controlcenter": 10,
+      "display": 1,
+      "theming": 1,
+      "audio_media": 19,
+      "music": 9,
+      "settings_app": 1,
+      "files_packages": 2,
+      "privacy_security_ux": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

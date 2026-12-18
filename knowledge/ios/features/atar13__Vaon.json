@@ -1,0 +1,106 @@
+[
+  {
+    "project": "atar13/Vaon",
+    "commit": "a8233ce9b2a6a6a6a3fd1cf028b6d85ae626a5e5",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-MULTI-VAON-BTBATTERY-001",
+    "name_ko": "앱 전환기에 블루투스 기기 배터리 표시",
+    "name_en": "Show Bluetooth device batteries inside the app switcher",
+    "category": "multitasking",
+    "subcategories": [
+      "battery_charging",
+      "connectivity"
+    ],
+    "keywords": [
+      "app switcher battery",
+      "앱 전환기 배터리",
+      "에어팟 배터리",
+      "bluetooth battery",
+      "BCBatteryDeviceController",
+      "connectedDevices",
+      "_sharedPowerSourceController",
+      "BCBatteryDevice",
+      "SBSwitcherAppSuggestionContentView",
+      "SBMainSwitcherViewController"
+    ],
+    "summary": "A custom view (horizontal stack of battery cells in a scroll view) is injected into the switcher: for deck style it is added when SBSwitcherAppSuggestionContentView -didMoveToWindow (the Handoff suggestion area at the bottom), for grid style in -[SBMainSwitcherViewController viewDidLoad] with Auto Layout anchors to the bottom, and faded in/out with the switcher presentation. Battery data comes from BatteryCenter: [BCBatteryDeviceController sharedInstance].connectedDevices (iOS 13/14) or +_sharedPowerSourceController (iOS 15). Updates are driven by hooking BCBatteryDevice -setCharging:/-setPercentCharge:/-setBatterSaveModeActive:/-dealloc and (iOS 13) BCBatteryDeviceController add/removeDeviceChangeHandler; disconnected devices can be kept with their last value. Also forces/tunes grid style via SBAppSwitcherSettings setters.",
+    "call_flow": "switcher shown -> SBMainSwitcherViewController viewDidLoad / SBSwitcherAppSuggestionContentView didMoveToWindow -> init Vaon view -> updateBattery() -> BCBatteryDeviceController connectedDevices -> VaonDeviceBatteryCell per device; BCBatteryDevice setPercentCharge: -> updateBattery()",
+    "files": [
+      {
+        "path": "Vaon.xm",
+        "lines": "745-870",
+        "role": "device enumeration + cell diffing"
+      },
+      {
+        "path": "Vaon.xm",
+        "lines": "1189-1300",
+        "role": "BatteryCenter change hooks + deck injection"
+      },
+      {
+        "path": "Vaon.xm",
+        "lines": "1385-1570",
+        "role": "grid injection + switcher style"
+      },
+      {
+        "path": "Vaon.xm",
+        "lines": "1785-1830",
+        "role": "version flags + prefs"
+      }
+    ],
+    "classes": [
+      "BCBatteryDeviceController",
+      "BCBatteryDevice",
+      "SBSwitcherAppSuggestionContentView",
+      "SBMainSwitcherViewController",
+      "SBAppSwitcherSettings"
+    ],
+    "methods": [
+      "-connectedDevices",
+      "+_sharedPowerSourceController",
+      "-setCharging:",
+      "-setPercentCharge:",
+      "-addDeviceChangeHandler:withIdentifier:",
+      "-didMoveToWindow",
+      "-viewDidLoad",
+      "-setSwitcherStyle:",
+      "-setGridSwitcherPageScale:"
+    ],
+    "frameworks": [
+      "BatteryCenter",
+      "SpringBoard",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.atar13.vaonprefs (module, offsets, colors via Alderis); see %ctor.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "15.x",
+      "notes": "README 'Supports iOS 13-15'; %ctor sets ios13/ios14/ios15 flags and uses _sharedPowerSourceController on 15; Makefile TARGET 13.0 (rootful) / 14.0 (rootless).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.alderis"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy with notice. Large single file with globals; extract the BatteryCenter query + switcher injection points.",
+    "reuse_value": 4,
+    "disable_method": "Settings > Vaon > module 'none'; uninstall.",
+    "test_method": "Connect AirPods, open app switcher -> battery ring cells at the bottom; charge iPhone -> cell outline animates.",
+    "known_issues": "Many global UIView statics; injection into suggestion view depends on Handoff area existing; layout tuned for portrait only.",
+    "functions": [],
+    "alternatives": []
+  }
+]

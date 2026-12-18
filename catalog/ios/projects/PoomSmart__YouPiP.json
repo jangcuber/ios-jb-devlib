@@ -1,0 +1,168 @@
+{
+  "id": "PoomSmart/YouPiP",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "YouPiP",
+    "summary": "Native PiP in YouTube app (MIT)",
+    "summary_ko": "YouTube 앱 PiP 활성화(MIT). 비프리미엄 사용자용 PiP 플래그(enablePipForNonPremiumUsers) 포함.",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social",
+      "floating_windows"
+    ],
+    "notes": "Policy: unlocks a YouTube Premium-gated feature. Generic AVPictureInPictureController usage is better studied elsewhere.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT",
+    "exclusion_reason": "Policy: unlocks a YouTube Premium-gated feature. Generic AVPictureInPictureController usage is better studied elsewhere.",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/PoomSmart/YouPiP",
+      "owner": "PoomSmart",
+      "description": "Enables native PiP in iOS YouTube app.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 154,
+      "forks": 68,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-16T03:18:56Z",
+      "created_at": "2021-05-08T11:16:23Z",
+      "default_branch": "main",
+      "size_kb": 261,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "picture-in-picture",
+        "pip",
+        "video",
+        "youtube"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "0e78fcd2490d400050eb82031fcb30aa8aa42655",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 36,
+      "Logos": 1583
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ps.youpip"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0 iphone:clang:latest:15.0 iphone:clang:latest:11.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "com.ps.forceinpicture",
+        "com.ps.ytvideooverlay",
+        "firmware",
+        "gsc.ipad",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AVKit",
+      "PSHeader",
+      "YouTubeHeader",
+      "objc"
+    ],
+    "hooked_classes": [
+      "ASCollectionView",
+      "AVPictureInPictureController",
+      "AVPictureInPictureControllerContentSource",
+      "AVPictureInPicturePlatformAdapter",
+      "AVPictureInPicturePlayerLayerView",
+      "AVPictureInPictureSampleBufferDisplayLayerView",
+      "MLAVPIPPlayerLayerView",
+      "MLAVPlayer",
+      "MLDefaultPlayerViewFactory",
+      "MLHAMQueuePlayer",
+      "MLPIPController",
+      "MLPIPControllerImpl",
+      "MLPlayerPool",
+      "MLPlayerPoolImpl",
+      "MLVideoDecoderFactory",
+      "YTAppDelegate",
+      "YTAppSettingsPresentationData",
+      "YTAutonavEndscreenController",
+      "YTCaptionViewController",
+      "YTFormat3CaptionViewController",
+      "YTHotConfig",
+      "YTIIcon",
+      "YTIIosMediaHotConfig",
+      "YTIPlayabilityStatus",
+      "YTInlinePlayerBarContainerView",
+      "YTLiveWatchPlaybackOverlayView",
+      "YTMainAppControlsOverlayView",
+      "YTPlayerPIPController",
+      "YTResumeToHomeController",
+      "YTSettingsGroupData",
+      "YTSettingsSectionItemManager",
+      "YTSingleVideo",
+      "YTSingleVideoController",
+      "YTSystemNotifications"
+    ],
+    "hooked_class_count": 34,
+    "hook_method_count": 97,
+    "categories_auto": [
+      "app_tweaks_social",
+      "aod",
+      "floating_windows",
+      "music",
+      "files_packages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "aod": 1,
+      "floating_windows": 1,
+      "music": 1,
+      "files_packages": 1,
+      "app_tweaks_social": 39,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

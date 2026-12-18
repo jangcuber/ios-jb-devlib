@@ -1,0 +1,109 @@
+{
+  "id": "roothide/RootHideManagerApp",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "RootHide manager app (per-app jailbreak visibility/blacklist settings for roothide).",
+    "summary_ko": "roothide 앱별 탈옥 노출 관리 앱",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "categories": [
+      "system_utility",
+      "privacy_security_ux"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "Manages roothide's own per-app isolation; not a third-party-app detection bypass tweak.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/roothide/RootHideManagerApp",
+      "owner": "roothide",
+      "description": "RootHideManagerApp",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 79,
+      "forks": 53,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-07T17:29:10Z",
+      "created_at": "2023-07-28T11:10:56Z",
+      "default_branch": "main",
+      "size_kb": 1779,
+      "topics": [
+        "roothide"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "50047a98fcc1da219cbf04935982ac2fb09af6fb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 284,
+      "Objective-C": 2533
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.roothide.manager"
+      ],
+      "theos_targets": [
+        "iphone:latest:15.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "15.0"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [
+        "roothide"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "xcodeproj"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "IOKit",
+      "UIKit",
+      "arpa",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [],
+    "category_scores": {},
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

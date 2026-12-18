@@ -1,0 +1,119 @@
+{
+  "id": "YuzuZensai/iOS-Discord-Presence",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/YuzuZensai/iOS-Discord-Presence",
+      "owner": "YuzuZensai",
+      "description": "🎮 Jailbreak tweak that implements Discord Playing Presence like Samsung Game Launcher on iOS",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 29,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2026-07-20T19:44:19Z",
+      "created_at": "2022-05-06T19:05:31Z",
+      "default_branch": "main",
+      "size_kb": 1851,
+      "topics": [
+        "discord",
+        "discord-presence",
+        "ios",
+        "jailbreak-tweak",
+        "objective-c",
+        "rich-presence",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "6a1331bd4ee30b1f054b02ac8109360438302a1f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 82,
+      "Header": 38,
+      "Logos": 310
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "cafe.kirameki.iosdiscordpresence"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreData",
+      "Preferences",
+      "SpringBoard",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBLockScreenManager",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "springboard",
+      "files_packages",
+      "lockscreen",
+      "system_utility",
+      "animations",
+      "settings_app"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "lockscreen": 2,
+      "animations": 1,
+      "settings_app": 1,
+      "files_packages": 3,
+      "system_utility": 2,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "IOS-DYNAMIC_ISLAND-ISLANDSWIPE-SWIPEHIDE-001",
+    "name_ko": "다이내믹 아일랜드 요소(라이브 액티비티·통화·녹화 pill) 스와이프로 숨기기/복원",
+    "name_en": "Swipe away any Dynamic Island element and swipe right to restore",
+    "category": "dynamic_island",
+    "subcategories": [
+      "gestures"
+    ],
+    "keywords": [
+      "다이내믹 아일랜드 숨기기",
+      "라이브 액티비티 숨기기",
+      "dynamic island swipe",
+      "hide live activity",
+      "SBSystemApertureViewController",
+      "_handleResizeResult:withContainerView:",
+      "SAUILayoutSpecifyingOverrider setPreferredLayoutMode:reason:",
+      "minimumSupportedLayoutMode",
+      "_axRevealHiddenElementIfPossible",
+      "layout mode 0"
+    ],
+    "summary": "System behaviour (per source comments, iOS 16.5.1): on a left swipe -[SBSystemApertureViewController _handleResizeResult:withContainerView:] shrinks the element one layout mode via SAUILayoutSpecifyingOverrider -setPreferredLayoutMode:reason:3 down to a floor, or invalidates it if dismissible. The tweak marks elements Apple forbids (status-bar pills, Live Activities with preventsInteractiveDismissal) as 'forced' in -_isInteractiveHidingSupportedByElement:, then during _handleResizeResult (gHandlingResize flag) makes SystemApertureUI's -minimumSupportedLayoutMode return 0 and turns the reason-3 shrink into mode 0 (hidden but still registered), so it can come back. Restore uses the system's -_axRevealHiddenElementIfPossible from a small high-level UIWindow (UIWindowLevelStatusBar+60) over minimumSensorRegionFrame with a right-swipe recognizer, shown only while the island is empty. Elements registering via -registerElement: (both controller and VC) can be auto-hidden per bundle/element key; the SAUILayoutSpecifyingOverriderForElement C function is resolved with dlsym.",
+    "call_flow": "left swipe -> SBSystemApertureViewController -_handleResizeResult:withContainerView: (gHandlingResize=YES) -> SAUILayoutSpecifyingOverrider -minimumSupportedLayoutMode -> 0 -> -setPreferredLayoutMode:0 reason:3 -> hidden; right swipe on unhide window -> -_axRevealHiddenElementIfPossible",
+    "project": "chxhua2k7/IslandSwipe",
+    "commit": "77cc7c2809350374e5e7016550a112282a78ba1c",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-30",
+        "role": "reverse-engineering notes"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "140-286",
+        "role": "unhide window, element keys, auto-hide"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "287-399",
+        "role": "SwipeHooks + SystemApertureUIHooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "494-523",
+        "role": "%ctor, dlsym, conditional init"
+      }
+    ],
+    "classes": [
+      "SBSystemApertureViewController",
+      "SBSystemApertureController",
+      "SAUILayoutSpecifyingOverrider",
+      "SAUIPreferredLayoutModeAssertion",
+      "SBSystemApertureSceneElement",
+      "SBSystemApertureStatusBarPillElementProvider"
+    ],
+    "methods": [
+      "-_isInteractiveHidingSupportedByElement:",
+      "-registerElement:",
+      "-_handleResizeResult:withContainerView:",
+      "-minimumSupportedLayoutMode",
+      "-setPreferredLayoutMode:reason:",
+      "-_axRevealHiddenElementIfPossible",
+      "-systemApertureViewController:containsAnyContent:",
+      "-invalidate",
+      "-_invalidateElement:withReason:"
+    ],
+    "functions": [
+      "SAUILayoutSpecifyingOverriderForElement",
+      "dlsym"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "SystemApertureUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Domain com.c3x14n.islandswipe; Darwin com.c3x14n.islandswipe/ReloadPrefs; seen-elements list written to /var/mobile/Library/Preferences/com.c3x14n.islandswipe.seen.plist for the auto-hide picker. Idle hiding needs respring (layer swap at launch).",
+    "ios_versions": {
+      "min": "16.1",
+      "max": null,
+      "notes": "TARGET iphone:clang:16.5:16.1; header comment says behaviour reverse-engineered on iOS 16.5.1. Dynamic Island devices only.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (idle-hiding approach credited to DynamicNotLand, GPL). Comments (Chinese) document reverse-engineered iOS 16.5.1 logic: valuable reference.",
+    "reuse_value": 5,
+    "disable_method": "Disable in Settings > IslandSwipe (gEnabled checked in every hook); uninstall deb.",
+    "test_method": "Start screen recording, swipe the red pill left: it disappears; swipe right on the island area: it returns.",
+    "known_issues": "Restoring relies on weak tables; invalidated elements are dropped.",
+    "alternatives": [
+      "IOS-DYNAMIC_ISLAND-MINELAND-POSITION-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DYNAMIC_ISLAND-ISLANDSWIPE-IDLEHIDE-002",
+    "name_ko": "다이내믹 아일랜드 비어 있을 때 검은 영역 숨기기 (GainMap 레이어)",
+    "name_en": "Hide the black Dynamic Island background when idle (gain-map layer placeholder)",
+    "category": "dynamic_island",
+    "subcategories": [
+      "display"
+    ],
+    "keywords": [
+      "다이내믹 아일랜드 검은색 제거",
+      "아일랜드 투명",
+      "dynamic island idle hide",
+      "_SBGainMapView",
+      "CAGainMapLayer",
+      "_containerBackgroundParent",
+      "SBRootSceneWindow",
+      "DynamicNotLand"
+    ],
+    "summary": "Per comments: the first _SBGainMapView SpringBoard creates becomes a backboardd display-level mask ignoring alpha/hidden. At -[SpringBoard applicationDidFinishLaunching:] the tweak inserts a 1x1 _SBGainMapView placeholder into SBRootSceneWindow to take that slot; the real gain-map views keep CAGainMapLayer (needed for hit-testing around the sensors) and are faded via layer.opacity when -systemApertureViewController:containsAnyContent: reports empty (after 0.5 s), together with the _containerSubBackgroundParent/_containerBackgroundParent ivars of SBSystemApertureViewController.",
+    "call_flow": "SpringBoard -applicationDidFinishLaunching: -> add placeholder _SBGainMapView to SBRootSceneWindow; SBSystemApertureController -systemApertureViewController:containsAnyContent:NO -> ISUpdateIdleHiding -> opacity 0",
+    "project": "chxhua2k7/IslandSwipe",
+    "commit": "77cc7c2809350374e5e7016550a112282a78ba1c",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "18-29",
+        "role": "rationale"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "401-492",
+        "role": "IdleHooks"
+      }
+    ],
+    "classes": [
+      "_SBGainMapView",
+      "SBRootSceneWindow",
+      "SBSystemApertureViewController",
+      "SBSystemApertureController",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-applicationDidFinishLaunching:",
+      "-systemApertureViewController:containsAnyContent:",
+      "-layerClass"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "SystemApertureUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Domain com.c3x14n.islandswipe; Darwin com.c3x14n.islandswipe/ReloadPrefs; seen-elements list written to /var/mobile/Library/Preferences/com.c3x14n.islandswipe.seen.plist for the auto-hide picker. Idle hiding needs respring (layer swap at launch).",
+    "ios_versions": {
+      "min": "16.1",
+      "max": null,
+      "notes": "TARGET iphone:clang:16.5:16.1; header comment says behaviour reverse-engineered on iOS 16.5.1. Dynamic Island devices only.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (idle-hiding approach credited to DynamicNotLand, GPL). Comments (Chinese) document reverse-engineered iOS 16.5.1 logic: valuable reference.",
+    "reuse_value": 4,
+    "disable_method": "Disable in Settings > IslandSwipe (gEnabled checked in every hook); uninstall deb.",
+    "test_method": "With idle hiding on, respring and leave the island empty: black area fades; start a timer and it reappears.",
+    "known_issues": "Placeholder must be in SBRootSceneWindow; transforms/filters by other tweaks crash backboardd's gain encoder (documented).",
+    "alternatives": [
+      "IOS-DYNAMIC_ISLAND-MINELAND-POSITION-001"
+    ],
+    "comparison": "Safer than mineland's removeFromSuperview of _SBGainMapView, which can break hit-testing and the backboardd mask the comments describe.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

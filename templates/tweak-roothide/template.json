@@ -1,0 +1,41 @@
+{
+  "id": "tweak-roothide",
+  "platform": "ios",
+  "summary": "Logos tweak for roothide (random jbroot, jbroot() paths); needs roothide/theos fork",
+  "summary_ko": "roothide(무작위 jbroot) Logos 트윅. roothide/theos 포크 필요",
+  "keywords": [
+    "logos",
+    "roothide",
+    "jbroot",
+    "tweak",
+    "dopamine-roothide",
+    "bootstrap"
+  ],
+  "language": "Logos/Objective-C",
+  "package_scheme": "roothide",
+  "theos_target": "iphone:clang:16.5:15.0",
+  "archs": "arm64 arm64e",
+  "based_on": "theos NIC iphone/tweak (+ roothide/theos conventions)",
+  "components": [
+    "jb-paths",
+    "safe-mode",
+    "local-log",
+    "version-compat"
+  ],
+  "license": "MIT",
+  "build_status": "build_verified",
+  "build_log": "THEOS=~/theos-roothide (roothide/theos @09a05c56, cloned 2026-12-18 with user approval; SDKs symlinked from ~/theos/sdks) make package -> com.local.rhprobe_0.0.1-1+debug_iphoneos-arm64e.deb (arm64+arm64e). Not device-tested.",
+  "toolchain": {
+    "theos": "roothide/theos@09a05c56",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "theos_path": "~/theos-roothide"
+  },
+  "date": "2026-12-18",
+  "instantiate": "python3 -I tools/new_project.py tweak-roothide <dest> --name MyTweak [--bundle-id com.me.mytweak] [--author Me]",
+  "next_steps": "cd <dest> && make package (THEOS must be set)",
+  "requires": [
+    "roothide/theos fork (THEOS pointing to it)"
+  ],
+  "build_date": "2026-12-18"
+}

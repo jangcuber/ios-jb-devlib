@@ -1,0 +1,86 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-AFTERLOCK-LOCKSTATE-001",
+    "name_ko": "잠금 후 N초 지나면 이벤트 실행 (잠금/해제 상태 감지)",
+    "name_en": "Fire an Activator event N seconds after the device locks (lock/unlock observation)",
+    "category": "lockscreen",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "잠금 상태 감지",
+      "잠금 후 동작",
+      "lock state observer",
+      "after lock event",
+      "SBLockScreenManager _setUILocked:",
+      "Activator event",
+      "LAEventDataSource",
+      "dispatch_after cancel"
+    ],
+    "summary": "-[SBLockScreenManager _setUILocked:] is hooked: on lock it schedules a cancelable dispatch_after block (vendored dispatch_cancelable_block) that sends an Activator LAEvent; on unlock it cancels the pending block. An LAEventDataSource registers the event when running in SpringBoard.",
+    "call_flow": "SBLockScreenManager -_setUILocked:YES -> dispatch_after_delay(seconds) -> LASharedActivator sendEventToListener: ; -_setUILocked:NO -> cancel_block",
+    "project": "guoc/afterlock",
+    "commit": "ba30741086fcb51ff6fb5359985d45a9bf9f554d",
+    "files": [
+      {
+        "path": "Event.xm",
+        "lines": "1-125",
+        "role": "event data source, lock hook, prefs"
+      }
+    ],
+    "classes": [
+      "SBLockScreenManager",
+      "LAActivator",
+      "LAEvent"
+    ],
+    "methods": [
+      "-_setUILocked:",
+      "-sendEventToListener:",
+      "-registerEventDataSource:forEventName:"
+    ],
+    "functions": [
+      "dispatch_after_delay",
+      "cancel_block",
+      "notify_post"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "libactivator"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults persistentDomainForName org.thebigboss.gviridis.afterlock key kSecondsAfterLock; Darwin org.thebigboss.gviridis.afterlock/UpdatePreferences.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "ARCHS armv7 arm64, no TARGET; SBLockScreenManager -_setUILocked: is an iOS 7-12 era selector (unverified on newer).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libactivator"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT. Requires libactivator; the lock-state hook itself is reusable without Activator.",
+    "reuse_value": 3,
+    "disable_method": "Unassign the Activator event; uninstall.",
+    "test_method": "Assign the event to an action (e.g. turn off Wi-Fi), set 10 s, lock and wait.",
+    "known_issues": "_setUILocked: may not exist on iOS 13+; newer tweaks use SBLockStateAggregator or com.apple.springboard.lockstate.",
+    "alternatives": [
+      "IOS-AOD-LSTIMESEC-BACKLIGHT-003"
+    ],
+    "comparison": "Hooking the lock manager gives exact SpringBoard lock transitions; Darwin com.apple.springboard.lockstate (used by LSTimeSeconds) works from any process but needs notify_get_state to read the value.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

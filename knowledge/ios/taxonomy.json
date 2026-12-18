@@ -1,0 +1,1345 @@
+{
+ "version": 1,
+ "platform": "ios",
+ "note": "class_patterns are Python regexes matched against hooked class names. Extend freely; ids are stable.",
+ "categories": [
+  {
+   "id": "springboard",
+   "name_ko": "SpringBoard 일반",
+   "name_en": "SpringBoard general",
+   "parent": null,
+   "keywords_en": [
+    "springboard",
+    "respring",
+    "sbapplication"
+   ],
+   "keywords_ko": [
+    "스프링보드",
+    "리스프링"
+   ],
+   "class_patterns": [
+    "^SpringBoard$",
+    "^SBApplication(Controller)?$",
+    "^SBMainWorkspace",
+    "^SBWorkspace"
+   ]
+  },
+  {
+   "id": "homescreen",
+   "name_ko": "홈 화면/아이콘",
+   "name_en": "Home screen & icons",
+   "parent": "springboard",
+   "keywords_en": [
+    "home screen",
+    "homescreen",
+    "icon",
+    "icon layout",
+    "icon grid",
+    "page dots",
+    "app library",
+    "icon label",
+    "badge"
+   ],
+   "keywords_ko": [
+    "홈 화면",
+    "홈화면",
+    "아이콘",
+    "아이콘 배열",
+    "아이콘 레이블",
+    "배지",
+    "앱 보관함",
+    "페이지"
+   ],
+   "class_patterns": [
+    "^SBIcon",
+    "^SBHIcon",
+    "^SBRootFolder",
+    "^SBIconListView",
+    "^SBIconListGridLayout",
+    "^SBHomeScreen",
+    "^SBIconController",
+    "^SBHLibrary",
+    "^SBIconBadgeView",
+    "^SBIconLegibilityLabelView",
+    "^SBIconListPageControl",
+    "^SBFolderIconImageView"
+   ]
+  },
+  {
+   "id": "dock",
+   "name_ko": "독",
+   "name_en": "Dock",
+   "parent": "springboard",
+   "keywords_en": [
+    "dock",
+    "floating dock"
+   ],
+   "keywords_ko": [
+    "독",
+    "도크"
+   ],
+   "class_patterns": [
+    "^SBDock",
+    "^SBFloatingDock",
+    "Dock(View|Controller)"
+   ]
+  },
+  {
+   "id": "folders",
+   "name_ko": "폴더",
+   "name_en": "Folders",
+   "parent": "springboard",
+   "keywords_en": [
+    "folder"
+   ],
+   "keywords_ko": [
+    "폴더"
+   ],
+   "class_patterns": [
+    "^SBFolder",
+    "^SBIconFolder"
+   ]
+  },
+  {
+   "id": "lockscreen",
+   "name_ko": "잠금 화면",
+   "name_en": "Lock screen",
+   "parent": null,
+   "keywords_en": [
+    "lock screen",
+    "lockscreen",
+    "coversheet",
+    "cover sheet",
+    "passcode",
+    "unlock",
+    "clock",
+    "face id",
+    "touch id"
+   ],
+   "keywords_ko": [
+    "잠금 화면",
+    "잠금화면",
+    "잠금 해제",
+    "커버시트",
+    "시계",
+    "패스코드",
+    "암호 화면"
+   ],
+   "class_patterns": [
+    "^CSCoverSheet",
+    "^SBDashBoard",
+    "^SBLockScreen",
+    "^CSProminent",
+    "^SBFLockScreenDateView",
+    "^SBUIProudLock",
+    "^CSPasscode",
+    "^SBUIPasscode",
+    "^CSQuickAction",
+    "^SBLockStateAggregator",
+    "^SBFUserAuthentication",
+    "^CSCombinedListView"
+   ]
+  },
+  {
+   "id": "aod",
+   "name_ko": "AOD (상시 표시)",
+   "name_en": "Always-On Display",
+   "parent": "lockscreen",
+   "keywords_en": [
+    "always on",
+    "always-on",
+    "aod",
+    "backlight",
+    "dim"
+   ],
+   "keywords_ko": [
+    "상시 표시",
+    "AOD",
+    "올웨이즈온"
+   ],
+   "class_patterns": [
+    "^SBBacklight",
+    "^SBAlwaysOn",
+    "AlwaysOn",
+    "^BLS",
+    "^SBFAlwaysOn"
+   ]
+  },
+  {
+   "id": "statusbar",
+   "name_ko": "상태 표시줄",
+   "name_en": "Status bar",
+   "parent": null,
+   "keywords_en": [
+    "status bar",
+    "statusbar",
+    "battery percentage",
+    "signal",
+    "carrier",
+    "time in status bar",
+    "network speed"
+   ],
+   "keywords_ko": [
+    "상태 표시줄",
+    "상태바",
+    "스테이터스바",
+    "배터리 퍼센트",
+    "통신사",
+    "신호"
+   ],
+   "class_patterns": [
+    "StatusBar",
+    "^_UIStatusBar",
+    "^STUIStatus",
+    "^UIStatusBar"
+   ]
+  },
+  {
+   "id": "controlcenter",
+   "name_ko": "제어 센터",
+   "name_en": "Control Center",
+   "parent": null,
+   "keywords_en": [
+    "control center",
+    "controlcenter",
+    "cc module",
+    "toggle",
+    "ccsupport",
+    "media controls"
+   ],
+   "keywords_ko": [
+    "제어 센터",
+    "제어센터",
+    "컨트롤 센터",
+    "토글",
+    "모듈"
+   ],
+   "class_patterns": [
+    "^CCUI",
+    "^SBControlCenter",
+    "^CCSModule",
+    "ControlCenter",
+    "^MRUNowPlaying",
+    "^CCUIModule"
+   ]
+  },
+  {
+   "id": "notifications",
+   "name_ko": "알림",
+   "name_en": "Notifications",
+   "parent": null,
+   "keywords_en": [
+    "notification",
+    "banner",
+    "bulletin",
+    "notification center",
+    "group notifications",
+    "heads up"
+   ],
+   "keywords_ko": [
+    "알림",
+    "배너",
+    "알림 센터",
+    "노티",
+    "푸시"
+   ],
+   "class_patterns": [
+    "^NC",
+    "^SBBulletin",
+    "^BBServer",
+    "^BBBulletin",
+    "^SBNotification",
+    "^SBBannerController",
+    "^NCNotification",
+    "^PLPlatter",
+    "^SBNC"
+   ]
+  },
+  {
+   "id": "gestures",
+   "name_ko": "시스템 제스처",
+   "name_en": "System gestures",
+   "parent": null,
+   "keywords_en": [
+    "gesture",
+    "swipe",
+    "tap",
+    "double tap",
+    "long press",
+    "edge swipe",
+    "pan",
+    "home gesture",
+    "grabber"
+   ],
+   "keywords_ko": [
+    "제스처",
+    "스와이프",
+    "탭",
+    "두 번 탭",
+    "더블탭",
+    "길게 누르기",
+    "가장자리"
+   ],
+   "class_patterns": [
+    "Gesture",
+    "^SBFluidSwitcherGesture",
+    "^SBHomeGesture",
+    "^SBScreenEdgePan",
+    "^SBSystemGesture",
+    "^SBGrabber",
+    "^SBDeckSwitcher"
+   ]
+  },
+  {
+   "id": "hardware_buttons",
+   "name_ko": "물리 버튼",
+   "name_en": "Hardware buttons",
+   "parent": null,
+   "keywords_en": [
+    "volume button",
+    "power button",
+    "side button",
+    "lock button",
+    "home button",
+    "action button",
+    "ringer",
+    "mute switch",
+    "button press"
+   ],
+   "keywords_ko": [
+    "볼륨 버튼",
+    "전원 버튼",
+    "측면 버튼",
+    "잠금 버튼",
+    "홈 버튼",
+    "액션 버튼",
+    "무음 스위치",
+    "버튼"
+   ],
+   "class_patterns": [
+    "^SBVolume",
+    "^SBLockHardwareButton",
+    "^SBHomeHardwareButton",
+    "^SBPressGesture",
+    "^SBRingerControl",
+    "HardwareButton",
+    "^SBVolumeHardwareButton",
+    "^SBCaptureHardwareButton",
+    "^SBActionButton",
+    "^SBClickGesture"
+   ]
+  },
+  {
+   "id": "actions_automation",
+   "name_ko": "사용자 지정 액션/자동화",
+   "name_en": "Custom actions & automation",
+   "parent": null,
+   "keywords_en": [
+    "action",
+    "activator",
+    "trigger",
+    "event",
+    "automation",
+    "shortcut action",
+    "launch app",
+    "run action"
+   ],
+   "keywords_ko": [
+    "액션",
+    "트리거",
+    "이벤트",
+    "자동화",
+    "앱 실행",
+    "동작"
+   ],
+   "class_patterns": [
+    "^LAActivator",
+    "^LAEvent",
+    "^LAListener",
+    "Trigger",
+    "Action$"
+   ]
+  },
+  {
+   "id": "app_settings",
+   "name_ko": "앱별 시스템 설정",
+   "name_en": "Per-app settings",
+   "parent": null,
+   "keywords_en": [
+    "per app",
+    "per-app",
+    "app specific",
+    "applist",
+    "app picker",
+    "blacklist",
+    "whitelist"
+   ],
+   "keywords_ko": [
+    "앱별",
+    "앱 별",
+    "특정 앱",
+    "앱 선택",
+    "블랙리스트",
+    "화이트리스트"
+   ],
+   "class_patterns": [
+    "^ATL",
+    "^ALApplication",
+    "^PSSpecifier",
+    "AppList"
+   ]
+  },
+  {
+   "id": "multitasking",
+   "name_ko": "멀티태스킹/앱 전환기",
+   "name_en": "Multitasking & app switcher",
+   "parent": null,
+   "keywords_en": [
+    "app switcher",
+    "multitasking",
+    "switcher",
+    "kill all apps",
+    "recent apps",
+    "card",
+    "split view",
+    "slide over",
+    "stage manager"
+   ],
+   "keywords_ko": [
+    "앱 전환기",
+    "멀티태스킹",
+    "앱 스위처",
+    "전체 종료",
+    "최근 앱",
+    "스플릿 뷰",
+    "스테이지 매니저"
+   ],
+   "class_patterns": [
+    "^SBAppSwitcher",
+    "^SBFluidSwitcher",
+    "^SBSwitcher",
+    "^SBMainSwitcher",
+    "^SBDeckSwitcher",
+    "^SBAppLayout",
+    "^SBGridSwitcher",
+    "^SBMedusa",
+    "^SBChamois",
+    "^SBSceneLayout"
+   ]
+  },
+  {
+   "id": "floating_windows",
+   "name_ko": "플로팅 앱/창 관리",
+   "name_en": "Floating apps & windows",
+   "parent": null,
+   "keywords_en": [
+    "floating window",
+    "floating app",
+    "picture in picture",
+    "pip",
+    "window",
+    "overlay window",
+    "multi window"
+   ],
+   "keywords_ko": [
+    "플로팅",
+    "떠있는 창",
+    "PIP",
+    "창 관리",
+    "오버레이 창"
+   ],
+   "class_patterns": [
+    "^SBPIP",
+    "^PG",
+    "Window(Scene|Manager)",
+    "^SBFloating",
+    "^FBScene",
+    "^SBSceneView"
+   ]
+  },
+  {
+   "id": "keyboard",
+   "name_ko": "키보드",
+   "name_en": "Keyboard",
+   "parent": null,
+   "keywords_en": [
+    "keyboard",
+    "typing",
+    "autocorrect",
+    "predictive",
+    "emoji keyboard",
+    "cursor",
+    "swipe keyboard",
+    "kbd"
+   ],
+   "keywords_ko": [
+    "키보드",
+    "타이핑",
+    "자동 수정",
+    "예측",
+    "이모지",
+    "커서"
+   ],
+   "class_patterns": [
+    "^UIKeyboard",
+    "^UIKB",
+    "^TUI",
+    "Keyboard"
+   ]
+  },
+  {
+   "id": "battery_charging",
+   "name_ko": "배터리/충전",
+   "name_en": "Battery & charging",
+   "parent": null,
+   "keywords_en": [
+    "battery",
+    "charging",
+    "charge limit",
+    "low power",
+    "power",
+    "optimized charging",
+    "adapter"
+   ],
+   "keywords_ko": [
+    "배터리",
+    "충전",
+    "충전 제한",
+    "저전력",
+    "전력"
+   ],
+   "class_patterns": [
+    "Battery",
+    "^BCBattery",
+    "^_UIBattery",
+    "^SBUIBattery",
+    "Charging",
+    "^PLBattery",
+    "^_CDBatterySaver"
+   ]
+  },
+  {
+   "id": "display",
+   "name_ko": "밝기/색상/회전",
+   "name_en": "Brightness, color & rotation",
+   "parent": null,
+   "keywords_en": [
+    "brightness",
+    "rotation",
+    "orientation",
+    "color",
+    "dark mode",
+    "night shift",
+    "auto rotate",
+    "display",
+    "true tone",
+    "refresh rate"
+   ],
+   "keywords_ko": [
+    "밝기",
+    "회전",
+    "방향",
+    "색상",
+    "다크 모드",
+    "야간 모드",
+    "자동 회전",
+    "화면"
+   ],
+   "class_patterns": [
+    "Brightness",
+    "Orientation",
+    "^SBBrightness",
+    "^CBBlueLight",
+    "^UIScreen",
+    "Rotation",
+    "^SBOrientation"
+   ]
+  },
+  {
+   "id": "animations",
+   "name_ko": "시스템 애니메이션",
+   "name_en": "System animations",
+   "parent": null,
+   "keywords_en": [
+    "animation",
+    "transition",
+    "spring",
+    "fade",
+    "zoom animation",
+    "launch animation",
+    "bounce"
+   ],
+   "keywords_ko": [
+    "애니메이션",
+    "전환 효과",
+    "트랜지션",
+    "효과"
+   ],
+   "class_patterns": [
+    "Animat",
+    "Transition",
+    "^SBUIAnimation",
+    "^CAAnimation",
+    "^SBIconZoom",
+    "^BSUIAnimation"
+   ]
+  },
+  {
+   "id": "theming",
+   "name_ko": "테마/디자인",
+   "name_en": "Theming & design",
+   "parent": null,
+   "keywords_en": [
+    "theme",
+    "icon theme",
+    "color",
+    "blur",
+    "material",
+    "wallpaper",
+    "font",
+    "dark",
+    "tint",
+    "glyph"
+   ],
+   "keywords_ko": [
+    "테마",
+    "디자인",
+    "배경화면",
+    "블러",
+    "폰트",
+    "글꼴",
+    "색"
+   ],
+   "class_patterns": [
+    "^SBWallpaper",
+    "^_UIBackdrop",
+    "^MTMaterial",
+    "Wallpaper",
+    "^SBFWallpaper",
+    "^PBUI",
+    "^UIColor$",
+    "^UIFont$"
+   ]
+  },
+  {
+   "id": "camera",
+   "name_ko": "카메라",
+   "name_en": "Camera",
+   "parent": null,
+   "keywords_en": [
+    "camera",
+    "photo capture",
+    "video recording",
+    "shutter",
+    "flashlight",
+    "torch"
+   ],
+   "keywords_ko": [
+    "카메라",
+    "촬영",
+    "셔터",
+    "손전등",
+    "플래시"
+   ],
+   "class_patterns": [
+    "^CAM",
+    "^AVCapture",
+    "Camera",
+    "Flashlight",
+    "^SBUIFlashlight",
+    "^AVFlashlight"
+   ]
+  },
+  {
+   "id": "audio_media",
+   "name_ko": "오디오/미디어",
+   "name_en": "Audio & media",
+   "parent": null,
+   "keywords_en": [
+    "audio",
+    "volume",
+    "media",
+    "now playing",
+    "music",
+    "sound",
+    "hud",
+    "ringtone",
+    "haptic",
+    "vibration",
+    "bluetooth audio"
+   ],
+   "keywords_ko": [
+    "오디오",
+    "볼륨",
+    "미디어",
+    "재생",
+    "음악",
+    "소리",
+    "진동",
+    "햅틱"
+   ],
+   "class_patterns": [
+    "^MR",
+    "^MPU",
+    "^AVAudio",
+    "^SBMediaController",
+    "Volume",
+    "^MPVolume",
+    "^SBHUD",
+    "Haptic",
+    "^AVSystemController"
+   ]
+  },
+  {
+   "id": "safari",
+   "name_ko": "Safari",
+   "name_en": "Safari",
+   "parent": null,
+   "keywords_en": [
+    "safari",
+    "browser",
+    "tab",
+    "webkit",
+    "reader",
+    "mobilesafari"
+   ],
+   "keywords_ko": [
+    "사파리",
+    "브라우저",
+    "탭"
+   ],
+   "class_patterns": [
+    "^Browser",
+    "^TabController",
+    "^TabDocument",
+    "^WK",
+    "^SFSafari",
+    "^TabOverview",
+    "^_SF"
+   ]
+  },
+  {
+   "id": "photos",
+   "name_ko": "사진 앱",
+   "name_en": "Photos app",
+   "parent": null,
+   "keywords_en": [
+    "photos",
+    "photo library",
+    "gallery",
+    "mobileslideshow"
+   ],
+   "keywords_ko": [
+    "사진",
+    "갤러리",
+    "앨범"
+   ],
+   "class_patterns": [
+    "^PU",
+    "^PX",
+    "^PH",
+    "^PL"
+   ]
+  },
+  {
+   "id": "music",
+   "name_ko": "음악 앱",
+   "name_en": "Music app",
+   "parent": null,
+   "keywords_en": [
+    "music app",
+    "apple music",
+    "musicapplication",
+    "lyrics",
+    "player"
+   ],
+   "keywords_ko": [
+    "음악 앱",
+    "애플 뮤직",
+    "가사",
+    "플레이어"
+   ],
+   "class_patterns": [
+    "^MusicApplication",
+    "^MusicNowPlaying",
+    "^MPMusicPlayer",
+    "NowPlaying"
+   ]
+  },
+  {
+   "id": "settings_app",
+   "name_ko": "설정 앱",
+   "name_en": "Settings app",
+   "parent": null,
+   "keywords_en": [
+    "settings app",
+    "preferences app",
+    "psspecifier",
+    "psl istcontroller",
+    "preferenceloader",
+    "settings"
+   ],
+   "keywords_ko": [
+    "설정 앱",
+    "환경설정",
+    "설정"
+   ],
+   "class_patterns": [
+    "^PS",
+    "^PSUI",
+    "^PrefsList",
+    "^SettingsList"
+   ]
+  },
+  {
+   "id": "tweak_prefs",
+   "name_ko": "트윅 설정 라이브러리",
+   "name_en": "Tweak preference libraries",
+   "parent": null,
+   "keywords_en": [
+    "preference bundle",
+    "prefs",
+    "preferences",
+    "cephei",
+    "hbpreferences",
+    "nsuserdefaults",
+    "psspecifier",
+    "plist",
+    "settings ui",
+    "preferenceloader"
+   ],
+   "keywords_ko": [
+    "설정 화면",
+    "환경 설정",
+    "트윅 설정",
+    "설정 번들",
+    "프리퍼런스"
+   ],
+   "class_patterns": [
+    "^HBPreferences",
+    "^HBRootListController",
+    "^PSListController",
+    "^PSSpecifier",
+    "^HBListController",
+    "RootListController$"
+   ]
+  },
+  {
+   "id": "files_packages",
+   "name_ko": "파일/패키지 관리",
+   "name_en": "Files & package management",
+   "parent": null,
+   "keywords_en": [
+    "package manager",
+    "dpkg",
+    "apt",
+    "repo",
+    "sileo",
+    "zebra",
+    "cydia",
+    "deb",
+    "filza",
+    "file manager"
+   ],
+   "keywords_ko": [
+    "패키지",
+    "패키지 관리자",
+    "저장소",
+    "파일 관리자",
+    "파일"
+   ],
+   "class_patterns": [
+    "^Zebra",
+    "^ZB",
+    "Package",
+    "^Cydia",
+    "^APT"
+   ]
+  },
+  {
+   "id": "backup_restore",
+   "name_ko": "백업/복원",
+   "name_en": "Backup & restore",
+   "parent": null,
+   "keywords_en": [
+    "backup",
+    "restore",
+    "export settings",
+    "import settings",
+    "tweak list backup"
+   ],
+   "keywords_ko": [
+    "백업",
+    "복원",
+    "설정 내보내기",
+    "가져오기"
+   ],
+   "class_patterns": [
+    "Backup",
+    "Restore"
+   ]
+  },
+  {
+   "id": "ipados",
+   "name_ko": "iPadOS 전용",
+   "name_en": "iPadOS specific",
+   "parent": null,
+   "keywords_en": [
+    "ipad",
+    "ipados",
+    "slide over",
+    "split view",
+    "stage manager",
+    "pencil",
+    "sidebar",
+    "medusa"
+   ],
+   "keywords_ko": [
+    "아이패드",
+    "iPadOS",
+    "스플릿",
+    "슬라이드 오버",
+    "스테이지 매니저",
+    "펜슬"
+   ],
+   "class_patterns": [
+    "^SBMedusa",
+    "^SBChamois",
+    "^SBSlideOver",
+    "^SBFloatingDock",
+    "Pencil",
+    "^SBSplitDisplay"
+   ]
+  },
+  {
+   "id": "external_input",
+   "name_ko": "외부 키보드/마우스/트랙패드",
+   "name_en": "External keyboard, mouse & trackpad",
+   "parent": null,
+   "keywords_en": [
+    "hardware keyboard",
+    "external keyboard",
+    "mouse",
+    "trackpad",
+    "pointer",
+    "cursor",
+    "key command",
+    "shortcut keys",
+    "gamecontroller"
+   ],
+   "keywords_ko": [
+    "외부 키보드",
+    "하드웨어 키보드",
+    "마우스",
+    "트랙패드",
+    "포인터",
+    "단축키"
+   ],
+   "class_patterns": [
+    "^UIKeyCommand",
+    "^GCKeyboard",
+    "^UIPointer",
+    "^SBPointer",
+    "^PSPointer",
+    "KeyCommand",
+    "^BKSHIDEvent",
+    "^UIPhysicalKeyboard"
+   ]
+  },
+  {
+   "id": "shortcuts",
+   "name_ko": "Apple 단축어 연동",
+   "name_en": "Apple Shortcuts integration",
+   "parent": null,
+   "keywords_en": [
+    "shortcuts",
+    "siri shortcut",
+    "intent",
+    "wfworkflow",
+    "workflow",
+    "app intents"
+   ],
+   "keywords_ko": [
+    "단축어",
+    "시리 단축어",
+    "인텐트",
+    "워크플로"
+   ],
+   "class_patterns": [
+    "^WF",
+    "^INIntent",
+    "Intent$",
+    "^VCVoiceShortcut"
+   ]
+  },
+  {
+   "id": "system_utility",
+   "name_ko": "시스템 유틸리티",
+   "name_en": "System utilities",
+   "parent": null,
+   "keywords_en": [
+    "utility",
+    "respring",
+    "reboot",
+    "uicache",
+    "ldrestart",
+    "safe mode",
+    "tool",
+    "cli",
+    "daemon",
+    "launchd"
+   ],
+   "keywords_ko": [
+    "유틸리티",
+    "재부팅",
+    "리스프링",
+    "도구",
+    "데몬"
+   ],
+   "class_patterns": [
+    "^FBSystemService",
+    "^SBRestartManager",
+    "^FBSSystemService"
+   ]
+  },
+  {
+   "id": "debugging",
+   "name_ko": "디버깅/안정성",
+   "name_en": "Debugging & stability",
+   "parent": null,
+   "keywords_en": [
+    "debug",
+    "flex",
+    "crash",
+    "log",
+    "inspector",
+    "runtime browser",
+    "safe mode",
+    "crash reporter",
+    "oslog",
+    "exception"
+   ],
+   "keywords_ko": [
+    "디버깅",
+    "디버그",
+    "크래시",
+    "로그",
+    "안정성",
+    "런타임"
+   ],
+   "class_patterns": [
+    "^FLEX",
+    "Crash",
+    "^OS_os_log",
+    "Debug"
+   ]
+  },
+  {
+   "id": "app_tweaks_social",
+   "name_ko": "3rd-party 앱 개선",
+   "name_en": "Third-party app tweaks",
+   "parent": null,
+   "keywords_en": [
+    "youtube",
+    "instagram",
+    "twitter",
+    "reddit",
+    "tiktok",
+    "spotify",
+    "whatsapp",
+    "telegram",
+    "discord",
+    "snapchat",
+    "kakaotalk"
+   ],
+   "keywords_ko": [
+    "유튜브",
+    "인스타그램",
+    "트위터",
+    "카카오톡",
+    "스포티파이"
+   ],
+   "class_patterns": [
+    "^YT",
+    "^IG",
+    "^T1",
+    "^SPT"
+   ]
+  },
+  {
+   "id": "phone_messages",
+   "name_ko": "전화/메시지 앱",
+   "name_en": "Phone & Messages apps",
+   "parent": null,
+   "keywords_en": [
+    "phone app",
+    "call",
+    "messages",
+    "imessage",
+    "sms",
+    "dialer",
+    "contacts",
+    "facetime"
+   ],
+   "keywords_ko": [
+    "전화",
+    "통화",
+    "메시지",
+    "아이메시지",
+    "문자",
+    "연락처",
+    "다이얼"
+   ],
+   "class_patterns": [
+    "^CK",
+    "^PH",
+    "^TU",
+    "^IMChat",
+    "^IM",
+    "^CNContact",
+    "^MPRecents",
+    "^Dialer"
+   ]
+  },
+  {
+   "id": "siri_search",
+   "name_ko": "Siri/Spotlight 검색",
+   "name_en": "Siri & Spotlight",
+   "parent": null,
+   "keywords_en": [
+    "siri",
+    "spotlight",
+    "search",
+    "today view",
+    "widgets page"
+   ],
+   "keywords_ko": [
+    "시리",
+    "스포트라이트",
+    "검색",
+    "오늘 보기"
+   ],
+   "class_patterns": [
+    "^SPUI",
+    "^SBSearch",
+    "^AFUI",
+    "^SiriUI",
+    "^SBAssistant"
+   ]
+  },
+  {
+   "id": "widgets",
+   "name_ko": "위젯",
+   "name_en": "Widgets",
+   "parent": null,
+   "keywords_en": [
+    "widget",
+    "widgetkit",
+    "today widget",
+    "smart stack",
+    "lock screen widget"
+   ],
+   "keywords_ko": [
+    "위젯",
+    "스마트 스택",
+    "잠금 화면 위젯"
+   ],
+   "class_patterns": [
+    "Widget",
+    "^SBHWidget",
+    "^CHUIS",
+    "^WG",
+    "^SBHTodayView"
+   ]
+  },
+  {
+   "id": "dynamic_island",
+   "name_ko": "다이내믹 아일랜드/라이브 액티비티",
+   "name_en": "Dynamic Island & Live Activities",
+   "parent": null,
+   "keywords_en": [
+    "dynamic island",
+    "live activity",
+    "live activities",
+    "sensor region",
+    "jindo"
+   ],
+   "keywords_ko": [
+    "다이내믹 아일랜드",
+    "라이브 액티비티"
+   ],
+   "class_patterns": [
+    "^SBSystemAperture",
+    "^SAUI",
+    "Jindo",
+    "^ACActivity",
+    "Aperture"
+   ]
+  },
+  {
+   "id": "haptics",
+   "name_ko": "햅틱/진동",
+   "name_en": "Haptics & vibration",
+   "parent": null,
+   "keywords_en": [
+    "haptic",
+    "vibration",
+    "taptic",
+    "feedback generator"
+   ],
+   "keywords_ko": [
+    "햅틱",
+    "진동",
+    "탭틱"
+   ],
+   "class_patterns": [
+    "Haptic",
+    "^UIImpactFeedback",
+    "^UIFeedback",
+    "Vibrat",
+    "^AudioServicesPlaySystemSound"
+   ]
+  },
+  {
+   "id": "connectivity",
+   "name_ko": "네트워크/연결",
+   "name_en": "Connectivity (Wi-Fi, Bluetooth, cellular)",
+   "parent": null,
+   "keywords_en": [
+    "wifi",
+    "wi-fi",
+    "bluetooth",
+    "cellular",
+    "airplane mode",
+    "hotspot",
+    "vpn",
+    "airdrop",
+    "nfc"
+   ],
+   "keywords_ko": [
+    "와이파이",
+    "블루투스",
+    "셀룰러",
+    "비행기 모드",
+    "핫스팟",
+    "에어드롭",
+    "NFC"
+   ],
+   "class_patterns": [
+    "^WiFi",
+    "^SBWiFi",
+    "^BluetoothManager",
+    "^SBTelephony",
+    "^CT",
+    "^SFAirDrop",
+    "^RadiosPreferences",
+    "^NF"
+   ]
+  },
+  {
+   "id": "privacy_security_ux",
+   "name_ko": "개인정보/보안 UX",
+   "name_en": "Privacy & security UX (user-owned)",
+   "parent": null,
+   "keywords_en": [
+    "app lock",
+    "hide app",
+    "password protect app",
+    "biometric",
+    "private",
+    "faceid for apps"
+   ],
+   "keywords_ko": [
+    "앱 잠금",
+    "앱 숨기기",
+    "생체 인증",
+    "개인정보"
+   ],
+   "class_patterns": [
+    "^LAContext",
+    "^SBUIBiometric",
+    "^BiometricKit"
+   ]
+  },
+  {
+   "id": "location_time",
+   "name_ko": "위치/시간/캘린더",
+   "name_en": "Location, time & calendar",
+   "parent": null,
+   "keywords_en": [
+    "clock app",
+    "alarm",
+    "timer",
+    "calendar",
+    "weather",
+    "location"
+   ],
+   "keywords_ko": [
+    "시계 앱",
+    "알람",
+    "타이머",
+    "캘린더",
+    "날씨",
+    "위치"
+   ],
+   "class_patterns": [
+    "^MTAlarm",
+    "^EK",
+    "^CL",
+    "^WeatherKit",
+    "^WA"
+   ]
+  },
+  {
+   "id": "dev_runtime",
+   "name_ko": "런타임/후킹 프레임워크",
+   "name_en": "Runtime & hooking frameworks",
+   "parent": null,
+   "keywords_en": [
+    "substrate",
+    "ellekit",
+    "substitute",
+    "libhooker",
+    "fishhook",
+    "orion",
+    "logos",
+    "hook",
+    "swizzle",
+    "runtime headers",
+    "theos"
+   ],
+   "keywords_ko": [
+    "후킹",
+    "훅",
+    "런타임",
+    "스위즐"
+   ],
+   "class_patterns": [
+    "^MSHook",
+    "^LH",
+    "^Orion"
+   ]
+  },
+  {
+   "id": "app_dev",
+   "name_ko": "일반 iOS 앱 개발",
+   "name_en": "General iOS app development",
+   "parent": null,
+   "keywords_en": [
+    "swiftui",
+    "uikit app",
+    "xcode",
+    "trollstore app",
+    "sandbox",
+    "entitlements"
+   ],
+   "keywords_ko": [
+    "앱 개발",
+    "스위프트UI",
+    "트롤스토어",
+    "권한"
+   ],
+   "class_patterns": []
+  }
+ ]
+}

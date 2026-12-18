@@ -1,0 +1,293 @@
+[
+  {
+    "id": "IOS-GESTURES-NEPTUNE-FLUID-001",
+    "name_ko": "모든 기기에 iOS 플루이드 제스처 인터페이스 활성화 + 하드웨어 버튼 초기화 리맵",
+    "name_en": "Fluid gesture interface on all devices with full hardware-button initialiser remap",
+    "category": "gestures",
+    "subcategories": [
+      "hardware_buttons",
+      "multitasking"
+    ],
+    "keywords": [
+      "fluid interface",
+      "플루이드 제스처",
+      "iPhone X gestures on iPhone 8",
+      "BSPlatform homeButtonType",
+      "SBLockHardwareButton initWithScreenshotGestureRecognizer",
+      "SBVolumeHardwareButton",
+      "button remap",
+      "홈 제스처",
+      "MobileGestalt marketing name"
+    ],
+    "summary": "FluidInterface group (SpringBoard only, pref isFluidInterfaceEnabled) returns 2 from -[BSPlatform homeButtonType]. ButtonRemap group passes the real home-button type into every hardware-button initialiser: SBLockHardwareButtonActions, SBHomeHardwareButtonActions, SBHomeHardwareButton (2 variants), SBLockHardwareButton (6- and 8-argument initWithScreenshotGestureRecognizer:shutdownGestureRecognizer:proximitySensorManager:...), SBVolumeHardwareButton; plus the lock+home screenshot remap through SBPressGestureRecognizer/SBClickGestureRecognizer. Device class (legacy vs X/iPad) from MGCopyAnswer(kMGMarketingName). Hooks are organised in %groups initialised from %ctor based on bundle id and prefs.",
+    "call_flow": "%ctor -> updatePreferences (plist, MGCopyAnswer) -> SpringBoard: %init(FluidInterface), %init(ButtonRemap) -> BSPlatform homeButtonType -> 2",
+    "project": "duraidabdul/Neptune",
+    "commit": "70e97127d49fdd2260a3c1e36dbbad53755963e9",
+    "files": [
+      {
+        "path": "neptune/Tweak.xm",
+        "lines": "36-109",
+        "role": "ButtonRemap group"
+      },
+      {
+        "path": "neptune/Tweak.xm",
+        "lines": "369-400",
+        "role": "FluidInterface group"
+      },
+      {
+        "path": "neptune/Tweak.xm",
+        "lines": "1163-1226",
+        "role": "prefs and device class"
+      },
+      {
+        "path": "neptune/Tweak.xm",
+        "lines": "1227-1357",
+        "role": "conditional %init"
+      }
+    ],
+    "classes": [
+      "BSPlatform",
+      "SBLockHardwareButtonActions",
+      "SBHomeHardwareButtonActions",
+      "SBHomeHardwareButton",
+      "SBLockHardwareButton",
+      "SBVolumeHardwareButton",
+      "SBPressGestureRecognizer",
+      "SBClickGestureRecognizer",
+      "MTLumaDodgePillView"
+    ],
+    "methods": [
+      "-homeButtonType",
+      "-initWithHomeButtonType:proximitySensorManager:",
+      "-initWitHomeButtonType:",
+      "-initWithScreenshotGestureRecognizer:shutdownGestureRecognizer:proximitySensorManager:homeHardwareButton:volumeHardwareButton:buttonActions:homeButtonType:createGestures:",
+      "-initWithScreenshotGestureRecognizer:shutdownGestureRecognizer:homeButtonType:",
+      "-setAllowedPressTypes:",
+      "-addShortcutWithPressTypes:"
+    ],
+    "functions": [
+      "MGCopyAnswer"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "MobileGestalt"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "all UIKit apps (filter com.apple.UIKit)"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.duraidabdul.neptune.plist read directly (defaults copied from /Library/Application Support/Neptune/defaults.plist when preferencesVersionID != 100); Darwin com.duraidabdul.neptune/requestPreferenceUpdate.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware(>=12.0); @available(iOS 12.1) branch; iOS 12-13 era selectors."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "LGPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "LGPL-3.0: modifications of this code must stay LGPL; linking as a separate library is permissive. For a tweak that copies code, treat as copyleft (keep LGPL and publish changes).",
+    "reuse_value": 4,
+    "disable_method": "Prefs isFluidInterfaceEnabled off (most groups skipped, respring); uninstall.",
+    "test_method": "iOS 12/13 Touch ID device: enable, respring (installer kills backboardd); home bar gestures, Lock+Home screenshot, Siri on home hold.",
+    "known_issues": "iOS 12-13 only selectors; Makefile builds armv7/arm64/arm64e (rootful iphoneos-arm).",
+    "alternatives": [
+      "IOS-GESTURES-HOMEGESTURE-ENABLE-001",
+      "IOS-GESTURES-HGFULL-ENABLE-001",
+      "IOS-GESTURES-HOMEDOCKX-REGION-001"
+    ],
+    "comparison": "All four repos share the same core trick (BSPlatform -homeButtonType -> 2 plus feeding the real type back into the SBHome/Lock/VolumeHardwareButton initialisers and remapping the screenshot chord to Lock+Home via SBPressGestureRecognizer). Neptune (LGPL-3.0) is the most complete (also patches SBLockHardwareButton 6/8-arg initialisers, guards everything behind prefs, per-app safe-area insets); HomeGesture-Full adds per-feature prefs and colour options but depends on several prefs libs; VitaTaf/HomeGesture is the minimal reference; HomeDockX (MIT) is the only permissive one and adds touch-region filtering. All are iOS 11-13 era and rootful (iphoneos-arm); on iOS 15+ the selectors differ and these need porting.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-STATUSBAR-NEPTUNE-MODERNSB-002",
+    "name_ko": "상태바 시각 공급자 교체 (Split58/iPad) 와 높이 조정, 앱별 허용 목록",
+    "name_en": "Status bar visual provider swap (Split58 / iPad) with height tweak and per-app allowlist",
+    "category": "statusbar",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "status bar visual provider",
+      "상태바 레이아웃 변경",
+      "_UIStatusBarVisualProvider_iOS",
+      "_UIStatusBarVisualProvider_Split58",
+      "_UIStatusBarVisualProvider_Pad_ForcedCellular",
+      "UIStatusBar_Modern",
+      "heightForOrientation",
+      "large status bar"
+    ],
+    "summary": "StatusBarProvider group replaces +[_UIStatusBarVisualProvider_iOS class] on legacy devices with _UIStatusBarVisualProvider_Split58 when the app is on a large-status-bar allowlist (bundle id contains com.apple, Things, Apollo, ...) or style 3, else RoundedPad_ForcedCellular (12.1+) / Pad_ForcedCellular; +[_UIStatusBar heightForOrientation:] reduced by 10/4 pt. StatusBarModern group forces UIStatusBar_Modern via +[UIStatusBarWindow setStatusBar:] and +[UIStatusBar_Base _implementationClass]/_setImplementationClass:, and disables the back-navigation breadcrumb.",
+    "call_flow": "%ctor (per app) -> allowlist -> %init(StatusBarProvider) [+ StatusBarModern] -> provider +class swapped",
+    "project": "duraidabdul/Neptune",
+    "commit": "70e97127d49fdd2260a3c1e36dbbad53755963e9",
+    "files": [
+      {
+        "path": "neptune/Tweak.xm",
+        "lines": "698-754",
+        "role": "status bar groups"
+      },
+      {
+        "path": "neptune/Tweak.xm",
+        "lines": "1236-1258",
+        "role": "allowlist and init"
+      }
+    ],
+    "classes": [
+      "_UIStatusBarVisualProvider_iOS",
+      "_UIStatusBar",
+      "UIStatusBarWindow",
+      "UIStatusBar_Base",
+      "_UIStatusBarData"
+    ],
+    "methods": [
+      "+class",
+      "+heightForOrientation:",
+      "+setStatusBar:",
+      "+_implementationClass",
+      "+_setImplementationClass:",
+      "-setBackNavigationEntry:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.duraidabdul.neptune.plist read directly (defaults copied from /Library/Application Support/Neptune/defaults.plist when preferencesVersionID != 100); Darwin com.duraidabdul.neptune/requestPreferenceUpdate.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware(>=12.0); @available(iOS 12.1) branch; iOS 12-13 era selectors."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "LGPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "LGPL-3.0: modifications of this code must stay LGPL; linking as a separate library is permissive. For a tweak that copies code, treat as copyleft (keep LGPL and publish changes).",
+    "reuse_value": 4,
+    "disable_method": "Prefs isFluidInterfaceEnabled off (most groups skipped, respring); uninstall.",
+    "test_method": "statusBarStyle 0 on iPhone 8 iOS 12: Settings shows split X-style bar; third-party app gets iPad style.",
+    "known_issues": "Allowlist by substring match.",
+    "alternatives": [
+      "IOS-STATUSBAR-HGFULL-MODERNSB-002"
+    ],
+    "comparison": "Original of the code later copied into HomeGesture-Full; more careful (allowlist) than HG-Full's global swap.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-GESTURES-NEPTUNE-INSETS-003",
+    "name_ko": "홈 인디케이터용 하단 안전 영역(safe area) 앱별 조정 + PiP 강제 활성화 (MGGetBoolAnswer)",
+    "name_en": "Per-app bottom safe-area inset for the home indicator and PiP enable via MGGetBoolAnswer hook",
+    "category": "gestures",
+    "subcategories": [
+      "app_tweaks_social",
+      "audio_media"
+    ],
+    "keywords": [
+      "safe area inset",
+      "하단 여백",
+      "홈 인디케이터 영역",
+      "UIApplicationSceneSettings safeAreaInsetsPortrait",
+      "UITabBar height",
+      "MGGetBoolAnswer hook",
+      "picture in picture iPhone",
+      "PiP 활성화",
+      "%hookf"
+    ],
+    "summary": "TabBarSizing group: -[UIApplicationSceneSettings safeAreaInsetsPortrait/PortraitUpsideDown/LandscapeLeft/LandscapeRight] bottom = 21 (16 for apps without tab labels) so apps leave room for the home indicator; UITabBar -layoutSubviews grows 49 pt bars to 70. Enabled per app from allowlists in %ctor, otherwise HideLuma hides the indicator. PIPOverride: %hookf MGGetBoolAnswer returns YES for obfuscated key 'nVh/gwNpy7Jv1NOk00CMrw' (PiP capability).",
+    "call_flow": "%ctor -> allowlist -> %init(TabBarSizing) -> UIApplicationSceneSettings safeAreaInsets* -> bottom 21 ; %init(PIPOverride) -> MGGetBoolAnswer(key) -> YES",
+    "project": "duraidabdul/Neptune",
+    "commit": "70e97127d49fdd2260a3c1e36dbbad53755963e9",
+    "files": [
+      {
+        "path": "neptune/Tweak.xm",
+        "lines": "759-801",
+        "role": "inset hooks"
+      },
+      {
+        "path": "neptune/Tweak.xm",
+        "lines": "866-880",
+        "role": "MGGetBoolAnswer hook"
+      },
+      {
+        "path": "neptune/Tweak.xm",
+        "lines": "1260-1304",
+        "role": "per-app gating"
+      }
+    ],
+    "classes": [
+      "UIApplicationSceneSettings",
+      "UITabBar"
+    ],
+    "methods": [
+      "-safeAreaInsetsPortrait",
+      "-safeAreaInsetsPortraitUpsideDown",
+      "-safeAreaInsetsLandscapeLeft",
+      "-safeAreaInsetsLandscapeRight",
+      "-layoutSubviews"
+    ],
+    "functions": [
+      "MGGetBoolAnswer",
+      "MSHookFunction"
+    ],
+    "frameworks": [
+      "UIKit",
+      "MobileGestalt"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "UIKit apps"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.duraidabdul.neptune.plist read directly (defaults copied from /Library/Application Support/Neptune/defaults.plist when preferencesVersionID != 100); Darwin com.duraidabdul.neptune/requestPreferenceUpdate.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware(>=12.0); @available(iOS 12.1) branch; iOS 12-13 era selectors."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "LGPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "LGPL-3.0: modifications of this code must stay LGPL; linking as a separate library is permissive. For a tweak that copies code, treat as copyleft (keep LGPL and publish changes).",
+    "reuse_value": 3,
+    "disable_method": "Prefs isFluidInterfaceEnabled off (most groups skipped, respring); uninstall.",
+    "test_method": "Enable home indicator; open App Store: tab bar sits above the indicator.",
+    "known_issues": "Hard-coded inset values; MobileGestalt hook affects the whole process.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

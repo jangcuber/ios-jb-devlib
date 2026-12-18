@@ -1,0 +1,153 @@
+{
+  "id": "PoomSmart/YTSettingsExamples",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-APPTWEAK-YTSETEX-INJECT-001"
+    ],
+    "categories": [
+      "app_tweaks_social",
+      "app_settings",
+      "tweak_prefs"
+    ],
+    "ios_min": "11.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "11.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 11.0); Makefile TARGET latest:11.0 (rootful) / 15.0 (rootless, roothide). Depends on YouTube app version (private YT classes), not iOS."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": true,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "com.ps.ytsettingsexamples"
+    ],
+    "archs": [
+      "arm64"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "YTSettingsExamples",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "active (last push 2026-06)",
+    "code_quality": "high",
+    "summary": "MIT template for injecting a native settings section into the YouTube app's own Settings (category insertion + YTSettingsSectionItem rows + picker).",
+    "summary_ko": "YouTube 앱 자체 설정 화면에 트윅 설정 섹션을 주입하는 MIT 템플릿(스위치/피커).",
+    "related": [
+      "PoomSmart/YouGroupSettings",
+      "therealFoxster/DontEatMyContent"
+    ],
+    "alternatives": [
+      "dayanch96/CallMeMaybe"
+    ],
+    "notes": "Canonical host-app settings injection pattern.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/PoomSmart/YTSettingsExamples",
+      "owner": "PoomSmart",
+      "description": "Examples for in-app iOS YouTube tweak settings.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 6,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-06-30T15:11:35Z",
+      "created_at": "2022-12-19T14:20:06Z",
+      "default_branch": "main",
+      "size_kb": 23,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "2c0f59c0f2e8fac6c8eb2c9abbc0d22307749e09",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 210
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ps.ytsettingsexamples"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0 iphone:clang:latest:15.0 iphone:clang:latest:11.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "com.ps.yougroupsettings",
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "PSHeader",
+      "YouTubeHeader"
+    ],
+    "hooked_classes": [
+      "YTAppSettingsPresentationData",
+      "YTSettingsGroupData",
+      "YTSettingsSectionItemManager"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "app_tweaks_social",
+      "settings_app"
+    ],
+    "category_scores": {
+      "settings_app": 1,
+      "app_tweaks_social": 7
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "NightwindDev/oldabi-c",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "C reimplementation of OldABI: compatibility layer for tweaks built with the legacy arm64e ABI (iOS 15+).",
+    "summary_ko": "구 arm64e ABI 트윅 호환 레이어 (OldABI의 C 재구현)",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "categories": [
+      "dev_runtime"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [
+      "oldabi",
+      "arm64e",
+      "ABI",
+      "compat"
+    ],
+    "risk": "",
+    "notes": "Pairs with IOS-DEVRUNTIME-RPATCHER-OLDABI-004.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/oldabi-c",
+      "owner": "NightwindDev",
+      "description": "A compatibility shim for the legacy arm64e ABI apple removed",
+      "language": "C",
+      "license": "MIT",
+      "stars": 6,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-06-30T21:55:40Z",
+      "created_at": "2026-06-01T03:41:09Z",
+      "default_branch": "main",
+      "size_kb": 8,
+      "topics": [
+        "c",
+        "ios",
+        "jailbreak",
+        "oldabi",
+        "rootful",
+        "rootless"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "6827027fe0a3d8e29e83d9b40e88a1bef4058857",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 50,
+      "C": 296
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "oldabi"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "cy+cpu.arm64e",
+        "ellekit",
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "mach"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "files_packages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

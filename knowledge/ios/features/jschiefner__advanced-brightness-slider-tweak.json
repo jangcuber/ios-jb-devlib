@@ -1,0 +1,199 @@
+[
+  {
+    "id": "IOS-DISPLAY-ABS-BRIGHTNESS-001",
+    "name_ko": "화면 밝기 설정 + 화이트 포인트 감소 + 자동 밝기 토글 (버전별 API)",
+    "name_en": "Set screen brightness, Reduce White Point and auto-brightness across iOS versions",
+    "category": "display",
+    "subcategories": [
+      "system_utility"
+    ],
+    "keywords": [
+      "화면 밝기 조절",
+      "set brightness",
+      "SBDisplayBrightnessController",
+      "setBrightnessLevel:animated:",
+      "SBBrightnessController",
+      "_backlightLevel",
+      "화이트 포인트 감소",
+      "MADisplayFilterPrefSetReduceWhitePointIntensity",
+      "AXSettings setReduceWhitePointEnabled:",
+      "자동 밝기",
+      "BKSLocalDefaults isALSEnabled"
+    ],
+    "summary": "ABSManager abstracts display controls inside SpringBoard: brightness is set via [SBDisplayBrightnessController new] -setBrightnessLevel:animated:NO (iOS 15) / -setBrightnessLevel: (iOS 14) or +[SBBrightnessController sharedBrightnessController] -setBrightnessLevel: (iOS 13) and read from -[UIDevice _backlightLevel]. Below brightness 0 it continues dimming with Reduce White Point: +[AXSettings sharedInstance] -setReduceWhitePointEnabled: and MediaAccessibility's MADisplayFilterPrefSetReduceWhitePointIntensity / ...GetReduceWhitePointIntensity (0.25..1). Auto-brightness is toggled by writing the backboardd preference key with CFPreferencesSetAppValue + CFPreferencesAppSynchronize; current state from -[BKSLocalDefaults isALSEnabled].",
+    "call_flow": "slider value v -> v >= threshold ? setBrightness((v-t)/(1-t)) + WhitePoint off + ALS on : WhitePoint on + MADisplayFilterPrefSetReduceWhitePointIntensity(1-(v/t)*0.75) + ALS off",
+    "project": "jschiefner/advanced-brightness-slider-tweak",
+    "commit": "6d77a742b859603c7b8763df126faad1dc4d485a",
+    "files": [
+      {
+        "path": "ABSManager.xm",
+        "lines": "1-189",
+        "role": "brightness/white point/ALS manager"
+      },
+      {
+        "path": "ReduceWhitePointLevel.h",
+        "lines": "1-8",
+        "role": "MediaAccessibility C declarations"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1-61",
+        "role": "init on SpringBoard launch + ALS observer"
+      }
+    ],
+    "classes": [
+      "SBDisplayBrightnessController",
+      "SBBrightnessController",
+      "UIDevice",
+      "AXSettings",
+      "BKSLocalDefaults"
+    ],
+    "methods": [
+      "-setBrightnessLevel:",
+      "-setBrightnessLevel:animated:",
+      "+sharedBrightnessController",
+      "-_backlightLevel",
+      "-reduceWhitePointEnabled",
+      "-setReduceWhitePointEnabled:",
+      "-isALSEnabled"
+    ],
+    "functions": [
+      "MADisplayFilterPrefSetReduceWhitePointIntensity",
+      "MADisplayFilterPrefGetReduceWhitePointIntensity",
+      "CFPreferencesSetAppValue",
+      "CFPreferencesAppSynchronize"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "MediaAccessibility",
+      "AccessibilityUtilities",
+      "BackBoardServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences com.jschiefner.advancedbrightnesssliderpreferences (enabled, threshold, modifyAutoBrightness) with change block; Darwin AXSAutoBrightnessChangedNotification tracked.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "15.x",
+      "evidence": "source_analysis",
+      "notes": "ABSManager branches iOS 13 (SBBrightnessController), 14 (SBDisplayBrightnessController -setBrightnessLevel:), 15 (-setBrightnessLevel:animated:); Makefile TARGET 14.5. No iOS 16+ path."
+    },
+    "version_differences": "iOS 13 SBBrightnessController; iOS 14 SBDisplayBrightnessController -setBrightnessLevel:; iOS 15 adds animated: (ABSManager.xm 83-87).",
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common (Cephei)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL. The brightness/white-point API calls are generic and can be re-implemented.",
+    "reuse_value": 5,
+    "disable_method": "enabled=NO in prefs (checked at SpringBoard launch) or uninstall.",
+    "test_method": "Drag CC brightness slider below the threshold: screen keeps dimming (white point) and auto-brightness switch turns off.",
+    "known_issues": "+[ABSManager shared] uses alloc without init. Auto-brightness key/domain constants (kABSAutoBrightnessKey/kABSBackboard) come from header.",
+    "alternatives": [],
+    "comparison": "",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-ABS-SLIDER-002",
+    "name_ko": "제어 센터 밝기 슬라이더 범위 확장 (팬 제스처·글리프 상태 재정의)",
+    "name_en": "Extend Control Center brightness slider range (override pan gesture and glyph state)",
+    "category": "controlcenter",
+    "subcategories": [
+      "display"
+    ],
+    "keywords": [
+      "제어센터 밝기 슬라이더",
+      "brightness slider",
+      "CCUIContinuousSliderView",
+      "_handleValueChangeGestureRecognizer:",
+      "setGlyphPackageDescription:",
+      "Brightness.ca",
+      "CCUICAPackageView setStateName:",
+      "CCUIDisplayModuleViewController",
+      "더 어둡게"
+    ],
+    "summary": "CCUIContinuousSliderView gets a %property isBrightnessSlider set in -setGlyphPackageDescription: when the CAML package URL is /System/Library/ControlCenter/Bundles/DisplayModule.bundle/Brightness.ca/ (robust way to identify Apple's brightness slider). -_handleValueChangeGestureRecognizer: is replaced to compute the level from pan translation (ABSManager moveWithGestureRecognizer:...) instead of %orig; -setValue: maps system brightness to slider level (negative values carry white-point level); -setGlyphState: and the top CCUICAPackageView -setStateName: use min/mid/full/max computed by the manager. Separate files patch Prysm and BigSurCenter sliders if present.",
+    "call_flow": "CC brightness pan -> CCUIContinuousSliderView -_handleValueChangeGestureRecognizer: (hook, no %orig) -> ABSManager moveWithGestureRecognizer -> setBrightness / white point -> -setValue:(-level) -> glyph state",
+    "project": "jschiefner/advanced-brightness-slider-tweak",
+    "commit": "6d77a742b859603c7b8763df126faad1dc4d485a",
+    "files": [
+      {
+        "path": "native.xm",
+        "lines": "1-70",
+        "role": "native CC slider hooks"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "29-31",
+        "role": "conditional Prysm/BigSurCenter init"
+      },
+      {
+        "path": "prysm.xm",
+        "lines": "1-56",
+        "role": "Prysm slider support"
+      }
+    ],
+    "classes": [
+      "CCUIContinuousSliderView",
+      "CCUICAPackageView",
+      "CCUIDisplayBackgroundViewController",
+      "PrysmSliderViewController",
+      "SCDisplaySliderModuleViewController"
+    ],
+    "methods": [
+      "-setGlyphPackageDescription:",
+      "-_handleValueChangeGestureRecognizer:",
+      "-setValue:",
+      "-setGlyphState:",
+      "-setPackageDescription:",
+      "-setStateName:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences com.jschiefner.advancedbrightnesssliderpreferences (enabled, threshold, modifyAutoBrightness) with change block; Darwin AXSAutoBrightnessChangedNotification tracked.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "15.x",
+      "evidence": "source_analysis",
+      "notes": "ABSManager branches iOS 13 (SBBrightnessController), 14 (SBDisplayBrightnessController -setBrightnessLevel:), 15 (-setBrightnessLevel:animated:); Makefile TARGET 14.5. No iOS 16+ path."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common (Cephei)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL. The brightness/white-point API calls are generic and can be re-implemented.",
+    "reuse_value": 4,
+    "disable_method": "enabled=NO in prefs (checked at SpringBoard launch) or uninstall.",
+    "test_method": "Open CC, drag the brightness module to the bottom.",
+    "alternatives": [
+      "IOS-CONTROLCENTER-MAGMAEVO-SLIDERS-004"
+    ],
+    "comparison": "Identifies the brightness slider by CAML package URL (reliable) vs MagmaEvo which identifies by owning VC class.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

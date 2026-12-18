@@ -1,0 +1,455 @@
+[
+  {
+    "project": "NightwindDev/BoldersReborn",
+    "commit": "93d6af5dbed66131e8941695565fa42753083e24",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-FOLDERS-SPRINGLICIOUS-GRID-002",
+      "IOS-HOMESCREEN-SBTWEAKER-GRID-001"
+    ],
+    "comparison": "Grid sizes: Bolders (GPL, iOS 14+) scopes folder rows/cols to the folder layout and fixes capacity; SBTweaker (MIT, iOS 15+) scopes Home Screen/dock grids by icon location; Springlicious (MIT, iOS 13-14) hooks SBIconListGridLayoutConfiguration numberOfPortraitRows/Columns unscoped, which also changes non-folder grids - least robust.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.nightwind.boldersrebornprefs read once in %ctor (Tweak.xm 731-805); respring to apply.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:14.0; README 'Compatible with iOS 14+'; systemVersion < 15 branch in _SBIconGridWrapperView. Max unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.ichitaso.iconorder"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (README; portions derived from GPL Atria and HomePlusPro references). Adapt only into GPL projects.",
+    "disable_method": "Settings > Bolders Reborn: tweakEnabled off + respring (hooks are not %init'ed); uninstall com.nightwind.boldersreborn.",
+    "id": "IOS-FOLDERS-BOLDERS-GRID-001",
+    "name_ko": "폴더 안 아이콘 행/열 개수 변경 (폴더 격자 확장)",
+    "name_en": "Custom folder grid rows/columns (beyond 3x3)",
+    "category": "folders",
+    "keywords": [
+      "folder columns",
+      "folder rows",
+      "폴더 열 개수",
+      "폴더 아이콘 개수",
+      "폴더 4x4",
+      "SBIconLocationFolder",
+      "maxNumberOfIcons",
+      "maximumIconCount",
+      "SBIconListGridLayoutConfiguration",
+      "gridSize",
+      "SBFloatyFolderScrollView"
+    ],
+    "summary": "Adds %property flags isOldFolder/check to SBIconListGridLayoutConfiguration and marks a configuration as a folder one when its SBIconListView's superview is SBFloatyFolderScrollView (in -layout, -layoutSubviews, -setIconsNeedLayout) or when -[SBHDefaultIconListLayoutProvider layoutForIconLocation:@\"SBIconLocationFolder\"] returns it; folder configs then answer rows/columns from prefs in numberOfPortrait/LandscapeRows/Columns. Capacity follows: -[SBIconListFlowLayout maximumIconCount], SBIconListModel -maxNumberOfIcons / -gridSize (model location stored in a %property) return rows*columns, and -firstFreeSlotIndex / -isFullIncludingPlaceholders are reimplemented from icon counts (Atria/HomePlusPro technique).",
+    "call_flow": "folder opens -> SBIconListView -layout (hook) -> superview is SBFloatyFolderScrollView -> layoutConfiguration.isOldFolder=YES -> -numberOfPortraitRows (hook) -> rows ; SBIconListModel -maxNumberOfIcons (location==SBIconLocationFolder) -> rows*columns",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "128-137",
+        "role": "flow layout capacity"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "279-440",
+        "role": "list view tagging, model capacity, config getters"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "715-729",
+        "role": "provider tagging"
+      }
+    ],
+    "classes": [
+      "SBIconListGridLayoutConfiguration",
+      "SBIconListView",
+      "SBIconListModel",
+      "SBIconListFlowLayout",
+      "SBHDefaultIconListLayoutProvider",
+      "SBFloatyFolderScrollView"
+    ],
+    "methods": [
+      "-numberOfPortraitRows",
+      "-numberOfPortraitColumns",
+      "-numberOfLandscapeRows",
+      "-numberOfLandscapeColumns",
+      "-maximumIconCount",
+      "-maxNumberOfIcons",
+      "-firstFreeSlotIndex",
+      "-isFullIncludingPlaceholders",
+      "-gridSize",
+      "-layout",
+      "-setIconsNeedLayout",
+      "-layoutForIconLocation:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Set 4x5, respring, open a folder: 20 icons per page; drop more icons in.",
+    "known_issues": "Folder detection via superview class is heuristic; the 'check' flag dance is needed because folder-icon rendering shares configurations."
+  },
+  {
+    "project": "NightwindDev/BoldersReborn",
+    "commit": "93d6af5dbed66131e8941695565fa42753083e24",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.nightwind.boldersrebornprefs read once in %ctor (Tweak.xm 731-805); respring to apply.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:14.0; README 'Compatible with iOS 14+'; systemVersion < 15 branch in _SBIconGridWrapperView. Max unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.ichitaso.iconorder"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (README; portions derived from GPL Atria and HomePlusPro references). Adapt only into GPL projects.",
+    "disable_method": "Settings > Bolders Reborn: tweakEnabled off + respring (hooks are not %init'ed); uninstall com.nightwind.boldersreborn.",
+    "id": "IOS-FOLDERS-BOLDERS-FULLSCREEN-002",
+    "name_ko": "전체 화면 폴더 (배경 상자 제거, 탭으로 닫기, 페이지 점 숨김)",
+    "name_en": "Full-screen 'Bolders' folder layout (no platter, tap-anywhere close)",
+    "category": "folders",
+    "keywords": [
+      "fullscreen folder",
+      "big folder",
+      "큰 폴더",
+      "전체 화면 폴더",
+      "폴더 배경 제거",
+      "SBFolderBackgroundView",
+      "SBFloatyFolderView",
+      "_frameForScalingView",
+      "_tapToCloseGestureRecognizer:shouldReceiveTouch:",
+      "_homescreenAndDockShouldFade"
+    ],
+    "summary": "Hides the opened folder's platter (SBFolderBackgroundView hidden in didMoveToWindow; SBFloatyFolderView -cornerRadius 0), recomputes -[SBFloatyFolderView _frameForScalingView] to span screen width with user insets/offsets (portrait/landscape via activeInterfaceOrientation observer that calls _updateScalingViewFrame), lets the tap-to-close recognizer accept touches on empty folder/list areas, hides SBIconListPageControl inside SBFloatyFolderView and controls whether the Home Screen fades/blur via -[SBFolderController _homescreenAndDockShouldFade].",
+    "call_flow": "folder open -> SBFloatyFolderView -_frameForScalingView (hook) -> full-width rect ; tap -> -_tapToCloseGestureRecognizer:shouldReceiveTouch: (YES on background) -> folder closes",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "14-125",
+        "role": "background/frame/tap/page-dot hooks"
+      }
+    ],
+    "classes": [
+      "SBFolderBackgroundView",
+      "SBFolderController",
+      "SBFloatyFolderView",
+      "SBFloatyFolderController",
+      "SBIconListPageControl",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-_homescreenAndDockShouldFade",
+      "-cornerRadius",
+      "-_frameForScalingView",
+      "-_tapToCloseGestureRecognizer:shouldReceiveTouch:",
+      "-_updateScalingViewFrame",
+      "-addActiveOrientationObserver:",
+      "-setHidden:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Open a folder: no rounded box, icons spread across screen, tapping empty area closes it.",
+    "known_issues": "Fixed 36pt/18pt adjustments for iPhone in frame math."
+  },
+  {
+    "project": "NightwindDev/BoldersReborn",
+    "commit": "93d6af5dbed66131e8941695565fa42753083e24",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.nightwind.boldersrebornprefs read once in %ctor (Tweak.xm 731-805); respring to apply.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:14.0; README 'Compatible with iOS 14+'; systemVersion < 15 branch in _SBIconGridWrapperView. Max unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.ichitaso.iconorder"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (README; portions derived from GPL Atria and HomePlusPro references). Adapt only into GPL projects.",
+    "disable_method": "Settings > Bolders Reborn: tweakEnabled off + respring (hooks are not %init'ed); uninstall com.nightwind.boldersreborn.",
+    "id": "IOS-FOLDERS-BOLDERS-TITLE-003",
+    "name_ko": "폴더 제목 크게 + 앱 개수 표시",
+    "name_en": "Large folder title with app-count subtitle",
+    "category": "folders",
+    "keywords": [
+      "folder title font",
+      "folder app count",
+      "폴더 이름 크게",
+      "폴더 앱 개수 표시",
+      "SBFolderTitleTextField",
+      "setFont:",
+      "_textCanvasView",
+      "folder.iconCount"
+    ],
+    "summary": "Forces -[SBFolderTitleTextField setFont:] to a 50pt*scale semibold system font, left/natural alignment, applies alpha, repositions _textCanvasView/_backgroundView/_clearButton in layoutSubviews, and adds a %property UILabel showing a template ($c = folder.iconCount via NSNumberFormatter, $t = displayName) under the title, animated away in edit mode and refreshed from -[SBFloatyFolderController _updateFolderRequiredTrailingEmptyListCount].",
+    "call_flow": "SBFolderTitleTextField -didMoveToWindow (hook) -> add _br_appCountLabel ; icon drop -> SBFloatyFolderController -_updateFolderRequiredTrailingEmptyListCount -> _br_updateIconCount",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "105-113",
+        "role": "count refresh trigger"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "139-275",
+        "role": "title field hooks"
+      }
+    ],
+    "classes": [
+      "SBFolderTitleTextField",
+      "SBFloatyFolderController",
+      "SBFloatyFolderView",
+      "SBFolder"
+    ],
+    "methods": [
+      "-setFont:",
+      "-didMoveToWindow",
+      "-layoutSubviews",
+      "-setShowsEditUI:animated:",
+      "-setTextAlignment:",
+      "-_updateFolderRequiredTrailingEmptyListCount",
+      "-iconCount",
+      "-displayName"
+    ],
+    "reuse_value": 3,
+    "test_method": "Open a folder: large title, '12 Apps' style subtitle; rename shows edit UI with subtitle hidden.",
+    "known_issues": "RTL handled by fixed -55 x offset."
+  },
+  {
+    "project": "NightwindDev/BoldersReborn",
+    "commit": "93d6af5dbed66131e8941695565fa42753083e24",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.nightwind.boldersrebornprefs read once in %ctor (Tweak.xm 731-805); respring to apply.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:14.0; README 'Compatible with iOS 14+'; systemVersion < 15 branch in _SBIconGridWrapperView. Max unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.ichitaso.iconorder"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (README; portions derived from GPL Atria and HomePlusPro references). Adapt only into GPL projects.",
+    "disable_method": "Settings > Bolders Reborn: tweakEnabled off + respring (hooks are not %init'ed); uninstall com.nightwind.boldersreborn.",
+    "id": "IOS-FOLDERS-BOLDERS-FOLDERICON-004",
+    "name_ko": "폴더 아이콘 미리보기 격자 3x3/3x4 유지",
+    "name_en": "Folder icon mini-grid preview fixed at 3x3/3x4 (iPad 4x4/4x5)",
+    "category": "folders",
+    "keywords": [
+      "folder icon preview",
+      "folder mini grid",
+      "폴더 아이콘 미리보기",
+      "폴더 아이콘 격자",
+      "SBIconGridImage",
+      "SBFolderIconImageCache",
+      "_SBIconGridWrapperView",
+      "gridImageForLayout",
+      "rectAtIndex:inLayout:maxCount:"
+    ],
+    "summary": "Because folder configurations now report custom rows/cols, the folder icon renderer would draw that grid. SBIconGridImage (+rectAtIndex:inLayout:maxCount:, +numberOfRowsForNumberOfCells:inLayout:, +sizeForLayout:, -setListLayout:) and SBFolderIconImageCache -listLayout/-setListLayout: set check=YES and clamp to 3 columns x min(rows,4) (iPad 4 x min(rows,5)), leaving App Library 2-column pods untouched; +gridImageForLayout:… is wrapped in @try returning the last good image; _SBIconGridWrapperView shifts its transform (padding table) and on iOS < 15 masks bottom corners for 3x4 previews.",
+    "call_flow": "folder icon redraw -> SBIconGridImage +gridImageForLayout:… -> +rectAtIndex:inLayout:maxCount: (hook clamps config) ; _SBIconGridWrapperView -layoutSubviews (hook) -> adjustTransform",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "443-677",
+        "role": "grid image, cache, wrapper view hooks"
+      }
+    ],
+    "classes": [
+      "SBIconGridImage",
+      "SBFolderIconImageCache",
+      "_SBIconGridWrapperView",
+      "SBHLibraryCategoryIconViewController"
+    ],
+    "methods": [
+      "-listLayout",
+      "-setListLayout:",
+      "+gridImageForLayout:previousGridImage:previousGridCellIndexToUpdate:pool:cellImageDrawBlock:",
+      "+rectAtIndex:inLayout:maxCount:",
+      "+numberOfRowsForNumberOfCells:inLayout:",
+      "+sizeForLayout:",
+      "-layoutSubviews",
+      "-reposition"
+    ],
+    "reuse_value": 3,
+    "test_method": "With 4 rows, folder icons on Home Screen show 3x4 previews; App Library pods unchanged.",
+    "known_issues": "Mutates shared layout configuration objects from class methods; @try around %orig — 'lastIconSuccess = %orig' after return is dead code (Tweak.xm 477-478)."
+  },
+  {
+    "project": "NightwindDev/BoldersReborn",
+    "commit": "93d6af5dbed66131e8941695565fa42753083e24",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen",
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-FOLDERS-NEONBOARD-FOLDERBG-008",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003"
+    ],
+    "comparison": "Folder backgrounds: NeonBoard themes folder icon/open-folder backgrounds with images (<=14); Springlicious scales SBFloatyFolderView backgroundAlpha (iOS 13-14); Bolders hides the folder icon background and removes the open-folder platter (full-screen mode) on iOS 14+.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.nightwind.boldersrebornprefs read once in %ctor (Tweak.xm 731-805); respring to apply.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:14.0; README 'Compatible with iOS 14+'; systemVersion < 15 branch in _SBIconGridWrapperView. Max unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.ichitaso.iconorder"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (README; portions derived from GPL Atria and HomePlusPro references). Adapt only into GPL projects.",
+    "disable_method": "Settings > Bolders Reborn: tweakEnabled off + respring (hooks are not %init'ed); uninstall com.nightwind.boldersreborn.",
+    "id": "IOS-FOLDERS-BOLDERS-ICONSCALE-005",
+    "name_ko": "폴더 안 아이콘 크기 조절 및 폴더 아이콘 배경 숨김",
+    "name_en": "Folder icon content scale and hidden folder-icon background",
+    "category": "folders",
+    "keywords": [
+      "folder icon size",
+      "transparent folder icon",
+      "폴더 안 아이콘 크기",
+      "폴더 아이콘 배경 투명",
+      "iconContentScale",
+      "isIconContentScalingEnabled",
+      "SBFolderIconImageView",
+      "MTMaterialView"
+    ],
+    "summary": "Enables SBIconView icon-content scaling for location SBIconLocationFolder (-isIconContentScalingEnabled YES, setter only allows enabling) and sets iconContentScale = prefs value in -[SBIconListView layoutIconsIfNeeded] for lists inside SBFloatyFolderScrollView. When folderBackground is off, -[SBFolderIconImageView layoutSubviews] sets alpha 0 on leaf subviews / MTMaterialView (except App Library category icons).",
+    "call_flow": "SBIconListView -layoutIconsIfNeeded (hook) -> SBIconView setIconContentScale: ; SBFolderIconImageView -layoutSubviews (hook) -> MTMaterialView alpha 0",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "301-312",
+        "role": "content scale apply"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "680-713",
+        "role": "scaling enable + folder icon background hide"
+      }
+    ],
+    "classes": [
+      "SBIconView",
+      "SBIconListView",
+      "SBFolderIconImageView",
+      "MTMaterialView"
+    ],
+    "methods": [
+      "-isIconContentScalingEnabled",
+      "-setIconContentScalingEnabled:",
+      "-setIconContentScale:",
+      "-layoutIconsIfNeeded",
+      "-layoutSubviews"
+    ],
+    "reuse_value": 3,
+    "test_method": "iconScale 0.8: icons inside folders shrink; folderBackground off: folder icons show only mini icons.",
+    "known_issues": "Hiding by alpha on subviews without subviews is a broad heuristic."
+  }
+]

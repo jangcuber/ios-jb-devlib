@@ -1,0 +1,157 @@
+{
+  "id": "shiftcmdk/SettingsCollapse",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-SETTINGS-SETCOLLAPSE-SECTIONS-001"
+    ],
+    "categories": [
+      "settings_app",
+      "theming"
+    ],
+    "ios_min": null,
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "?-?",
+        "evidence": "source_analysis",
+        "source": "No TARGET/firmware constraint; PSUIPrefsListController implies iOS 11+ (inference). Manual retain/release (MRC)."
+      }
+    ],
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "libcolorpicker"
+    ],
+    "package_ids": [
+      "com.shiftcmdk.settingscollapse"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "SettingsCollapse",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "maintenance": "abandoned (last push 2020-02)",
+    "code_quality": "medium",
+    "summary": "Collapse Settings root sections into horizontal icon strips. GPL-3.0.",
+    "summary_ko": "설정 앱 섹션 접기/펼치기(가로 아이콘 줄). GPL-3.0.",
+    "related": [
+      "NightwindDev/OldSettings"
+    ],
+    "alternatives": [],
+    "notes": "MRC code, rootful paths.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/shiftcmdk/SettingsCollapse",
+      "owner": "shiftcmdk",
+      "description": "Expand or hide individual sections in the iOS Settings app.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 13,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-02-01T10:07:18Z",
+      "created_at": "2018-12-06T18:16:59Z",
+      "default_branch": "master",
+      "size_kb": 197,
+      "topics": [
+        "ios",
+        "logos",
+        "objective-c",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "7a5827a9b1c43c74de37868f70e1a2c4ee21e3a1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 124,
+      "Logos": 640,
+      "Objective-C": 407
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.shiftcmdk.settingscollapse"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "colorpicker",
+        "me.nepeta.libcolorpicker",
+        "mobilesubstrate",
+        "org.thebigboss.libcolorpicker"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "PSTableCell",
+      "PSUIPrefsListController"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 39,
+    "categories_auto": [
+      "settings_app",
+      "theming",
+      "display"
+    ],
+    "category_scores": {
+      "display": 1,
+      "theming": 2,
+      "settings_app": 6
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

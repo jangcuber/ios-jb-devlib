@@ -1,0 +1,90 @@
+{
+  "id": "IPA-Patch/KIOU-Hook",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/IPA-Patch/KIOU-Hook",
+      "owner": "IPA-Patch",
+      "description": "Shared KIOU binary catalog (RVAs, hook site definitions, cave geometry) and reusable account/gRPC hook implementations. Consumed as a git submodule by KIOU iOS Tweak projects.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-19T01:52:29Z",
+      "created_at": "2026-06-25T06:47:46Z",
+      "default_branch": "master",
+      "size_kb": 156,
+      "topics": [
+        "git-submodule",
+        "hook-library",
+        "il2cpp",
+        "ios",
+        "ios-tweak",
+        "kiou",
+        "objective-c",
+        "shogi",
+        "theos",
+        "unity"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "91269cf23ccfe71e807ff2fc77b2a706bc763cef",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 3840,
+      "Header": 1324
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "tweak_prefs",
+      "actions_automation",
+      "settings_app",
+      "system_utility",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "settings_app": 1,
+      "tweak_prefs": 2,
+      "system_utility": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

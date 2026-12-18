@@ -1,0 +1,673 @@
+[
+  {
+    "id": "IOS-CONTROLCENTER-CCSUPPORT-LOADBUNDLES-001",
+    "name_ko": "서드파티 제어 센터 모듈 번들 로드 (화이트리스트 해제)",
+    "name_en": "Load third-party Control Center module bundles (bypass allowed-list)",
+    "category": "controlcenter",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "CCSupport",
+      "제어센터 모듈 추가",
+      "서드파티 CC 모듈",
+      "control center module loader",
+      "CCSModuleRepository",
+      "_defaultModuleDirectories",
+      "_ignoreAllowedList",
+      "_ignoreWhitelist",
+      "/Library/ControlCenter/Bundles",
+      "CC 토글 추가"
+    ],
+    "summary": "CCSupport hooks +[CCSModuleRepository _defaultModuleDirectories] (ControlCenterServices) and appends the jailbreak-root /Library/ControlCenter/Bundles directory, so the stock repository scans third-party .bundle modules exactly like Apple's /System/Library/ControlCenter/Bundles. Before the metadata scan (-_queue_updateAllModuleMetadata on iOS 12+, -_updateAllModuleMetadata on iOS 11) it flips the repository ivar _ignoreAllowedList (iOS 14+) or _ignoreWhitelist (iOS 11-13) to YES so modules not on Apple's allow-list are accepted. A third-party module therefore only has to be a normal CC bundle (principal class conforming to CCUIContentModule) installed in that folder.",
+    "call_flow": "SpringBoard/Preferences load ControlCenterServices -> +[CCSModuleRepository _defaultModuleDirectories] (%orig + JBROOT/Library/ControlCenter/Bundles) -> -[CCSModuleRepository _queue_updateAllModuleMetadata] sets MSHookIvar _ignoreAllowedList=YES -> %orig scans bundles -> CCSModuleMetadata for each bundle -> CCUIModuleInstanceManager instantiates principal class",
+    "project": "opa334/CCSupport",
+    "commit": "60acdd5b60995c401d3127af716eaeb4831c92d2",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "354-392",
+        "role": "CCSModuleRepository hooks (directories + allow-list ivar)"
+      },
+      {
+        "path": "Defines.h",
+        "lines": "1-10",
+        "role": "module/config paths via JBROOT_PATH_NSSTRING"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "13-20",
+        "role": "obj_hasIvar helper for version-safe ivar probing"
+      }
+    ],
+    "classes": [
+      "CCSModuleRepository"
+    ],
+    "methods": [
+      "+_defaultModuleDirectories",
+      "-_queue_updateAllModuleMetadata",
+      "-_updateAllModuleMetadata"
+    ],
+    "functions": [
+      "class_getInstanceVariable",
+      "MSHookIvar"
+    ],
+    "frameworks": [
+      "ControlCenterServices",
+      "ControlCenterUI",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.Preferences"
+    ],
+    "prefs": "none (always on)",
+    "ios_versions": {
+      "min": "11.0",
+      "max": "17.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=11.0; Makefile TARGET 11.0 (rootful) / 15.0 (rootless); code branches for iOS 11 (_updateAllModuleMetadata), 12+ (_queue_*), 14+ (_ignoreAllowedList, CCUISettingsListController), 15/16 (CF version gates) and iOS 17/17.1 (iconBackgroundColor initializer, requiredDeviceIncapabilities metadata initializer). No iOS 18 path seen."
+    },
+    "version_differences": "iOS 11: -_updateAllModuleMetadata + _ignoreWhitelist; iOS 12-13: -_queue_updateAllModuleMetadata + _ignoreWhitelist; iOS 14+: ivar renamed _ignoreAllowedList (Tweak.xm 373-383).",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libroot"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: code can be copied with the copyright notice kept. Most third-party CC modules simply depend on CCSupport instead of re-implementing it.",
+    "reuse_value": 5,
+    "disable_method": "Uninstall com.opa334.ccsupport (CC config falls back to the stock ModuleConfiguration.plist because CCSupport writes its own ModuleConfiguration_CCSupport.plist); or boot with ElleKit/Substitute safe mode.",
+    "test_method": "Install a sample module bundle (e.g. theos NIC 'iphone/control_center_module' template) to /var/jb/Library/ControlCenter/Bundles, respring, open Settings > Control Center: it should appear under More Controls.",
+    "known_issues": "Conflicts with Silo (control declares Conflicts/Replaces com.ioscreatix.silo). Hooks run only if fixed-module safety check passes (see SAFETY record).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-CCSUPPORT-CONFIG-002",
+    "name_ko": "제어 센터 모듈 구성 파일 분리 및 고정 모듈 해제",
+    "name_en": "Redirect CC module configuration plist and unlock fixed modules",
+    "category": "controlcenter",
+    "subcategories": [
+      "settings_app"
+    ],
+    "keywords": [
+      "ModuleConfiguration.plist",
+      "ModuleConfiguration_CCSupport.plist",
+      "CCSModuleSettingsProvider",
+      "_configurationFileURL",
+      "_defaultFixedModuleIdentifiers",
+      "fixed modules",
+      "제어센터 고정 모듈 제거",
+      "제어센터 배치 초기화",
+      "orderedUserEnabledModuleIdentifiers"
+    ],
+    "summary": "+[CCSModuleSettingsProvider _configurationFileURL] is hooked to return JBROOT/var/mobile/Library/ControlCenter/ModuleConfiguration_CCSupport.plist, so a configuration containing third-party identifiers never touches Apple's ModuleConfiguration.plist (removing the tweak leaves a valid stock config). +_defaultFixedModuleIdentifiers returns an empty array (iOS15+: only the two ReplayKit modules) so normally fixed modules (WiFi/Bluetooth group, media, orientation lock...) become movable/removable; the real fixed list is captured once before hooking and prepended in +_defaultUserEnabledModuleIdentifiers, with iOS 15/16 reordering so first-launch layout matches stock. -_queue_loadSettings temporarily blocks NSMutableArray -removeObject: for Focus/DND/CarMode identifiers. A reload routine removes identifiers of modules whose provider disappeared via -setAndSaveOrderedUserEnabledModuleIdentifiers:.",
+    "call_flow": "CCSModuleSettingsProvider init -> +_configurationFileURL -> CCSupport plist; +_defaultFixedModuleIdentifiers -> @[]; +_defaultUserEnabledModuleIdentifiers -> fixed + %orig (+ iOS15 reorder); -_queue_loadSettings with NSMutableArray -removeObject: guard",
+    "project": "opa334/CCSupport",
+    "commit": "60acdd5b60995c401d3127af716eaeb4831c92d2",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "436-531",
+        "role": "CCSModuleSettingsProvider + NSMutableArray hooks"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "71-87",
+        "role": "loadFixedModuleIdentifiers (captures real fixed list, safety count)"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "317-347",
+        "role": "prune removed provider modules from saved order"
+      },
+      {
+        "path": "Defines.h",
+        "lines": "1-18",
+        "role": "paths + iOS15 whitelist + CF version constants"
+      }
+    ],
+    "classes": [
+      "CCSModuleSettingsProvider",
+      "NSMutableArray"
+    ],
+    "methods": [
+      "+_configurationFileURL",
+      "+_defaultFixedModuleIdentifiers",
+      "+_defaultUserEnabledModuleIdentifiers",
+      "-orderedUserEnabledFixedModuleIdentifiers",
+      "-_queue_loadSettings",
+      "-removeObject:",
+      "-setAndSaveOrderedUserEnabledModuleIdentifiers:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterServices",
+      "ControlCenterUI",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.Preferences"
+    ],
+    "prefs": "Configuration stored in ModuleConfiguration_CCSupport.plist (jbroot-relative).",
+    "ios_versions": {
+      "min": "11.0",
+      "max": "17.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=11.0; Makefile TARGET 11.0 (rootful) / 15.0 (rootless); code branches for iOS 11 (_updateAllModuleMetadata), 12+ (_queue_*), 14+ (_ignoreAllowedList, CCUISettingsListController), 15/16 (CF version gates) and iOS 17/17.1 (iconBackgroundColor initializer, requiredDeviceIncapabilities metadata initializer). No iOS 18 path seen."
+    },
+    "version_differences": "iOS 15+: keep ReplayKit conference modules fixed; move AirPlay mirroring after OrientationLock; iOS 15 only: insert FocusUIModule after audio (Tweak.xm 479-512).",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libroot"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: code can be copied with the copyright notice kept. Most third-party CC modules simply depend on CCSupport instead of re-implementing it.",
+    "reuse_value": 5,
+    "disable_method": "Uninstall com.opa334.ccsupport (CC config falls back to the stock ModuleConfiguration.plist because CCSupport writes its own ModuleConfiguration_CCSupport.plist); or boot with ElleKit/Substitute safe mode.",
+    "test_method": "With CCSupport installed, Settings > Control Center lists WiFi/media/etc as removable; delete the tweak and confirm the stock layout returns unchanged.",
+    "known_issues": "Hooking NSMutableArray -removeObject: globally (only active while the global array is set) is a hack; if Apple renames _queue_loadSettings the guard silently does nothing. Stock Home Controls switch is disabled (orderedUserEnabledFixedModuleIdentifiers -> @[]).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-CCSUPPORT-PROVIDER-003",
+    "name_ko": "모듈 프로바이더 플러그인 API (코드로 CC 모듈 동적 제공)",
+    "name_en": "Module provider plugin API (provide CC modules programmatically)",
+    "category": "controlcenter",
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "keywords": [
+      "CCSModuleProvider",
+      "CCSupport_Providers",
+      "module provider",
+      "동적 제어센터 모듈",
+      "프로바이더 번들",
+      "CCUIModuleInstanceManager",
+      "_instantiateModuleWithMetadata:",
+      "CCSModuleMetadata",
+      "CCUIContentModuleContext",
+      "ReloadProviders"
+    ],
+    "summary": "Besides static bundles, CCSupport loads 'provider' bundles from JBROOT/Library/ControlCenter/CCSupport_Providers: each bundle's principal class implements the CCSModuleProvider protocol (numberOfProvidedModules, identifierForModuleAtIndex:, moduleInstanceForModuleIdentifier:, displayNameForModuleIdentifier:, optional device families/capabilities/icon/list controller). CCSModuleProviderManager builds CCSModuleMetadata objects for every provided identifier (choosing the iOS 17.1 initializer with requiredDeviceIncapabilities when available) and appends them to the result of -[CCSModuleRepository _queue_loadAllModuleMetadata]. -[CCUIModuleInstanceManager _instantiateModuleWithMetadata:] is hooked: for provided identifiers it asks the provider for a module object, gives it a CCUIContentModuleContext (delegate = instance manager) and wraps it in a CCUIModuleInstance. A Darwin notification com.opa334.ccsupport/ReloadProviders re-scans providers and re-runs metadata update without respring.",
+    "call_flow": "CCSModuleProviderManager -_reloadProviders (NSBundle load, principalClass alloc/init) -> -_populateProviderToModuleCache -> CCSModuleRepository -_queue_loadAllModuleMetadata (%orig + provider metadata) -> CCUIModuleInstanceManager -_instantiateModuleWithMetadata: -> provider -moduleInstanceForModuleIdentifier: -> setContentModuleContext: -> CCUIModuleInstance initWithMetadata:module:prototypeModuleSize:",
+    "project": "opa334/CCSupport",
+    "commit": "60acdd5b60995c401d3127af716eaeb4831c92d2",
+    "files": [
+      {
+        "path": "CCSModuleProvider.h",
+        "lines": "1-17",
+        "role": "provider protocol"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "89-349",
+        "role": "CCSModuleProviderManager implementation"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "394-432",
+        "role": "metadata injection into CCSModuleRepository"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "534-577",
+        "role": "CCUIModuleInstanceManager instantiate hook"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1239-1258",
+        "role": "ReloadProviders Darwin notification handler"
+      }
+    ],
+    "classes": [
+      "CCSModuleRepository",
+      "CCUIModuleInstanceManager",
+      "CCSModuleMetadata",
+      "CCUIModuleInstance",
+      "CCUIContentModuleContext"
+    ],
+    "methods": [
+      "-_queue_loadAllModuleMetadata",
+      "-_loadAllModuleMetadata",
+      "-_instantiateModuleWithMetadata:",
+      "-setContentModuleContext:",
+      "-initWithMetadata:module:prototypeModuleSize:",
+      "-_initWithModuleIdentifier:supportedDeviceFamilies:requiredDeviceCapabilities:associatedBundleIdentifier:associatedBundleMinimumVersion:visibilityPreference:moduleBundleURL:"
+    ],
+    "functions": [
+      "CFNotificationCenterAddObserver"
+    ],
+    "frameworks": [
+      "ControlCenterServices",
+      "ControlCenterUI",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.Preferences"
+    ],
+    "prefs": "Darwin notification com.opa334.ccsupport/ReloadProviders triggers re-scan.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": "17.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=11.0; Makefile TARGET 11.0 (rootful) / 15.0 (rootless); code branches for iOS 11 (_updateAllModuleMetadata), 12+ (_queue_*), 14+ (_ignoreAllowedList, CCUISettingsListController), 15/16 (CF version gates) and iOS 17/17.1 (iconBackgroundColor initializer, requiredDeviceIncapabilities metadata initializer). No iOS 18 path seen."
+    },
+    "version_differences": "iOS 17.1 added requiredDeviceIncapabilities to CCSModuleMetadata initializer (Tweak.xm 194-230).",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libroot"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: code can be copied with the copyright notice kept. Most third-party CC modules simply depend on CCSupport instead of re-implementing it.",
+    "reuse_value": 5,
+    "disable_method": "Uninstall com.opa334.ccsupport (CC config falls back to the stock ModuleConfiguration.plist because CCSupport writes its own ModuleConfiguration_CCSupport.plist); or boot with ElleKit/Substitute safe mode.",
+    "test_method": "Build a provider bundle returning N identifiers, install to CCSupport_Providers, post com.opa334.ccsupport/ReloadProviders (notifyutil -p) and check Settings > Control Center lists them.",
+    "known_issues": "Provider instances get prototype size 1x1; size must come from -moduleSizeForOrientation:. Provider bundles are loaded into both SpringBoard and Preferences.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-CCSUPPORT-SIZE-004",
+    "name_ko": "제어 센터 모듈 크기 사용자 지정 (Info.plist / 런타임)",
+    "name_en": "Custom CC module sizes (Info.plist CCSModuleSize or runtime)",
+    "category": "controlcenter",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "CCSModuleSize",
+      "CCSGetModuleSizeAtRuntime",
+      "moduleSizeForOrientation:",
+      "CCUILayoutSize",
+      "모듈 크기",
+      "제어센터 모듈 크기 변경",
+      "_sizesForModuleIdentifiers:moduleInstanceByIdentifier:interfaceOrientation:",
+      "CCUIModuleCollectionViewController",
+      "ReloadSizes"
+    ],
+    "summary": "-[CCUIModuleCollectionViewController _sizesForModuleIdentifiers:moduleInstanceByIdentifier:interfaceOrientation:] is hooked; for each module it opens the module bundle and either (a) reads Info.plist CCSModuleSize {Portrait/Landscape:{Width,Height}} or (b) if CCSGetModuleSizeAtRuntime is true (or the module is from a provider) calls -moduleSizeForOrientation: (0 portrait, 1 landscape) on the module object, replacing the NSValue (ccui_valueWithLayoutSize:) in the returned array. A ccs_usesDynamicSize property is added to CCUIModuleSettings so other tweaks can query it. Darwin notification com.opa334.ccsupport/ReloadSizes calls +_sharedCollectionViewController -_refreshPositionProviders on CCUIModularControlCenter(Overlay)ViewController to re-layout live.",
+    "call_flow": "CC layout -> CCUIModuleCollectionViewController -_sizesForModuleIdentifiers:... (%orig) -> per module NSBundle Info.plist CCSModuleSize | module -moduleSizeForOrientation: -> replace sizes[i]; notify ReloadSizes -> -_refreshPositionProviders",
+    "project": "opa334/CCSupport",
+    "commit": "60acdd5b60995c401d3127af716eaeb4831c92d2",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "579-692",
+        "role": "size hook + ccs_usesDynamicSize property"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1229-1237",
+        "role": "ReloadSizes handler"
+      },
+      {
+        "path": "CCSupport.h",
+        "lines": "30-50",
+        "role": "CCOrientation enum + DynamicSizeModule protocol"
+      }
+    ],
+    "classes": [
+      "CCUIModuleCollectionViewController",
+      "CCUIModuleSettings",
+      "CCUIModuleSettingsManager",
+      "CCUIModularControlCenterOverlayViewController"
+    ],
+    "methods": [
+      "-_sizesForModuleIdentifiers:moduleInstanceByIdentifier:interfaceOrientation:",
+      "-moduleSizeForOrientation:",
+      "-moduleSettingsForModuleIdentifier:prototypeSize:",
+      "+_sharedCollectionViewController",
+      "-_refreshPositionProviders"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterServices",
+      "ControlCenterUI",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Darwin notification com.opa334.ccsupport/ReloadSizes re-layouts without respring.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=11.0; Makefile TARGET 11.0 (rootful) / 15.0 (rootless); code branches for iOS 11 (_updateAllModuleMetadata), 12+ (_queue_*), 14+ (_ignoreAllowedList, CCUISettingsListController), 15/16 (CF version gates) and iOS 17/17.1 (iconBackgroundColor initializer, requiredDeviceIncapabilities metadata initializer). No iOS 18 path seen. [crossval: newest code branch mentions iOS 17.1; no explicit upper gate -> max null]"
+    },
+    "version_differences": "iOS <=12 returns an immutable sizes array (copied); interfaceOrientation 4 treated as landscape. Overlay VC class renamed (CCUIModularControlCenterViewController vs ...OverlayViewController).",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libroot"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: code can be copied with the copyright notice kept. Most third-party CC modules simply depend on CCSupport instead of re-implementing it.",
+    "reuse_value": 5,
+    "disable_method": "Uninstall com.opa334.ccsupport (CC config falls back to the stock ModuleConfiguration.plist because CCSupport writes its own ModuleConfiguration_CCSupport.plist); or boot with ElleKit/Substitute safe mode.",
+    "test_method": "Add CCSModuleSize {Portrait {Width 2 Height 2}} to a module Info.plist, respring; module should occupy 2x2.",
+    "known_issues": "Modules with nil moduleBundleURL are skipped. Only portrait/landscape distinction (orientation 4 = landscape).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-CCSUPPORT-SETTINGS-005",
+    "name_ko": "설정 앱 제어 센터 목록에 모듈별 설정 페이지/리셋 버튼 추가",
+    "name_en": "Per-module preference pages and reset button in Settings > Control Center",
+    "category": "settings_app",
+    "subcategories": [
+      "controlcenter",
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "CCSPreferencesRootListController",
+      "CCUISettingsListController",
+      "CCUISettingsModulesController",
+      "제어센터 설정 페이지",
+      "모듈 설정",
+      "reset control center",
+      "NSBundleDidLoadNotification",
+      "PSListController",
+      "제어센터 초기화"
+    ],
+    "summary": "In Preferences, ControlCenterSettings is a lazily loaded bundle, so CCSupport registers for NSBundleDidLoadNotification (local center) and only %init's its settings groups when com.apple.ControlCenterServices / com.apple.ControlCenterSettings load. It then hooks CCUISettingsListController (iOS 14+) or CCUISettingsModulesController (iOS 11-13, plus a sorting fix using localizedStandardCompare:): -_repopulateModuleData collects a module->controller map from each bundle's Info.plist key CCSPreferencesRootListController (or provider list controllers), rows get a disclosure, and -controllerForSpecifier:/didSelectRow push that PSListController. -_descriptionForIdentifier: adds localized names/icons for unlocked fixed modules, CCUISettingsModuleDescription init hooks substitute provider display names/icons (LICreateIconForImage). A 'Reset modules' PSButtonCell deletes the stock and/or CCSupport configuration plist.",
+    "call_flow": "Preferences -> NSBundleDidLoadNotification(com.apple.ControlCenterSettings) -> %init(ControlCenterSettings_*) -> CCUISettingsListController -specifiers (+reset button) / -_repopulateModuleData (Info.plist CCSPreferencesRootListController) -> tap row -> -controllerForSpecifier: -> module PSListController",
+    "project": "opa334/CCSupport",
+    "commit": "60acdd5b60995c401d3127af716eaeb4831c92d2",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "695-911",
+        "role": "shared settings hooks, icons, reset alert"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1050-1198",
+        "role": "iOS 14+ CCUISettingsListController hooks"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1271-1310",
+        "role": "lazy %init on bundle load"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1312-1339",
+        "role": "%ctor process split"
+      }
+    ],
+    "classes": [
+      "CCUISettingsListController",
+      "CCUISettingsModulesController",
+      "CCUISettingsModuleDescription",
+      "PSSpecifier"
+    ],
+    "methods": [
+      "-_repopulateModuleData",
+      "-_descriptionForIdentifier:",
+      "-specifiers",
+      "-controllerForSpecifier:",
+      "-_specifiersForIdentifiers:",
+      "-initWithIdentifier:displayName:iconImage:",
+      "-initWithIdentifier:displayName:iconImage:iconBackgroundColor:",
+      "-_indexForInsertingItemWithIdentifier:intoArray:"
+    ],
+    "functions": [
+      "LICreateIconForImage",
+      "CFNotificationCenterAddObserver"
+    ],
+    "frameworks": [
+      "Preferences",
+      "ControlCenterUI",
+      "MobileIcons"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": "Module developers set CCSPreferencesRootListController in their module Info.plist and ship the PSListController class inside the module bundle.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": "17.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=11.0; Makefile TARGET 11.0 (rootful) / 15.0 (rootless); code branches for iOS 11 (_updateAllModuleMetadata), 12+ (_queue_*), 14+ (_ignoreAllowedList, CCUISettingsListController), 15/16 (CF version gates) and iOS 17/17.1 (iconBackgroundColor initializer, requiredDeviceIncapabilities metadata initializer). No iOS 18 path seen."
+    },
+    "version_differences": "iOS 11-13 CCUISettingsModulesController (UITableViewController) vs iOS 14+ CCUISettingsListController (PSListController); iOS 17 adds iconBackgroundColor to CCUISettingsModuleDescription init.",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libroot"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: code can be copied with the copyright notice kept. Most third-party CC modules simply depend on CCSupport instead of re-implementing it.",
+    "reuse_value": 4,
+    "disable_method": "Uninstall com.opa334.ccsupport (CC config falls back to the stock ModuleConfiguration.plist because CCSupport writes its own ModuleConfiguration_CCSupport.plist); or boot with ElleKit/Substitute safe mode.",
+    "test_method": "Settings > Control Center: third-party module rows show a chevron and open their prefs; 'Reset modules' alert offers default/CCSupport/both.",
+    "known_issues": "Hook groups use %init(..., SettingsControllerSharedAcrossVersions=<runtime class>) so the class must exist at bundle-load time.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-CCSUPPORT-HOMEPROVIDER-006",
+    "name_ko": "홈 컨트롤 모듈 재제공 (Apple 모듈 서브클래싱 + 식별자 위장)",
+    "name_en": "Re-provide Home Controls as resizable module (subclass Apple module + identifier spoof)",
+    "category": "controlcenter",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "HomeControlCenterModule",
+      "HUCCControlCenterModule",
+      "홈 컨트롤",
+      "Home controls module",
+      "%subclass",
+      "CCUIContentModuleContainerViewController",
+      "expandModule",
+      "moduleIdentifier spoof",
+      "CCSHPHomeProvider"
+    ],
+    "summary": "HomeProvider is an example CCSModuleProvider bundle (iOS 14+). It loads Apple's /System/Library/ControlCenter/Bundles/HomeControlCenterModule.bundle in SpringBoard, creates a runtime subclass CCSHPControlCenterModule of HUCCControlCenterModule (%subclass) adding -moduleSizeForOrientation: driven by NSUserDefaults domain com.opa334.CCSupport.HomeControlsPrefs, and provides it under a new identifier com.opa334.CCSupport.Home.ControlCenter. Because Apple's frameworks hardcode com.apple.Home.ControlCenter for expansion, -[CCUIContentModuleContainerViewController expandModule] sets a one-shot flag so -moduleIdentifier returns the Apple identifier during %orig.",
+    "call_flow": "HomeProvider ctor (SpringBoard) -> [homeCCModuleBundle load] -> %init subclass -> CCSModuleProviderManager -> moduleInstanceForModuleIdentifier: -> CCSHPControlCenterModule; expandModule -> spoof moduleIdentifier once",
+    "project": "opa334/CCSupport",
+    "commit": "60acdd5b60995c401d3127af716eaeb4831c92d2",
+    "files": [
+      {
+        "path": "HomeProvider/CCSHPHomeProvider.m",
+        "lines": "1-85",
+        "role": "provider implementation + constructor"
+      },
+      {
+        "path": "HomeProvider/CCSHPControlCenterModule.x",
+        "lines": "1-58",
+        "role": "%subclass with dynamic size"
+      },
+      {
+        "path": "HomeProvider/HardcodeFix.x",
+        "lines": "1-39",
+        "role": "identifier spoof during expandModule"
+      },
+      {
+        "path": "HomeProvider/Resources/Info.plist",
+        "lines": "1-35",
+        "role": "provider bundle Info.plist (NSPrincipalClass)"
+      }
+    ],
+    "classes": [
+      "HUCCControlCenterModule",
+      "CCUIContentModuleContainerViewController"
+    ],
+    "methods": [
+      "-moduleSizeForOrientation:",
+      "-moduleIdentifier",
+      "-expandModule"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterUI",
+      "Home"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.Preferences"
+    ],
+    "prefs": "NSUserDefaults persistent domain com.opa334.CCSupport.HomeControlsPrefs (PortraitWidth/Height, LandscapeWidth/Height); PSListController CCSHPPreferencesListController.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "17.x",
+      "evidence": "source_analysis",
+      "notes": "@available(iOS 14) gate in CCSHPHomeProvider.m constructor; max from parent CCSupport code paths."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libroot"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: code can be copied with the copyright notice kept. Most third-party CC modules simply depend on CCSupport instead of re-implementing it.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall com.opa334.ccsupport (CC config falls back to the stock ModuleConfiguration.plist because CCSupport writes its own ModuleConfiguration_CCSupport.plist); or boot with ElleKit/Substitute safe mode.",
+    "test_method": "Enable 'Home Controls' (CCSupport) in Settings > Control Center, change size in its prefs, post ReloadSizes or respring.",
+    "known_issues": "Depends on Apple's private HUCCControlCenterModule class; identifier spoof relies on single-threaded expandModule.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-CCSUPPORT-SAFETY-007",
+    "name_ko": "시스템 파일 수정 감지 시 훅 비활성화 + 경고 (안전 장치)",
+    "name_en": "Safety check: disable hooks and warn when stock fixed-module plist was modified",
+    "category": "controlcenter",
+    "subcategories": [
+      "springboard"
+    ],
+    "keywords": [
+      "safety check",
+      "안전 모드 방지",
+      "fixed module count",
+      "_defaultFixedModuleIdentifiers",
+      "SBHomeScreenViewController",
+      "viewDidAppear:",
+      "CCCleaner",
+      "경고 알림",
+      "tweak self-protection"
+    ],
+    "summary": "Before installing any CC hooks, loadFixedModuleIdentifiers() calls the original +[CCSModuleSettingsProvider _defaultFixedModuleIdentifiers]; if fewer than 7 identifiers are returned it assumes the user edited the system DefaultModuleOrder plist (older tools) and skips all ControlCenterUI/Services hooks, instead installing a SBHomeScreenViewController -viewDidAppear: hook that shows a one-time UIAlertController explaining the issue. This is a reusable pattern: validate a private-API precondition at %ctor and degrade gracefully instead of risking a safe-mode crash.",
+    "call_flow": "%ctor (SpringBoard) -> loadFixedModuleIdentifiers() count<7 ? %init(safetyChecksFailed) : init CC hooks -> SBHomeScreenViewController -viewDidAppear: -> UIAlertController",
+    "project": "opa334/CCSupport",
+    "commit": "60acdd5b60995c401d3127af716eaeb4831c92d2",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "71-87",
+        "role": "precondition check"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1202-1227",
+        "role": "warning alert hook"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1312-1335",
+        "role": "%ctor decision"
+      }
+    ],
+    "classes": [
+      "CCSModuleSettingsProvider",
+      "SBHomeScreenViewController"
+    ],
+    "methods": [
+      "+_defaultFixedModuleIdentifiers",
+      "-viewDidAppear:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterServices",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "11.0",
+      "max": "17.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=11.0; Makefile TARGET 11.0 (rootful) / 15.0 (rootless); code branches for iOS 11 (_updateAllModuleMetadata), 12+ (_queue_*), 14+ (_ignoreAllowedList, CCUISettingsListController), 15/16 (CF version gates) and iOS 17/17.1 (iconBackgroundColor initializer, requiredDeviceIncapabilities metadata initializer). No iOS 18 path seen."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libroot"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: code can be copied with the copyright notice kept. Most third-party CC modules simply depend on CCSupport instead of re-implementing it.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall com.opa334.ccsupport (CC config falls back to the stock ModuleConfiguration.plist because CCSupport writes its own ModuleConfiguration_CCSupport.plist); or boot with ElleKit/Substitute safe mode.",
+    "test_method": "Code-path only; observe that hooks are not active and alert is shown when stock plist is tampered.",
+    "known_issues": "Threshold 7 is heuristic; a future iOS with fewer fixed modules would falsely trip it.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

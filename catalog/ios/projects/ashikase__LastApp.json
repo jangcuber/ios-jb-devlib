@@ -1,0 +1,148 @@
+{
+  "id": "ashikase/LastApp",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "LastApp",
+    "summary": "Activator action to switch to the previously used app, with SpringBoard workspace transitions for iOS 3-9.",
+    "summary_ko": "Activator 동작으로 직전에 사용한 앱으로 전환 (iOS 3-9 SpringBoard 워크스페이스 전환 API).",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "maintenance": "stale (2019, iOS ≤9 code)",
+    "code_quality": "high",
+    "buildable": "no",
+    "build_notes": "Old toolchain + get_requirements.sh; not Theos-modern.",
+    "verification": "source_analysis",
+    "ios_min": "3.0",
+    "ios_max": "9.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "jp.ashikase.lastapp"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "libactivator",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos (legacy)"
+    ],
+    "categories": [
+      "multitasking",
+      "actions_automation"
+    ],
+    "features": [
+      "IOS-MULTITASKING-LASTAPP-SWITCH-001"
+    ],
+    "keywords": [
+      "LastApp",
+      "이전 앱",
+      "app switch",
+      "Activator"
+    ],
+    "license_verified": "BSD-2-Clause (LICENSE)",
+    "risk": "Outdated APIs.",
+    "related": [
+      "rpetrich/libactivator"
+    ],
+    "alternatives": [],
+    "notes": "Good reference for version-gated %init groups; tier reference-only because code targets iOS ≤9 despite permissive license."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ashikase/LastApp",
+      "owner": "ashikase",
+      "description": "Quickly switch to previous application.",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 40,
+      "forks": 13,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-07-10T22:19:51Z",
+      "created_at": "2010-12-01T15:54:40Z",
+      "default_branch": "master",
+      "size_kb": 186,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "BSD-2-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "BSD-2-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "4f5366ca9e85d808f6ab6884bb0bc7413b974a1f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 379,
+      "Header": 156
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "jp.ashikase.lastapp"
+      ],
+      "theos_targets": [
+        "iphone:7.1:3.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "3.0"
+      ],
+      "archs": [
+        "arm64",
+        "armv6"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "libactivator",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "libactivator"
+    ],
+    "hooked_classes": [
+      "SBDisplayStack",
+      "SBWorkspace",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "springboard",
+      "system_utility",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 4,
+      "system_utility": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

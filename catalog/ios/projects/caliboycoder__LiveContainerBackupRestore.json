@@ -1,0 +1,124 @@
+{
+  "id": "caliboycoder/LiveContainerBackupRestore",
+  "platform": "ios",
+  "curated": {
+    "name": "LiveContainerBackupRestore",
+    "summary": "Encrypted full backup/restore for LiveContainer (Apple Encrypted Archive + journaled restore), loaded as a LiveContainer tweak dylib.",
+    "summary_ko": "LiveContainer 전체 암호화 백업/복원(AEA + 저널 롤백). 탈옥 패키지는 아니지만 백업 엔진 재사용 가치 높음. MIT.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [],
+    "dependencies": [
+      "LiveContainer"
+    ],
+    "categories": [
+      "backup_restore",
+      "files_packages"
+    ],
+    "features": [
+      "IOS-BACKUP-LCBACKUP-AEAJOURNAL-001"
+    ],
+    "notes": "Not a jailbreak tweak (clang-built dylib). Exports guest-app keychain items of the user's own LiveContainer — treat backups as sensitive. Self-updater (LCBUpdater) downloads from GitHub releases.",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/caliboycoder/LiveContainerBackupRestore",
+      "owner": "caliboycoder",
+      "description": "Back up and restore LiveContainer completely: every app, its data, logins, tweaks and settings, in one encrypted file. A single tweak dylib, no reinstall needed. For SideStore / iLoader users.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-13T02:07:22Z",
+      "created_at": "2026-12-11T17:59:20Z",
+      "default_branch": "main",
+      "size_kb": 164,
+      "topics": [
+        "altstore",
+        "backup",
+        "iloader",
+        "ios",
+        "ios-tweak",
+        "jailed",
+        "livecontainer",
+        "restore",
+        "sideloading",
+        "sidestore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "b0b5a7aef0be55a1a071c0b5595ec0ae485d7ad2",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 5138,
+      "Header": 706
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AppleArchive",
+      "CommonCrypto",
+      "Security",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "backup_restore",
+      "folders",
+      "app_settings",
+      "settings_app",
+      "privacy_security_ux"
+    ],
+    "category_scores": {
+      "folders": 1,
+      "app_settings": 1,
+      "settings_app": 1,
+      "backup_restore": 2,
+      "privacy_security_ux": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

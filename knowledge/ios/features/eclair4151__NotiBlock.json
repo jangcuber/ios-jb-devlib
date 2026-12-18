@@ -1,0 +1,100 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-NOTIBLOCK-FILTER-001",
+    "name_ko": "알림 내용·앱·일정 기반 필터링 (무음/완전 차단, 화이트리스트, 정규식)",
+    "name_en": "Content/app/schedule notification filter: mute or hard-block, whitelist, regex",
+    "category": "notifications",
+    "subcategories": [
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "알림 차단",
+      "알림 필터",
+      "키워드 알림 차단",
+      "notification filter",
+      "block notifications by text",
+      "BBServer publishBulletin:destinations:",
+      "_clearBulletinIDs:forSectionID:shouldSync:",
+      "NCNotificationShortLookViewController",
+      "regex notification"
+    ],
+    "summary": "NotiBlockChecker +blockTypeForBulletin: lowercases title/subtitle/message and evaluates global ('') + per-sectionID filters: starts-with/ends-with/contains/exact/regex (NSPredicate MATCHES)/always, field selector (any/title/subtitle/message), whitelist inversion, weekday+time schedule (handles overnight ranges). Returns 0 pass, 1 soft (silent, stays in NC), 2 hard. BBServer -publishBulletin:destinations: strips sound and turnsOnDisplay then %orig; hard blocks are immediately removed with -_clearBulletinIDs:forSectionID:shouldSync:. Banners are hidden in NCNotificationShortLookViewController -_initWithNotificationRequest:revealingAdditionalContentOnPresentation: and dismissed in -viewWillAppear:.",
+    "call_flow": "BBServer -publishBulletin:destinations: -> NotiBlockChecker blockTypeForBulletin: -> (sound=nil, turnsOnDisplay=NO) %orig -> [type 2] _clearBulletinIDs:...; banner VC init -> hidden",
+    "project": "eclair4151/NotiBlock",
+    "commit": "46ff8b64cd070715116fb578a52623dbfb757bfa",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "46-235",
+        "role": "filter engine"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "237-343",
+        "role": "load + hooks"
+      },
+      {
+        "path": "notiblockpref/NBPNotificationFilter.m",
+        "lines": "1-79",
+        "role": "filter model"
+      }
+    ],
+    "classes": [
+      "BBServer",
+      "BBBulletin",
+      "NCNotificationShortLookViewController",
+      "NCNotificationRequest",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-publishBulletin:destinations:",
+      "-_clearBulletinIDs:forSectionID:shouldSync:",
+      "-_initWithNotificationRequest:revealingAdditionalContentOnPresentation:",
+      "-viewWillAppear:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "BulletinBoard",
+      "UserNotificationsKit",
+      "Cephei"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "HBPreferences com.shemeshapps.notiblock key filter_array (NSKeyedArchiver data of filter dicts) loaded once at SpringBoard launch; enabled flag in com.shemeshapps.notiblockpref.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": "14.4",
+      "notes": "control description claims 'Compatible with iOS 11.0 - 14.4'.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common",
+      "preferenceloader",
+      "applist"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file (README says open source, but no grant) -> reference only, re-implement.",
+    "reuse_value": 4,
+    "disable_method": "Disable in prefs + respring (filters only loaded at launch).",
+    "test_method": "Add a 'contains: promo' filter, respring, send yourself a message containing 'promo': no sound/banner; hard mode clears it.",
+    "known_issues": "Publishing then clearing still briefly creates the bulletin; filters need respring; NSLog heavy.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-NOTIFILTER-INTERCEPT-001",
+      "IOS-NOTIFICATIONS-QUIETDOWN-MUTE-001"
+    ],
+    "comparison": "Older pre-iOS 15 approach: mutate BBBulletin before %orig and clear after. NotiFilter (iOS 18) intercepts at three layers instead; QuietDown filters per destination.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "id": "Jond-ie/libtriggr",
+  "platform": "ios",
+  "curated": {
+    "name": "libtriggr",
+    "summary": "MIT header + example for plugging custom triggers/actions into Triggr 2.x (libactivator-style).",
+    "summary_ko": "Triggr 2.x에 커스텀 트리거/액션을 등록하는 libactivator 스타일 API 헤더(MIT)와 예제. dylib 자체는 비공개.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "15-27",
+        "evidence": "developer_claim",
+        "source": "README"
+      }
+    ],
+    "rootful": null,
+    "rootless": true,
+    "roothide": true,
+    "categories": [
+      "actions_automation",
+      "tweak_prefs"
+    ],
+    "features": [
+      "IOS-ACTIONS-LIBTRIGGR-API-001"
+    ],
+    "related": [
+      "Jond-ie/triggr"
+    ],
+    "notes": "Header-only: the implementation (libtriggr.dylib) ships closed with Triggr 2.x.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Jond-ie/libtriggr",
+      "owner": "Jond-ie",
+      "description": "libtriggr: add triggers, actions and a Configure via Triggr picker to your tweak",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-02T02:44:29Z",
+      "created_at": "2026-10-17T07:04:09Z",
+      "default_branch": "main",
+      "size_kb": 14,
+      "topics": [
+        "ios-tweak",
+        "jailbreak",
+        "library",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "0b4eca4ea5c6142625f35ac8ac188c34b698073f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 91,
+      "Logos": 34,
+      "Objective-C": 26
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.example.hellotriggr"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.johndie.triggr",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "actions_automation",
+      "gestures",
+      "hardware_buttons",
+      "settings_app"
+    ],
+    "category_scores": {
+      "gestures": 2,
+      "hardware_buttons": 1,
+      "actions_automation": 4,
+      "settings_app": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

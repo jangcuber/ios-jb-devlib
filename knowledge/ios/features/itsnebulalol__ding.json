@@ -1,0 +1,222 @@
+[
+  {
+    "id": "IOS-HWBTN-DING-SWITCHACTION-001",
+    "name_ko": "무음 스위치를 토글 스위치로 재활용 (손전등/회전잠금/비행기/Wi-Fi/BT/저전력/방해금지/셀룰러/다크모드)",
+    "name_en": "Repurpose the ringer switch as a toggle (flashlight, rotation lock, airplane, Wi-Fi, BT, LPM, DND, cellular, dark mode)",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "actions_automation",
+      "controlcenter",
+      "haptics"
+    ],
+    "keywords": [
+      "ringer switch action",
+      "무음 스위치 동작 변경",
+      "링거 스위치 손전등",
+      "_updateRingerState:withVisuals:updatePreferenceRegister:",
+      "SBUIFlashlightController setLevel",
+      "SBOrientationLockManager",
+      "RadiosPreferences setAirplaneMode",
+      "BluetoothManager setPowered",
+      "_PMLowPowerMode setPowerMode:fromSource:",
+      "DNDModeAssertionService",
+      "CTCellularDataPlanSetIsEnabled",
+      "UISUserInterfaceStyleMode modeValue",
+      "토글 API 모음"
+    ],
+    "summary": "Hooks -[SpringBoard _updateRingerState:withVisuals:updatePreferenceRegister:] (arg1 0 = muted). Optional medium UIImpactFeedbackGenerator, then a switch on switchAction performs a toggle using private APIs: SBUIFlashlightController setLevel:4/0, SBOrientationLockManager lock/unlock, RadiosPreferences setAirplaneMode:, SBWiFiManager setWiFiEnabled:, BluetoothManager setEnabled:/setPowered:, _PMLowPowerMode setPowerMode:fromSource: (iOS 15+) or _CDBatterySaver setPowerMode:error:, DNDModeAssertionService take/invalidate assertion (+SBQuietModeStatusChangedNotification), CTCellularDataPlanSetIsEnabled, UISUserInterfaceStyleMode modeValue 1/2. Calls %orig with withVisuals suppressed unless mode==2, so the ringer HUD can be hidden.",
+    "call_flow": "switch flip -> -[SpringBoard _updateRingerState:withVisuals:updatePreferenceRegister:] -> haptic -> switch(switchAction) toggle API -> %orig(withVisuals: mode==2)",
+    "project": "itsnebulalol/ding",
+    "commit": "398dd8653d8f2a67f921e9a11d3cd88bbddcdb1c",
+    "files": [
+      {
+        "path": "Ding.xm",
+        "lines": "15-27",
+        "role": "CoreTelephony externs, position mapping"
+      },
+      {
+        "path": "Ding.xm",
+        "lines": "73-171",
+        "role": "switch action dispatcher"
+      },
+      {
+        "path": "Ding.h",
+        "lines": "21-79",
+        "role": "private toggle interfaces"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBUIFlashlightController",
+      "SBOrientationLockManager",
+      "RadiosPreferences",
+      "SBWiFiManager",
+      "BluetoothManager",
+      "_PMLowPowerMode",
+      "_CDBatterySaver",
+      "DNDModeAssertionService",
+      "DNDModeAssertionDetails",
+      "UISUserInterfaceStyleMode",
+      "UIImpactFeedbackGenerator"
+    ],
+    "methods": [
+      "-_updateRingerState:withVisuals:updatePreferenceRegister:",
+      "-setLevel:",
+      "-lock",
+      "-unlock",
+      "-setAirplaneMode:",
+      "-setWiFiEnabled:",
+      "-setPowered:",
+      "-setPowerMode:fromSource:",
+      "-setPowerMode:error:",
+      "+serviceForClientIdentifier:",
+      "-takeModeAssertionWithDetails:error:",
+      "-invalidateAllActiveModeAssertionsWithError:",
+      "+userRequestedAssertionDetailsWithIdentifier:modeIdentifier:lifetime:",
+      "-setModeValue:"
+    ],
+    "functions": [
+      "CTCellularDataPlanSetIsEnabled"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardUI",
+      "CoreTelephony",
+      "DoNotDisturb",
+      "BluetoothManager",
+      "LowPowerMode"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences me.nebula.ding.prefs (mode, switchAction, actionMute, hapticFeedback, alwaysRingtone).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 13.0; Makefile rootless TARGET 15.5:15.0; SBRingerControl init variants for iOS 15 and 16."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: code reused must be released under GPL-3.0 with source; re-implement the idea if you want another licence.",
+    "reuse_value": 5,
+    "disable_method": "isEnabled pref; uninstall.",
+    "test_method": "Set action Flashlight, flip switch: torch toggles, ringer state unchanged if mode forces.",
+    "known_issues": "Dark mode toggle only sets modeValue on a new UISUserInterfaceStyleMode (may not persist on all versions). iPhone 15 Pro+ has no switch (Action Button).",
+    "alternatives": [
+      "IOS-HWBTN-DING-RINGERMODE-002",
+      "IOS-HWBTN-TRIGGR-MUTE-018",
+      "IOS-STATUSBAR-SINGLEMUTE-MUTEICON-001",
+      "IOS-ACTIONS-TRIGGR-TOGGLES-006"
+    ],
+    "comparison": "Ringer switch hook sites: -[SpringBoard _updateRingerState:withVisuals:updatePreferenceRegister:] (ding: sees each switch flip with position, can suppress the HUD via withVisuals), -[SpringBoard _ringerChanged] (HaptiX: event only), SBRingerControl setRingerMuted:/isRingerMuted (ding forced mode, SingleMute state tracking; iOS 17 adds setRingerMuted:withFeedback:reason:clientType:), Triggr's mute trigger. Use SBRingerControl for state, SpringBoard _updateRingerState for switch-flip actions on iOS 13-16; Action Button devices (iOS 17+) need Triggr-style handling because there is no physical switch.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HWBTN-DING-RINGERMODE-002",
+    "name_ko": "링거 상태 강제(항상 무음/항상 벨) + 전화 수신 중에만 벨소리 (SBRingerControl)",
+    "name_en": "Force ringer mode (always silent / always ring) and ring only for incoming calls (SBRingerControl)",
+    "category": "audio_media",
+    "subcategories": [
+      "hardware_buttons",
+      "phone_messages"
+    ],
+    "keywords": [
+      "force silent mode",
+      "항상 무음",
+      "전화 올 때만 벨소리",
+      "SBRingerControl isRingerMuted",
+      "setRingerMuted",
+      "initWithBannerManager:soundController:",
+      "SBInCallBannerPresentableViewController",
+      "SBInCallTransientOverlayViewController",
+      "ringer shared instance"
+    ],
+    "summary": "Captures the SBRingerControl instance from initWithHUDController:soundController: (<=15) / initWithBannerManager:soundController: (16+) into a %new +ding_sharedInstance. isRingerMuted/setRingerMuted: are forced per mode (0 ring, 1 muted, 2 follow switch). CallGroup (only when alwaysRingtone) hooks SBInCallTransientOverlayViewController / SBRemoteTransientOverlayHostViewController viewWillAppear/Disappear and SBInCallBannerPresentableViewController presentableWillAppearAsBanner: to unmute while an incoming-call UI is visible and restore afterwards.",
+    "call_flow": "incoming call banner appears -> bannerActive=YES -> [SBRingerControl ding_sharedInstance] setRingerMuted:NO -> banner disappears -> restore prevIsRingerMuted",
+    "project": "itsnebulalol/ding",
+    "commit": "398dd8653d8f2a67f921e9a11d3cd88bbddcdb1c",
+    "files": [
+      {
+        "path": "Ding.xm",
+        "lines": "29-71",
+        "role": "call UI hooks"
+      },
+      {
+        "path": "Ding.xm",
+        "lines": "173-241",
+        "role": "SBRingerControl hooks, ctor"
+      }
+    ],
+    "classes": [
+      "SBRingerControl",
+      "SBInCallTransientOverlayViewController",
+      "SBRemoteTransientOverlayHostViewController",
+      "SBInCallBannerPresentableViewController"
+    ],
+    "methods": [
+      "-initWithHUDController:soundController:",
+      "-initWithBannerManager:soundController:",
+      "-isRingerMuted",
+      "-setRingerMuted:",
+      "-presentableWillAppearAsBanner:",
+      "-presentableWillDisappearAsBanner:withReason:",
+      "-viewWillAppear:",
+      "-viewWillDisappear:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences me.nebula.ding.prefs (mode, switchAction, actionMute, hapticFeedback, alwaysRingtone).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 13.0; Makefile rootless TARGET 15.5:15.0; SBRingerControl init variants for iOS 15 and 16."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: code reused must be released under GPL-3.0 with source; re-implement the idea if you want another licence.",
+    "reuse_value": 4,
+    "disable_method": "isEnabled pref; uninstall.",
+    "test_method": "mode=always silent + alwaysRingtone: notifications silent, calls ring.",
+    "known_issues": "SBRemoteTransientOverlayHostViewController is generic (fires for other remote overlays too).",
+    "alternatives": [
+      "IOS-HWBTN-DING-SWITCHACTION-001",
+      "IOS-HWBTN-TRIGGR-MUTE-018",
+      "IOS-STATUSBAR-SINGLEMUTE-MUTEICON-001"
+    ],
+    "comparison": "Ringer switch hook sites: -[SpringBoard _updateRingerState:withVisuals:updatePreferenceRegister:] (ding: sees each switch flip with position, can suppress the HUD via withVisuals), -[SpringBoard _ringerChanged] (HaptiX: event only), SBRingerControl setRingerMuted:/isRingerMuted (ding forced mode, SingleMute state tracking; iOS 17 adds setRingerMuted:withFeedback:reason:clientType:), Triggr's mute trigger. Use SBRingerControl for state, SpringBoard _updateRingerState for switch-flip actions on iOS 13-16; Action Button devices (iOS 17+) need Triggr-style handling because there is no physical switch.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

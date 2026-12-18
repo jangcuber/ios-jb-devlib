@@ -1,0 +1,111 @@
+[
+  {
+    "id": "IOS-EXTINPUT-CARBRIDGEPAD-BGGAMEPAD-001",
+    "name_ko": "앱이 백그라운드여도 게임패드(DualSense/Xbox/MFi) 입력 계속 받기 — GCController shouldMonitorBackgroundEvents",
+    "name_en": "Keep game-controller (DualSense/Xbox/MFi) input flowing to an app while it is in the background — GCController shouldMonitorBackgroundEvents",
+    "category": "external_input",
+    "subcategories": [
+      "app_tweaks_social"
+    ],
+    "keywords": [
+      "gamepad background",
+      "게임패드 백그라운드",
+      "컨트롤러 입력",
+      "game controller",
+      "DualSense",
+      "Xbox controller",
+      "MFi",
+      "GCController",
+      "shouldMonitorBackgroundEvents",
+      "GCExtendedGamepad",
+      "CarPlay 게임",
+      "CarBridge",
+      "외부 컨트롤러"
+    ],
+    "summary": "GameController only delivers controller input to the foreground app; when CarBridge mirrors a game to CarPlay the game is backgrounded on the phone. The tweak (filter: bundles that load com.apple.GameController; %ctor further restricts to user apps under /containers/Bundle/Application/) sets the public iOS 14.5+ property GCController.shouldMonitorBackgroundEvents = YES and also hooks +[GCController shouldMonitorBackgroundEvents] to always return YES, so games that read or reset it still receive background events. Debug builds additionally wrap GCExtendedGamepad -setValueChangedHandler: and poll buttonA to log whether events arrive (read-only).",
+    "call_flow": "game launch -> %ctor (user app) -> GCController.shouldMonitorBackgroundEvents = YES + hook +shouldMonitorBackgroundEvents -> YES -> app backgrounded (CarPlay) -> GameController keeps delivering GCExtendedGamepad events",
+    "project": "adrielmendes28/CarBridgePad",
+    "commit": "189a3e8e7efbeecd2a382548cf5b3e978fffd9db",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "21-26",
+        "role": "class-method hook"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "28-44",
+        "role": "debug-only handler wrapper"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "46-83",
+        "role": "%ctor: user-app gate, set property, debug observers"
+      },
+      {
+        "path": "CarBridgePad.plist",
+        "lines": "1-1",
+        "role": "filter Bundles com.apple.GameController"
+      }
+    ],
+    "classes": [
+      "GCController",
+      "GCExtendedGamepad"
+    ],
+    "methods": [
+      "+shouldMonitorBackgroundEvents",
+      "+setShouldMonitorBackgroundEvents:",
+      "-setValueChangedHandler:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "GameController",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "apps linking GameController (user apps only)"
+    ],
+    "prefs": "None.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:15.0; code uses @available(iOS 14.5, *) for the property (the API's introduction).",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README: tested iPhone X, iOS 16.7.3, palera1n rootless, CarBridge, GTA SA, DualSense."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile THEOS_PACKAGE_SCHEME ?= rootless (default), ARCHS arm64.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README: rootful build via 'make package THEOS_PACKAGE_SCHEME=' (iphoneos-arm .deb)."
+        }
+      ]
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE). Effectively a one-line public-API change; trivially reusable.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall and relaunch the game (no prefs).",
+    "test_method": "Connect a controller, start a game, swipe to Home (or mirror via CarBridge): inputs still act in the game (debug build logs '[CBPad] handler: ... (app background)').",
+    "known_issues": "Input stops when the iPhone is locked (README). Every user app that loads GameController gets background controller input, which may cause double input if two controller-aware apps run.",
+    "alternatives": [],
+    "comparison": "Only analysed game-controller record.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "id": "rinsuki/YTNativeShare",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/rinsuki/YTNativeShare",
+      "owner": "rinsuki",
+      "description": "iOS版YouTubeアプリで共有をした際「その他」(OS共有メニューが開く)を自動で選択するTweak",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-07-08T20:28:28Z",
+      "created_at": "2020-06-20T15:19:12Z",
+      "default_branch": "master",
+      "size_kb": 4,
+      "topics": [
+        "ios-tweak",
+        "tweak",
+        "youtube-app"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "9a80e029835461ab865a6e31e3ab1c5eb28d2260",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 42
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "net.rinsuki.tweaks.ytnativeshare"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "YTShareRequestViewController",
+      "YTShareTargetCell"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "app_tweaks_social",
+      "files_packages"
+    ],
+    "category_scores": {
+      "files_packages": 1,
+      "app_tweaks_social": 5
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

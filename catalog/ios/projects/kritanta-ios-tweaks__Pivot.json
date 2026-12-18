@@ -1,0 +1,125 @@
+{
+  "id": "kritanta-ios-tweaks/Pivot",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/kritanta-ios-tweaks/Pivot",
+      "owner": "kritanta-ios-tweaks",
+      "description": "AutoRotate on all devices on iOS 8+",
+      "language": "Logos",
+      "license": "BSD-3-Clause",
+      "stars": 12,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-10-04T22:39:17Z",
+      "created_at": "2020-01-05T10:27:27Z",
+      "default_branch": "master",
+      "size_kb": 66,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "BSD-3-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "BSD-3-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "3bc2f08ecbf20c9c74e21c3a64bf2c33deefbcb0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 443,
+      "Header": 66,
+      "Objective-C": 22
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.kritanta.pivot"
+      ],
+      "theos_targets": [
+        "iphone:clang:11.2:10.0"
+      ],
+      "min_ios_from_target": [
+        "10.0"
+      ],
+      "sdk_from_target": [
+        "11.2"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv6",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetViewController",
+      "SBApplication",
+      "SBCoverSheetPrimarySlidingViewController",
+      "SBCoverSheetWindow",
+      "SBDashBoardViewController",
+      "SBHomeScreenViewController",
+      "SBIconListGridLayoutConfiguration",
+      "SBOrientationLockManager",
+      "SBRootIconListView",
+      "SBWallpaperController",
+      "SparkAlwaysOnWindow",
+      "SpringBoard",
+      "_UIStatusBarCellularSignalView",
+      "_UIStatusBarStringView"
+    ],
+    "hooked_class_count": 14,
+    "hook_method_count": 23,
+    "categories_auto": [
+      "springboard",
+      "homescreen",
+      "lockscreen",
+      "statusbar",
+      "aod",
+      "display"
+    ],
+    "category_scores": {
+      "springboard": 4,
+      "homescreen": 4,
+      "lockscreen": 4,
+      "aod": 2,
+      "statusbar": 4,
+      "display": 2,
+      "theming": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

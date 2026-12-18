@@ -1,0 +1,77 @@
+[
+  {
+    "id": "IOS-SHORTCUTS-SHARECUTS-SHARING-001",
+    "name_ko": "단축어 파일 공유·구형 파일 허용·실행 진행 배너 숨기기",
+    "name_en": "Shortcuts: enable file sharing, allow old-format files, hide run progress banners",
+    "category": "shortcuts",
+    "subcategories": [
+      "notifications"
+    ],
+    "keywords": [
+      "shortcuts banner hide",
+      "단축어 실행 배너 숨기기",
+      "WFWorkflowRunRequest presentationMode",
+      "WFShortcutExtractor allowsOldFormatFile",
+      "WFSharingSettings",
+      "단축어 파일 가져오기"
+    ],
+    "summary": "+[WFSharingSettings shortcutFileSharingEnabled] -> YES, -[WFShortcutExtractor allowsOldFormatFile] -> YES (import unsigned .shortcut plists), -[WFWorkflowRunRequest presentationMode] -> 0 (no progress banner while running).",
+    "project": "dlevi309/Sharecuts",
+    "commit": "c1147def11d0c7759e63d6ddf42d2ec7083dc790",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-21",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "WFSharingSettings",
+      "WFShortcutExtractor",
+      "WFWorkflowRunRequest"
+    ],
+    "methods": [
+      "+shortcutFileSharingEnabled",
+      "-allowsOldFormatFile",
+      "-presentationMode"
+    ],
+    "functions": [],
+    "frameworks": [
+      "WorkflowKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.shortcuts",
+      "BackgroundShortcutRunner"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:13.0."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No licence file: reference-only, re-implement.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall.",
+    "test_method": "Run a shortcut from Home: no banner.",
+    "known_issues": "presentationMode 0 semantics undocumented.",
+    "alternatives": [
+      "IOS-SHORTCUTS-TRUECUTS-AUTORUN-001"
+    ],
+    "comparison": "See Truecuts record.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

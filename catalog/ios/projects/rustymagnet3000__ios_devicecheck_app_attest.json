@@ -1,0 +1,78 @@
+{
+  "id": "rustymagnet3000/ios_devicecheck_app_attest",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/rustymagnet3000/ios_devicecheck_app_attest",
+      "owner": "rustymagnet3000",
+      "description": "Understand iOS 14's DeviceCheck and DCDevice classes.",
+      "language": "Swift",
+      "license": "Apache-2.0",
+      "stars": 16,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-06T16:32:19Z",
+      "created_at": "2020-11-16T15:07:51Z",
+      "default_branch": "main",
+      "size_kb": 16,
+      "topics": [
+        "attest",
+        "attestation",
+        "devicecheck",
+        "ios-jailbreak",
+        "ios-security"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "a830adf15bc8c29ba8dc7196ceb48c49bd7d7834",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 163
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "phone_messages",
+      "privacy_security_ux"
+    ],
+    "category_scores": {
+      "phone_messages": 1,
+      "privacy_security_ux": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 1,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

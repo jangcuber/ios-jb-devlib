@@ -1,0 +1,150 @@
+{
+  "id": "sqmrak/senko",
+  "platform": "ios",
+  "curated": {
+    "name": "senko",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Whole-device VPN client (VLESS, Hysteria2, AmneziaWG) for jailbroken iOS 4.3-16 as one deb (daemon + app).",
+    "summary_ko": "탈옥 iOS 4.3~16 전체 기기 VPN 클라이언트 (VLESS/Hysteria2/AmneziaWG).",
+    "categories": [
+      "connectivity"
+    ],
+    "notes": "Connectivity reference; large native/daemon code. BSD-2-Clause.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/sqmrak/senko",
+      "owner": "sqmrak",
+      "description": "vless/amnezia client for ios 4.3+",
+      "language": "C",
+      "license": "NOASSERTION",
+      "stars": 39,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-17T13:05:38Z",
+      "created_at": "2026-07-20T20:22:41Z",
+      "default_branch": "main",
+      "size_kb": 27511,
+      "topics": [
+        "amnezia",
+        "cydia",
+        "hysteria2",
+        "ios",
+        "ios6",
+        "jailbreak",
+        "tweak",
+        "v2ray",
+        "vless",
+        "xray-core"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "BSD-2-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "GPL-2.0",
+      "app/third_party/zbar/COPYING": "LGPL",
+      "app/third_party/libwebp/COPYING": "BSD-3-Clause",
+      "daemon/core/third_party/LICENSE": "MIT",
+      "daemon/core/third_party/mlkem768/LICENSE": "CC0-1.0",
+      "daemon/third_party/lwip/COPYING": "BSD-2-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "37d2beb4e912e362253ab5671e2a888a0720a19d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 150997,
+      "Header": 57553,
+      "Objective-C": 32377
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.senko.daemon"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "all"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.WebKit.Networking",
+        "com.apple.WebKit.WebContent",
+        "com.apple.mobilesafari",
+        "com.apple.springboard",
+        "com.saurik.Cydia",
+        "org.coolstar.Sileo",
+        "org.coolstar.SileoStore"
+      ],
+      "target_executables": [
+        "Cydia",
+        "Sileo",
+        "apt",
+        "apt-get",
+        "apt-http",
+        "apt-https",
+        "cydo",
+        "dpkg",
+        "dpkg-deb"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "CFNetwork",
+      "CoreFoundation",
+      "CoreMedia",
+      "CoreText",
+      "CoreVideo",
+      "NetworkExtension",
+      "QuartzCore",
+      "Security",
+      "UIKit",
+      "arpa",
+      "dbus",
+      "dispatch",
+      "libkern",
+      "mach",
+      "net",
+      "netinet",
+      "nghttp3",
+      "ngtcp2",
+      "objc",
+      "openssl",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "display"
+    ],
+    "category_scores": {
+      "display": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

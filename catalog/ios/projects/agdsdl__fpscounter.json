@@ -1,0 +1,114 @@
+{
+  "id": "agdsdl/fpscounter",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "fpscounter",
+    "summary": "FPS counter overlay (MIT)",
+    "summary_ko": "앱 FPS 표시 오버레이(MIT).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "debugging"
+    ],
+    "notes": "",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/agdsdl/fpscounter",
+      "owner": "agdsdl",
+      "description": "A tool to measure FPS count of iOS app.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 10,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2016-03-22T07:46:40Z",
+      "created_at": "2015-12-28T03:38:06Z",
+      "default_branch": "master",
+      "size_kb": 1935,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ddd6827dc512dfb5a730120f66fb872a0779c6ab",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 32,
+      "Logos": 354
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.zhidong.fpscounter"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "applist",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "SpriteKit",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "ClassName",
+      "UIWindow"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "settings_app",
+      "tweak_prefs",
+      "files_packages",
+      "homescreen",
+      "system_utility",
+      "siri_search"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "settings_app": 3,
+      "tweak_prefs": 2,
+      "files_packages": 2,
+      "system_utility": 1,
+      "siri_search": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

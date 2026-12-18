@@ -1,0 +1,193 @@
+[
+  {
+    "project": "Hoangnguyennaaa/DuoDock",
+    "commit": "7d9b0e368b022e623711f3c1849e83bd7acedabe",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET latest:15.0; README: optimised for iPadOS 18.6.2 (iPad 9th gen), tested iOS 15.8 iPhone 7 Plus Dopamine rootless (developer_claim).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT; very large single file (2.3k lines) with many fallbacks — extract helper functions.",
+    "reuse_value": 3,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "getPref/savePref (prefs plist) + Darwin notifications for prefs change/respring/reset; DuoDockPrefs bundle.",
+    "id": "IOS-DOCK-DUODOCK-VERTICAL-001",
+    "name_ko": "iPad 플로팅 독을 화면 가장자리 세로 알약형 독으로",
+    "name_en": "Vertical pill-shaped floating dock pinned to the screen edge (iPad)",
+    "category": "dock",
+    "subcategories": [
+      "ipados",
+      "theming"
+    ],
+    "keywords": [
+      "vertical dock",
+      "세로 독",
+      "플로팅 독",
+      "iPad dock",
+      "SBFloatingDockView",
+      "SBFloatingDockViewController",
+      "SBIconListView layoutIconsNow",
+      "_frameForDockView",
+      "SBHLayoutProvider layoutForIconLocation:",
+      "method_setImplementation"
+    ],
+    "summary": "Pure-ObjC runtime swizzling (SafeSwizzle: class_addMethod or method_setImplementation, storing orig IMP) of SBFloatingDockView setFrame:/layoutSubviews/hitTest:withEvent:, SBFloatingDockPlatterView layoutSubviews, SBFloatingDockViewController viewDidLayoutSubviews/viewWillTransitionToSize:/_layoutFloatingDockView, SBFloatingDockRootViewController, SBDockView, SBRootFolderView _frameForDockView/layoutSubviews/scrollViewDidScroll:, SBHLayoutProvider layoutForIconLocation:, SBIconListView maximumIconCount/layoutInsetsForOrientation:/layoutIconsNow and SBIconView setLabelHidden:. applyFloatingDockLayout computes a left/right edge frame (calculateDuoDockFrameForBounds), slides it with the in-app presentation progress, splits user vs recent icon lists into vertical zones with a divider and lays icons out vertically (applyVerticalIconLayoutInRect), restyles the platter (blur styles incl. 'Liquid Glass' corner radius), hides it in Today View/App Library/Spotlight (checkRootPageContext, isShowingSpotlightOrLeadingCustomView). A frame-guard flag prevents recursion when setting frames.",
+    "call_flow": "SBFloatingDockView layoutSubviews/setFrame (swizzled) -> applyFloatingDockLayout -> edge frame + vertical icon zones -> platter styling",
+    "files": [
+      {
+        "path": "Tweak.m",
+        "lines": "1-130,237-645,1486-1700,2215-2293",
+        "role": "helpers, layout math, swizzle install"
+      }
+    ],
+    "classes": [
+      "SBFloatingDockView",
+      "SBFloatingDockPlatterView",
+      "SBFloatingDockViewController",
+      "SBFloatingDockRootViewController",
+      "SBDockView",
+      "SBRootFolderView",
+      "SBHLayoutProvider",
+      "SBIconListView",
+      "SBIconView"
+    ],
+    "methods": [
+      "-setFrame:",
+      "-layoutSubviews",
+      "-hitTest:withEvent:",
+      "-_layoutFloatingDockView",
+      "-viewWillTransitionToSize:withTransitionCoordinator:",
+      "-_frameForDockView",
+      "-layoutForIconLocation:",
+      "-maximumIconCount",
+      "-layoutIconsNow",
+      "-displayedIconViews",
+      "-setLabelHidden:"
+    ],
+    "functions": [
+      "class_addMethod",
+      "method_setImplementation",
+      "method_getTypeEncoding"
+    ],
+    "disable_method": "Prefs Enabled off / respring; uninstall.",
+    "test_method": "iPad: dock appears as a vertical pill at the right edge on home screen; swipe up in app reveals it sliding in.",
+    "known_issues": "iPad-only (isPadDevice); heavy KVC on private ivars with @try; tuned for iPad 9 resolutions.",
+    "alternatives": [
+      "IOS-DOCK-TROLLPAD-FLOATDOCK-001"
+    ],
+    "comparison": "TrollPad enables the stock iPad floating dock on iPhone (feature flag/idiom); DuoDock re-lays-out the existing iPad floating dock into a vertical edge pill."
+  },
+  {
+    "project": "Hoangnguyennaaa/DuoDock",
+    "commit": "7d9b0e368b022e623711f3c1849e83bd7acedabe",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET latest:15.0; README: optimised for iPadOS 18.6.2 (iPad 9th gen), tested iOS 15.8 iPhone 7 Plus Dopamine rootless (developer_claim).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT; very large single file (2.3k lines) with many fallbacks — extract helper functions.",
+    "reuse_value": 3,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "getPref/savePref (prefs plist) + Darwin notifications for prefs change/respring/reset; DuoDockPrefs bundle.",
+    "id": "IOS-SIRI-DUODOCK-SPOTLIGHT-001",
+    "name_ko": "버튼으로 Spotlight 검색 열기/닫기 (iOS 15-18 여러 API 폴백)",
+    "name_en": "Programmatically present/dismiss Spotlight (multi-API fallback, iOS 15-18)",
+    "category": "siri_search",
+    "subcategories": [
+      "springboard",
+      "homescreen"
+    ],
+    "keywords": [
+      "spotlight",
+      "스포트라이트 열기",
+      "검색 버튼",
+      "presentSpotlightFromSource:animated:completionHandler:",
+      "dismissSpotlightAnimated:completionHandler:",
+      "SBIconController iconManager",
+      "_presentTopEdgeSpotlight:",
+      "SBSpotlightDelegateManager",
+      "MediaRemote now playing"
+    ],
+    "summary": "triggerSpotlightSearch() on the main queue gets [SBIconController sharedInstance] and its iconManager (iOS 14+ SBHIconManager) and, depending on isShowingSpotlightOrLeadingCustomView, calls the first responding selector of: dismissSpotlightAnimated:completionHandler: / dismissSpotlightAnimated:, or presentSpotlightFromSource:animated:completionHandler:, presentSpotlightFromSource:fromBreadcrumb:animated:completionHandler:, presentSpotlightAnimated:, _presentTopEdgeSpotlight:completionHandler:, finally SBSpotlightDelegateManager/SBSpotlightController presentSpotlightAnimated:. Used by a floating search button and a 'Solo Carousel Hub' (now-playing via dlsym'd MRMediaRemoteGetNowPlayingInfo/SendCommand).",
+    "call_flow": "search button tap -> triggerSpotlightSearch -> SBIconController.iconManager presentSpotlightFromSource:animated:completionHandler:",
+    "files": [
+      {
+        "path": "Tweak.m",
+        "lines": "114-130,376-392,647-712,1190-1192",
+        "role": "MediaRemote init, spotlight state, trigger"
+      }
+    ],
+    "classes": [
+      "SBIconController",
+      "SBSpotlightDelegateManager",
+      "SBSpotlightController"
+    ],
+    "methods": [
+      "+sharedInstance",
+      "-iconManager",
+      "-isShowingSpotlightOrLeadingCustomView",
+      "-presentSpotlightFromSource:animated:completionHandler:",
+      "-presentSpotlightFromSource:fromBreadcrumb:animated:completionHandler:",
+      "-dismissSpotlightAnimated:completionHandler:",
+      "-presentSpotlightAnimated:",
+      "-_presentTopEdgeSpotlight:completionHandler:"
+    ],
+    "functions": [
+      "MRMediaRemoteGetNowPlayingInfo",
+      "MRMediaRemoteSendCommand",
+      "dlsym",
+      "objc_msgSend"
+    ],
+    "disable_method": "Prefs 'show search button' off.",
+    "test_method": "Tap the magnifying-glass button next to the dock: Spotlight opens; tap again: closes.",
+    "known_issues": "Selector probing order differs per iOS; no guarantee on future versions.",
+    "alternatives": [],
+    "notes": " icon manager is read via KVC (SBHIconManager inferred, not named in code)."
+  }
+]

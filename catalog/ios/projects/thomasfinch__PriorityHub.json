@@ -1,0 +1,146 @@
+{
+  "id": "thomasfinch/PriorityHub",
+  "platform": "ios",
+  "curated": {
+    "name": "Priority Hub 2",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "summary": "App-icon grouping of notifications on LS/NC for iOS 10 (layout-level filtering, privacy mode). No license.",
+    "summary_ko": "iOS 10 잠금화면/알림센터 앱 아이콘별 알림 그룹(레이아웃 단계 필터, 프라이버시 모드). 라이선스 없음.",
+    "categories": [
+      "notifications",
+      "lockscreen"
+    ],
+    "ios_min": "10.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "me.thomasfinch.priorityhub"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "applist"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-NOTIFICATIONS-PRIORITYHUB-GROUPING-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "5ab2467670b34b49b90573656a8ad3d63b2b3a69"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/thomasfinch/PriorityHub",
+      "owner": "thomasfinch",
+      "description": "Sorted notifications jailbreak tweak",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 95,
+      "forks": 21,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-06-09T17:06:18Z",
+      "created_at": "2014-04-10T16:35:54Z",
+      "default_branch": "master",
+      "size_kb": 7226,
+      "topics": [
+        "jailbreak",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "5ab2467670b34b49b90573656a8ad3d63b2b3a69",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 210,
+      "Objective-C++": 96,
+      "Header": 242,
+      "Logos": 768
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.thomasfinch.priorityhub"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "applist",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AppList",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "BBServer",
+      "NCNotificationListCollectionViewFlowLayout",
+      "NCNotificationListViewController",
+      "NCNotificationPriorityListViewController",
+      "NCNotificationSectionListViewController",
+      "SBDashBoardClippingLine",
+      "SBDashBoardMainPageView",
+      "SBDashBoardPageControl",
+      "SBLockScreenViewControllerBase",
+      "SBNotificationCenterController"
+    ],
+    "hooked_class_count": 10,
+    "hook_method_count": 22,
+    "categories_auto": [
+      "notifications",
+      "lockscreen",
+      "files_packages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "lockscreen": 9,
+      "notifications": 13,
+      "files_packages": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

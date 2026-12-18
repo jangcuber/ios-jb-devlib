@@ -1,0 +1,81 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-SILENTNOTIFS-MEDIA-001",
+    "name_ko": "음악·영상 재생 중 알림 소리 끄기 (알람 제외)",
+    "name_en": "Silence notification sounds while media is playing (except alarms)",
+    "category": "notifications",
+    "subcategories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "재생 중 알림 무음",
+      "음악 들을 때 알림 소리",
+      "silence notifications while playing",
+      "SBNCSoundController canPlaySoundForNotificationRequest:",
+      "SBMediaController isPlaying",
+      "notification sound",
+      "mobiletimer"
+    ],
+    "summary": "-[SBNCSoundController canPlaySoundForNotificationRequest:] returns NO when [SBMediaController sharedInstance].isPlaying, except for sectionIdentifier com.apple.mobiletimer (alarms/timers). Banner and list delivery are unaffected.",
+    "call_flow": "notification arrives -> SBNCSoundController -canPlaySoundForNotificationRequest: -> SBMediaController -isPlaying ? NO : %orig",
+    "project": "dayanch96/SilentNotifs",
+    "commit": "88e9a93be00a570addae24c6ba54cb78b4340a4a",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-23",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "SBNCSoundController",
+      "SBMediaController",
+      "NCNotificationRequest"
+    ],
+    "methods": [
+      "-canPlaySoundForNotificationRequest:",
+      "-isPlaying",
+      "-sectionIdentifier"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UserNotificationsKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "TARGET latest:7.0, no firmware constraint; SBNCSoundController exists in iOS 13+ SpringBoard (unverified range).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license; the technique is one hook and trivial to re-implement.",
+    "reuse_value": 4,
+    "disable_method": "Uninstall (no prefs).",
+    "test_method": "Play music, send a message to yourself: banner without sound; set a 1-min timer: it still rings.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-NOTIFICATIONS-SELENIUM-QUIETMEDIA-002",
+      "IOS-NOTIFICATIONS-QUIETDOWN-MUTE-001"
+    ],
+    "comparison": "Minimal single choke point (sound controller) versus Selenium's quiet-while-media which hooks the alert path; QuietDown mutes per app at destination level.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

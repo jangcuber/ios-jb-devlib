@@ -1,0 +1,200 @@
+{
+  "id": "sayaome/palette18",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "iOS 18-style Home Screen icon tinting/customization for iOS 15-17 rootless (tests, icon cache, wallpaper profiles).",
+    "summary_ko": "iOS 15~17 rootless용 iOS 18 스타일 아이콘 틴트/커스터마이즈.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "categories": [
+      "theming",
+      "homescreen"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT. Not deep-analysed (time); worth a future pass for icon recoloring pipeline (segmentation + caches). README badge claims iOS 15-17."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/sayaome/palette18",
+      "owner": "sayaome",
+      "description": "iOS 18 Home Screen customization for jailbroken devices running iOS 15–17.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 5,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-16T13:32:30Z",
+      "created_at": "2026-12-02T20:05:52Z",
+      "default_branch": "main",
+      "size_kb": 32419,
+      "topics": [
+        "ios15",
+        "ios16",
+        "ios17",
+        "jailbreak",
+        "jailbreak-tweak",
+        "roothide",
+        "rootless",
+        "springboard",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "32fed64fb17e8817921741bb89f8cccdb7b89c43",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 13816,
+      "C++": 3201,
+      "Logos": 2669,
+      "Header": 2014,
+      "Objective-C++": 238
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "moe.sayaome.palette18"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.SharingViewService",
+        "com.apple.UIKit",
+        "com.apple.sharingd",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreGraphics",
+      "CoreImage",
+      "ImageIO",
+      "Metal",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CHUISWidgetHostViewController",
+      "CHUISWidgetHostViewControllerView",
+      "CUIKDefaultIconGenerator",
+      "CUIKIcon",
+      "NCBadgedIconView",
+      "PBUIPosterHomeViewController",
+      "PSMultilineTableCell",
+      "PSTableCell",
+      "SBFloatyFolderController",
+      "SBFluidSwitcherSpaceTitleItemController",
+      "SBFolderIconImageCache",
+      "SBHClockApplicationIconImageView",
+      "SBHDefaultIconListLayoutProvider",
+      "SBHIconImageCache",
+      "SBHIconManager",
+      "SBHLibraryViewController",
+      "SBHWidgetContainerView",
+      "SBHWidgetContainerViewController",
+      "SBHWidgetMetricsProvider",
+      "SBHWidgetStackViewController",
+      "SBIconImageView",
+      "SBIconListView",
+      "SBIconView",
+      "SBRootFolderController",
+      "SBRootFolderView",
+      "SBWallpaperController",
+      "SDShareSheetSlotManager",
+      "SFUIActivityImageProvider",
+      "STStorageAppCell",
+      "STStorageSystemCell",
+      "UIActivity",
+      "UIActivityContentViewController",
+      "UIAirDropActivity",
+      "UIApplicationExtensionActivity",
+      "UIImage",
+      "UIShareGroupActivityCell",
+      "_UIActivityHelper",
+      "_UIActivityUserDefaultsActivityCell"
+    ],
+    "hooked_class_count": 38,
+    "hook_method_count": 113,
+    "categories_auto": [
+      "homescreen",
+      "widgets",
+      "theming",
+      "settings_app",
+      "multitasking",
+      "ipados"
+    ],
+    "category_scores": {
+      "homescreen": 19,
+      "folders": 2,
+      "notifications": 2,
+      "actions_automation": 2,
+      "multitasking": 4,
+      "display": 1,
+      "theming": 7,
+      "settings_app": 5,
+      "files_packages": 2,
+      "ipados": 3,
+      "shortcuts": 1,
+      "widgets": 12
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

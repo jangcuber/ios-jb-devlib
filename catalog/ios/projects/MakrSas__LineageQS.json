@@ -1,0 +1,140 @@
+{
+  "id": "MakrSas/LineageQS",
+  "platform": "ios",
+  "curated": {
+    "name": "LineageQS",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "summary": "Replaces Control Center with an Android 17 / LineageOS 24 style notification shade + Quick Settings (iOS 16 rootless).",
+    "summary_ko": "제어 센터를 Android 17/LineageOS 24 스타일 알림 셰이드·빠른 설정으로 교체 (iOS 16 rootless).",
+    "categories": [
+      "controlcenter",
+      "notifications"
+    ],
+    "notes": "In g4 area (CC replacement), Apache-2.0; not deep-analysed (time). Candidate for follow-up: CC view replacement + quick toggles.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/MakrSas/LineageQS",
+      "owner": "MakrSas",
+      "description": "Android 17 (LineageOS 24) shade and Quick Settings for jailbroken iOS 16",
+      "language": "Objective-C",
+      "license": "Apache-2.0",
+      "stars": 19,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-18T15:02:29Z",
+      "created_at": "2026-10-17T16:13:28Z",
+      "default_branch": "main",
+      "size_kb": 4753,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "4c1c428634a06cb71343b4d9f73ef3c75904548a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 9773,
+      "Logos": 555,
+      "Header": 1398
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.makr.lineageqs"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.makr.materialyou",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreGraphics",
+      "CoreImage",
+      "CoreText",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CCUIModularControlCenterOverlayViewController",
+      "NCNotificationDispatcher",
+      "SBCoverSheetSlidingViewController",
+      "SBGrabberTongue",
+      "SBMainStatusBarStateProvider"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 10,
+    "categories_auto": [
+      "controlcenter",
+      "notifications",
+      "gestures",
+      "display",
+      "theming",
+      "statusbar"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 2,
+      "controlcenter": 3,
+      "notifications": 3,
+      "gestures": 3,
+      "actions_automation": 1,
+      "battery_charging": 1,
+      "display": 3,
+      "animations": 1,
+      "theming": 3,
+      "camera": 1,
+      "audio_media": 1,
+      "music": 1,
+      "settings_app": 1,
+      "debugging": 2,
+      "siri_search": 1,
+      "connectivity": 1,
+      "location_time": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

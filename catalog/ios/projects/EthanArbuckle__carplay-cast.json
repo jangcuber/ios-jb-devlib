@@ -1,0 +1,200 @@
+{
+  "id": "EthanArbuckle/carplay-cast",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-FLOAT-CARPLAYCAST-SCENEHOST-001",
+      "IOS-FLOAT-CARPLAYCAST-SCALE-001",
+      "IOS-MULTI-CARPLAYCAST-KEEPALIVE-001",
+      "IOS-DISPLAY-CARPLAYCAST-BLANK-001",
+      "IOS-DISPLAY-CARPLAYCAST-ORIENT-001",
+      "IOS-SB-CARPLAYCAST-DASHAPPS-001",
+      "IOS-PREFS-CARPLAYCAST-APPLIST-001"
+    ],
+    "categories": [
+      "floating_windows",
+      "springboard",
+      "multitasking",
+      "display",
+      "lockscreen",
+      "homescreen"
+    ],
+    "ios_min": "14.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "14.0-?",
+        "evidence": "source_analysis",
+        "source": "BAIL_IF_UNSUPPORTED_IOS (common.h) returns from %ctor below 14.0; control Depends firmware (>= 14.0); no upper bound in code. README: iOS 14+."
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "package_ids": [
+      "com.cortex.carplayenable"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "CarPlay Cast",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "active repo (last push 2026-08); iOS 14 code paths",
+    "code_quality": "high",
+    "summary": "Runs any iOS app on a CarPlay screen: hosts the app's scene in an SBAppViewController inside a CarPlay window, scales/rotates it, keeps it foreground and the phone display unblanked, adds apps to the CarPlay dashboard. Apache-2.0, best open reference for hosting live app scenes in custom windows.",
+    "summary_ko": "아무 앱이나 CarPlay 화면에서 실행. SBAppViewController로 앱 scene을 별도 창에 호스팅, 스케일/회전, 백그라운드 유지, 화면 블랭크 방지, CarPlay 대시보드에 앱 추가. Apache-2.0으로 '앱 scene을 커스텀 창에 띄우기' 구현의 최고 레퍼런스.",
+    "risk": "Includes a crash reporter that uploads crash logs to a remote URL (CRASH_REPORT_URL) — remove before personal builds.",
+    "known_conflicts": [],
+    "related": [
+      "34306/MilkyWayReborn",
+      "epeth0mus/carplay-netflix"
+    ],
+    "alternatives": [
+      "34306/MilkyWayReborn"
+    ],
+    "notes": "Mechanisms comparable to MilkyWayReborn (floating windows) — see feature alternatives. epeth0mus/carplay-netflix is a renamed repack.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/EthanArbuckle/carplay-cast",
+      "owner": "EthanArbuckle",
+      "description": "iOS tweak that allows any app to be used with CarPlay",
+      "language": "Objective-C++",
+      "license": "Apache-2.0",
+      "stars": 477,
+      "forks": 115,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-18T02:01:31Z",
+      "created_at": "2020-11-12T03:02:20Z",
+      "default_branch": "master",
+      "size_kb": 10098,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "696bc72bfd0df9bea80a333e7c3307cd410f6156",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 125,
+      "Objective-C": 294,
+      "Objective-C++": 884,
+      "Logos": 853
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.cortex.carplayenable"
+      ],
+      "theos_targets": [
+        "iphone:clang:13.5.1:13.5.1"
+      ],
+      "min_ios_from_target": [
+        "13.5.1"
+      ],
+      "sdk_from_target": [
+        "13.5.1"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.CarPlayApp",
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "mach",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CARAppDockViewController",
+      "CARApplication",
+      "CARApplicationLaunchInfo",
+      "CARIconView",
+      "FBScene",
+      "SBDeviceApplicationSceneView",
+      "SBIconListGridLayoutConfiguration",
+      "SBMainSwitcherViewController",
+      "SBSceneView",
+      "SBSuspendedUnderLockManager",
+      "SpringBoard",
+      "UIApplication",
+      "UIScreen",
+      "UIWindow",
+      "_CARDashboardHomeViewController"
+    ],
+    "hooked_class_count": 15,
+    "hook_method_count": 27,
+    "categories_auto": [
+      "floating_windows",
+      "homescreen",
+      "springboard",
+      "dock",
+      "multitasking",
+      "display"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 3,
+      "dock": 2,
+      "multitasking": 2,
+      "floating_windows": 4,
+      "display": 2,
+      "files_packages": 1,
+      "shortcuts": 1,
+      "app_tweaks_social": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

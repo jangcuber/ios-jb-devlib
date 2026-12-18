@@ -1,0 +1,229 @@
+[
+  {
+    "id": "IOS-PHOTOS-SHAMSARA-DATES-001",
+    "name_ko": "사진 앱 날짜를 다른 달력(이란력)으로 표시 + 사진 날짜로 캘린더 열기·날짜별 사진 보기 — PUPhotoBrowserTitleViewController / PUPhotosSectionHeaderView",
+    "name_en": "Custom-calendar (Solar Hijri) dates in Photos, 'open this day in Calendar' button and a day photo view via photos-redirect URL",
+    "category": "photos",
+    "subcategories": [
+      "location_time",
+      "app_tweaks_social"
+    ],
+    "keywords": [
+      "photos date format",
+      "사진 앱 날짜 변경",
+      "사진 날짜 달력",
+      "persian calendar photos",
+      "PUPhotoBrowserTitleViewController",
+      "_setDayDescription:",
+      "PUPhotosSectionHeaderView",
+      "_updateDateLabel",
+      "PhotosApplication",
+      "applicationOpenURL:",
+      "photos-redirect",
+      "calshow:",
+      "PHAsset fetchAssetsWithOptions",
+      "사진 앱 버튼 추가"
+    ],
+    "summary": "In MobileSlideShow (iOS 12) three hook groups are installed only after SHMMethodAvailable() validates selectors/encodings and ivars: (1) PUPhotoBrowserTitleViewController -_setDayDescription: replaces the one-up viewer's date title with a formatted string from -creationDate and adds a right bar button (associated object) whose %new action opens calshow:<timeIntervalSinceReferenceDate>; (2) PUPhotosSectionHeaderView -_updateDateLabel rewrites the _dateLabel ivar text from -sectionStartDate/-sectionEndDate as a single date or range; (3) PhotosApplication -applicationOpenURL: intercepts photos-redirect://shamsara-day?date=<seconds> (strictly validated digits and range) and presents SHMPhotoDayViewController, a PhotoKit grid (PHAsset fetchAssetsWithOptions + PHImageManager) of that day's photos, used by the tweak's own calendar view. A UIActivityViewController hook adds a date-conversion share activity.",
+    "call_flow": "Photos one-up -> PUPhotoBrowserTitleViewController -_setDayDescription: -> %orig(SHMDateForApp(creationDate)) -> SHMAddPhotoCalendarButton -> tap -> openURL calshow: ; grid -> PUPhotosSectionHeaderView -_updateDateLabel -> _dateLabel.text ; calendar view -> openURL photos-redirect://shamsara-day -> PhotosApplication -applicationOpenURL: -> SHMShowPhotoDay -> SHMPhotoDayViewController (PhotoKit)",
+    "project": "MilMit/Shamsara",
+    "commit": "ec76ba1ebc28b2f5e51aed38a36a4e53db0d2f11",
+    "files": [
+      {
+        "path": "Hooks/Applications/DateLabels.xm",
+        "lines": "35-75",
+        "role": "URL parsing, calendar button, date formatting helpers"
+      },
+      {
+        "path": "Hooks/Applications/DateLabels.xm",
+        "lines": "169-223",
+        "role": "Photos hook groups (title, URL router, share activity, section headers)"
+      },
+      {
+        "path": "Hooks/Applications/DateLabels.xm",
+        "lines": "247-319",
+        "role": "signature-checked installation per bundle, %ctor version gate"
+      },
+      {
+        "path": "UI/PhotoDay/SHMPhotoDayViewController.m",
+        "lines": "69-166",
+        "role": "PhotoKit day grid + SHMShowPhotoDay"
+      }
+    ],
+    "classes": [
+      "PUPhotoBrowserTitleViewController",
+      "PUPhotosSectionHeaderView",
+      "PhotosApplication",
+      "UIActivityViewController",
+      "PHAsset",
+      "PHImageManager"
+    ],
+    "methods": [
+      "-_setDayDescription:",
+      "-creationDate",
+      "-_updateDateLabel",
+      "-sectionStartDate",
+      "-sectionEndDate",
+      "-applicationOpenURL:",
+      "-initWithActivityItems:applicationActivities:"
+    ],
+    "functions": [
+      "SHMShowPhotoDay",
+      "SHMFormattedDate",
+      "objc_setAssociatedObject"
+    ],
+    "frameworks": [
+      "UIKit",
+      "Photos",
+      "PhotosUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.mobileslideshow"
+    ],
+    "prefs": "SHMPreferences per-module settings (module key 'photos'); emergency switch SHMPreferences.emergencyEnabled disables all hooks.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": "12.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET ...:12.0, control 'firmware (>= 12.0), firmware (<< 13.0)', and each %ctor returns unless operatingSystemVersion.majorVersion == 12.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README/control: 'calendar tools for iOS 12'."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "control Architecture iphoneos-arm; depends org.coolstar.libhooker | mobilesubstrate (iOS 12 rootful jailbreaks)."
+    },
+    "dependencies": [
+      "libhooker | mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE). Calendar logic is Foundation NSCalendarIdentifierPersian; swap the formatter for any calendar.",
+    "reuse_value": 3,
+    "disable_method": "Disable the Photos module or the master switch in Shamsara settings; the emergency flag stops all hook installation; or uninstall.",
+    "test_method": "iOS 12: open a photo — the title shows the Solar Hijri date and a ☼ button opens Calendar at that day; Moments headers show converted dates/ranges; open photos-redirect://shamsara-day?date=<secs> from Safari to see the day grid.",
+    "known_issues": "iOS 12 only; Photos was rewritten later (PX* gadgets/iOS 13+, Swift on 16+), so the hook sites do not port directly. Adding a bar button assumes ≤1 existing right items.",
+    "alternatives": [
+      "IOS-PHOTOS-SNAPVELA-PROBE-001"
+    ],
+    "comparison": "Shamsara changes Photos UI text and adds navigation; SnapVela only observes (delete/zoom). Both gate hooks on runtime signature checks.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCATION_TIME-SHAMSARA-CALNAV-002",
+    "name_ko": "캘린더 앱 상단에 오늘 날짜(다른 달력) 프롬프트와 달력 버튼 추가 — RootNavigationController updateNavigationBarButtonItemsWithViewController:",
+    "name_en": "Calendar app: today's alternate-calendar date as navigation prompt + calendar button — RootNavigationController -updateNavigationBarButtonItemsWithViewController:",
+    "category": "location_time",
+    "subcategories": [
+      "app_tweaks_social"
+    ],
+    "keywords": [
+      "calendar app",
+      "캘린더 앱",
+      "이란력",
+      "persian calendar",
+      "solar hijri",
+      "음력 표시",
+      "alternate calendar",
+      "RootNavigationController",
+      "updateNavigationBarButtonItemsWithViewController:",
+      "navigationItem.prompt",
+      "NSCalendarIdentifierPersian",
+      "MobileCal",
+      "캘린더 버튼 추가"
+    ],
+    "summary": "In MobileCal, hooks RootNavigationController -updateNavigationBarButtonItemsWithViewController: and -viewDidAppear: (installed only if the class is a UINavigationController subclass and both selectors pass SHMMethodAvailable). SHMUpdateCalendarPresentation() sets the shown view controller's navigationItem.prompt to 'Today · <formatted date>' only when the prompt is empty or owned by the tweak (tracked by associated objects, with a re-entrancy flag), and adds a ☀ bar button — to the right items if ≤1 exist, otherwise to the toolbar — whose %new action presents SHMCalendarView. Preference changes are observed once per root controller and re-apply the presentation. Date math uses NSCalendar(NSCalendarIdentifierPersian) with round-trip validation (SHMCalendar).",
+    "call_flow": "MobileCal RootNavigationController -updateNavigationBarButtonItemsWithViewController: / -viewDidAppear: -> SHMUpdateCalendarPresentation -> navigationItem.prompt + ☀ UIBarButtonItem -> tap -> shamsara_openCalendar: -> present SHMCalendarView",
+    "project": "MilMit/Shamsara",
+    "commit": "ec76ba1ebc28b2f5e51aed38a36a4e53db0d2f11",
+    "files": [
+      {
+        "path": "Hooks/Calendar/Calendar.xm",
+        "lines": "1-115",
+        "role": "whole Calendar hook"
+      },
+      {
+        "path": "Core/Calendar/SHMCalendar.m",
+        "lines": "1-59",
+        "role": "Persian/Gregorian NSCalendar wrapper with validation"
+      },
+      {
+        "path": "ShamsaraCalendar.plist",
+        "lines": "1-1",
+        "role": "filter com.apple.mobilecal"
+      }
+    ],
+    "classes": [
+      "RootNavigationController",
+      "UINavigationItem",
+      "UIBarButtonItem",
+      "NSCalendar",
+      "SHMCalendarView"
+    ],
+    "methods": [
+      "-updateNavigationBarButtonItemsWithViewController:",
+      "-viewDidAppear:",
+      "-shamsara_openCalendar:",
+      "-shamsara_preferencesChanged:"
+    ],
+    "functions": [
+      "objc_setAssociatedObject",
+      "SHMFormattedDate"
+    ],
+    "frameworks": [
+      "UIKit",
+      "Foundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.mobilecal"
+    ],
+    "prefs": "SHMPreferences module 'calendar' (language, format); changes observed via SHMObserveDates.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": "12.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET ...:12.0, control 'firmware (>= 12.0), firmware (<< 13.0)', and each %ctor returns unless operatingSystemVersion.majorVersion == 12.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README/control: 'calendar tools for iOS 12'."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "control Architecture iphoneos-arm; depends org.coolstar.libhooker | mobilesubstrate (iOS 12 rootful jailbreaks)."
+    },
+    "dependencies": [
+      "libhooker | mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE).",
+    "reuse_value": 3,
+    "disable_method": "Turn off the Calendar module in Shamsara settings (prompt and button are removed on the next update) or uninstall.",
+    "test_method": "iOS 12 Calendar: a 'Today · <date>' prompt appears above the month title and ☀ opens the Persian month view; disabling the module removes both without relaunch.",
+    "known_issues": "RootNavigationController is MobileCal-internal; iOS 13+ Calendar layout differs. Navigation prompts increase bar height.",
+    "alternatives": [],
+    "comparison": "Only analysed Calendar-app (MobileCal) UI hook; other location_time records target the lock screen (weather/date).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

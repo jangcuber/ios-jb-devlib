@@ -1,0 +1,79 @@
+{
+  "id": "prefs-manager",
+  "platform": "ios",
+  "name": "Tweak preferences manager",
+  "name_ko": "트윅 설정 관리 (타입 getter·기본값·실시간 리로드)",
+  "summary": "DLPreferences: reads the tweak's prefs domain through cfprefsd as user 'mobile' (falls back to the plist file / extra mirror paths), typed getters with defaults, writes + '<domain>/ReloadPrefs' Darwin notification, change observers. Bypasses the app container in sandboxed apps via CF SPI _CFPreferences*WithContainer(kCFPreferencesNoContainer); cfprefsd may still refuse without a cfprefsd hook (Cephei/jailbreak).",
+  "keywords": [
+    "preferences",
+    "prefs",
+    "settings",
+    "설정",
+    "CFPreferences",
+    "cfprefsd",
+    "kCFPreferencesNoContainer",
+    "_CFPreferencesCopyMultipleWithContainer",
+    "ReloadPrefs",
+    "notify_register_dispatch",
+    "HBPreferences alternative",
+    "sandbox",
+    "live reload",
+    "실시간 반영"
+  ],
+  "language": "Objective-C",
+  "files": [
+    "src/DLPreferences.h",
+    "src/DLPreferences.m"
+  ],
+  "depends_on": [
+    "jb-paths (optional, __has_include)"
+  ],
+  "license": "MIT",
+  "provenance": [
+    {
+      "project": "hbang/libcephei",
+      "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+      "path": "main/HBPreferences.m, main/HBPreferencesCore.m",
+      "relation": "inspired-by",
+      "license": "Apache-2.0",
+      "notes": "container SPI + '<id>/ReloadPrefs' convention re-implemented; no code copied"
+    },
+    {
+      "project": "hbang/libcephei",
+      "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+      "path": "cfprefsd/Tweak.x, main/HBPreferencesCommon.h",
+      "relation": "inspired-by",
+      "license": "Apache-2.0",
+      "notes": "evidence that cfprefsd denies sandboxed 'user-preference-read' unless hooked; comment there points to opa334/Dopamine BaseBin/rootlesshooks/cfprefsd.x (not cloned, unverified)"
+    },
+    {
+      "project": "owngoal-dev/ArtworkSpinner",
+      "commit": "8a953e4eaf08ebcd80912518545ac7a4615d93ed",
+      "path": "ArtworkSpinner.xm:46",
+      "relation": "inspired-by",
+      "license": "MIT",
+      "notes": "alternative: -[NSUserDefaults _initWithSuiteName:<abs plist path> container:nil] (documented in README only)"
+    }
+  ],
+  "provenance_note": "original code written for devlib (MIT). GPL/AGPL projects listed are studied for mechanism/facts only; nothing copied.",
+  "private_api": [
+    {
+      "symbol": "_CFPreferencesCopyKeyListWithContainer / _CFPreferencesCopyMultipleWithContainer / _CFPreferencesSetValueWithContainer / _CFPreferencesSynchronizeWithContainer",
+      "kind": "CoreFoundation SPI (dlsym)",
+      "evidence": "source_analysis",
+      "source": "hbang/libcephei main/HBPreferences.m:13-42; symbols present in iPhoneOS16.5 SDK CoreFoundation.tbd",
+      "ios": null
+    }
+  ],
+  "build_status": "build_verified",
+  "build_check": "compiled (-Werror, arm64+arm64e, rootless, TARGET iphone:clang:16.5:15.0) inside templates tweak-with-prefs, tweak-per-app, cc-module, common-library; .deb produced on 2026-12-18; not run on a device",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "archs": "arm64 arm64e",
+    "scheme": "rootless"
+  },
+  "date": "2026-12-18",
+  "usage": "DLPreferences *p=[DLPreferences preferencesForDomain:@\"com.me.x\"]; p.defaults=@{...}; [p boolForKey:@\"enabled\" default:YES]; [p addChangeObserver:^{...}];"
+}

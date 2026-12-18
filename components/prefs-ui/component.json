@@ -1,0 +1,77 @@
+{
+  "id": "prefs-ui",
+  "platform": "ios",
+  "name": "Preference bundle UI base",
+  "name_ko": "설정 화면 생성 (PSListController + Root.plist 패턴)",
+  "summary": "DLPrefsListController (PSListController subclass): loads Root.plist, stores values via DLPreferences and posts '<domain>/ReloadPrefs' + optional PostNotification, built-in actions respring (confirmation alert -> DLRespring), resetToDefaults (confirmation, removes all keys), openURL. DLRespring: FBSSystemService+SBSRelaunchAction, fallback sbreload / killall.",
+  "keywords": [
+    "PSListController",
+    "Root.plist",
+    "PSSpecifier",
+    "PSSwitchCell",
+    "PSSliderCell",
+    "PSEditTextCell",
+    "PSLinkListCell",
+    "PSListItemsController",
+    "footerText",
+    "respring",
+    "리스프링",
+    "reset to defaults",
+    "초기화",
+    "preference bundle",
+    "PreferenceLoader",
+    "SBSRelaunchAction",
+    "FBSSystemService"
+  ],
+  "language": "Objective-C",
+  "files": [
+    "src/DLPrefsListController.h",
+    "src/DLPrefsListController.m",
+    "src/DLRespring.h",
+    "src/DLRespring.m"
+  ],
+  "depends_on": [
+    "prefs-manager",
+    "jb-paths (optional)",
+    "Preferences.framework (private)"
+  ],
+  "license": "MIT",
+  "provenance": [
+    {
+      "project": "hbang/libcephei",
+      "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+      "path": "main/HBRespringController.m",
+      "relation": "inspired-by",
+      "license": "Apache-2.0",
+      "notes": "respring via FBSSystemService sendActions: SBSRelaunchAction(RestartRenderServer, FadeToBlack) - re-implemented with runtime lookups"
+    }
+  ],
+  "provenance_note": "original code written for devlib (MIT). GPL/AGPL projects listed are studied for mechanism/facts only; nothing copied.",
+  "private_api": [
+    {
+      "symbol": "FBSSystemService -sendActions:withResult:, SBSRelaunchAction +actionWithReason:options:targetURL:",
+      "kind": "FrontBoardServices / SpringBoardServices",
+      "evidence": "source_analysis",
+      "source": "hbang/libcephei main/HBRespringController.m:30-39 (Cephei 2.0, firmware >= 15.0 per control)",
+      "ios": "15.0+ (Cephei's declared range; not device-tested here)"
+    },
+    {
+      "symbol": "Preferences.framework PSListController/PSSpecifier",
+      "kind": "private framework (headers in theos/vendor/include)",
+      "evidence": "build_verified",
+      "source": "compiled here",
+      "ios": null
+    }
+  ],
+  "build_status": "build_verified",
+  "build_check": "compiled (-Werror, arm64+arm64e, rootless, TARGET iphone:clang:16.5:15.0) inside templates tweak-with-prefs, tweak-per-app; .deb produced on 2026-12-18; not run on a device",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "archs": "arm64 arm64e",
+    "scheme": "rootless"
+  },
+  "date": "2026-12-18",
+  "usage": "@interface MyRoot : DLPrefsListController @end  (NSPrincipalClass); Root.plist PSButtonCell action respring: / resetToDefaults:"
+}

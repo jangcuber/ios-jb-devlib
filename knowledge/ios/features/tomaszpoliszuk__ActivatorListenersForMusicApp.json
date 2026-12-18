@@ -1,0 +1,89 @@
+[
+  {
+    "id": "IOS-AUDIO-AL4MUSIC-MEDIACMDS-001",
+    "name_ko": "음악 제어 액션 (좋아요/싫어요/탐색 시작·끝/반복/셔플) - SBMediaController _sendMediaCommand:",
+    "name_en": "Music control actions (like/dislike, seek start/end, repeat, shuffle) via SBMediaController _sendMediaCommand:",
+    "category": "audio_media",
+    "subcategories": [
+      "actions_automation",
+      "music"
+    ],
+    "keywords": [
+      "media command",
+      "음악 제어 액션",
+      "SBMediaController _sendMediaCommand:options:",
+      "likeTrackForEventSource",
+      "banTrackForEventSource",
+      "MPMusicPlayerController iPodMusicPlayer setRepeatMode",
+      "setShuffleMode",
+      "seek forward",
+      "빨리감기",
+      "Activator listener"
+    ],
+    "summary": "23 LAListener classes for Activator. Uses -[SBMediaController likeTrackForEventSource:]/banTrackForEventSource:, -_sendMediaCommand:options: with MRMediaRemote command numbers (8 begin fast-forward, 9 end fast-forward, 10 begin rewind, 11 end rewind) and [MPMusicPlayerController iPodMusicPlayer] setRepeatMode:(0 off, 2 one, 3 all) / setShuffleMode:.",
+    "project": "tomaszpoliszuk/ActivatorListenersForMusicApp",
+    "commit": "dcfdc6ed097ac22b920a343af9ab24cfa0ba0dd1",
+    "files": [
+      {
+        "path": "ActivatorListenersForMusicApp.xm",
+        "lines": "22-301",
+        "role": "interfaces and listeners"
+      }
+    ],
+    "classes": [
+      "SBMediaController",
+      "MPMusicPlayerController",
+      "LAActivator"
+    ],
+    "methods": [
+      "-likeTrackForEventSource:",
+      "-banTrackForEventSource:",
+      "-_sendMediaCommand:options:",
+      "+iPodMusicPlayer",
+      "-setRepeatMode:",
+      "-setShuffleMode:",
+      "-activator:receiveEvent:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "MediaPlayer",
+      "libactivator"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 12.0."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libactivator"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: derived code must stay GPL-3.0 with source; re-implement for other licences.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Assign 'Repeat One' to an Activator event.",
+    "known_issues": "iPodMusicPlayer affects Music app only.",
+    "alternatives": [
+      "IOS-AUDIO-TRIGGR-MEDIAVALUES-027",
+      "IOS-ACTIONS-TRIGGR-CALLSMUSIC-029"
+    ],
+    "comparison": "Activator listener set (rootful) vs Triggr music actions (rootless/roothide, iOS 15+); the _sendMediaCommand numbers here are directly reusable as MRMediaRemoteSendCommand values.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

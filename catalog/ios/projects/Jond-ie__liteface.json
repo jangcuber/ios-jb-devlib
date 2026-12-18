@@ -1,0 +1,137 @@
+{
+  "id": "Jond-ie/liteface",
+  "platform": "ios",
+  "curated": {
+    "name": "LiteFace",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "high",
+    "summary": "iOS 18-27: Face ID prompts use the small top glyph (CoreAuthUI FaceIdToastViewController lightweightUIMode).",
+    "summary_ko": "iOS 18-27: Face ID 프롬프트를 상단 작은 글리프로 표시 (CoreAuthUI, 표시만 변경).",
+    "categories": [
+      "privacy_security_ux"
+    ],
+    "ios_min": "18.0",
+    "rootless": true,
+    "package_ids": [
+      "com.johndie.liteface"
+    ],
+    "dependencies": [
+      "ellekit"
+    ],
+    "buildable": "unknown",
+    "notes": "Policy check: UI-only; authentication outcome untouched.",
+    "features": [
+      "IOS-PRIVACY_SECURITY_UX-LITEFACE-TOAST-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "5ff87f8cffa543f129f14e77786488fa67af8ae6"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Jond-ie/liteface",
+      "owner": "Jond-ie",
+      "description": "iOS 18–27 jailbreak tweak: every Face ID prompt uses the small top Face ID animation that hidden apps use",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-07T16:05:15Z",
+      "created_at": "2026-10-05T22:16:40Z",
+      "default_branch": "main",
+      "size_kb": 14,
+      "topics": [
+        "face-id",
+        "ios-tweak",
+        "jailbreak",
+        "roothide",
+        "rootless"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "5ff87f8cffa543f129f14e77786488fa67af8ae6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 23
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.johndie.liteface"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "CoreAuthUI"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "objc"
+    ],
+    "hooked_classes": [
+      "FaceIdToastViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "lockscreen",
+      "dev_runtime",
+      "folders",
+      "animations",
+      "theming",
+      "settings_app"
+    ],
+    "category_scores": {
+      "folders": 1,
+      "lockscreen": 2,
+      "animations": 1,
+      "theming": 1,
+      "settings_app": 1,
+      "files_packages": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

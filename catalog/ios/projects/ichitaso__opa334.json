@@ -1,0 +1,101 @@
+{
+  "id": "ichitaso/opa334",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/ichitaso/opa334",
+      "owner": "ichitaso",
+      "description": "Here are the tweaks that hook up on the SpringBoard home screen",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 15,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-07-29T12:38:22Z",
+      "created_at": "2024-06-29T15:47:16Z",
+      "default_branch": "main",
+      "size_kb": 21,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "4b57bce48ea290258ee15462b0529c34dfca7783",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 277
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ichitaso.opa334"
+      ],
+      "theos_targets": [
+        "iphone:16.5:14.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "14.0"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "QuartzCore",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBFTouchPassThroughView",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "springboard",
+      "files_packages",
+      "homescreen",
+      "animations",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "homescreen": 1,
+      "animations": 1,
+      "files_packages": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

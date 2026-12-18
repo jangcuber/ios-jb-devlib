@@ -1,0 +1,93 @@
+{
+  "id": "bryanjclark/SwiftTweaks",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/bryanjclark/SwiftTweaks",
+      "owner": "bryanjclark",
+      "description": "Tweak your iOS app without recompiling! ",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 1442,
+      "forks": 144,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-14T15:48:35Z",
+      "created_at": "2015-11-05T01:26:03Z",
+      "default_branch": "master",
+      "size_kb": 9450,
+      "topics": [
+        "animation",
+        "animation-timings",
+        "design",
+        "ios",
+        "magic-numbers",
+        "swift",
+        "tweaks",
+        "tweaks-ui"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "786a423cce8419a35695392abe68f452d0bd879d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 5939,
+      "Header": 20
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "swiftpm"
+    },
+    "frameworks": [
+      "SwiftTweaks",
+      "UIKit"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "display",
+      "theming",
+      "animations",
+      "debugging",
+      "app_dev"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "display": 2,
+      "animations": 1,
+      "theming": 2,
+      "debugging": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

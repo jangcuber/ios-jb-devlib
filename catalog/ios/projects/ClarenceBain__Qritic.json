@@ -1,0 +1,119 @@
+{
+  "id": "ClarenceBain/Qritic",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/ClarenceBain/Qritic",
+      "owner": "ClarenceBain",
+      "description": "A rootless arm64e IOS tweak for the Queue movie app that adds various (personal) improvements",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-05-22T23:46:55Z",
+      "created_at": "2024-03-26T18:17:26Z",
+      "default_branch": "main",
+      "size_kb": 686,
+      "topics": [
+        "arm64e",
+        "ios",
+        "queue",
+        "rootless",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "1c03a4e52cc74c860c8900288cf1113e23cdd976",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 419
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.clarence.qritic"
+      ],
+      "theos_targets": [
+        "iphone:latest:14.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "14.0"
+      ],
+      "archs": [
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "co.queue.app"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "BadgeStreak",
+      "CommentText",
+      "EditProfileContent",
+      "FeedReaction",
+      "FollowButton",
+      "MainComment",
+      "MultiLineText",
+      "NoteReplyView",
+      "NoteText",
+      "QueueOptions",
+      "QueueSearch",
+      "SearchUser",
+      "SearchUserCollection",
+      "SettingsView",
+      "ShareTitleContent",
+      "SuggestedFriend"
+    ],
+    "hooked_class_count": 16,
+    "hook_method_count": 20,
+    "categories_auto": [
+      "files_packages",
+      "homescreen",
+      "settings_app",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "settings_app": 1,
+      "files_packages": 3,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

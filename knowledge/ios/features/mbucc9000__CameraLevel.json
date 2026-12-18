@@ -1,0 +1,90 @@
+[
+  {
+    "id": "IOS-CAMERA-CAMERALEVEL-LEVEL-001",
+    "name_ko": "카메라 격자에 수평계 표시 (CoreMotion 중력)",
+    "name_en": "Add a level indicator to the Camera grid (CoreMotion gravity)",
+    "category": "camera",
+    "subcategories": [
+      "haptics"
+    ],
+    "keywords": [
+      "카메라 수평계",
+      "camera level",
+      "horizon level",
+      "CMMotionManager",
+      "deviceMotion gravity",
+      "PLCameraGuideView",
+      "격자",
+      "grid overlay",
+      "수평 맞춤"
+    ],
+    "summary": "Adds a CLVLevelView inside the iOS 6 Camera's grid view (-[PLCameraGuideView initWithFrame:] hook), so it shows only when Grid is on. A shared CMMotionManager streams device-motion gravity at 60 Hz (accelerometer fallback) only while a level view is in a window and the app is active; gravity is smoothed, the on-screen horizon angle is computed from gravity's projection onto the screen plane, the middle line rotates and turns yellow when level, hidden when the phone is flat (flatness threshold).",
+    "call_flow": "PLCameraGuideView init (hook) -> add CLVLevelView -> didMoveToWindow -> CLVStartMotionIfNeeded -> CMMotionManager deviceMotion -> clv_gravityX:y: -> rotate line / yellow when level",
+    "project": "mbucc9000/CameraLevel",
+    "commit": "4a66b0aa0aae12d0352e293309f187b3ba615467",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-100",
+        "role": "constants + motion manager"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "130-322",
+        "role": "CLVLevelView"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "323-354",
+        "role": "PLCameraGuideView hook + ctor"
+      }
+    ],
+    "classes": [
+      "PLCameraGuideView",
+      "CMMotionManager",
+      "CMDeviceMotion"
+    ],
+    "methods": [
+      "-initWithFrame:",
+      "-startDeviceMotionUpdatesToQueue:withHandler:",
+      "-stopDeviceMotionUpdates",
+      "-gravity",
+      "-didMoveToWindow"
+    ],
+    "functions": [],
+    "frameworks": [
+      "CoreMotion",
+      "UIKit",
+      "PhotoLibrary"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.camera"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "6.0",
+      "max": "6.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:6.1:6.0 (PLCameraGuideView is the iOS 6 grid view)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT; the CoreMotion horizon math is self-contained.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall or turn Grid off.",
+    "test_method": "iOS 6 Camera with Grid on: tilt the phone; line turns yellow when level.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

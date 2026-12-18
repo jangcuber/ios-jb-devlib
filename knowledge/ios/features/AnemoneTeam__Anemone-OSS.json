@@ -1,0 +1,274 @@
+[
+  {
+    "project": "AnemoneTeam/Anemone-OSS",
+    "commit": "11af91106575aeffb6835b5370deed59bda6d1f3",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-THEMING-NEONBOARD-ICONBUNDLES-001",
+      "IOS-THEMING-NEONBOARD-ASSETS-002",
+      "IOS-THEMING-ANEMONE-CGIMAGE-002"
+    ],
+    "comparison": "Icon/asset theming engines: Anemone (iOS 7-10, GPL) redirects NSBundle pathForResource and CGImageSource file loads into /Library/Themes; NeonBoard (iOS 7-14, GPL) redirects LaunchServices icon resolution (_LSBoundIconInfo) and _UIAssetManager lookups, which also covers asset-catalog (.car) icons - more robust from iOS 11 on. Neither is maintained for iOS 15+ (see Hmmzzz/MarkTheme triage for a modern engine).",
+    "api_visibility": "mixed",
+    "frameworks": [
+      "Foundation",
+      "ImageIO",
+      "AppSupport (CPDistributedMessagingCenter)"
+    ],
+    "target_processes": [
+      "all UIKit processes",
+      "backboardd"
+    ],
+    "prefs": "ANEMSettingsManager (core/ANEMSettingsManager.mm): enabled theme list, themesDir (/Library/Themes), masksOnly, optitheme, CGImage hook flags.",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "10.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware (>=7.0); README 'theming engine for iOS 7 - 10'; kCFCoreFoundationVersionNumber > MaxSupportedCFVersion disables hooks on newer iOS."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.rpetrich.rocketbootstrap",
+      "pincrush"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (LICENSE.md).",
+    "disable_method": "Disable themes in Anemone app; uninstall com.anemonetheming.anemone.",
+    "id": "IOS-THEMING-ANEMONE-BUNDLEREDIRECT-001",
+    "name_ko": "테마 엔진: NSBundle 리소스 경로를 /Library/Themes로 리다이렉트",
+    "name_en": "Theme engine: redirect NSBundle resource lookups to /Library/Themes",
+    "category": "theming",
+    "keywords": [
+      "theme engine",
+      "winterboard",
+      "테마 엔진",
+      "아이콘 테마",
+      "리소스 리다이렉트",
+      "pathForResource:ofType:",
+      "/Library/Themes",
+      "Bundles/<bundleID>",
+      "Anemone",
+      "Optitheme"
+    ],
+    "summary": "Injected into every UIKit process (AnemoneCore filter com.apple.UIKit + backboardd). -[NSBundle pathForResource:ofType:] checks each enabled theme for <themesDir>/<theme>.theme/Bundles/<bundleIdentifier>/<file> (and no-extension dirs) and returns it; an Optitheme cache (/var/stash/anemonecache/<bundleID>, built via a rocketbootstrap CPDistributedMessagingCenter request) is preferred when complete. NSString -anemoneThemedPath resolves arbitrary file paths the same way (bundle-relative subpath, ~iphone/~ipad suffix handling, masks-only mode for com.apple.mobileicons.framework).",
+    "call_flow": "app asks NSBundle -pathForResource:ofType: (hook) -> theme Bundles/<id>/<file> exists ? themed path : %orig",
+    "files": [
+      {
+        "path": "core/Bundle.xm",
+        "lines": "40-120",
+        "role": "anemoneThemedPath resolution"
+      },
+      {
+        "path": "core/Bundle.xm",
+        "lines": "211-294",
+        "role": "NSBundle hook + %ctor"
+      },
+      {
+        "path": "core/AnemoneCore.plist",
+        "lines": "1-4",
+        "role": "filter"
+      }
+    ],
+    "classes": [
+      "NSBundle",
+      "NSString",
+      "ANEMSettingsManager",
+      "CPDistributedMessagingCenter"
+    ],
+    "methods": [
+      "-pathForResource:ofType:",
+      "-anemoneThemedPath",
+      "-anemoneThemedPath:",
+      "+anemoneBundleWithFile:"
+    ],
+    "reuse_value": 3,
+    "test_method": "iOS 9: install a WinterBoard-format theme, enable in Anemone: themed app icons/images appear.",
+    "known_issues": "Hooks disabled above MaxSupportedCFVersion; asset catalogs (.car) are skipped (handled by Optitheme cache)."
+  },
+  {
+    "project": "AnemoneTeam/Anemone-OSS",
+    "commit": "11af91106575aeffb6835b5370deed59bda6d1f3",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "CGImageSourceCreateWithFile",
+      "CGImageSourceCreateWithURL",
+      "MSHookFunction",
+      "rebind_symbols"
+    ],
+    "subcategories": [],
+    "alternatives": [
+      "IOS-THEMING-NEONBOARD-ICONBUNDLES-001",
+      "IOS-THEMING-NEONBOARD-ASSETS-002",
+      "IOS-THEMING-ANEMONE-BUNDLEREDIRECT-001"
+    ],
+    "comparison": "Icon/asset theming engines: Anemone (iOS 7-10, GPL) redirects NSBundle pathForResource and CGImageSource file loads into /Library/Themes; NeonBoard (iOS 7-14, GPL) redirects LaunchServices icon resolution (_LSBoundIconInfo) and _UIAssetManager lookups, which also covers asset-catalog (.car) icons - more robust from iOS 11 on. Neither is maintained for iOS 15+ (see Hmmzzz/MarkTheme triage for a modern engine).",
+    "api_visibility": "mixed",
+    "frameworks": [
+      "Foundation",
+      "ImageIO",
+      "AppSupport (CPDistributedMessagingCenter)"
+    ],
+    "target_processes": [
+      "all UIKit processes",
+      "backboardd"
+    ],
+    "prefs": "ANEMSettingsManager (core/ANEMSettingsManager.mm): enabled theme list, themesDir (/Library/Themes), masksOnly, optitheme, CGImage hook flags.",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "10.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware (>=7.0); README 'theming engine for iOS 7 - 10'; kCFCoreFoundationVersionNumber > MaxSupportedCFVersion disables hooks on newer iOS."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.rpetrich.rocketbootstrap",
+      "pincrush"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (LICENSE.md).",
+    "disable_method": "Disable themes in Anemone app; uninstall com.anemonetheming.anemone.",
+    "id": "IOS-THEMING-ANEMONE-CGIMAGE-002",
+    "name_ko": "CGImageSource 파일 로드 함수 후킹으로 이미지 테마 적용",
+    "name_en": "Theme images loaded via CGImageSourceCreateWithFile/URL (C function hooks)",
+    "category": "theming",
+    "keywords": [
+      "CGImageSourceCreateWithFile",
+      "C function hook",
+      "이미지 테마",
+      "함수 후킹",
+      "MSHookFunction",
+      "fishhook",
+      "rebind_symbols",
+      "ImageIO"
+    ],
+    "summary": "MSHookFunction (or fishhook rebind_symbols when NO_SUBSTRATE) on CGImageSourceCreateWithFile and CGImageSourceCreateWithURL; the path is passed through -anemoneThemedPath so images loaded by ImageIO directly (not via NSBundle) are themed; optional mode only allows themed paths.",
+    "call_flow": "ImageIO CGImageSourceCreateWithFile(path) (hooked) -> [path anemoneThemedPath] -> original",
+    "files": [
+      {
+        "path": "core/CGImage.xm",
+        "lines": "1-50",
+        "role": "C hooks"
+      }
+    ],
+    "classes": [
+      "ANEMSettingsManager"
+    ],
+    "methods": [
+      "-anemoneThemedPath",
+      "-isCGImageHookEnabled"
+    ],
+    "reuse_value": 3,
+    "test_method": "Theme an image loaded via ImageIO (e.g. VPN preferences icon)."
+  },
+  {
+    "project": "AnemoneTeam/Anemone-OSS",
+    "commit": "11af91106575aeffb6835b5370deed59bda6d1f3",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "rocketbootstrap_distributedmessagingcenter_apply"
+    ],
+    "subcategories": [
+      "homescreen",
+      "springboard"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "Foundation",
+      "ImageIO",
+      "AppSupport (CPDistributedMessagingCenter)"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "ANEMSettingsManager (core/ANEMSettingsManager.mm): enabled theme list, themesDir (/Library/Themes), masksOnly, optitheme, CGImage hook flags.",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "10.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware (>=7.0); README 'theming engine for iOS 7 - 10'; kCFCoreFoundationVersionNumber > MaxSupportedCFVersion disables hooks on newer iOS."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.rpetrich.rocketbootstrap",
+      "pincrush"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (LICENSE.md).",
+    "disable_method": "Disable themes in Anemone app; uninstall com.anemonetheming.anemone.",
+    "id": "IOS-THEMING-ANEMONE-NORESPRING-003",
+    "name_ko": "리스프링 없이 테마 적용 (아이콘 뷰 재사용 리셋)",
+    "name_en": "Apply theme without respring (reload icon views, status bar cache, page dots)",
+    "category": "theming",
+    "keywords": [
+      "no respring",
+      "live theme reload",
+      "리스프링 없이 적용",
+      "테마 즉시 적용",
+      "prepareForReuse",
+      "showAllIcons",
+      "_UIStatusBarCache",
+      "reloadAllDots",
+      "CPDistributedMessagingCenter",
+      "rocketbootstrap"
+    ],
+    "summary": "SpringBoard runs a rocketbootstrap CPDistributedMessagingCenter server com.anemonetheming.anemone.springboard; on 'forceReloadNow' it reloads settings, purges the _UIStatusBarCache store, calls -prepareForReuse on dock and current-page SBIconViews then -showAllIcons, reloads page dots, and repeats for adjacent pages after 0.5 s.",
+    "call_flow": "Anemone app -> message forceReloadNow -> AnemoneNoRespringServer -forceReloadNow -> SBIconView prepareForReuse + SBIconListView showAllIcons",
+    "files": [
+      {
+        "path": "NoRespring.xm",
+        "lines": "53-132",
+        "role": "server + reload"
+      }
+    ],
+    "classes": [
+      "SBIconController",
+      "SBRootFolderController",
+      "SBRootFolderView",
+      "SBIconListView",
+      "SBIconView",
+      "SBIconListPageControl",
+      "_UIStatusBarCache",
+      "CPBitmapStore"
+    ],
+    "methods": [
+      "-prepareForReuse",
+      "-showAllIcons",
+      "-reloadAllDots",
+      "-purge",
+      "-iconListViews",
+      "-currentIconListView"
+    ],
+    "reuse_value": 2,
+    "test_method": "Change theme in Anemone app: icons update without respring."
+  }
+]

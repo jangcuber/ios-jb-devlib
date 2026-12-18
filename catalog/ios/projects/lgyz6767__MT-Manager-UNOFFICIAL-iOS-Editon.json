@@ -1,0 +1,155 @@
+{
+  "id": "lgyz6767/MT-Manager-UNOFFICIAL-iOS-Editon",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/lgyz6767/MT-Manager-UNOFFICIAL-iOS-Editon",
+      "owner": "lgyz6767",
+      "description": "iOS 双栏文件管理器（MT 管理器交互参考）非官方移植版，UIKit 实现，支持 roothide / rootless / rootful / TrollStore / WQ / sandbox 六种变体",
+      "language": "Objective-C",
+      "license": "NOASSERTION",
+      "stars": 6,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-13T14:09:59Z",
+      "created_at": "2026-12-11T14:07:43Z",
+      "default_branch": "main",
+      "size_kb": 4196,
+      "topics": [
+        "file-manager",
+        "ios",
+        "jailbreak",
+        "objective-c",
+        "roothide",
+        "rootless",
+        "theos",
+        "trollstore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "UNKNOWN",
+      "third_party/TOCropViewController/LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "1d57a5969369f8be3f9d3ec0a80520c5bc5025fe",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 48811,
+      "Header": 40470,
+      "C": 156616,
+      "Logos": 1138
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.lgyz.mtfile",
+        "com.local.androidback"
+      ],
+      "theos_targets": [
+        "iphone:clang:$(SDK_VER):$(IOS_MIN)",
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "$(IOS_MIN)",
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "$(SDK_VER)",
+        "16.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.opa334.ellekit",
+        "dpkg",
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AVKit",
+      "CommonCrypto",
+      "CoreFoundation",
+      "CoreHaptics",
+      "CoreImage",
+      "CoreText",
+      "FileProvider",
+      "ImageIO",
+      "MobileCoreServices",
+      "Preferences",
+      "QuartzCore",
+      "QuickLook",
+      "Security",
+      "TOCropViewController",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "WebKit",
+      "acl",
+      "arpa",
+      "asm",
+      "attr",
+      "ext2fs",
+      "libxml",
+      "linux",
+      "lzo",
+      "mbedtls",
+      "net",
+      "netinet",
+      "nettle",
+      "objc",
+      "openssl",
+      "readline",
+      "sys"
+    ],
+    "hooked_classes": [
+      "UINavigationController",
+      "UIWindow"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "system_utility",
+      "dev_runtime",
+      "files_packages",
+      "app_dev"
+    ],
+    "category_scores": {
+      "files_packages": 1,
+      "system_utility": 2,
+      "dev_runtime": 2,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

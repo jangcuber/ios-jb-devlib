@@ -1,0 +1,185 @@
+{
+  "id": "teebee1337/WAImmortal",
+  "platform": "ios",
+  "curated": {
+    "summary": "WhatsApp tweak bypassing the app's iOS-version deprecation, security-build blocks, expiry checks; also anti-revoke (keeps messages others deleted).",
+    "summary_ko": "WhatsApp 버전/보안 빌드 차단·만료 우회 + 상대가 삭제한 메시지 보존 → 정책상 제외.",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules / g3 task policy. No feature records written.",
+    "notes": "POLICY: bypasses an app's security/deprecation enforcement and reads other people's deleted (revoked) messages.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "51f13fb2772d05430ca77d66f7f5c927fd0675c0",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/teebee1337/WAImmortal",
+      "owner": "teebee1337",
+      "description": "iOS 14-18 WhatsApp tweak (rootless, rootful & TrollStore) to bypass OS deprecation, expiry cutoffs and update warnings",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 45,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-17T13:10:39Z",
+      "created_at": "2026-12-01T15:23:02Z",
+      "default_branch": "main",
+      "size_kb": 783,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "rootful",
+        "rootless",
+        "theos",
+        "trollstore",
+        "tweak",
+        "whatsapp"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "51f13fb2772d05430ca77d66f7f5c927fd0675c0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 5181,
+      "Objective-C": 1938,
+      "Header": 1083
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.turkbro.waimmortal",
+        "com.turkbro.waimmortal.lite"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0 iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "14.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit"
+      ],
+      "target_bundles": [
+        "net.whatsapp.WhatsApp",
+        "net.whatsapp.WhatsAppSMB"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "CoreData",
+      "CoreFoundation",
+      "LocalAuthentication",
+      "Photos",
+      "UIKit",
+      "mach",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "MutedOrArchivedArchivedChatsCell",
+      "NSData",
+      "NSDictionary",
+      "QPWhatsAppOSVersionFilter",
+      "UIAction",
+      "UINavigationItem",
+      "UITabBarController",
+      "UIView",
+      "UIViewController",
+      "UIWindow",
+      "WABannersManager",
+      "WABlockScreenshotViewProvider",
+      "WACallManager",
+      "WAChatListViewController",
+      "WAChatManager",
+      "WAChatSession",
+      "WAChatStorage",
+      "WAChatViewController",
+      "WADecryptedMessagePayloadMessageProcessorRevoke",
+      "WADeprecationBanner",
+      "WAForwardPickerViewController",
+      "WAForwardPickerViewControllerMain",
+      "WAGenericMediaBrowserViewController",
+      "WAMediaBrowserViewController",
+      "WAMessage",
+      "WAMessagePresenterHelper",
+      "WAMessageSender",
+      "WAQuickPromotionsManager",
+      "WARootViewController",
+      "WARootViewControllerInitializationManager",
+      "WASettingsViewController",
+      "WAStatusViewerSectionView",
+      "WAStatusViewerViewController",
+      "WAViewOnceMessageViewController",
+      "WAViewOnceSpLogger",
+      "WDSActionConfiguration",
+      "WDSBanner",
+      "WDSMenuConfiguration",
+      "WamEventDaily",
+      "WhatsAppAppDelegate",
+      "XMPPConnectionMain",
+      "XMPPPresenceController",
+      "XMPPPresenceControllerMain"
+    ],
+    "hooked_class_count": 43,
+    "hook_method_count": 182,
+    "categories_auto": [
+      "location_time",
+      "files_packages",
+      "actions_automation",
+      "notifications",
+      "settings_app",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "notifications": 1,
+      "actions_automation": 2,
+      "settings_app": 1,
+      "files_packages": 3,
+      "app_tweaks_social": 1,
+      "location_time": 50,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

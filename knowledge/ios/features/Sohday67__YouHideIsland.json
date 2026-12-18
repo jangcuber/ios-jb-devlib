@@ -1,0 +1,79 @@
+[
+  {
+    "id": "IOS-DYNISLAND-YOUHIDE-DEFERNP-001",
+    "name_ko": "앱이 전면일 때 Now Playing 게시를 보류해 다이내믹 아일랜드 숨김",
+    "name_en": "Defer Now Playing publication while the app is foreground to keep the Dynamic Island hidden",
+    "category": "dynamic_island",
+    "subcategories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "다이내믹 아일랜드 숨김",
+      "hide Dynamic Island",
+      "MPNowPlayingInfoCenter setNowPlayingInfo:",
+      "Now Playing",
+      "UIApplicationDidEnterBackgroundNotification",
+      "applicationState",
+      "YouTube",
+      "재생 정보"
+    ],
+    "summary": "App-scoped tweak (filter com.google.ios.youtube). -[MPNowPlayingInfoCenter setNowPlayingInfo:] is hooked: while UIApplication applicationState == Active the dictionary is stored instead of published (so SpringBoard never shows the Dynamic Island / LS player for the foreground app). On UIApplicationDidEnterBackgroundNotification the pending info is published (bypass flag) so background playback controls appear; on DidBecomeActive the info is cleared with nil. Access to shared state is @synchronized. Pure public API, usable for any app.",
+    "call_flow": "app setNowPlayingInfo:(hook) -> active? store pending : %orig ; enter background -> publish pending ; become active -> setNowPlayingInfo:nil",
+    "project": "Sohday67/YouHideIsland",
+    "commit": "26851b3281ce9ce1487a86d5af10695b9449c5da",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-133",
+        "role": "entire tweak"
+      }
+    ],
+    "classes": [
+      "MPNowPlayingInfoCenter",
+      "UIApplication"
+    ],
+    "methods": [
+      "-setNowPlayingInfo:",
+      "+defaultCenter",
+      "-applicationState"
+    ],
+    "functions": [],
+    "frameworks": [
+      "MediaPlayer",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.google.ios.youtube"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:14.0; Dynamic Island effect only on iPhone 14 Pro+ (iOS 16+)."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (stated in source header + LICENSE).",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Play a video in YouTube: no Dynamic Island; go home: island + LS controls appear.",
+    "known_issues": "Designed as an add-on for the YTLite YouTube tweak (package context); the hook itself is generic.",
+    "alternatives": [
+      "IOS-DYNISLAND-CRESCENDO-DIVOLUME-003"
+    ],
+    "comparison": "Crescendo changes what the DI shows from SpringBoard; YouHideIsland prevents the app from publishing Now Playing at all.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

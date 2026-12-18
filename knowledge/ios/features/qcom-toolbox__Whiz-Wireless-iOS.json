@@ -1,0 +1,82 @@
+[
+  {
+    "id": "IOS-STATUSBAR-WHIZ-CARRIER-001",
+    "name_ko": "상태바 통신사 이름 커스텀 + 셀룰러 신호 막대 수 고정 (_UIStatusBarDataCellularEntry setString:)",
+    "name_en": "Custom carrier name and fixed cellular signal bars (_UIStatusBarDataCellularEntry setString:, _UIStatusBarSignalView)",
+    "category": "statusbar",
+    "subcategories": [
+      "connectivity",
+      "theming"
+    ],
+    "keywords": [
+      "custom carrier name",
+      "통신사 이름 변경",
+      "가짜 신호",
+      "_UIStatusBarDataCellularEntry setString",
+      "_UIStatusBarSignalView setNumberOfActiveBars",
+      "setSignalMode",
+      "_UIStatusBarCellularSignalView",
+      "rootless prefs path /var/jb"
+    ],
+    "summary": "-[_UIStatusBarDataCellularEntry setString:] always passes the configured carrier name. Optional SignalBars group (installed only if the selectors exist) forces _UIStatusBarSignalView setSignalMode:2 and setNumberOfActiveBars:N for _UIStatusBarCellularSignalView instances. Prefs plist read from /var/jb path with rootful fallback.",
+    "project": "qcom-toolbox/Whiz-Wireless-iOS",
+    "commit": "3b0014b6427a880ac6c059b716841946c934a891",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-69",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "_UIStatusBarDataCellularEntry",
+      "_UIStatusBarSignalView",
+      "_UIStatusBarCellularSignalView"
+    ],
+    "methods": [
+      "-setString:",
+      "-setSignalMode:",
+      "-setNumberOfActiveBars:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "plist (CarrierName, SignalBars), read once at ctor.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 15.0; TARGET 16.5:15.0."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "BSD-2-Clause",
+    "reuse": "full",
+    "reuse_notes": "BSD-2-Clause: keep copyright + disclaimer.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Carrier shows custom text.",
+    "known_issues": "Status bar in apps also loads (filter SpringBoard only? check plist); prefs require respring.",
+    "alternatives": [
+      "IOS-STATUSBAR-FIVEA-NETTYPE-001",
+      "IOS-STATUSBAR-CATE-CARRIERDATE-001",
+      "IOS-STATUSBAR-SINGLEVPN-TINT-001"
+    ],
+    "comparison": "Custom status bar text options: data entry (Whiz-Wireless _UIStatusBarDataCellularEntry setString:, FiveA STStatusBarDataCellularEntry string/crossfadeString) - affects every status bar incl. CarPlay when also combined with NSBundle localized-string remap (FiveA); legacy aggregator (cate); view text (Tappy _setText:). Entry-level hooks are the most robust on iOS 15-17; FiveA shows that CarPlay renders the network type via localization lookups, so a data-only hook misses it.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

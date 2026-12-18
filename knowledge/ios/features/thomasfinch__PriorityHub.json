@@ -1,0 +1,104 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-PRIORITYHUB-GROUPING-001",
+    "name_ko": "앱 아이콘 바로 알림 그룹화 (선택한 앱만 표시, 프라이버시 모드)",
+    "name_en": "Group notifications by app icon bar; show only the selected app (privacy mode)",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "알림 앱별 그룹",
+      "앱 아이콘 알림 정리",
+      "group notifications by app",
+      "NCNotificationListCollectionViewFlowLayout",
+      "layoutAttributesForElementsInRect:",
+      "NCNotificationPriorityListViewController",
+      "insertNotificationRequest:forCoalescedNotification:",
+      "Priority Hub",
+      "privacy mode"
+    ],
+    "summary": "A PHContainerView of PHAppView icons (count badges) is placed above the list for LS and NC. Filtering is done in layout, not data: NCNotificationListCollectionViewFlowLayout -layoutAttributesForElementsInRect: restacks visible cells (8 pt padding) whose request sectionIdentifier equals the selected app (%new -shouldShowNotificationAtIndexPath: on NCNotificationListViewController) and hides the rest (frame height 0, hidden). Insert/modify/remove hooks on NCNotificationPriorityListViewController (LS) and NCNotificationSectionListViewController (NC) update the icon bar and auto-select the newest app unless privacy mode (nothing shown until an icon is tapped).",
+    "call_flow": "-insertNotificationRequest:forCoalescedNotification: -> selectedAppID = sectionIdentifier -> PHContainerView updateView -> flow layout restacks cells per selection",
+    "project": "thomasfinch/PriorityHub",
+    "commit": "5ab2467670b34b49b90573656a8ad3d63b2b3a69",
+    "files": [
+      {
+        "path": "tweak/Tweak.xm",
+        "lines": "197-430",
+        "role": "list hooks"
+      },
+      {
+        "path": "tweak/Tweak.xm",
+        "lines": "431-470",
+        "role": "layout filtering"
+      },
+      {
+        "path": "tweak/PHContainerView.xm",
+        "lines": "1-110",
+        "role": "icon bar"
+      },
+      {
+        "path": "tweak/PHAppView.xm",
+        "lines": "1-116",
+        "role": "app icon + count"
+      }
+    ],
+    "classes": [
+      "NCNotificationListViewController",
+      "NCNotificationPriorityListViewController",
+      "NCNotificationSectionListViewController",
+      "NCNotificationListCollectionViewFlowLayout",
+      "BBServer"
+    ],
+    "methods": [
+      "-insertNotificationRequest:forCoalescedNotification:",
+      "-modifyNotificationRequest:forCoalescedNotification:",
+      "-removeNotificationRequest:forCoalescedNotification:",
+      "-layoutAttributesForElementsInRect:",
+      "-notificationRequestAtIndexPath:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsKit",
+      "BulletinBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults-style prefs (enabled/ncEnabled, privacyMode, showAllWhenNotSelected, vertical adjustment) from preferences bundle.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "notes": "control firmware (>= 10); code comments target iOS 10 (NCNotificationPriorityListViewController / SectionList era). 'Priority Hub 2 BETA'.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "applist"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file -> reference only. Classic iOS 10 design reference for app-icon notification grouping.",
+    "reuse_value": 3,
+    "disable_method": "Toggle enabled / ncEnabled; uninstall.",
+    "test_method": "iOS 10 device: receive notifications from two apps; tap each icon to switch visible group.",
+    "known_issues": "iOS 10-only class names; hard-coded padding; NSLog of all attributes each layout pass.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-AXON16-GROUPING-001"
+    ],
+    "comparison": "PriorityHub filters by hiding layout attributes (iOS 10 collection view); Axon16 rebuilds grouping on the iOS 16 structured list (NCNotificationStructuredListViewController) — same UX, different list architecture.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,135 @@
+{
+  "id": "c1d3rdev/PullOver-Pro",
+  "platform": "ios",
+  "curated": {
+    "name": "PullOver Pro",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "summary": "Multitasking drawer: side grabber pulls out an app drawer to open apps in a floating window.",
+    "summary_ko": "측면 손잡이로 앱 서랍을 끌어내 플로팅 창 실행.",
+    "categories": [
+      "multitasking",
+      "floating_windows"
+    ],
+    "code_quality": "medium",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Off-area.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "4a227b75668929894d7faa5a83ea4bf2ba81edc0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/c1d3rdev/PullOver-Pro",
+      "owner": "c1d3rdev",
+      "description": "Multitasking Drawer tweak for jailbroken iOS devices",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 56,
+      "forks": 25,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-11-18T23:33:40Z",
+      "created_at": "2021-11-18T14:09:50Z",
+      "default_branch": "main",
+      "size_kb": 6506,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "4a227b75668929894d7faa5a83ea4bf2ba81edc0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 1781,
+      "Header": 653,
+      "Objective-C++": 472,
+      "Logos": 134
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.c1d3r.PullOverPro",
+        "com.c1d3r.PullOverProPreferences"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "applist",
+        "com.rpetrich.rocketbootstrap",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.FrontBoard",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AppList",
+      "AudioToolbox",
+      "CommonCrypto",
+      "CoreGraphics",
+      "L360Confetti",
+      "Lottie",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "objc",
+      "rocketbootstrap",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SBFluidSwitcherGestureManager",
+      "SBHomeHardwareButton",
+      "SBLockHardwareButton",
+      "SBLockScreenViewControllerBase",
+      "SBLockStateAggregator",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 7,
+    "categories_auto": [
+      "lockscreen",
+      "hardware_buttons",
+      "gestures",
+      "multitasking",
+      "springboard",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "lockscreen": 4,
+      "gestures": 3,
+      "hardware_buttons": 4,
+      "multitasking": 3,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

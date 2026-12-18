@@ -1,0 +1,567 @@
+[
+  {
+    "project": "tomaszpoliszuk/DockController",
+    "commit": "ebf23361b8686d3578af8c0a963705352e60c70f",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "ipados",
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-DOCK-FLOATINGDOCK7-ROUNDED-001"
+    ],
+    "comparison": "Floating dock: DockController enables the real iPad floating dock on iPhone (+isFloatingDockSupported, iOS 11+); floatingDock7 only rounds the classic iOS 7 dock view.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.tomaszpoliszuk.dockcontroller (kPackage); Darwin notification com.tomaszpoliszuk.dockcontroller.settingschanged -> SettingsChanged() re-reads and reposts an NSNotification for live background/divider updates. Hook groups are chosen once in %ctor, so dock type / item counts need a respring.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 11.0); README 'iOS 11 and above'; @available gates for 13/14/15. Max unknown (last code mentions iOS 15 App Library)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.tomaszpoliszuk.colorpickerwell",
+      "com.chpwn.iconsupport (iOS < 13)"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (header in DockController.xm 1-15): adapt only into GPL projects; otherwise re-implement from mechanism.",
+    "disable_method": "Settings > Dock Controller: enableTweak off + respring; or uninstall com.tomaszpoliszuk.dockcontroller.",
+    "id": "IOS-DOCK-DOCKCTRL-FLOATINGIPHONE-001",
+    "name_ko": "아이폰에서 아이패드식 플로팅 독 사용",
+    "name_en": "iPad-style floating dock on iPhone (isFloatingDockSupported) with layout fixes",
+    "category": "dock",
+    "keywords": [
+      "floating dock",
+      "ipad dock on iphone",
+      "플로팅 독",
+      "아이패드 독",
+      "아이폰 플로팅 독",
+      "isFloatingDockSupported",
+      "SBFloatingDockController",
+      "SBFloatingDockView",
+      "maximumFloatingDockHeight",
+      "layoutInsetsForOrientation"
+    ],
+    "summary": "Switches SpringBoard to the iPad dock by returning YES from +[SBFloatingDockController isFloatingDockSupported] (dockType 3). On iPhone it then corrects the Home Screen: iOS 13 only raises the root portrait bottom inset to screenHeight/3.9 by returning a new SBIconListFlow(Extended)Layout from -[SBHDefaultIconListLayoutProvider layoutForIconLocation:]; iOS 13+ sets landscape 3 rows x 8 columns and bottom inset = maximumFloatingDockHeight in -[SBIconListView layoutInsetsForOrientation:]; home-button devices get maximumInterIconSpacing 12 and contentHeight-8. iOS 11/12 legacy fixes resize _iconListFrameForPageRect:atIndex:, _scrollViewFrameForDockEdge: and landscape SBRootIconListView class getters, and adjust layoutInsets/minimumUserIconSpaces on small (<375pt) screens.",
+    "call_flow": "%ctor (dockType==3) -> %init(iPhoneOriPadDock) -> +[SBFloatingDockController isFloatingDockSupported] YES -> SpringBoard builds SBFloatingDockView ; root layout -> SBHDefaultIconListLayoutProvider -layoutForIconLocation:@\"SBIconLocationRoot\" (hook) -> new layout with adjusted insets/rows",
+    "files": [
+      {
+        "path": "DockController.xm",
+        "lines": "133-141",
+        "role": "floating dock switch"
+      },
+      {
+        "path": "DockController.xm",
+        "lines": "605-804",
+        "role": "home screen / dock layout fixes per iOS version"
+      },
+      {
+        "path": "DockController.xm",
+        "lines": "838-906",
+        "role": "%ctor group selection"
+      }
+    ],
+    "classes": [
+      "SBFloatingDockController",
+      "SBHDefaultIconListLayoutProvider",
+      "SBIconListView",
+      "SBFloatingDockView",
+      "SBFloatingDockIconListView",
+      "SBRootFolderView",
+      "SBRootIconListView",
+      "SBIconListFlowLayout",
+      "SBIconListFlowExtendedLayout",
+      "BSPlatform"
+    ],
+    "methods": [
+      "+isFloatingDockSupported",
+      "-layoutForIconLocation:",
+      "-layoutInsetsForOrientation:",
+      "-maximumInterIconSpacing",
+      "-contentHeight",
+      "-_iconListFrameForPageRect:atIndex:",
+      "-_scrollViewFrameForDockEdge:",
+      "+iconColumnsForInterfaceOrientation:",
+      "-minimumUserIconSpaces",
+      "-maximumFloatingDockHeight",
+      "-homeButtonType"
+    ],
+    "reuse_value": 4,
+    "test_method": "Set Dock Type = iPad on an iPhone, respring: floating dock with recents appears; icons don't overlap the dock in portrait/landscape.",
+    "known_issues": "Layout fixes are fixed numbers (3.9 divisor, 8x3 landscape) tuned for common screens; switching dock type needs respring."
+  },
+  {
+    "project": "tomaszpoliszuk/DockController",
+    "commit": "ebf23361b8686d3578af8c0a963705352e60c70f",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "multitasking",
+      "gestures"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.tomaszpoliszuk.dockcontroller (kPackage); Darwin notification com.tomaszpoliszuk.dockcontroller.settingschanged -> SettingsChanged() re-reads and reposts an NSNotification for live background/divider updates. Hook groups are chosen once in %ctor, so dock type / item counts need a respring.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Groups only initialised under @available(iOS 13) (DockController.xm 864-869)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.tomaszpoliszuk.colorpickerwell",
+      "com.chpwn.iconsupport (iOS < 13)"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (header in DockController.xm 1-15): adapt only into GPL projects; otherwise re-implement from mechanism.",
+    "disable_method": "Settings > Dock Controller: enableTweak off + respring; or uninstall com.tomaszpoliszuk.dockcontroller.",
+    "id": "IOS-DOCK-DOCKCTRL-INAPPGESTURE-002",
+    "name_ko": "앱 안에서 스와이프로 플로팅 독 호출 / 앱 전환기에서 독 숨김",
+    "name_en": "Swipe to show floating dock inside apps; hide it in app switcher",
+    "category": "dock",
+    "keywords": [
+      "dock in apps",
+      "dock gesture",
+      "앱에서 독 보기",
+      "독 스와이프",
+      "앱 전환기 독 숨기기",
+      "isFloatingDockGesturePossible",
+      "SBFluidSwitcherViewController",
+      "SBHomeGestureSettings",
+      "shouldConfigureInAppDockHiddenAssertion",
+      "_dismissFloatingDockIfPresentedAnimated"
+    ],
+    "summary": "iOS 13+: -[SBFluidSwitcherViewController isFloatingDockGesturePossible]/-isFloatingDockSupported return the user switch (NO while any switcher is visible); on home-button devices -[SBHomeGestureSettings isHomeGestureEnabled] is forced (except on lock screen) so the bottom-edge dock pull works. To hide the dock in the switcher: -[SBDeckSwitcherModifier shouldConfigureInAppDockHiddenAssertion], and for the grid switcher the floating dock controller is dismissed from -[SBGridSwitcherViewController isWindowVisible]/-[SBMainSwitcherViewController isMainSwitcherVisible] and re-presented from -[_SBGridFloorSwitcherModifier appLayoutToScrollToBeforeTransitioning] when the switcher empties.",
+    "call_flow": "bottom-edge swipe in app -> SBFluidSwitcherViewController -isFloatingDockGesturePossible (hook YES) -> dock appears ; switcher shown -> SBMainSwitcherViewController -isMainSwitcherVisible (hook) -> floatingDockController -_dismissFloatingDockIfPresentedAnimated:completionHandler:",
+    "files": [
+      {
+        "path": "DockController.xm",
+        "lines": "517-601",
+        "role": "gesture + switcher hooks"
+      }
+    ],
+    "classes": [
+      "SBFluidSwitcherViewController",
+      "SBHomeGestureSettings",
+      "SBDeckSwitcherModifier",
+      "SBGridSwitcherViewController",
+      "SBMainSwitcherViewController",
+      "_SBGridFloorSwitcherModifier",
+      "SBFloatingDockController",
+      "SBLockScreenManager"
+    ],
+    "methods": [
+      "-isFloatingDockGesturePossible",
+      "-isFloatingDockSupported",
+      "-isHomeGestureEnabled",
+      "-shouldConfigureInAppDockHiddenAssertion",
+      "-isWindowVisible",
+      "-isMainSwitcherVisible",
+      "-appLayoutToScrollToBeforeTransitioning",
+      "-_dismissFloatingDockIfPresentedAnimated:completionHandler:",
+      "-_presentFloatingDockIfDismissedAnimated:completionHandler:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Floating dock enabled; in an app swipe up slightly from bottom -> dock appears; open switcher -> dock hidden.",
+    "known_issues": "Comments note grid-switcher edge cases (opened from Today/Spotlight/Library) requiring the extra hooks."
+  },
+  {
+    "project": "tomaszpoliszuk/DockController",
+    "commit": "ebf23361b8686d3578af8c0a963705352e60c70f",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.tomaszpoliszuk.dockcontroller (kPackage); Darwin notification com.tomaszpoliszuk.dockcontroller.settingschanged -> SettingsChanged() re-reads and reposts an NSNotification for live background/divider updates. Hook groups are chosen once in %ctor, so dock type / item counts need a respring.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 11.0); README 'iOS 11 and above'; @available gates for 13/14/15. Max unknown (last code mentions iOS 15 App Library)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.tomaszpoliszuk.colorpickerwell",
+      "com.chpwn.iconsupport (iOS < 13)"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (header in DockController.xm 1-15): adapt only into GPL projects; otherwise re-implement from mechanism.",
+    "disable_method": "Settings > Dock Controller: enableTweak off + respring; or uninstall com.tomaszpoliszuk.dockcontroller.",
+    "id": "IOS-DOCK-DOCKCTRL-NODOCK-003",
+    "name_ko": "독 완전히 없애기 (홈 화면 하단 여백 조정)",
+    "name_en": "Remove the dock entirely (supportsDock NO + zero height)",
+    "category": "dock",
+    "keywords": [
+      "hide dock",
+      "no dock",
+      "독 숨기기",
+      "독 없애기",
+      "독 제거",
+      "supportsDock",
+      "SBRootFolderWithDock",
+      "SBDockView defaultHeight",
+      "dockHeight"
+    ],
+    "summary": "Returns NO from -[SBRootFolder supportsDock] and -[SBRootFolderWithDock supportsDock], 0 from +[SBDockView defaultHeight] and -dockHeight, and gives the root layout a smaller bottom inset (portrait 53, landscape 42) by wrapping the modified configuration in a new SBIconListFlowExtendedLayout/SBIconListFlowLayout from -[SBHDefaultIconListLayoutProvider layoutForIconLocation:].",
+    "call_flow": "%ctor (dockType==0) -> %init(noDock) ; SBRootFolderWithDock -supportsDock (NO) ; SBDockView +defaultHeight (0) ; SBHDefaultIconListLayoutProvider -layoutForIconLocation:Root -> setPortraitLayoutInsets bottom 53",
+    "files": [
+      {
+        "path": "DockController.xm",
+        "lines": "80-129",
+        "role": "noDock + dockEnabledOrNot groups"
+      }
+    ],
+    "classes": [
+      "SBRootFolder",
+      "SBRootFolderWithDock",
+      "SBDockView",
+      "SBHDefaultIconListLayoutProvider",
+      "SBIconListGridLayoutConfiguration"
+    ],
+    "methods": [
+      "-supportsDock",
+      "+defaultHeight",
+      "-dockHeight",
+      "-layoutForIconLocation:",
+      "-setPortraitLayoutInsets:",
+      "-setLandscapeLayoutInsets:",
+      "-initWithLayoutConfiguration:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Dock Type = Disabled, respring: no dock, icons extend lower; dock icons move? (dock folder unsupported).",
+    "known_issues": "Icons previously in the dock may become inaccessible while supportsDock is NO."
+  },
+  {
+    "project": "tomaszpoliszuk/DockController",
+    "commit": "ebf23361b8686d3578af8c0a963705352e60c70f",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "ipados"
+    ],
+    "alternatives": [
+      "IOS-DOCK-SBTWEAKER-DOCKCOUNT-008",
+      "IOS-DOCK-INFINIDOCK16-CAPACITY-002",
+      "IOS-DOCK-INFINIDOCK16-SCROLL-001"
+    ],
+    "comparison": "Dock capacity: SBTweaker (iOS 15+, MIT) changes grid columns + model capacity together and applies without respring - most robust for 1-8 fixed icons on modern iOS. DockController (iOS 11+, GPL) only raises list-model maxIconCount (5 on iPhone, up to 20 iPad), relying on stock layout. Infinidock16 (iOS 15-16 only, BSD-2) raises capacity to 100 and adds a UIScrollView inside SBDockIconListView - only option for >8 icons but version-gated to 15-16 and heavier (frame correction hooks).",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.tomaszpoliszuk.dockcontroller (kPackage); Darwin notification com.tomaszpoliszuk.dockcontroller.settingschanged -> SettingsChanged() re-reads and reposts an NSNotification for live background/divider updates. Hook groups are chosen once in %ctor, so dock type / item counts need a respring.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 11.0); README 'iOS 11 and above'; @available gates for 13/14/15. Max unknown (last code mentions iOS 15 App Library)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.tomaszpoliszuk.colorpickerwell",
+      "com.chpwn.iconsupport (iOS < 13)"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (header in DockController.xm 1-15): adapt only into GPL projects; otherwise re-implement from mechanism.",
+    "disable_method": "Settings > Dock Controller: enableTweak off + respring; or uninstall com.tomaszpoliszuk.dockcontroller.",
+    "id": "IOS-DOCK-DOCKCTRL-MAXITEMS-004",
+    "name_ko": "독 아이콘 최대 개수 변경 (아이폰 5개 / 아이패드 20개)",
+    "name_en": "Dock max icon count (iPhone 5, iPad up to 20) via list model maxIconCount",
+    "category": "dock",
+    "keywords": [
+      "dock icon count",
+      "5 icons dock",
+      "독 아이콘 5개",
+      "독 아이콘 개수",
+      "SBIconListModel initWithFolder:maxIconCount:",
+      "SBRootFolderDockIconListView maxIcons",
+      "SBFloatingDockIconListView",
+      "SBIconLocationDock",
+      "SBIconLocationFloatingDock"
+    ],
+    "summary": "Re-calls -[SBIconListModel initWithFolder:maxIconCount:] with the larger count when folder isMemberOfClass SBRootFolderWithDock (iPhone only when stock is 4), returns the count from +[SBRootFolderDockIconListView maxIcons] / +[SBFloatingDockIconListView maxIcons], and sets numberOfPortraitColumns on the SBIconLocationDock / SBIconLocationFloatingDock configuration in -[SBHDefaultIconListLayoutProvider layoutForIconLocation:] (returning a new SBIconListFlowLayout). iOS < 15 compresses iconSpacing to width/40 when >4 icons; iOS < 13 overrides originForIconAtCoordinate:.",
+    "call_flow": "SpringBoard creates dock model -> SBIconListModel -initWithFolder:maxIconCount: (hook, calls %orig again with 5/20) ; layout -> layoutForIconLocation:@\"SBIconLocationDock\" (hook) -> setNumberOfPortraitColumns:",
+    "files": [
+      {
+        "path": "DockController.xm",
+        "lines": "145-182",
+        "role": "iPad floating dock max items"
+      },
+      {
+        "path": "DockController.xm",
+        "lines": "244-284",
+        "role": "iPhone dock max items"
+      },
+      {
+        "path": "DockController.xm",
+        "lines": "808-834",
+        "role": "spacing fixes < iOS 15 / < 13"
+      }
+    ],
+    "classes": [
+      "SBIconListModel",
+      "SBRootFolderDockIconListView",
+      "SBFloatingDockIconListView",
+      "SBHDefaultIconListLayoutProvider",
+      "SBRootFolderWithDock"
+    ],
+    "methods": [
+      "-initWithFolder:maxIconCount:",
+      "+maxIcons",
+      "+maxVisibleIconRowsInterfaceOrientation:",
+      "-iconColumnsForCurrentOrientation",
+      "-iconsInRowForSpacingCalculation",
+      "-layoutForIconLocation:",
+      "-iconSpacing",
+      "-originForIconAtCoordinate:"
+    ],
+    "reuse_value": 3,
+    "test_method": "iPhone dock: drag a 5th app into dock after respring.",
+    "known_issues": "initWithFolder:maxIconCount: hook calls %orig twice (allocates once, then re-inits) — wasteful but functional; returns new layout objects per call."
+  },
+  {
+    "project": "tomaszpoliszuk/DockController",
+    "commit": "ebf23361b8686d3578af8c0a963705352e60c70f",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "ipados"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.tomaszpoliszuk.dockcontroller (kPackage); Darwin notification com.tomaszpoliszuk.dockcontroller.settingschanged -> SettingsChanged() re-reads and reposts an NSNotification for live background/divider updates. Hook groups are chosen once in %ctor, so dock type / item counts need a respring.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 11.0); README 'iOS 11 and above'; @available gates for 13/14/15. Max unknown (last code mentions iOS 15 App Library)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.tomaszpoliszuk.colorpickerwell",
+      "com.chpwn.iconsupport (iOS < 13)"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (header in DockController.xm 1-15): adapt only into GPL projects; otherwise re-implement from mechanism.",
+    "disable_method": "Settings > Dock Controller: enableTweak off + respring; or uninstall com.tomaszpoliszuk.dockcontroller.",
+    "id": "IOS-DOCK-DOCKCTRL-RECENTS-005",
+    "name_ko": "아이패드 독 최근/추천 앱 개수 조절",
+    "name_en": "Floating dock recent/suggested apps count (0-10)",
+    "category": "dock",
+    "keywords": [
+      "dock recents",
+      "suggested apps dock",
+      "독 최근 앱",
+      "독 추천 앱 개수",
+      "SBFloatingDockSuggestionsViewController",
+      "SBFloatingDockSuggestionsModel",
+      "initWithMaximumNumberOfSuggestions",
+      "SBRecentDisplayItemsController",
+      "SBDockSuggestionsIconListView"
+    ],
+    "summary": "Rewrites the count argument of every initializer in the recents pipeline: SBFloatingDockSuggestionsViewController -initWithNumberOfRecents:… and -maxNumberOfIcons, SBRecentDisplayItemsController -initWithRemovalPersonality:…maxDisplayItems:…, three -[SBFloatingDockSuggestionsModel initWithMaximumNumberOfSuggestions:…] variants (iOS-version dependent signatures), SBDockSuggestionsIconListView +maxIcons and a fresh SBIconListModel of that size; the SBIconLocationFloatingDockSuggestions config is set to 1 row x N columns. Approach credited to HomeDockX.",
+    "call_flow": "SpringBoard -> SBFloatingDockSuggestionsModel -initWithMaximumNumberOfSuggestions:… (hook arg1=N) ; SBDockSuggestionsIconListView -initWithModel:… (hook new model maxIconCount N)",
+    "files": [
+      {
+        "path": "DockController.xm",
+        "lines": "185-240",
+        "role": "suggestion count hooks"
+      }
+    ],
+    "classes": [
+      "SBFloatingDockSuggestionsViewController",
+      "SBRecentDisplayItemsController",
+      "SBHDefaultIconListLayoutProvider",
+      "SBDockSuggestionsIconListView",
+      "SBFloatingDockSuggestionsModel"
+    ],
+    "methods": [
+      "-maxNumberOfIcons",
+      "-initWithNumberOfRecents:iconController:applicationController:transitionCoordinator:suggestionsModel:",
+      "-initWithRemovalPersonality:movePersonality:transitionFromSources:maxDisplayItems:eventSource:applicationController:",
+      "+maxIcons",
+      "-initWithModel:layoutProvider:iconLocation:orientation:iconViewProvider:",
+      "-initWithMaximumNumberOfSuggestions:iconController:recentsController:recentsDataStore:recentsDefaults:floatingDockDefaults:appSuggestionManager:analyticsClient:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Set recents 5, respring, open 5 apps: dock shows 5 recents.",
+    "known_issues": "Initializer signatures change between iOS versions; unmatched ones silently keep stock count."
+  },
+  {
+    "project": "tomaszpoliszuk/DockController",
+    "commit": "ebf23361b8686d3578af8c0a963705352e60c70f",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-DOCK-NEONBOARD-DOCKBG-007",
+      "IOS-DOCK-SPRINGLICIOUS-DOCKBG-001",
+      "IOS-DOCK-FLOATINGDOCK7-ROUNDED-001"
+    ],
+    "comparison": "Dock background: DockController (GPL, iOS 11+) is the most complete (hide, color, force light/dark material, floating dock aware); Springlicious (MIT) hides via setBackgroundAlpha: 0 / colors via setBackgroundView: but sets alpha inside -frame getter; NeonBoard applies theme images (<=14); floatingDock7 is iOS 7 cosmetic layer styling only.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.tomaszpoliszuk.dockcontroller (kPackage); Darwin notification com.tomaszpoliszuk.dockcontroller.settingschanged -> SettingsChanged() re-reads and reposts an NSNotification for live background/divider updates. Hook groups are chosen once in %ctor, so dock type / item counts need a respring.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 11.0); README 'iOS 11 and above'; @available gates for 13/14/15. Max unknown (last code mentions iOS 15 App Library)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.tomaszpoliszuk.colorpickerwell",
+      "com.chpwn.iconsupport (iOS < 13)"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (header in DockController.xm 1-15): adapt only into GPL projects; otherwise re-implement from mechanism.",
+    "disable_method": "Settings > Dock Controller: enableTweak off + respring; or uninstall com.tomaszpoliszuk.dockcontroller.",
+    "id": "IOS-DOCK-DOCKCTRL-BACKGROUND-006",
+    "name_ko": "독 배경 숨기기/단색/라이트·다크 강제",
+    "name_en": "Dock background: hide, solid color, or force light/dark material",
+    "category": "dock",
+    "keywords": [
+      "dock background",
+      "transparent dock",
+      "독 배경 투명",
+      "독 배경색",
+      "독 블러 제거",
+      "SBDockView backgroundView",
+      "_highlightView",
+      "SBFloatingDockPlatterView",
+      "overrideUserInterfaceStyle",
+      "_continuousCornerRadius"
+    ],
+    "summary": "For SBDockView (iPhone) and SBFloatingDockView/SBFloatingDockPlatterView (iPad), hides the stock blur backgroundView (and _highlightView on iPhone) unless type 1, and inserts a UIView at index 0 pinned to the background with the user's colour and the same _cornerRadius/_continuousCornerRadius (type 2). The material appearance is forced via -setOverrideUserInterfaceStyle: on the background view (inverse/system/fixed), re-applied in layoutSubviews, -_dynamicUserInterfaceTraitDidChange and on the settings NSNotification, so colour changes apply live.",
+    "call_flow": "SBDockView -willMoveToWindow: (hook) -> _DC_createBackgroundColorView -> _DC_updateBackgroundVisualStyling (hide backgroundView/_highlightView, colour view) ; settings change -> NSNotification -> _DC_updateBackgroundVisualStyling",
+    "files": [
+      {
+        "path": "DockController.xm",
+        "lines": "288-513",
+        "role": "divider + floating/iPhone dock background groups"
+      }
+    ],
+    "classes": [
+      "SBDockView",
+      "SBFloatingDockView",
+      "SBFloatingDockPlatterView"
+    ],
+    "methods": [
+      "-initWithDockListView:forSnapshot:",
+      "-willMoveToWindow:",
+      "-_dynamicUserInterfaceTraitDidChange",
+      "-layoutSubviews",
+      "-backgroundView",
+      "-setBackgroundView:",
+      "-setHasShadow:",
+      "-dividerView",
+      "-setOverrideUserInterfaceStyle:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Dock background = colour red: dock shows red rounded platter; = none: no background; toggle Dark mode with forced style.",
+    "known_issues": "Single global backgroundColorView instance shared across dock views (DockController.xm 22)."
+  }
+]

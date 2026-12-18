@@ -1,0 +1,101 @@
+{
+  "id": "lechium/UnpairRemoteSettings",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "UnpairRemoteSettings",
+    "summary": "Unpair Siri Remote from Settings (MIT, tvOS)",
+    "summary_ko": "설정에서 Siri 리모컨 페어링 해제(MIT, tvOS).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "settings_app"
+    ],
+    "notes": "tvOS tweak (Makefile target appletv, appletvos-arm64).",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/lechium/UnpairRemoteSettings",
+      "owner": "lechium",
+      "description": "a tweak for tvOS that adds a \"unpair remote\" option when viewing details about the currently paired siri remote.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-01-09T07:37:44Z",
+      "created_at": "2022-01-09T00:24:54Z",
+      "default_branch": "master",
+      "size_kb": 4,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a692ce05ee5357a0df95f25e00825185346feb0f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 73
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nito.unpairremotesettings"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "appletvos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.TVSettings"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "TVSettingsBluetoothInfoViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "settings_app",
+      "siri_search"
+    ],
+    "category_scores": {
+      "settings_app": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

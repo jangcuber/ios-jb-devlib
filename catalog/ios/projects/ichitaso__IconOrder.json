@@ -1,0 +1,148 @@
+{
+  "id": "ichitaso/IconOrder",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "IconOrder",
+    "summary": "Keeps a shadow copy of SpringBoard's icon state and restores it on load to prevent layout resets; includes Gridiculous maximumIconCount fix. roothide-aware.",
+    "summary_ko": "SpringBoard 아이콘 상태 사본을 저장해 로드 시 복원(배치 초기화 방지), Gridiculous 최대 아이콘 수 수정 포함, roothide 대응.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "active",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "12.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": true,
+    "package_ids": [],
+    "categories": [
+      "homescreen",
+      "backup_restore"
+    ],
+    "features": [
+      "IOS-HOMESCREEN-ICONORDER-PRESERVE-001"
+    ],
+    "keywords": [
+      "IconOrder",
+      "아이콘 배치 보존"
+    ],
+    "related": [
+      "NepetaDev/IconState"
+    ],
+    "alternatives": [
+      "NepetaDev/IconState",
+      "kolbicz/SBTweaker"
+    ],
+    "notes": "AGPL-3.0 -> reference-only."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ichitaso/IconOrder",
+      "owner": "ichitaso",
+      "description": "Preserve custom icon layouts by Springboard Crash or reboots etc",
+      "language": "Objective-C",
+      "license": "AGPL-3.0",
+      "stars": 26,
+      "forks": 13,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-17T12:55:37Z",
+      "created_at": "2021-03-20T14:43:17Z",
+      "default_branch": "main",
+      "size_kb": 67,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "f07b31b37b1610c6edde7a2edb7931c79673bc99",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 713,
+      "Logos": 76,
+      "Header": 41
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ichitaso.iconorder"
+      ],
+      "theos_targets": [
+        "iphone:16.5:15.0 iphone:16.5:15.0 iphone:14.5:12.0"
+      ],
+      "min_ios_from_target": [
+        "16.5"
+      ],
+      "sdk_from_target": [
+        "15.0 iphone"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "QuartzCore",
+      "SafariServices",
+      "UIKit",
+      "os"
+    ],
+    "hooked_classes": [
+      "SBDefaultIconModelStore"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "homescreen",
+      "springboard",
+      "animations",
+      "system_utility",
+      "debugging"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 2,
+      "animations": 1,
+      "system_utility": 1,
+      "debugging": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

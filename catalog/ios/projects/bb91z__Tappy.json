@@ -1,0 +1,132 @@
+{
+  "id": "bb91z/Tappy",
+  "platform": "ios",
+  "curated": {
+    "name": "Tappy",
+    "summary": "Tap the status bar time to briefly show a custom-formatted date.",
+    "summary_ko": "상태바 시계를 탭하면 날짜를 잠깐 표시(MIT). 상태바 문자열 뷰에 직접 제스처를 붙이는 간단한 예.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "low",
+    "verification": "source_analysis",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.b4db1r3.tappy"
+    ],
+    "categories": [
+      "statusbar",
+      "gestures"
+    ],
+    "features": [
+      "IOS-STATUSBAR-TAPPY-TIMETAP-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/bb91z/Tappy",
+      "owner": "bb91z",
+      "description": "Tappy Tweak",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 8,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-11-20T12:47:12Z",
+      "created_at": "2023-05-16T20:50:27Z",
+      "default_branch": "main",
+      "size_kb": 182,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "2a99059f171808591589b4e4e4bb38c9fbb33f96",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 194,
+      "Logos": 518,
+      "Objective-C": 81
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.b4db1r3.tappy"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:14.5"
+      ],
+      "min_ios_from_target": [
+        "14.5"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "Preferences",
+      "SpringBoard",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "_UIStatusBarStringView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "statusbar",
+      "lockscreen",
+      "gestures",
+      "actions_automation",
+      "settings_app",
+      "files_packages"
+    ],
+    "category_scores": {
+      "lockscreen": 1,
+      "statusbar": 4,
+      "gestures": 1,
+      "actions_automation": 1,
+      "settings_app": 1,
+      "files_packages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

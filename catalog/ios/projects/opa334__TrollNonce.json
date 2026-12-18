@@ -1,0 +1,105 @@
+{
+  "id": "opa334/TrollNonce",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/opa334/TrollNonce",
+      "owner": "opa334",
+      "description": "Boot nonce utility for TrollStore (15.0 - 15.5b4)",
+      "language": "Objective-C",
+      "license": "NOASSERTION",
+      "stars": 191,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-11-12T23:39:28Z",
+      "created_at": "2022-09-12T19:30:20Z",
+      "default_branch": "main",
+      "size_kb": 283,
+      "topics": [
+        "ios",
+        "trollstore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "28bb866c58a1980bc31970cf006d09c0117ad80d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 1937,
+      "Objective-C": 2392,
+      "C": 1791
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.opa334.trollnonce",
+        "com.opa334.trollnoncehelper"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "tool"
+      ],
+      "dependencies": [
+        "MobileGestalt"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AppleNeuralEngine",
+      "CoreFoundation",
+      "IOKit",
+      "IOSurface",
+      "Preferences",
+      "UIKit",
+      "arpa",
+      "mach",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "system_utility"
+    ],
+    "category_scores": {
+      "system_utility": 1
+    },
+    "reuse_value_auto": 0,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

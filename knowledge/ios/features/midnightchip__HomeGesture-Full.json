@@ -1,0 +1,305 @@
+[
+  {
+    "id": "IOS-GESTURES-HGFULL-ENABLE-001",
+    "name_ko": "iPhone X 홈 제스처 활성화 + 버튼 기능 복원 (설정 가능한 버전)",
+    "name_en": "Configurable iPhone X home gesture enabler with Siri/screenshot button remap",
+    "category": "gestures",
+    "subcategories": [
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "home gesture",
+      "홈 제스처",
+      "아이폰 X 제스처",
+      "BSPlatform homeButtonType",
+      "siriHome",
+      "remapScreen",
+      "SBVolumeHardwareButton homeButtonType",
+      "screenshot remap",
+      "kill affordance"
+    ],
+    "summary": "Same technique as VitaTaf's HomeGesture (BSPlatform -homeButtonType -> 2, real value fed back to button initialisers) but each piece is pref-gated: 'siriHome' controls SBLockHardwareButtonActions/SBHomeHardwareButtonActions passthrough, 'remapScreen' enables the SBPressGestureRecognizer [104,102,103] -> [104,101] screenshot remap and passes the real type into the 8-argument SBVolumeHardwareButton initialiser, 'enableKill' swipe-to-kill. Groups only %init in SpringBoard on iOS >= 12 when the setup marker file exists.",
+    "call_flow": "%ctor (iOS>=12, setup file) -> %init -> -[BSPlatform homeButtonType] -> 2 ; button inits -> real type when prefs",
+    "project": "midnightchip/HomeGesture-Full",
+    "commit": "3ec159f7556db39b13d727dc25db1d7188d72968",
+    "files": [
+      {
+        "path": "source/HGSpringBoard.xm",
+        "lines": "1-69",
+        "role": "gesture enable and button passthrough"
+      },
+      {
+        "path": "source/HGBlacklist+Remap.xm",
+        "lines": "1-53",
+        "role": "screenshot remap"
+      },
+      {
+        "path": "source/HGSpringBoard.xm",
+        "lines": "413-455",
+        "role": "kill affordance"
+      },
+      {
+        "path": "source/HGSpringBoard.xm",
+        "lines": "520-532",
+        "role": "ctor gating"
+      }
+    ],
+    "classes": [
+      "BSPlatform",
+      "SBDashBoardViewController",
+      "SBLockHardwareButtonActions",
+      "SBHomeHardwareButtonActions",
+      "SBHomeHardwareButton",
+      "SBVolumeHardwareButton",
+      "SBPressGestureRecognizer",
+      "SBClickGestureRecognizer",
+      "SBAppSwitcherSettings",
+      "SBFluidSwitcherViewController"
+    ],
+    "methods": [
+      "-homeButtonType",
+      "-initWithHomeButtonType:proximitySensorManager:",
+      "-initWitHomeButtonType:",
+      "-initWithScreenshotGestureRecognizer:homeButtonType:buttonActions:gestureRecognizerConfiguration:",
+      "-setAllowedPressTypes:",
+      "-addShortcutWithPressTypes:",
+      "-_killGestureHysteresis"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "UIKit apps (status bar)"
+    ],
+    "prefs": "libcspreferences prefs object; all groups require /var/mobile/Library/Preferences/HomeGesture/setup to exist (setup wizard).",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware (>= 11.0); ctors gate on SYSTEM_VERSION >= 12.0 for status-bar/remap groups; HG11Compatibility.xm for iOS 11."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.spark.libsparkapplist",
+      "com.creaturecoding.libcspreferences",
+      "com.creaturesurvive.libcscolorpicker",
+      "org.thebigboss.libcolorpicker"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL; re-implement for MIT.",
+    "reuse_value": 3,
+    "disable_method": "Delete /var/mobile/Library/Preferences/HomeGesture/setup (all %init skipped) or toggle individual prefs; uninstall.",
+    "test_method": "Run setup, enable; swipe up from bottom on Touch ID device (iOS 12).",
+    "known_issues": "Heavy dependency list; iOS 11-13 selectors.",
+    "alternatives": [
+      "IOS-GESTURES-HOMEGESTURE-ENABLE-001",
+      "IOS-GESTURES-NEPTUNE-FLUID-001",
+      "IOS-GESTURES-HOMEDOCKX-REGION-001"
+    ],
+    "comparison": "All four repos share the same core trick (BSPlatform -homeButtonType -> 2 plus feeding the real type back into the SBHome/Lock/VolumeHardwareButton initialisers and remapping the screenshot chord to Lock+Home via SBPressGestureRecognizer). Neptune (LGPL-3.0) is the most complete (also patches SBLockHardwareButton 6/8-arg initialisers, guards everything behind prefs, per-app safe-area insets); HomeGesture-Full adds per-feature prefs and colour options but depends on several prefs libs; VitaTaf/HomeGesture is the minimal reference; HomeDockX (MIT) is the only permissive one and adds touch-region filtering. All are iOS 11-13 era and rootful (iphoneos-arm); on iOS 15+ the selectors differ and these need porting.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-STATUSBAR-HGFULL-MODERNSB-002",
+    "name_ko": "구형 기기에 iPhone X 스타일(노치형) 상태바 강제 적용",
+    "name_en": "Force the iPhone X (split) modern status bar on legacy devices",
+    "category": "statusbar",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "iPhone X status bar",
+      "아이폰 X 상태바",
+      "노치 상태바",
+      "UIStatusBar_Modern",
+      "_UIStatusBarVisualProvider_Split58",
+      "_UIStatusBarVisualProvider_RoundedPad_ForcedCellular",
+      "forceModern",
+      "_implementationClass",
+      "UIStatusBarWindow setStatusBar",
+      "상태바 스타일 변경"
+    ],
+    "summary": "Injected into UIKit apps: +[UIStatusBar_Base forceModern]/+_implementationClass/+_setImplementationClass: and +[UIStatusBarWindow setStatusBar:] return/force UIStatusBar_Modern; +[_UIStatusBarVisualProvider_iOS class] is swapped for _UIStatusBarVisualProvider_Split58 (iPhone X layout) or the iPad providers (Pad_ForcedCellular, RoundedPad_ForcedCellular on 12.1+); +[_UIStatusBar heightForOrientation:] minus 10 pt in portrait. Also hides carrier text (UIStatusBarServiceItemView) and disables the 'back to app' breadcrumb (_UIStatusBarData setBackNavigationEntry:). Blocklisted apps (IS_BLOCKED) are skipped.",
+    "call_flow": "app launch -> UIStatusBar_Base +_implementationClass -> UIStatusBar_Modern -> _UIStatusBarVisualProvider_iOS +class -> Split58",
+    "project": "midnightchip/HomeGesture-Full",
+    "commit": "3ec159f7556db39b13d727dc25db1d7188d72968",
+    "files": [
+      {
+        "path": "source/HGStatusBar.xm",
+        "lines": "1-154",
+        "role": "status bar class swaps"
+      }
+    ],
+    "classes": [
+      "UIStatusBar_Base",
+      "UIStatusBarWindow",
+      "_UIStatusBarVisualProvider_iOS",
+      "_UIStatusBar",
+      "_UIStatusBarData",
+      "UIStatusBarServiceItemView"
+    ],
+    "methods": [
+      "+forceModern",
+      "+_statusBarImplementationClass",
+      "+_implementationClass",
+      "+_setImplementationClass:",
+      "+setStatusBar:",
+      "+class",
+      "+heightForOrientation:",
+      "-setBackNavigationEntry:",
+      "-_serviceContentsImage"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps",
+      "com.apple.springboard"
+    ],
+    "prefs": "libcspreferences prefs object; all groups require /var/mobile/Library/Preferences/HomeGesture/setup to exist (setup wizard).",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware (>= 11.0); ctors gate on SYSTEM_VERSION >= 12.0 for status-bar/remap groups; HG11Compatibility.xm for iOS 11."
+    },
+    "version_differences": "iOS 12.0 required for the class swap; 12.1+ uses RoundedPad_ForcedCellular provider.",
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.spark.libsparkapplist",
+      "com.creaturecoding.libcspreferences",
+      "com.creaturesurvive.libcscolorpicker",
+      "org.thebigboss.libcolorpicker"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL; re-implement for MIT.",
+    "reuse_value": 4,
+    "disable_method": "Delete /var/mobile/Library/Preferences/HomeGesture/setup (all %init skipped) or toggle individual prefs; uninstall.",
+    "test_method": "Enable statusBarX, respring, open Settings: status bar shows split time-left / icons-right layout.",
+    "known_issues": "Some third-party apps lay out badly with the taller bar; blocklist exists.",
+    "alternatives": [
+      "IOS-STATUSBAR-NEPTUNE-MODERNSB-002"
+    ],
+    "comparison": "Code is credited to Neptune ('Thanks duraid'); Neptune's version is cleaner (per-app allowlist for large bar, chooses iPad provider otherwise). Both iOS 12-13 only.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-GESTURES-HGFULL-HOMEBAR-003",
+    "name_ko": "홈 바(필) 숨기기/색상 변경 및 잠금화면 힌트 제거",
+    "name_en": "Home bar (pill) hide/colour and Lock Screen hint removal",
+    "category": "gestures",
+    "subcategories": [
+      "lockscreen",
+      "theming"
+    ],
+    "keywords": [
+      "home bar color",
+      "홈 바 색상",
+      "홈 인디케이터 숨기기",
+      "MTLumaDodgePillView",
+      "MTStaticColorPillView pillColor",
+      "SBDashboardHomeAffordanceView",
+      "swipe up to unlock hint",
+      "teachable moments",
+      "page dots"
+    ],
+    "summary": "MTLumaDodgePillView -initWithFrame: returns NULL to remove the in-app home bar (pref hideBar inverted), MTStaticColorPillView -pillColor returns a colour from libcscolorpicker prefs on the Lock Screen, SBDashBoardTeachableMomentsContainerViewController -_updateTextLabel and -_addControlCenterGrabber are skipped to remove hints, SBDashBoardPageControl indicator colours set clear, SBReachabilitySettings setSystemWideSwipeDownHeight: forced 100.",
+    "call_flow": "MTLumaDodgePillView initWithFrame: -> nil ; MTStaticColorPillView pillColor -> prefs colour",
+    "project": "midnightchip/HomeGesture-Full",
+    "commit": "3ec159f7556db39b13d727dc25db1d7188d72968",
+    "files": [
+      {
+        "path": "source/HGSpringBoard.xm",
+        "lines": "322-400",
+        "role": "pill views and cover sheet"
+      },
+      {
+        "path": "source/HGSpringBoard.xm",
+        "lines": "456-520",
+        "role": "hints, dots, reachability"
+      }
+    ],
+    "classes": [
+      "MTLumaDodgePillView",
+      "MTStaticColorPillView",
+      "SBDashboardHomeAffordanceView",
+      "SBDashBoardTeachableMomentsContainerView",
+      "SBDashBoardTeachableMomentsContainerViewController",
+      "SBDashBoardPageControl",
+      "SBReachabilitySettings"
+    ],
+    "methods": [
+      "-initWithFrame:",
+      "-pillColor",
+      "-_createStaticHomeAffordance",
+      "-_addControlCenterGrabber",
+      "-_updateTextLabel",
+      "-_pageIndicatorColor",
+      "-setSystemWideSwipeDownHeight:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "MaterialKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "UIKit apps (status bar)"
+    ],
+    "prefs": "libcspreferences prefs object; all groups require /var/mobile/Library/Preferences/HomeGesture/setup to exist (setup wizard).",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware (>= 11.0); ctors gate on SYSTEM_VERSION >= 12.0 for status-bar/remap groups; HG11Compatibility.xm for iOS 11."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.spark.libsparkapplist",
+      "com.creaturecoding.libcspreferences",
+      "com.creaturesurvive.libcscolorpicker",
+      "org.thebigboss.libcolorpicker"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL; re-implement for MIT.",
+    "reuse_value": 3,
+    "disable_method": "Delete /var/mobile/Library/Preferences/HomeGesture/setup (all %init skipped) or toggle individual prefs; uninstall.",
+    "test_method": "Toggle hideBar / custom colour; view Lock Screen and an app.",
+    "known_issues": "Returning NULL from an initializer is crude (may crash if callers assume non-nil); pref naming inverted.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

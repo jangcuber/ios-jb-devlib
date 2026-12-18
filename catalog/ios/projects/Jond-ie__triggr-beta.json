@@ -1,0 +1,155 @@
+{
+  "id": "Jond-ie/triggr-beta",
+  "platform": "ios",
+  "curated": {
+    "summary": "Beta builds/notes repo for Triggr; source folders are from older betas (Tweak.x 2152 lines vs 2945 in main).",
+    "summary_ko": "Triggr 베타 저장소(GPL-3.0). 소스는 구 베타 - Jond-ie/triggr 사용.",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "categories": [
+      "actions_automation",
+      "hardware_buttons",
+      "statusbar"
+    ],
+    "notes": "Superseded by Jond-ie/triggr (analysed in depth); keep only for history.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Jond-ie/triggr-beta",
+      "owner": "Jond-ie",
+      "description": "Triggr beta builds and beta feedback. Releases: github.com/Jond-ie/triggr",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 18,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-11T03:51:58Z",
+      "created_at": "2026-09-30T07:36:25Z",
+      "default_branch": "main",
+      "size_kb": 3196,
+      "topics": [
+        "ios-tweak",
+        "jailbreak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "88f847a1b1aad9aae0412940f180ebe28766041f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2179,
+      "Header": 602,
+      "Logos": 2202
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.johndie.triggr"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "AltList",
+        "com.opa334.altlist",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AltList",
+      "AudioToolbox",
+      "LocalAuthentication",
+      "MobileCoreServices",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions",
+      "SBIconView",
+      "SBLockHardwareButton",
+      "SBLockHardwareButtonActions",
+      "SBRingerControl",
+      "SBUIBiometricResource",
+      "SBVolumeHardwareButton",
+      "SpringBoard",
+      "UIApplication",
+      "UIStatusBarManager",
+      "UIStatusBarWindow",
+      "UIStatusBar_Base"
+    ],
+    "hooked_class_count": 13,
+    "hook_method_count": 22,
+    "categories_auto": [
+      "hardware_buttons",
+      "statusbar",
+      "homescreen",
+      "actions_automation",
+      "springboard",
+      "audio_media"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "homescreen": 4,
+      "folders": 1,
+      "statusbar": 7,
+      "gestures": 1,
+      "hardware_buttons": 13,
+      "actions_automation": 4,
+      "display": 1,
+      "animations": 1,
+      "camera": 1,
+      "audio_media": 3,
+      "files_packages": 1,
+      "shortcuts": 1,
+      "system_utility": 2,
+      "debugging": 1,
+      "privacy_security_ux": 2,
+      "location_time": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

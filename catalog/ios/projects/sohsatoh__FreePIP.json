@@ -1,0 +1,150 @@
+{
+  "id": "sohsatoh/FreePIP",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-FLOAT-FREEPIP-UNSNAP-001"
+    ],
+    "categories": [
+      "floating_windows",
+      "audio_media",
+      "gestures"
+    ],
+    "ios_min": "13.0",
+    "ios_max": "14.x",
+    "ios_support": [
+      {
+        "range": "13.0-14.x",
+        "evidence": "source_analysis",
+        "source": "README: tested on iOS 13.7 device and iOS 14 simulator only; code has iOS13 and iOS14 hook variants; no version gates. Makefile only shows simulator TARGET 13.7:8.0."
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "jp.soh.freepip"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e",
+      "x86_64"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "FreePIP",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "maintenance": "stale (last push 2024-04; iOS 13-14)",
+    "code_quality": "medium",
+    "summary": "Lets the PiP window be moved freely (no corner snapping) and resized via SBPIP transforms. GPL-3.0.",
+    "summary_ko": "PiP 창을 모서리 스냅 없이 자유 이동/크기 조절. GPL-3.0.",
+    "related": [],
+    "alternatives": [],
+    "notes": "System PiP layout behaviour; GPL.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/sohsatoh/FreePIP",
+      "owner": "sohsatoh",
+      "description": "FreePIP is a tweak to un-snap and scale the view of Picture-in-Picture on iOS unlimitedly.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 27,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-04-12T02:34:44Z",
+      "created_at": "2021-01-21T03:27:59Z",
+      "default_branch": "main",
+      "size_kb": 41,
+      "topics": [
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "20319aa7090d86be823253d8502a24640590b2d0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 148,
+      "Header": 16
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "jp.soh.freepip"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "x86_64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBPIPContainerViewController",
+      "SBPIPInteractionController"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "floating_windows",
+      "springboard",
+      "animations",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "floating_windows": 4,
+      "animations": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

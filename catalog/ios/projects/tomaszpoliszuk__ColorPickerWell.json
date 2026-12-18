@@ -1,0 +1,120 @@
+{
+  "id": "tomaszpoliszuk/ColorPickerWell",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Color picker framework (UIColorWell-based) for preference bundles.",
+    "summary_ko": "설정 번들용 UIColorWell 기반 색상 선택 프레임워크",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "categories": [
+      "tweak_prefs",
+      "theming"
+    ],
+    "license_verified": "GPL-3.0 (LICENSE.md)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "Alternative to libcolorpicker/Alderis; GPL.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tomaszpoliszuk/ColorPickerWell",
+      "owner": "tomaszpoliszuk",
+      "description": "Color picker framework for developers",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 3,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-06-20T16:12:04Z",
+      "created_at": "2023-06-20T16:12:03Z",
+      "default_branch": "master",
+      "size_kb": 47,
+      "topics": [
+        "color-picker",
+        "colorpicker",
+        "ios",
+        "ipad",
+        "iphone",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "0350cb57954b88e17632b485230fa00ff4559a6f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 357,
+      "Header": 217,
+      "Objective-C++": 160
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tomaszpoliszuk.colorpickerwell"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "framework"
+      ],
+      "dependencies": [
+        "firmware",
+        "org.thebigboss.libcolorpicker"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "tweak_prefs",
+      "dock",
+      "display",
+      "theming",
+      "settings_app",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "dock": 1,
+      "display": 1,
+      "theming": 1,
+      "settings_app": 1,
+      "tweak_prefs": 2,
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

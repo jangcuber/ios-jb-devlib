@@ -1,0 +1,102 @@
+[
+  {
+    "id": "IOS-DEBUG-LOOKINLOADER-INJECT-001",
+    "name_ko": "선택한 앱에 LookinServer 주입해 UI 계층 2D/3D 검사 (흔들기 메뉴, AppList 앱별 토글)",
+    "name_en": "Inject LookinServer into selected apps for 2D/3D UI hierarchy inspection (shake menu, per-app AppList toggles)",
+    "category": "debugging",
+    "subcategories": [
+      "dev_runtime",
+      "app_settings"
+    ],
+    "keywords": [
+      "LookinLoader",
+      "LookinServer",
+      "UI 계층 검사",
+      "view hierarchy inspector",
+      "dlopen framework inject",
+      "motionEnded shake",
+      "Lookin_2D Lookin_3D",
+      "AppList ALSettingsKeyPrefix",
+      "앱별 활성화"
+    ],
+    "summary": "Filter com.apple.UIKit loads the tweak into every UIKit app; %ctor reads /var/mobile/Library/Preferences/com.chinapyg.lookin.plist and, only if 'LookinEnabled-<bundleID>' is true, dlopen()s /usr/lib/Lookin/LookinServer.framework/LookinServer and %init(UIDebug). The UIDebug group hooks UIResponder -motionEnded:withEvent: to show an alert on shake whose buttons post NSNotificationCenter notifications Lookin_2D / Lookin_3D / Lookin_Export, which LookinServer listens for. Per-app toggles come from a PreferenceLoader entry using AppList (ALSettingsKeyPrefix LookinEnabled-, ALSwitchCell sections for user/system apps); the desktop Lookin app connects over USB.",
+    "call_flow": "app launch -> %ctor -> prefs LookinEnabled-<bundle> -> dlopen(LookinServer) -> %init(UIDebug) ; shake -> UIResponder motionEnded (hook) -> alert -> post Lookin_2D/3D/Export",
+    "project": "creantan/LookinLoader",
+    "commit": "8b5c2e9cf3ec154d44dadaf1fdd4cbb4f6193c1a",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-64",
+        "role": "loader + shake menu"
+      },
+      {
+        "path": "LookinLoader.plist",
+        "lines": "1-1",
+        "role": "filter UIKit"
+      },
+      {
+        "path": "layout/Library/PreferenceLoader/Preferences/com.chinapyg.lookin.plist",
+        "lines": "1-40",
+        "role": "AppList per-app toggles"
+      },
+      {
+        "path": "control",
+        "lines": "1-11",
+        "role": "deps"
+      }
+    ],
+    "classes": [
+      "UIResponder",
+      "UIAlertView"
+    ],
+    "methods": [
+      "-motionEnded:withEvent:",
+      "-alertView:didDismissWithButtonIndex:"
+    ],
+    "functions": [
+      "dlopen",
+      "dlerror"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "all UIKit apps (opt-in per bundle id)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "8.0",
+      "max": "13.x",
+      "notes": "control description claims iOS 8~13 (developer_claim); UIAlertView usage; rootful paths (/usr/lib/Lookin, /var/mobile/...).",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "applist",
+      "LookinServer.framework (bundled binary, closed source)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "Tweak code GPL-3.0; bundled LookinServer.framework is a third-party binary (not covered by this repo's license). Re-implement the dlopen-per-app pattern instead of copying.",
+    "reuse_value": 3,
+    "disable_method": "Turn off the app's toggle in Settings > Lookin (takes effect on next app launch).",
+    "test_method": "Enable for a test app, launch, shake device, choose 2D Inspection; connect Lookin desktop app via USB.",
+    "known_issues": "Shake gesture hook affects all responders in enabled apps; bundled LookinServer version must match desktop Lookin version.",
+    "alternatives": [
+      "IOS-DEBUG-FLEX-ACTIVATE-001",
+      "IOS-DEBUG-FLEXIT-ACTIVATOR-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

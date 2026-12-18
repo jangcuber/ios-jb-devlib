@@ -1,0 +1,186 @@
+{
+  "id": "opa334/CCSupport",
+  "platform": "ios",
+  "curated": {
+    "name": "CCSupport",
+    "tier": "core",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "De-facto loader for third-party Control Center modules: adds /Library/ControlCenter/Bundles to CCSModuleRepository, bypasses the allow-list, moves CC config to its own plist, unlocks fixed modules, supports Info.plist/runtime module sizes, per-module Settings pages and a provider-bundle API.",
+    "summary_ko": "서드파티 제어 센터 모듈 로더의 사실상 표준. CCSModuleRepository에 /Library/ControlCenter/Bundles 경로를 추가하고 허용 목록을 무시하게 하며, 구성 파일을 별도 plist로 분리, 고정 모듈 해제, Info.plist/런타임 모듈 크기, 모듈별 설정 페이지, 프로바이더 번들 API를 제공.",
+    "ios_min": "11.0",
+    "ios_max": "17.x",
+    "ios_support": [
+      {
+        "range": "11.0-17.x",
+        "evidence": "source_analysis",
+        "source": "Tweak.xm version branches + control Depends firmware>=11.0"
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.opa334.ccsupport"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "libroot (rootless build)"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 16.5 SDK (rootless) / 14.5 SDK (rootful)"
+    ],
+    "categories": [
+      "controlcenter",
+      "settings_app",
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "CCSupport",
+      "제어센터 모듈",
+      "control center modules",
+      "CCSModuleRepository",
+      "CCSModuleProvider",
+      "CCSModuleSize"
+    ],
+    "known_conflicts": "Silo (com.ioscreatix.silo) — declared Conflicts/Replaces.",
+    "related": [
+      "theos/templates",
+      "Skittyblock/CCPage",
+      "dinhno12313/CCShortcutLauncher",
+      "Yves000/Crescendo",
+      "NoisyFlake/MagmaEvo"
+    ],
+    "notes": "Pinned. Reference implementation for anyone writing a CC module: ship a bundle with CCUIToggleModule/CCUIContentModule principal class to /Library/ControlCenter/Bundles and depend on com.opa334.ccsupport. Info.plist keys understood: CCSModuleSize, CCSGetModuleSizeAtRuntime, CCSPreferencesRootListController.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CONTROLCENTER-CCSUPPORT-LOADBUNDLES-001",
+      "IOS-CONTROLCENTER-CCSUPPORT-CONFIG-002",
+      "IOS-CONTROLCENTER-CCSUPPORT-PROVIDER-003",
+      "IOS-CONTROLCENTER-CCSUPPORT-SIZE-004",
+      "IOS-CONTROLCENTER-CCSUPPORT-SETTINGS-005",
+      "IOS-CONTROLCENTER-CCSUPPORT-HOMEPROVIDER-006",
+      "IOS-CONTROLCENTER-CCSUPPORT-SAFETY-007"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/opa334/CCSupport",
+      "owner": "opa334",
+      "description": "Support tweak for CC modules!",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 136,
+      "forks": 22,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-04-03T07:53:17Z",
+      "created_at": "2018-04-25T16:51:24Z",
+      "default_branch": "master",
+      "size_kb": 217,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "60acdd5b60995c401d3127af716eaeb4831c92d2",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1439,
+      "Header": 313,
+      "Objective-C": 112
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.opa334.ccsupport"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0 iphone:clang:14.5:11.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "ControlCenterServices",
+      "ControlCenterUI",
+      "ControlCenterUIKit",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CCSHPControlCenterModule",
+      "CCSModuleRepository",
+      "CCSModuleSettingsProvider",
+      "CCUIContentModuleContainerViewController",
+      "CCUIModuleCollectionViewController",
+      "CCUIModuleInstanceManager",
+      "CCUIModuleSettings",
+      "CCUISettingsListController",
+      "CCUISettingsModuleDescription",
+      "CCUISettingsModulesController",
+      "NSMutableArray",
+      "SBHomeScreenViewController",
+      "SettingsControllerSharedAcrossVersions"
+    ],
+    "hooked_class_count": 13,
+    "hook_method_count": 42,
+    "categories_auto": [
+      "controlcenter",
+      "homescreen",
+      "lockscreen",
+      "settings_app",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 3,
+      "lockscreen": 1,
+      "controlcenter": 23,
+      "settings_app": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

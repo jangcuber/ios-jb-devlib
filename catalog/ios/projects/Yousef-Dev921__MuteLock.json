@@ -1,0 +1,175 @@
+{
+  "id": "Yousef-Dev921/MuteLock",
+  "platform": "ios",
+  "curated": {
+    "name": "MuteLock",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Camera/mic privacy shield (iOS 15-16, rootless): refuses capture inputs, denies record permission, zeroes AudioUnitRender input; temporary unlock.",
+    "summary_ko": "카메라/마이크 차단 (iOS 15~16, rootless): 캡처 입력 거부, 녹음 권한 거부, AudioUnitRender 입력 0, 임시 해제.",
+    "ios_min": "15.0",
+    "ios_max": "16.x",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "categories": [
+      "camera",
+      "audio_media",
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "camera block",
+      "mic block",
+      "카메라 차단"
+    ],
+    "related": [
+      "Jond-ie/begonecia"
+    ],
+    "notes": "Owner-side privacy feature.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CAMERA-MUTELOCK-BLOCK-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Yousef-Dev921/MuteLock",
+      "owner": "Yousef-Dev921",
+      "description": "Block camera and microphone access on jailbroken iOS 15-16.5",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-12-29T10:34:18Z",
+      "created_at": "2025-12-20T17:10:46Z",
+      "default_branch": "main",
+      "size_kb": 42,
+      "topics": [
+        "camera",
+        "dopamine",
+        "dopamine-2",
+        "dopamine-jailbreak",
+        "ios",
+        "jailbreak",
+        "microphone",
+        "privacy",
+        "privacy-protection",
+        "privacy-tools",
+        "security",
+        "security-tools",
+        "theos",
+        "theos-tweak",
+        "tweak",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a83832d652ce01a664544c9fee8a52f0e86dc173",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 158,
+      "Logos": 261,
+      "Objective-C": 545
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mutelock.tweak"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "bsm",
+        "ellekit",
+        "firmware",
+        "libhooker",
+        "mobilesubstrate",
+        "preferenceloader",
+        "substitute"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.mediaserverd"
+      ],
+      "target_executables": [
+        "coreaudiod"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "IOKit",
+      "Preferences",
+      "UIKit",
+      "mach"
+    ],
+    "hooked_classes": [
+      "AVAudioSession",
+      "AVCaptureSession",
+      "UIImagePickerController"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "camera",
+      "audio_media",
+      "lockscreen",
+      "battery_charging",
+      "system_utility",
+      "debugging"
+    ],
+    "category_scores": {
+      "lockscreen": 1,
+      "battery_charging": 1,
+      "camera": 5,
+      "audio_media": 4,
+      "system_utility": 1,
+      "debugging": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

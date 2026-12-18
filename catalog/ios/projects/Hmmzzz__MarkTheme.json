@@ -1,0 +1,168 @@
+{
+  "id": "Hmmzzz/MarkTheme",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Modular theme engine and manager for modern rootless/RootHide iOS 17+, compatible with SnowBoard- and IconBundles-style .theme assets, with audited import pipeline.",
+    "summary_ko": "iOS 17+ rootless/RootHide용 모듈식 테마 엔진·관리자(SnowBoard/IconBundles .theme 호환).",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "categories": [
+      "theming"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "17.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": true,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). GPL-3.0 -> reference-only code. Modern counterpart to NeonBoard/Anemone; strong candidate for future deep analysis (iOS 17+ icon theming path)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Hmmzzz/MarkTheme",
+      "owner": "Hmmzzz",
+      "description": "A modular theme engine and manager for modern jailbroken iOS.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 14,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T10:37:37Z",
+      "created_at": "2026-08-19T02:43:02Z",
+      "default_branch": "main",
+      "size_kb": 4228,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "objective-c",
+        "roothide",
+        "rootless",
+        "theme-engine",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "63b9d83e587a9289afc6b339317caff82f693342",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 8374,
+      "Objective-C": 83266
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.hmmzzz.marktheme"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:17.0"
+      ],
+      "min_ios_from_target": [
+        "17.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "roothide"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "#",
+        "$(MARKTHEME_PATH_LIBRARIES)",
+        "API",
+        "RootHide-compatible",
+        "The",
+        "ellekit",
+        "exposes",
+        "firmware",
+        "its",
+        "jbroot",
+        "roothide",
+        "rootless",
+        "same",
+        "stub",
+        "the",
+        "uikittools",
+        "while",
+        "z"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.SharingUIService",
+        "com.apple.Spotlight",
+        "com.apple.mobilephone",
+        "com.apple.mobileslideshow",
+        "com.apple.sharingd",
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "iconservicesagent"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "CoreGraphics",
+      "CydiaSubstrate",
+      "ImageIO",
+      "QuartzCore",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "arpa",
+      "dispatch",
+      "mach",
+      "netinet",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "theming",
+      "settings_app",
+      "connectivity"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "theming": 2,
+      "settings_app": 1,
+      "connectivity": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

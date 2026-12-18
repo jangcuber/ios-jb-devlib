@@ -1,0 +1,110 @@
+{
+  "id": "ToBeDefined/LookinServerBridge",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Loads LookinServer into any app on jailbroken devices (2020).",
+    "summary_ko": "탈옥 기기의 모든 앱을 Lookin으로 보기",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "categories": [
+      "debugging"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "Alternative to creantan/LookinLoader.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ToBeDefined/LookinServerBridge",
+      "owner": "ToBeDefined",
+      "description": "使用 Lookin 查看 iOS 越狱设备上所有的 App",
+      "language": "Objective-C++",
+      "license": "MIT",
+      "stars": 38,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-01-07T03:32:30Z",
+      "created_at": "2019-11-06T05:31:02Z",
+      "default_branch": "master",
+      "size_kb": 5148,
+      "topics": [
+        "jailbreak",
+        "jailbreak-tweak",
+        "lookin",
+        "lookinserver"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "f2e85945f15f11b5b6819f23e3a9a9aa784ecce0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C++": 126
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "tbd.tech.LookinServerBridge"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "springboard",
+      "animations",
+      "tweak_prefs",
+      "debugging",
+      "dev_runtime",
+      "app_dev"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "animations": 1,
+      "tweak_prefs": 1,
+      "debugging": 1,
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

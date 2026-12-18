@@ -1,0 +1,169 @@
+{
+  "id": "itsAllexB/SplitViewEnabler-iOS12",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-IPADOS-SPLITVIEWENABLER-MEDUSA-001"
+    ],
+    "categories": [
+      "ipados",
+      "multitasking"
+    ],
+    "ios_min": "12.0",
+    "ios_max": "12.5.x",
+    "ios_support": [
+      {
+        "range": "12.0-12.5.x",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 12.0), (<< 13.0); research comments for iOS 12.5.x SpringBoard 3757.146."
+      }
+    ],
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "package_ids": [
+      "com.itsallexb.splitviewenabler"
+    ],
+    "archs": [
+      "arm64"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "SplitViewEnabler (iOS 12)",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "maintenance": "recent push (2026-11) but targets iOS 12 only",
+    "code_quality": "medium",
+    "summary": "Enables iPad split view / slide over (Medusa) on iPhone iOS 12 by forcing SpringBoard Medusa capability checks. GPL-3.0.",
+    "summary_ko": "iOS 12 iPhone에서 Medusa(분할화면/슬라이드오버) 기능 활성화. GPL-3.0 → GPL 프로젝트에서만 재사용.",
+    "related": [
+      "khanhduytran0/TrollPad"
+    ],
+    "alternatives": [
+      "khanhduytran0/TrollPad"
+    ],
+    "notes": "GPL-3.0; use TrollPad/MilkyWay for modern iOS.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/itsAllexB/SplitViewEnabler-iOS12",
+      "owner": "itsAllexB",
+      "description": "Split View + Slide Over on iOS 12 iPads that Apple limited to Slide Over (iPad mini 2/3, iPad Air).",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-07T03:25:47Z",
+      "created_at": "2026-10-27T10:23:50Z",
+      "default_branch": "main",
+      "size_kb": 464,
+      "topics": [
+        "ios12",
+        "ipad",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "ae7e89ac1ba5f95ae02fa023df0a0e517bc2a43d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 81,
+      "Objective-C": 43
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.itsallexb.splitviewenabler"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "SBPlatformController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "multitasking",
+      "ipados",
+      "homescreen",
+      "dock",
+      "safari",
+      "settings_app"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "dock": 1,
+      "multitasking": 3,
+      "safari": 1,
+      "settings_app": 1,
+      "ipados": 3,
+      "location_time": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

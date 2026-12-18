@@ -1,0 +1,85 @@
+[
+  {
+    "id": "IOS-STATUSBAR-VBD-FILL-001",
+    "name_ko": "상태바 배터리를 세로 방향으로 채우기 (Orion/Swift)",
+    "name_en": "Vertical battery fill in status bar (Orion Swift hook)",
+    "category": "statusbar",
+    "subcategories": [
+      "battery_charging",
+      "theming"
+    ],
+    "keywords": [
+      "세로 배터리",
+      "vertical battery",
+      "_UIBatteryView",
+      "fillLayer",
+      "_updateFillLayer",
+      "Orion",
+      "Swift tweak",
+      "ClassHook",
+      "배터리 채움 방향"
+    ],
+    "summary": "Swift tweak using Orion: ClassHook<_UIBatteryView> overrides setFillLayer(_:) and _updateFillLayer() and re-frames target.fillLayer so height (not width) is proportional to UIDevice.current.batteryLevel (0-100% -> 0..7.33 px, anchored at bottom), with cornerRadius 1. Minimal example of Orion ClassHook + orion:new helper on a UIKit private view.",
+    "call_flow": "_UIBatteryView -setFillLayer:/-_updateFillLayer (Orion hook) -> fillLogic() -> fillLayer.frame = (2, 9.33-h, 18, h) where h = batteryLevel*7.33",
+    "project": "Andrew6rant/VerticalBatteryDrain",
+    "commit": "1ad07967d1d851e50ab039c90831cfcd0f956728",
+    "files": [
+      {
+        "path": "Sources/VerticalBatteryDrain/Tweak.x.swift",
+        "lines": "1-18",
+        "role": "Orion hook"
+      },
+      {
+        "path": "Makefile",
+        "lines": "1-13",
+        "role": "Orion/Swift theos build"
+      }
+    ],
+    "classes": [
+      "_UIBatteryView"
+    ],
+    "methods": [
+      "-setFillLayer:",
+      "-_updateFillLayer"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "Orion"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "12.2",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=12.2 and Makefile TARGET 12.2; no upper bound evidence. Hard-coded pixel geometry assumes a particular battery glyph size."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "Orion runtime (dev.theos.orion14)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall io.github.andrew6rant.verticalbatterydrain.",
+    "test_method": "Respring; status bar battery fill drains top-down.",
+    "known_issues": "Hard-coded geometry (18x9.33 px) breaks on other glyph sizes / iOS 16+ percentage battery. Uses UIDevice.batteryLevel which needs batteryMonitoringEnabled.",
+    "alternatives": [
+      "IOS-STATUSBAR-AMPERE-IOS16STYLE-003",
+      "IOS-STATUSBAR-BBUDDY-ICON-001"
+    ],
+    "comparison": "Smallest example; Ampere is the robust choice for full restyling.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

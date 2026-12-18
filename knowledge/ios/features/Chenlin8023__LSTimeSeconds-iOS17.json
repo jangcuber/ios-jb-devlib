@@ -1,0 +1,287 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-LSTIMESEC-SECONDS-001",
+    "name_ko": "잠금화면 시계에 초 단위 표시 (iOS 16/17 포스터 시계)",
+    "name_en": "Show live seconds in the iOS 16/17 lock screen clock",
+    "category": "lockscreen",
+    "subcategories": [
+      "location_time"
+    ],
+    "keywords": [
+      "잠금화면 초 표시",
+      "시계 초",
+      "seconds on lock screen",
+      "lock screen clock seconds",
+      "CSProminentTimeView",
+      "setOverrideString",
+      "_timeFormatter",
+      "NSTimer",
+      "HH:mm:ss"
+    ],
+    "summary": "Weakly tracks on-screen CSProminentTimeView/SBFLockScreenDateView instances (NSHashTable weakObjects registered in -didMoveToWindow/-viewWillAppear of CSProminentDisplayViewController, removed in -willMoveToWindow:/-dealloc). A 1 s NSTimer in NSRunLoopCommonModes rewrites the text: sets the view's _timeFormatter dateFormat to HH:mm:ss / h:mm:ss a (derived from the locale's short time style), advances the _date ivar, calls -setOverrideString:, sets the label text and calls -_updateTimeString:. -setDate: also patches the formatter. Skips views in poster editing (usesEditingLayout or class names containing Editing/Switcher/Gallery).",
+    "call_flow": "CSProminentDisplayViewController -viewWillAppear: -> registerActiveTimeView(_timeView) -> startTimerIfNeeded -> NSTimer 1s -> updateTimeViewInstance -> _timeFormatter.dateFormat / -setOverrideString: / textLabel.text",
+    "project": "Chenlin8023/LSTimeSeconds-iOS17",
+    "commit": "c0de3e22ebb20b642e97bfa8cbdd1786eb3ba0eb",
+    "files": [
+      {
+        "path": "LSTimeSeconds.xm",
+        "lines": "44-61",
+        "role": "poster editing detection"
+      },
+      {
+        "path": "LSTimeSeconds.xm",
+        "lines": "136-341",
+        "role": "format, per-view update, timer, weak registry"
+      },
+      {
+        "path": "LSTimeSeconds.xm",
+        "lines": "386-498",
+        "role": "CSProminentDisplayViewController/CSProminentTimeView hooks"
+      }
+    ],
+    "classes": [
+      "CSProminentTimeView",
+      "CSProminentDisplayViewController",
+      "SBFLockScreenDateView"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-viewWillAppear:",
+      "-viewIsAppearing:",
+      "-didMoveToWindow",
+      "-willMoveToWindow:",
+      "-setDate:",
+      "-setOverrideString:",
+      "-_updateTimeString:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Domain com.b4db1r3.lstsprefs via CFPreferencesAppSynchronize + CFPreferencesCopyAppValue, falling back to plist files under /var/mobile, /var/jb and /.jbroot; Darwin notification com.b4db1r3.lstsprefs/reloadPrefs reloads and starts/stops the timer.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "17.2.1",
+      "notes": "README/control claim device test on iOS 17.2.1 (RootHide) and iOS 16.0.3 (rootless); TARGET 16.5:15.0. Values outside those are unverified.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT (fork of LSTimeSeconds by b4db1r3 & SINI). Copy with notice.",
+    "reuse_value": 4,
+    "disable_method": "Toggle 'enabled' in Settings > LSTimeSeconds (posts reloadPrefs, timer stops); uninstall the deb.",
+    "test_method": "Lock the device with screen on: seconds tick each second; long-press to enter poster editing and confirm the clock is untouched.",
+    "known_issues": "Many defensive performSelector/valueForKey probes (different selectors per iOS); 1 s timer costs battery if not stopped when screen off.",
+    "alternatives": [
+      "IOS-LOCKSCREEN-LSRESTORE-CLOCK-001",
+      "IOS-LOCKSCREEN-FLEXCLOCK-DIGITS-001"
+    ],
+    "comparison": "Text-override approach (setOverrideString + formatter) works on 16-17 poster clocks; FlexClock instead hides the label and draws images (iOS 18).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-LSTIMESEC-SCALE-002",
+    "name_ko": "잠금화면 시계 글자 크기 배율·세로 위치 조절",
+    "name_en": "Scale lock screen clock font and offset vertically",
+    "category": "lockscreen",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "시계 크기",
+      "시계 위치 조절",
+      "clock size",
+      "clock offset",
+      "CSProminentTimeView layoutSubviews",
+      "baseFont",
+      "objc_setAssociatedObject",
+      "font scale"
+    ],
+    "summary": "In CSProminentTimeView -layoutSubviews the label is found (textLabel / _textLabel / _UIAnimatingLabel subview), the original point size and label Y are cached once with associated objects (to avoid oscillation), the font is set to baseFont * scale only when it differs by >0.5pt, label width is widened to fit the 'HH:mm:ss' sample and centered, and origin.y = originalY + yOffset. SBFLockScreenDateView -layoutSubviews applies the same Y offset to _timeLabel.",
+    "call_flow": "CSProminentTimeView -layoutSubviews -> %orig -> cache original size/Y -> label.font = baseFont*scale -> label.frame (centered width, y offset)",
+    "project": "Chenlin8023/LSTimeSeconds-iOS17",
+    "commit": "c0de3e22ebb20b642e97bfa8cbdd1786eb3ba0eb",
+    "files": [
+      {
+        "path": "LSTimeSeconds.xm",
+        "lines": "500-600",
+        "role": "CSProminentTimeView layout hook"
+      },
+      {
+        "path": "LSTimeSeconds.xm",
+        "lines": "624-685",
+        "role": "SBFLockScreenDateView layout hook"
+      }
+    ],
+    "classes": [
+      "CSProminentTimeView",
+      "SBFLockScreenDateView",
+      "_UIAnimatingLabel"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-baseFont",
+      "-primaryFont"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Domain com.b4db1r3.lstsprefs via CFPreferencesAppSynchronize + CFPreferencesCopyAppValue, falling back to plist files under /var/mobile, /var/jb and /.jbroot; Darwin notification com.b4db1r3.lstsprefs/reloadPrefs reloads and starts/stops the timer.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "17.2.1",
+      "notes": "README/control claim device test on iOS 17.2.1 (RootHide) and iOS 16.0.3 (rootless); TARGET 16.5:15.0. Values outside those are unverified.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT (fork of LSTimeSeconds by b4db1r3 & SINI). Copy with notice.",
+    "reuse_value": 3,
+    "disable_method": "Toggle 'enabled' in Settings > LSTimeSeconds (posts reloadPrefs, timer stops); uninstall the deb.",
+    "test_method": "Change scale/offset sliders in prefs, lock: clock size/position follows without respring.",
+    "known_issues": "Frame changes on the label can be overwritten by later system layout; relies on caching the first observed Y.",
+    "alternatives": [
+      "IOS-LOCKSCREEN-LSRESTORE-CLOCK-001",
+      "IOS-LOCKSCREEN-SHRINKTIME-SCALE-001"
+    ],
+    "comparison": "LockScreenRestore substitutes setFrame/setCenter values (more stable); this one edits label frames in layoutSubviews with cached originals (simpler, cross 16/17).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AOD-LSTIMESEC-BACKLIGHT-003",
+    "name_ko": "화면 꺼짐/켜짐(백라이트) 상태 감지로 타이머 정지",
+    "name_en": "Observe screen blank/unblank (backlight) to pause work",
+    "category": "aod",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "화면 꺼짐 감지",
+      "백라이트 상태",
+      "screen off detection",
+      "SBBacklightController",
+      "backlight:didCompleteUpdateToState:forEvent:",
+      "com.apple.springboard.hasBlankedScreen",
+      "com.apple.springboard.lockstate",
+      "AOD"
+    ],
+    "summary": "Two signals: hook -[SBBacklightController backlight:didCompleteUpdateToState:forEvent:] (state 2 = blanked/AOD dim -> stop timer; else restart) and Darwin notifications com.apple.springboard.hasBlankedScreen, com.apple.springboard.lockstate and com.apple.iokit.hid.displayStatus. The rootless variant stops trusting g_isScreenOff in the tick because on iOS 16 the backlight state=2 callback can arrive after the wake notification and stick.",
+    "call_flow": "SBBacklightController -backlight:didCompleteUpdateToState:forEvent: -> state==2 ? stopTimer : startTimerIfNeeded+updateAllActiveViews; Darwin hasBlankedScreen -> onScreenBlanked",
+    "project": "Chenlin8023/LSTimeSeconds-iOS17",
+    "commit": "c0de3e22ebb20b642e97bfa8cbdd1786eb3ba0eb",
+    "files": [
+      {
+        "path": "LSTimeSeconds.xm",
+        "lines": "263-294",
+        "role": "tick gated by screen-off"
+      },
+      {
+        "path": "LSTimeSeconds.xm",
+        "lines": "369-384",
+        "role": "Darwin callbacks"
+      },
+      {
+        "path": "LSTimeSeconds.xm",
+        "lines": "602-622",
+        "role": "SBBacklightController hook"
+      },
+      {
+        "path": "LSTimeSeconds.xm",
+        "lines": "687-731",
+        "role": "%ctor observers"
+      },
+      {
+        "path": "rootless/LSTimeSeconds.xm",
+        "lines": "281-291",
+        "role": "rootless tick ignores out-of-order screen state"
+      }
+    ],
+    "classes": [
+      "SBBacklightController"
+    ],
+    "methods": [
+      "-backlight:didCompleteUpdateToState:forEvent:"
+    ],
+    "functions": [
+      "CFNotificationCenterAddObserver",
+      "CFNotificationCenterGetDarwinNotifyCenter"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Domain com.b4db1r3.lstsprefs via CFPreferencesAppSynchronize + CFPreferencesCopyAppValue, falling back to plist files under /var/mobile, /var/jb and /.jbroot; Darwin notification com.b4db1r3.lstsprefs/reloadPrefs reloads and starts/stops the timer.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "17.2.1",
+      "notes": "README/control claim device test on iOS 17.2.1 (RootHide) and iOS 16.0.3 (rootless); TARGET 16.5:15.0. Values outside those are unverified.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT (fork of LSTimeSeconds by b4db1r3 & SINI). Copy with notice.",
+    "reuse_value": 4,
+    "disable_method": "Toggle 'enabled' in Settings > LSTimeSeconds (posts reloadPrefs, timer stops); uninstall the deb.",
+    "test_method": "Enable log (/var/mobile/Library/LSTimeSeconds.log): press side button and watch 'state=2' / stopTimer lines.",
+    "known_issues": "Notification ordering is unreliable on iOS 16 (documented in the rootless source comment).",
+    "alternatives": [
+      "IOS-LOCKSCREEN-AFTERLOCK-LOCKSTATE-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

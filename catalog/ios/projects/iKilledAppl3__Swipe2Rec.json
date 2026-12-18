@@ -1,0 +1,148 @@
+{
+  "id": "iKilledAppl3/Swipe2Rec",
+  "platform": "ios",
+  "curated": {
+    "name": "Swipe2Rec",
+    "summary": "Status bar swipe starts/stops screen recording.",
+    "summary_ko": "상태바 스와이프로 화면 녹화 시작/중지(MIT).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "low",
+    "verification": "source_analysis",
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "com.ikilledappl3.swipe2rec"
+    ],
+    "categories": [
+      "statusbar",
+      "gestures"
+    ],
+    "features": [
+      "IOS-STATUSBAR-SWIPE2REC-RECORD-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iKilledAppl3/Swipe2Rec",
+      "owner": "iKilledAppl3",
+      "description": "An awesome Cydia/Sileo tweak that allows you to record your screen with just a swipe on the StatusBar!",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 11,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-07-26T06:46:25Z",
+      "created_at": "2018-07-26T06:36:31Z",
+      "default_branch": "master",
+      "size_kb": 507,
+      "topics": [
+        "cydia",
+        "cydia-tweak",
+        "cydiasubstrate",
+        "electra-jailbreak-toolkit",
+        "logos",
+        "mobilesubstrate",
+        "objective-c",
+        "objective-c-plus-plus",
+        "theos",
+        "tweak",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "ee118f3a518ce3a25bc822375b13c11b17694ee3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 102,
+      "Header": 52,
+      "Objective-C++": 53
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ikilledappl3.swipe2rec"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "MobileGestalt",
+        "cephei",
+        "cepheiprefs",
+        "mobilesubstrate",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "Cephei",
+      "CepheiPrefs",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "UIStatusBar",
+      "UIStatusBar_Modern"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "statusbar",
+      "tweak_prefs",
+      "files_packages",
+      "gestures",
+      "ipados",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "statusbar": 5,
+      "gestures": 1,
+      "tweak_prefs": 2,
+      "files_packages": 2,
+      "ipados": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

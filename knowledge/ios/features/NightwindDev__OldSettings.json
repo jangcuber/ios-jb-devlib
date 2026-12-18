@@ -1,0 +1,80 @@
+[
+  {
+    "project": "NightwindDev/OldSettings",
+    "commit": "044cad41830311225928cd91e905847b694f6662",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "reuse": "full",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "id": "IOS-SETTINGS-OLDSETTINGS-IOS14LOOK-001",
+    "name_ko": "설정 앱을 iOS 14 스타일(둥근 모서리 없는 grouped 테이블)로",
+    "name_en": "iOS 14-style Settings app: non-inset grouped tables and legacy nav bar",
+    "category": "settings_app",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "old settings",
+      "iOS 14 설정",
+      "설정 앱 디자인",
+      "inset grouped",
+      "UITableViewStyleGrouped",
+      "_sectionContentInset",
+      "PreferencesAppController",
+      "scrollEdgeAppearance",
+      "UITableView style"
+    ],
+    "summary": "Inside the Preferences app, UITableView -style returns UITableViewStyleGrouped and -initWithFrame:style: forces Grouped (instead of InsetGrouped) except for keyboard/input view controllers (UIInputViewController / UIInputWindowController ancestors via _viewControllerForAncestor); the private -_sectionContentInset getter/setter zero left/right insets so cells span edge-to-edge. -[PreferencesAppController application:didFinishLaunchingWithOptions:] sets UINavigationBar.appearance scrollEdgeAppearance to a default-background appearance (opaque bar like iOS 14). A commented layoutSubviews workaround documents an iOS 15 dark-mode color bug.",
+    "call_flow": "Settings launch -> PreferencesAppController didFinishLaunching (nav appearance) -> any UITableView init -> style Grouped + zero section insets",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-100",
+        "role": "all hooks"
+      }
+    ],
+    "classes": [
+      "UITableView",
+      "PreferencesAppController",
+      "UINavigationBar",
+      "UINavigationBarAppearance"
+    ],
+    "methods": [
+      "-style",
+      "-initWithFrame:style:",
+      "-_sectionContentInset",
+      "-_setSectionContentInset:",
+      "-application:didFinishLaunchingWithOptions:"
+    ],
+    "frameworks": [
+      "UIKit",
+      "Preferences"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET latest:15.0; README: 'iOS 15+ Settings app'.",
+      "evidence": "source_analysis"
+    },
+    "disable_method": "Uninstall; Settings restarts (INSTALL_TARGET_PROCESSES = Preferences).",
+    "test_method": "Open Settings: rows are full width without rounded section cards.",
+    "known_issues": "Hooks every UITableView in Preferences incl. third-party prefs bundles.",
+    "functions": [],
+    "alternatives": []
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "id": "34306/watched",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/34306/watched",
+      "owner": "34306",
+      "description": "An open source tweak that help end-users can paired your own Apple Watch on new watchOS version with old iOS",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 209,
+      "forks": 16,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-07T03:36:16Z",
+      "created_at": "2024-03-02T03:11:47Z",
+      "default_branch": "main",
+      "size_kb": 17,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "803901f327e6030194706a967cf381705a34e48c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 183
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.34306.watched"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "roothide"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "SpringBoard"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "ACXRemoteApplication",
+      "NRDevice",
+      "NRMutableDevice",
+      "NRPairingCompatibilityVersionInfo"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 13,
+    "categories_auto": [
+      "backup_restore",
+      "system_utility"
+    ],
+    "category_scores": {
+      "backup_restore": 1,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

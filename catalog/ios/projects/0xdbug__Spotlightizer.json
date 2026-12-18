@@ -1,0 +1,141 @@
+{
+  "id": "0xdbug/Spotlightizer",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Customize Spotlight appearance (colors).",
+    "summary_ko": "Spotlight 모양(색상) 커스터마이즈.",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "siri_search",
+      "theming"
+    ],
+    "verification": "metadata_only",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT; depends on libcolorpicker / Cephei."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/0xdbug/Spotlightizer",
+      "owner": "0xdbug",
+      "description": "Spotlightizer allows you to customize your iOS Spotlight.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-05-31T13:47:03Z",
+      "created_at": "2020-01-04T10:37:56Z",
+      "default_branch": "master",
+      "size_kb": 85,
+      "topics": [
+        "cydia",
+        "cydia-tweak",
+        "ios",
+        "iphone",
+        "logos",
+        "objective-c",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "daebde5d8255176bd11d3498a59963c7aa42b898",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 122,
+      "Header": 56,
+      "Objective-C": 38
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "cf.1di4r.spotlightizer"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "colorpicker",
+        "mobilesubstrate",
+        "org.thebigboss.libcolorpicker",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.MaterialKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "SBHomeScreenSpotlightViewController",
+      "SBSpotlightNavigationController",
+      "UIGroupTableViewCellBackground",
+      "_MTStaticVibrantColorMaterialView"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "homescreen",
+      "files_packages",
+      "display",
+      "theming",
+      "tweak_prefs",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "display": 1,
+      "theming": 1,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "app_tweaks_social": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

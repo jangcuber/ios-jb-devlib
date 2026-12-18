@@ -1,0 +1,115 @@
+{
+  "id": "upbit/My-iDevice-Tools",
+  "platform": "ios",
+  "curated": {
+    "summary": "Console tools for iOS built with Theos (bundle_ids etc.).",
+    "summary_ko": "iOS 콘솔 도구 모음(MIT).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "system_utility"
+    ],
+    "notes": "CLI tools; not executed.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/upbit/My-iDevice-Tools",
+      "owner": "upbit",
+      "description": "A set of console tools for iOS devices",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 55,
+      "forks": 23,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-01-16T01:17:37Z",
+      "created_at": "2014-11-12T10:39:52Z",
+      "default_branch": "master",
+      "size_kb": 31,
+      "topics": [
+        "keychain",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "1e91c1feb0b16278c8738ad106f79d5ed13f1f76",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C++": 447
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.zzz.my-idevice-tools"
+      ],
+      "theos_targets": [
+        "iphone:8.1"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7",
+        "armv7s"
+      ],
+      "control_architectures": [
+        "iphoneos-arm, applist (>= 1.4.1)"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool"
+      ],
+      "dependencies": [
+        "Version: 0.1",
+        "applist",
+        "sqlite3"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Security"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "actions_automation",
+      "app_settings",
+      "tweak_prefs",
+      "system_utility",
+      "phone_messages",
+      "connectivity"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "app_settings": 1,
+      "tweak_prefs": 1,
+      "system_utility": 1,
+      "phone_messages": 1,
+      "connectivity": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

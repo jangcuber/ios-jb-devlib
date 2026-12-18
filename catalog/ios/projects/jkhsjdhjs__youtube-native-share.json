@@ -1,0 +1,101 @@
+{
+  "id": "jkhsjdhjs/youtube-native-share",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/jkhsjdhjs/youtube-native-share",
+      "owner": "jkhsjdhjs",
+      "description": "iOS Tweak to bypass YouTubes own share sheet and use the system activity view instead. Removes source identifiers (si).",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 47,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-04-10T13:48:51Z",
+      "created_at": "2024-01-24T21:09:03Z",
+      "default_branch": "main",
+      "size_kb": 3734,
+      "topics": [
+        "ios",
+        "ios-tweak",
+        "privacy",
+        "theos-tweak",
+        "youtube"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "5490699e048ab7627711df20c685990cfde5bdb8",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 191
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.jkhsjdhjs.youtube-native-share"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:8.0"
+      ],
+      "min_ios_from_target": [
+        "8.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "ELMPBShowActionSheetCommand",
+      "YTShareEntityEndpointCommandHandler"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "app_tweaks_social",
+      "display",
+      "ipados"
+    ],
+    "category_scores": {
+      "display": 1,
+      "ipados": 1,
+      "app_tweaks_social": 6
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

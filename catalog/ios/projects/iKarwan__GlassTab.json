@@ -1,0 +1,92 @@
+{
+  "id": "iKarwan/GlassTab",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/iKarwan/GlassTab",
+      "owner": "iKarwan",
+      "description": "YT Liquid Glass Floating Tab Bar",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-31T03:17:09Z",
+      "created_at": "2026-10-25T17:48:50Z",
+      "default_branch": "main",
+      "size_kb": 10,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "d3ab10c5f24e5774725e8efedf16c6285eca255a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 76
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.ikghd.glasstab"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "roothide"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "M3CLiquidGlass",
+      "YTColdConfig",
+      "YTFloatingBarExperiment",
+      "YTFloatingPivotBarView",
+      "YTPivotBarView"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "app_tweaks_social": 8
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

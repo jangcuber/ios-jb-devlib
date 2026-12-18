@@ -1,0 +1,82 @@
+[
+  {
+    "id": "IOS-STATUSBAR-SWIPE2REC-RECORD-001",
+    "name_ko": "상태바 좌우 스와이프로 화면 녹화 시작/중지 (RPScreenRecorder 시스템 녹화)",
+    "name_en": "Swipe the status bar left/right to start/stop system screen recording (RPScreenRecorder)",
+    "category": "statusbar",
+    "subcategories": [
+      "gestures",
+      "actions_automation"
+    ],
+    "keywords": [
+      "status bar swipe",
+      "상태바 스와이프",
+      "화면 녹화 시작",
+      "screen recording",
+      "RPScreenRecorder startRecordingWithMicrophoneEnabled:windowToRecord:systemRecording:handler:",
+      "stopSystemRecording",
+      "UIStatusBar_Modern layoutSubviews gesture"
+    ],
+    "summary": "In UIStatusBar and UIStatusBar_Modern -layoutSubviews enables interaction and (once, if no recognizers yet) adds left/right UISwipeGestureRecognizers. Left: [[RPScreenRecorder sharedRecorder] startRecordingWithMicrophoneEnabled:windowToRecord:self systemRecording:YES handler:nil] (private system recording - saves to Photos like CC); right: stopSystemRecording:.",
+    "project": "iKilledAppl3/Swipe2Rec",
+    "commit": "ee118f3a518ce3a25bc822375b13c11b17694ee3",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "10-101",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "UIStatusBar",
+      "UIStatusBar_Modern",
+      "RPScreenRecorder"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-startRecordingWithMicrophoneEnabled:windowToRecord:systemRecording:handler:",
+      "-stopSystemRecording:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "ReplayKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "apps"
+    ],
+    "prefs": "Cephei com.ikilledappl3.swipe2rec (kEnabled, kUseMicrophone).",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "UIStatusBar_Modern + RPScreenRecorder system recording (iOS 11+); no firmware constraint in control."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: keep copyright notice.",
+    "reuse_value": 2,
+    "disable_method": "kEnabled pref.",
+    "test_method": "Swipe left on status bar: recording starts.",
+    "known_issues": "'if (self.gestureRecognizers) return' skips if any recognizer exists (may never add on iOS 13+ where SpringBoard owns the status bar).",
+    "alternatives": [
+      "IOS-STATUSBAR-TRIGGR-HOLDSWIPE-003",
+      "IOS-STATUSBAR-TAPPY-TIMETAP-001"
+    ],
+    "comparison": "Status bar swipe in-process (Swipe2Rec) vs Triggr's SpringBoard status bar swipe/hold detection (works over apps on iOS 15+). Use Triggr's site for new work; the RPScreenRecorder systemRecording call is the reusable part.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

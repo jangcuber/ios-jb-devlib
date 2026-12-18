@@ -1,0 +1,201 @@
+[
+  {
+    "id": "IOS-AUDIO-SUSHI-NOWPLAYINGBANNER-001",
+    "name_ko": "곡 변경 시 미디어 컨트롤 포함 재생 중 배너 표시 (SBSecureWindow)",
+    "name_en": "Now-playing banner with media controls on track change (SBSecureWindow overlay)",
+    "category": "audio_media",
+    "subcategories": [
+      "notifications",
+      "springboard"
+    ],
+    "keywords": [
+      "재생 중 배너",
+      "now playing banner",
+      "곡 변경 알림",
+      "SBMediaController setNowPlayingInfo:",
+      "_setNowPlayingApplication:",
+      "kMRMediaRemoteNowPlayingInfoDidChangeNotification",
+      "MRMediaRemoteGetNowPlayingClient",
+      "SBSecureWindow",
+      "windowLevel",
+      "SBReachabilityManager"
+    ],
+    "summary": "In SpringBoard -applicationDidFinishLaunching: a SUNowPlayingWindow (%subclass of SBSecureWindow, windowLevel statusBar+100, hidden) is created with the right initializer per iOS (iOS 16-17 initWithWindowScene:role:debugName:, iOS 15 initWithScreen:role:debugName:, iOS 13-14 initWithScreen:debugName:). Track changes come from SBMediaController -setNowPlayingInfo: / -_setNowPlayingApplication: and on iOS 16+ from kMRMediaRemoteNowPlayingApplicationDidChange/InfoDidChange NSNotifications; MRMediaRemoteGetNowPlayingInfo supplies title/artist/artwork, MRMediaRemoteGetNowPlayingClient + MRNowPlayingClientGetBundleIdentifier/ParentAppBundleIdentifier identifies the source app. The banner is suppressed when that app is frontmost (unless enabledInApp) or blacklisted, hides on SBLockHardwareButton -singlePress:, and blocks reachability when shown at the bottom.",
+    "call_flow": "track change -> SBMediaController -setNowPlayingInfo: (hook) -> MRMediaRemoteGetNowPlayingInfo -> userInfo(+frontmost app, locked, blacklist) -> SUNowPlayingViewController nowPlayingUpdate: -> animate banner in -> auto-dismiss",
+    "project": "Skittyblock/Sushi",
+    "commit": "2ce0056cb38894cd122cd0559ce614f618f2f8be",
+    "files": [
+      {
+        "path": "tweak/Tweak.x",
+        "lines": "69-177",
+        "role": "SpringBoard/SBMediaController hooks + MediaRemote queries"
+      },
+      {
+        "path": "tweak/SUNowPlayingWindow.x",
+        "lines": "1-40",
+        "role": "SBSecureWindow subclass per iOS"
+      },
+      {
+        "path": "tweak/SUNowPlayingViewController.m",
+        "lines": "60-120",
+        "role": "banner logic"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBMediaController",
+      "SBSecureWindow",
+      "SBLockHardwareButton",
+      "SBReachabilityManager",
+      "SBLockScreenManager",
+      "SBApplicationController"
+    ],
+    "methods": [
+      "-applicationDidFinishLaunching:",
+      "-_setNowPlayingApplication:",
+      "-setNowPlayingInfo:",
+      "-singlePress:",
+      "-toggleReachability",
+      "-initWithWindowScene:role:debugName:",
+      "-initWithScreen:role:debugName:",
+      "-_accessibilityFrontMostApplication",
+      "-isUILocked"
+    ],
+    "functions": [
+      "MRMediaRemoteGetNowPlayingInfo",
+      "MRMediaRemoteGetNowPlayingClient",
+      "MRNowPlayingClientGetBundleIdentifier",
+      "MRNowPlayingClientGetParentAppBundleIdentifier"
+    ],
+    "frameworks": [
+      "MediaRemote",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences xyz.skitty.sushi (enabled, enabledInApp, location, dismiss interval, theme/blur/tint) + .apps.plist blacklist; Darwin notification.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "17.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=13.0; Makefile TARGET iphone:clang::13.0; window init branches iOS 13-14 / 15 / 16-17 (comments). rootless.h used (ROOT_PATH_NS) so rootless build is supported; scheme flag not set in Makefile."
+    },
+    "version_differences": "SBSecureWindow initializer differs per iOS (13-14 / 15 / 16-17); iOS 16+ also observes MediaRemote NSNotifications.",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying requires GPL. MediaRemote usage patterns are generic.",
+    "reuse_value": 4,
+    "disable_method": "Prefs 'enabled' off; uninstall.",
+    "test_method": "Play music, switch track from another app: banner slides in with controls.",
+    "alternatives": [
+      "IOS-AUDIO-SPINNER-NOWPLAYINGOBS-001",
+      "IOS-AUDIO-NEXTUP3-MEDIAREMOTE-003"
+    ],
+    "comparison": "Sushi hooks SBMediaController + MediaRemote notifications in SpringBoard; ArtworkSpinner observes MediaRemote notifications only.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-SUSHI-MRCONTROLS-002",
+    "name_ko": "MediaRemote 명령으로 재생/일시정지·길게 눌러 빨리감기·진행바 스크럽",
+    "name_en": "MediaRemote transport controls: play/pause, hold-to-seek, scrubbable progress bar",
+    "category": "audio_media",
+    "subcategories": [
+      "music"
+    ],
+    "keywords": [
+      "미디어 컨트롤",
+      "media controls",
+      "MRMediaRemoteSendCommand",
+      "MRMediaRemoteCommandBeginFastForward",
+      "MRMediaRemoteSetElapsedTime",
+      "kMRMediaRemoteNowPlayingInfoElapsedTime",
+      "kMRMediaRemoteNowPlayingInfoTimestamp",
+      "재생 위치 이동",
+      "scrub"
+    ],
+    "summary": "Controls send MRMediaRemoteSendCommand: TogglePlayPause; previous/next are tap vs hold — a 0.75 s NSTimer starts BeginRewind/BeginFastForward and release sends PreviousTrack/NextTrack or EndRewind/EndFastForward. The progress view ticks by reading MRMediaRemoteGetNowPlayingInfo PlaybackRate, Timestamp and ElapsedTime and computing elapsed = (now - timestamp) + storedElapsed; a pan on the knob scrubs and on release calls MRMediaRemoteSetElapsedTime(seconds). Banner colours can come from the artwork via a ColorArt UIImage category.",
+    "call_flow": "pan knob -> stopTimer -> update constraint -> ended -> MRMediaRemoteSetElapsedTime -> startTimer ; hold next 0.75s -> BeginFastForward -> release -> EndFastForward",
+    "project": "Skittyblock/Sushi",
+    "commit": "2ce0056cb38894cd122cd0559ce614f618f2f8be",
+    "files": [
+      {
+        "path": "tweak/SUNowPlayingControlsView.m",
+        "lines": "60-114",
+        "role": "transport buttons"
+      },
+      {
+        "path": "tweak/SUNowPlayingProgressView.m",
+        "lines": "95-185",
+        "role": "elapsed time + scrubbing"
+      },
+      {
+        "path": "tweak/UIImage+ColorArt.m",
+        "lines": "1-148",
+        "role": "artwork colours"
+      }
+    ],
+    "classes": [
+      "SUNowPlayingControlsView",
+      "SUNowPlayingProgressView"
+    ],
+    "methods": [
+      "-playPause",
+      "-heldNext",
+      "-releasedNext",
+      "-tickTimeElapsed",
+      "-scrubbed:"
+    ],
+    "functions": [
+      "MRMediaRemoteSendCommand",
+      "MRMediaRemoteGetNowPlayingInfo",
+      "MRMediaRemoteSetElapsedTime"
+    ],
+    "frameworks": [
+      "MediaRemote"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences xyz.skitty.sushi (enabled, enabledInApp, location, dismiss interval, theme/blur/tint) + .apps.plist blacklist; Darwin notification.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "17.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=13.0; Makefile TARGET iphone:clang::13.0; window init branches iOS 13-14 / 15 / 16-17 (comments). rootless.h used (ROOT_PATH_NS) so rootless build is supported; scheme flag not set in Makefile."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying requires GPL. MediaRemote usage patterns are generic.",
+    "reuse_value": 4,
+    "disable_method": "Prefs 'enabled' off; uninstall.",
+    "test_method": "Scrub banner progress: playback position jumps; hold next: fast-forward.",
+    "alternatives": [
+      "IOS-AUDIO-NEXTUP3-MEDIAREMOTE-003"
+    ],
+    "comparison": "Sushi links MediaRemote directly (headers) vs NextUp3 resolving symbols at runtime.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

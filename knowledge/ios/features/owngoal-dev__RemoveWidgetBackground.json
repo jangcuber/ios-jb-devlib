@@ -1,0 +1,297 @@
+[
+  {
+    "project": "owngoal-dev/RemoveWidgetBackground",
+    "commit": "62dc7b645a78dc1ababe8a3b222bfd90ae7d7132",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen",
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-WIDGETS-HSWIDGETS-GRIDRESERVE-001",
+      "IOS-WIDGETS-SBTWEAKER-ANYROW-004"
+    ],
+    "comparison": "Widgets: HSWidgets (MIT) adds widgets to the Home Screen on iOS 10-13 by reserving icon grid cells (pre-native widgets); on iOS 17+ SBTweaker lets native widgets sit on any row/column of custom grids; RemoveWidgetBackground (MIT, 15-17) restyles native widgets inside chronod. Different layers - not mutually exclusive.",
+    "api_visibility": "private",
+    "frameworks": [
+      "ChronoUIServices",
+      "ChronoServices",
+      "RenderBox",
+      "SpringBoardHome"
+    ],
+    "prefs": "NSUserDefaults suite com.82flex.removewidgetbgprefs (WidgetRenderer reads absolute plist path); keys IsEnabled, IsSystemWidgetsEnabled, IsMaterialViewEnabled, ForceDarkMode, MaxWidgetWidth/Height (150), WidgetBundleIdentifiers (AltList picker). Reload on Darwin notification com.82flex.removewidgetbgprefs/saved (RemoveWidgetBackground.x 17-98, 482-498). Makefile INSTALL_TARGET_PROCESSES chronod SpringBoard.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0); explicit hook groups for 15, 16 (16.0-16.2 snapshot comment) and 17 (%ctor 504-513). Max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.altlist"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2024 i_82). Keep notice.",
+    "disable_method": "Prefs IsEnabled off then kill chronod + respring; uninstall com.82flex.removewidgetbg.",
+    "id": "IOS-WIDGETS-RWB-RBSHAPE-001",
+    "name_ko": "홈 화면 위젯 배경 제거 (렌더 프로세스 RBShape 크기 필터)",
+    "name_en": "Remove Home Screen widget background in the widget renderer (RBShape size filter)",
+    "category": "widgets",
+    "keywords": [
+      "remove widget background",
+      "transparent widget",
+      "위젯 배경 제거",
+      "투명 위젯",
+      "위젯 렌더러",
+      "chronod",
+      "WidgetRenderer",
+      "RBShape setRect:",
+      "RBLayer display",
+      "CHUISWidgetScene",
+      "CHUISAvocadoWindowScene",
+      "SwiftUI widget"
+    ],
+    "summary": "Widgets are SwiftUI rendered by chronod / com.apple.chrono.WidgetRenderer-* via RenderBox. In the renderer, -[UIWindow initWithWindowScene:] tags windows whose CHUISWidgetScene/CHUISAvocadoWindowScene widget.extensionBundleIdentifier is in the allow-list (associated %property rwb_shouldHideBackground). -[RBLayer display] sets a thread-dictionary flag while drawing such windows (iOS 17: also clears opaque), and -[RBShape setRect:] replaces large rects (> MaxWidgetWidth x MaxWidgetHeight, default 150x150) with CGRectZero, i.e. drops the full-size background fill. iOS 15 drops all; iOS 16 skips the first large rect; iOS 17 drops the first and any after the second. UIView -layoutSubviews clears backgroundColor of non-UIHostingView views.",
+    "call_flow": "chronod renders widget -> UIWindow initWithWindowScene: (tag) -> RBLayer -display (thread flag) -> RBShape -setRect: (large -> CGRectZero) -> transparent snapshot to SpringBoard",
+    "files": [
+      {
+        "path": "RemoveWidgetBackground.x",
+        "lines": "296-400",
+        "role": "renderer window tagging, RBLayer display, UIView bg"
+      },
+      {
+        "path": "RemoveWidgetBackground.x",
+        "lines": "402-480",
+        "role": "per-iOS RBShape setRect: heuristics"
+      },
+      {
+        "path": "RemoveWidgetBackground.x",
+        "lines": "482-515",
+        "role": "process + version dispatch"
+      },
+      {
+        "path": "RemoveWidgetBackground.plist",
+        "lines": "1-10",
+        "role": "filter chronod/SpringBoard/WidgetRenderer"
+      }
+    ],
+    "classes": [
+      "RBShape",
+      "RBLayer",
+      "UIWindow",
+      "CHUISWidgetScene",
+      "CHUISAvocadoWindowScene",
+      "CHSWidget"
+    ],
+    "methods": [
+      "-setRect:",
+      "-display",
+      "-initWithWindowScene:",
+      "-layoutSubviews",
+      "-extensionBundleIdentifier"
+    ],
+    "target_processes": [
+      "com.apple.chronod",
+      "com.apple.chrono.WidgetRenderer-Default",
+      "com.apple.chrono.WidgetRenderer-CarPlay"
+    ],
+    "version_differences": "15: drop all large rects (+UISCurrentUserInterfaceStyleValue dark); 16: keep first large rect; 17: counter-based skip + opaque=NO.",
+    "reuse_value": 5,
+    "test_method": "Add Scriptable or Weather widget, enable, kill chronod: widget background gone, wallpaper visible.",
+    "known_issues": "Heuristic: widgets drawing content as large shapes lose content; README says not all app widgets supported."
+  },
+  {
+    "project": "owngoal-dev/RemoveWidgetBackground",
+    "commit": "62dc7b645a78dc1ababe8a3b222bfd90ae7d7132",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "ChronoUIServices",
+      "ChronoServices",
+      "RenderBox",
+      "SpringBoardHome"
+    ],
+    "prefs": "NSUserDefaults suite com.82flex.removewidgetbgprefs (WidgetRenderer reads absolute plist path); keys IsEnabled, IsSystemWidgetsEnabled, IsMaterialViewEnabled, ForceDarkMode, MaxWidgetWidth/Height (150), WidgetBundleIdentifiers (AltList picker). Reload on Darwin notification com.82flex.removewidgetbgprefs/saved (RemoveWidgetBackground.x 17-98, 482-498). Makefile INSTALL_TARGET_PROCESSES chronod SpringBoard.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0); explicit hook groups for 15, 16 (16.0-16.2 snapshot comment) and 17 (%ctor 504-513). Max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.altlist"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2024 i_82). Keep notice.",
+    "disable_method": "Prefs IsEnabled off then kill chronod + respring; uninstall com.82flex.removewidgetbg.",
+    "id": "IOS-WIDGETS-RWB-SBSNAPSHOT-002",
+    "name_ko": "SpringBoard 위젯 호스트의 배경 머티리얼·스냅샷 비활성화",
+    "name_en": "Disable widget host background material and cached snapshots in SpringBoard",
+    "category": "widgets",
+    "keywords": [
+      "widget host",
+      "widget snapshot",
+      "위젯 호스트",
+      "위젯 스냅샷",
+      "위젯 배경 블러 제거",
+      "CHUISWidgetHostViewController",
+      "_updateBackgroundMaterialAndColor",
+      "_updatePersistedSnapshotContent",
+      "CHUISAvocadoHostViewController",
+      "SBHWidgetStackViewController",
+      "MTMaterialView"
+    ],
+    "summary": "In SpringBoard, for allow-listed extensions, -[CHUISWidgetHostViewController _updateBackgroundMaterialAndColor] and -_updatePersistedSnapshotContent(IfNecessary) return early and -_snapshotImageFromURL: returns nil (16.0-16.2), so stale opaque snapshots aren't shown; iOS 15 equivalent on CHUISAvocadoHostViewController (+screenshotManager nil). SBHWidgetViewController / SBHWidgetStackViewController / WGWidgetListItemViewController -viewWillAppear: set alpha 0 on the first UIVisualEffectView/MTMaterialView child (stack and Today view backgrounds). SBIconView -iconLabelAlpha / -effectiveIconLabelAlpha return 0 for SBWidgetIcon (hide widget names).",
+    "call_flow": "SpringBoard shows widget -> CHUISWidgetHostViewController -_updateBackgroundMaterialAndColor (skip) ; stack appears -> SBHWidgetStackViewController -viewWillAppear: (MTMaterialView alpha 0)",
+    "files": [
+      {
+        "path": "RemoveWidgetBackground.x",
+        "lines": "100-294",
+        "role": "SpringBoard group hooks"
+      }
+    ],
+    "classes": [
+      "CHUISWidgetHostViewController",
+      "CHUISAvocadoHostViewController",
+      "SBHWidgetViewController",
+      "SBHWidgetStackViewController",
+      "WGWidgetListItemViewController",
+      "SBIconView",
+      "SBWidgetIcon",
+      "MTMaterialView"
+    ],
+    "methods": [
+      "-_updateBackgroundMaterialAndColor",
+      "-_updatePersistedSnapshotContent",
+      "-_updatePersistedSnapshotContentIfNecessary",
+      "-_snapshotImageFromURL:",
+      "-screenshotManager",
+      "-viewWillAppear:",
+      "-iconLabelAlpha",
+      "-effectiveIconLabelAlpha"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse_value": 4,
+    "test_method": "Smart Stack on Home Screen: no blur platter; widget names hidden.",
+    "known_issues": "Widget label hiding is unconditional when enabled (not per-widget)."
+  },
+  {
+    "project": "owngoal-dev/RemoveWidgetBackground",
+    "commit": "62dc7b645a78dc1ababe8a3b222bfd90ae7d7132",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "ChronoUIServices",
+      "ChronoServices",
+      "RenderBox",
+      "SpringBoardHome"
+    ],
+    "prefs": "NSUserDefaults suite com.82flex.removewidgetbgprefs (WidgetRenderer reads absolute plist path); keys IsEnabled, IsSystemWidgetsEnabled, IsMaterialViewEnabled, ForceDarkMode, MaxWidgetWidth/Height (150), WidgetBundleIdentifiers (AltList picker). Reload on Darwin notification com.82flex.removewidgetbgprefs/saved (RemoveWidgetBackground.x 17-98, 482-498). Makefile INSTALL_TARGET_PROCESSES chronod SpringBoard.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0); explicit hook groups for 15, 16 (16.0-16.2 snapshot comment) and 17 (%ctor 504-513). Max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.altlist"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2024 i_82). Keep notice.",
+    "disable_method": "Prefs IsEnabled off then kill chronod + respring; uninstall com.82flex.removewidgetbg.",
+    "id": "IOS-WIDGETS-RWB-FORCEDARK-003",
+    "name_ko": "위젯 강제 다크 모드",
+    "name_en": "Force dark mode for widgets",
+    "category": "widgets",
+    "keywords": [
+      "widget dark mode",
+      "force dark",
+      "위젯 다크 모드",
+      "강제 다크모드",
+      "colorScheme",
+      "CHSScreenshotPresentationAttributes",
+      "overrideUserInterfaceStyle",
+      "UISCurrentUserInterfaceStyleValue"
+    ],
+    "summary": "Returns colorScheme 2 (dark) from CHUISWidgetHostViewController (SpringBoard), CHUISWidgetScene, CHSScreenshotPresentationAttributes and CHSMutableScreenshotPresentationAttributes (renderer) and sets overrideUserInterfaceStyle dark on renderer windows; iOS 15 also -[UISCurrentUserInterfaceStyleValue userInterfaceStyle]=2. Needed so text stays legible on a transparent background over dark wallpapers.",
+    "call_flow": "widget render -> CHUISWidgetScene -colorScheme (2) -> SwiftUI environment dark",
+    "files": [
+      {
+        "path": "RemoveWidgetBackground.x",
+        "lines": "190-197",
+        "role": "host colorScheme"
+      },
+      {
+        "path": "RemoveWidgetBackground.x",
+        "lines": "298-357",
+        "role": "renderer dark overrides"
+      },
+      {
+        "path": "RemoveWidgetBackground.x",
+        "lines": "418-427",
+        "role": "iOS 15 style value"
+      }
+    ],
+    "classes": [
+      "CHUISWidgetHostViewController",
+      "CHUISWidgetScene",
+      "CHSScreenshotPresentationAttributes",
+      "CHSMutableScreenshotPresentationAttributes",
+      "UISCurrentUserInterfaceStyleValue",
+      "UIWindow"
+    ],
+    "methods": [
+      "-colorScheme",
+      "-userInterfaceStyle",
+      "-setOverrideUserInterfaceStyle:"
+    ],
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.chronod"
+    ],
+    "reuse_value": 3,
+    "test_method": "Light mode device + ForceDarkMode: widgets render dark.",
+    "known_issues": "initWithWindowScene: forces dark on every renderer window regardless of the ForceDarkMode pref (line 319)."
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "IOS-AUDIO-MPCC-COLOR-001",
+    "name_ko": "iOS 16 미디어 플레이어 요소별 색상 지정 (updateVisualStyling 무력화)",
+    "name_en": "Per-element colors for the iOS 16 media player (neutralise updateVisualStyling)",
+    "category": "audio_media",
+    "subcategories": [
+      "music",
+      "theming",
+      "lockscreen"
+    ],
+    "keywords": [
+      "음악 플레이어 색상",
+      "music player color",
+      "MRUNowPlayingLabelView",
+      "MRUCAPackageView",
+      "mru_applyVisualStylingWithColor:alpha:blendMode:",
+      "MRUWaveformView",
+      "MRUNowPlayingTimeControlsView",
+      "MRUNowPlayingVolumeControlsView",
+      "updateVisualStyling",
+      "재생 버튼 색상"
+    ],
+    "summary": "Each section is a separate %group initialised only if enabled. The pattern: stub Apple's restyling method (-updateVisualStyling on MRUNowPlayingLabelView/MRUTransportButton/MRUSlider/time & volume control views, -updateVisualStyle on MRUWaveformView) so it cannot overwrite custom colors, then apply colors in -didMoveToSuperview/-layoutSubviews: label textColors, CAML transport glyphs via -[MRUCAPackageView mru_applyVisualStylingWithColor:alpha:blendMode:] chosen by packageName (PlayPauseStop / ForwardBackward, backwards detected by permanentTransform.m11 == -1), routing button tintColor, waveform bars (forcing -applyContext:1 so DI artwork tint is ignored), slider min/max track colors.",
+    "call_flow": "%ctor (prefs plist) -> %init(section groups) ; MRUCAPackageView -layoutSubviews -> packageName -> mru_applyVisualStylingWithColor: ; MRUNowPlayingTimeControlsView -didMoveToSuperview -> slider track colors",
+    "project": "NightwindDev/MusicPlayerControlsColor",
+    "commit": "fadeefed42acf94b9c26b55197c1679d551cfa40",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-216",
+        "role": "all hooks + ctor"
+      },
+      {
+        "path": "MusicPlayerControlsColor.plist",
+        "lines": "1",
+        "role": "filter SpringBoard + MediaRemoteUI"
+      }
+    ],
+    "classes": [
+      "MRUNowPlayingLabelView",
+      "MRUCAPackageView",
+      "MRUTransportButton",
+      "MRUNowPlayingTransportControlsView",
+      "MRUControlCenterView",
+      "MRUWaveformView",
+      "MRUSlider",
+      "MRUNowPlayingTimeControlsView",
+      "MRUNowPlayingVolumeControlsView"
+    ],
+    "methods": [
+      "-updateVisualStyling",
+      "-updateVisualStyle",
+      "-didMoveToSuperview",
+      "-layoutSubviews",
+      "-mru_applyVisualStylingWithColor:alpha:blendMode:",
+      "-routingButton",
+      "-applyContext:",
+      "-updateVisibility"
+    ],
+    "functions": [],
+    "frameworks": [
+      "MediaRemoteUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.MediaRemoteUI"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.nightwind.musicplayercontrolscolorsettings.plist read at %ctor (hex colors via libgcuniversal picker); respring to apply.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware >=16.0 and <<17.0."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.mrgcgamer.libgcuniversal",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (2024 Nightwind). Hard-coded /var/mobile prefs path is fine on rootless (not jbroot-relative).",
+    "reuse_value": 3,
+    "disable_method": "Set TweakEnabled NO in prefs + respring; uninstall.",
+    "test_method": "Play music on iOS 16; lock screen/CC player uses configured colors.",
+    "known_issues": "Stubbing updateVisualStyling also disables Apple's dark/light adaptation for those views.",
+    "alternatives": [
+      "IOS-AUDIO-MAGMAEVO-NOWPLAYING-005"
+    ],
+    "comparison": "Cleaner per-section groups and stubbing approach for iOS 16; MagmaEvo covers iOS 12-14.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

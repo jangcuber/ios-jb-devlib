@@ -1,0 +1,159 @@
+{
+  "id": "Rocketkid300/better-music",
+  "platform": "ios",
+  "curated": {
+    "name": "Better Music",
+    "summary": "iOS 26-style restyle of Apple Music (album pages, lyrics, lock screen player) for iOS 15.",
+    "summary_ko": "iOS 15 음악 앱을 iOS 26 스타일로 재디자인(앨범 페이지, 가사, 잠금화면 플레이어). MIT.",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": "15.x",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "categories": [
+      "music",
+      "theming"
+    ],
+    "features": [
+      "IOS-MUSIC-BETTERMUSIC-SWIFTSTYLE-001"
+    ],
+    "notes": "Only the Swift-class styling + safe-mode mechanism recorded; lyrics sweep (music/Sources/BMLyricsSweep.m) and lock-screen player (lock/Tweak.xm) not yet analysed.",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Rocketkid300/better-music",
+      "owner": "Rocketkid300",
+      "description": "iOS 26 look for Apple Music on iOS 15 - a Dopamine (rootless) tweak by rocketkid300. Install via Sileo or Zebra.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-13T13:00:00Z",
+      "created_at": "2026-10-13T12:58:18Z",
+      "default_branch": "main",
+      "size_kb": 43,
+      "topics": [
+        "apple-music",
+        "dopamine",
+        "ios",
+        "jailbreak",
+        "sileo",
+        "theos",
+        "tweak",
+        "zebra"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "dde288fa2cff0138ccda7ec674a7c9ee10c9d56a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 475,
+      "Logos": 1796,
+      "Header": 37
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.rocketkid300.bettermusic"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Music",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "AVURLAsset",
+      "BMArtView",
+      "BMDetailHeader",
+      "BMNavBar",
+      "BMPosterCell",
+      "BMSongCell",
+      "BMSysBG",
+      "CSAdjunctItemView",
+      "MRUArtworkView",
+      "UICollectionReusableView",
+      "UICollectionView",
+      "UILabel",
+      "UITabBarController",
+      "UIView",
+      "UIViewController"
+    ],
+    "hooked_class_count": 15,
+    "hook_method_count": 19,
+    "categories_auto": [
+      "files_packages",
+      "audio_media",
+      "music",
+      "animations",
+      "system_utility",
+      "springboard"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "multitasking": 1,
+      "animations": 2,
+      "theming": 1,
+      "audio_media": 3,
+      "music": 3,
+      "settings_app": 1,
+      "files_packages": 4,
+      "system_utility": 2,
+      "debugging": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

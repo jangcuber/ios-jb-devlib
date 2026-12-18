@@ -1,0 +1,138 @@
+{
+  "id": "NightwindDev/OldSettings",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-SETTINGS-OLDSETTINGS-IOS14LOOK-001"
+    ],
+    "categories": [
+      "settings_app",
+      "theming"
+    ],
+    "ios_min": "15.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "15.0-?",
+        "evidence": "source_analysis",
+        "source": "Makefile TARGET latest:15.0; README: 'iOS 15+ Settings app'."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "com.nightwind.oldsettings"
+    ],
+    "archs": [],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "OldSettings",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "stale (last push 2024-01)",
+    "code_quality": "high",
+    "summary": "iOS 14 look for the iOS 15+ Settings app (non-inset grouped tables, opaque nav bar). MIT.",
+    "summary_ko": "iOS 15+ 설정 앱을 iOS 14 스타일로. MIT.",
+    "related": [
+      "shiftcmdk/SettingsCollapse"
+    ],
+    "alternatives": [],
+    "notes": "Small, well-commented.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/OldSettings",
+      "owner": "NightwindDev",
+      "description": "Turns your iOS 15+ Settings app into the older looking one from iOS 14.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 7,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-01-10T00:46:27Z",
+      "created_at": "2024-01-10T00:43:20Z",
+      "default_branch": "main",
+      "size_kb": 2,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "044cad41830311225928cd91e905847b694f6662",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 100
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.oldsettings"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "PreferencesAppController",
+      "UINavigationBar",
+      "UITableView"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "settings_app"
+    ],
+    "category_scores": {
+      "settings_app": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "ipadkid358/FLEXit",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "FLEXit",
+    "summary": "Activator listener that opens FLEX in the frontmost app via per-bundle Darwin notifications.",
+    "summary_ko": "Activator 동작으로 현재 앱에 FLEX를 여는 트윅 (번들별 Darwin 알림).",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "maintenance": "stale (2018)",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "build_notes": "Run setup.sh to vendor FLEX (host-side, network).",
+    "verification": "source_analysis",
+    "ios_min": "8.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "com.ipadkid.flexit"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "libactivator"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "debugging",
+      "actions_automation"
+    ],
+    "features": [
+      "IOS-DEBUG-FLEXIT-ACTIVATOR-001"
+    ],
+    "keywords": [
+      "FLEX",
+      "FLEXit",
+      "activator",
+      "debug"
+    ],
+    "license_verified": "CC-BY-4.0 (license.md)",
+    "risk": "low",
+    "related": [
+      "FLEXTool/FLEX",
+      "rpetrich/libactivator"
+    ],
+    "alternatives": [
+      "creantan/LookinLoader"
+    ],
+    "notes": ""
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ipadkid358/FLEXit",
+      "owner": "ipadkid358",
+      "description": "Simple FLEX Activator listener",
+      "language": "Objective-C",
+      "license": "CC-BY-4.0",
+      "stars": 24,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-05-23T17:56:12Z",
+      "created_at": "2018-01-25T21:43:16Z",
+      "default_branch": "master",
+      "size_kb": 16,
+      "topics": [
+        "activator",
+        "flex",
+        "ios",
+        "simple",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "CC-BY-4.0",
+    "license_class": "permissive-attribution",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "7f298b34ad1469a5d3bfd8ade1bae7fe40f5e88f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 8,
+      "Objective-C": 52
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ipadkid.flexit"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "activator",
+        "firmware",
+        "libactivator",
+        "mobilesubstrate",
+        "sqlite3",
+        "z"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "libactivator",
+      "objc"
+    ],
+    "hooked_classes": [
+      "UIWindow"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "debugging",
+      "gestures",
+      "actions_automation",
+      "ipados"
+    ],
+    "category_scores": {
+      "gestures": 1,
+      "actions_automation": 1,
+      "ipados": 1,
+      "debugging": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

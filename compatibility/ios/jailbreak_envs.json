@@ -1,0 +1,600 @@
+[
+  {
+    "id": "IOS-JB-ELECTRA-001",
+    "topic": "jailbreak_env",
+    "subject": "Electra (iOS 11.0-11.4.1): rootful, Substitute -> libhooker in 2.0",
+    "versions": {
+      "from": "11.0",
+      "to": "11.4.1"
+    },
+    "summary": "Electra (CoolStar) for iOS 11; electra1131 repo covers 11.0-11.3.1, coolstar.org lists up to 11.4.1. Rootful (/), Architecture iphoneos-arm. Electra 2.0 moved to Sileo + libhooker.",
+    "details": "Tweaks built today for this range need the old arm64e ABI if targeting A12 - but Electra predates A12 support, so arm64 only in practice.",
+    "symbols": [
+      "libhooker",
+      "Substitute"
+    ],
+    "keywords": [
+      "Electra",
+      "일렉트라",
+      "iOS 11",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/coolstar/electra1131"
+      },
+      {
+        "type": "url",
+        "ref": "https://coolstar.org/electra/"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-UNC0VER-002",
+    "topic": "jailbreak_env",
+    "subject": "unc0ver (iOS 11.0-14.8): rootful, Elucubratus + Cydia, Substrate / Substitute",
+    "versions": {
+      "from": "11.0",
+      "to": "14.8"
+    },
+    "summary": "unc0ver: rootful, Cydia/Elucubratus bootstrap. Site header lists 11.0-14.8 while the compatibility table lists 11.0-14.3 (and limited later versions per device) - exact upper bound depends on device. Cydia Substrate on non-A12, Substitute bundled for A12+.",
+    "details": "A12+ (arm64e) on iOS 12-13 requires old-ABI arm64e builds.",
+    "symbols": [
+      "CydiaSubstrate",
+      "Substitute"
+    ],
+    "keywords": [
+      "unc0ver",
+      "언커버",
+      "iOS 12",
+      "iOS 13",
+      "iOS 14",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://unc0ver.dev/"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/pwn20wndstuff/Undecimus"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-CHECKRA1N-003",
+    "topic": "jailbreak_env",
+    "subject": "checkra1n (A7-A11, iOS 12.0+): bootrom (checkm8), rootful, Cydia",
+    "versions": {
+      "from": "12.0",
+      "to": null
+    },
+    "summary": "checkra1n is a semi-tethered bootrom-exploit jailbreak for iPhone 5s - iPhone X (A7-A11), iOS 12.0 and up; rootful with Cydia installed. Upper iOS bound not captured from the official site (null).",
+    "details": "arm64 only (A7-A11), so no arm64e ABI issues. Hooking via Substrate per secondary sources (unverified).",
+    "symbols": [],
+    "keywords": [
+      "checkra1n",
+      "체크레인",
+      "checkm8",
+      "A11",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "community_report",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://checkra.in/"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-CHIMERA-004",
+    "topic": "jailbreak_env",
+    "subject": "Chimera (iOS 12.0-12.5.7): rootful, libhooker (1.4+), Procursus since 1.5",
+    "versions": {
+      "from": "12.0",
+      "to": "12.5.7"
+    },
+    "summary": "Chimera (Electra Team): iOS 12, A12 support only 12.0-12.1.2. Sileo package manager; Substitute early, libhooker later; 1.5 switched to Procursus bootstrap.",
+    "details": "A12 tweaks need old-ABI arm64e.",
+    "symbols": [
+      "libhooker"
+    ],
+    "keywords": [
+      "Chimera",
+      "키메라",
+      "iOS 12",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://chimera.coolstar.org/"
+      },
+      {
+        "type": "url",
+        "ref": "https://www.idownloadblog.com/2020/12/02/chimera-v-1-5/",
+        "note": "Procursus switch (press report)"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-ODYSSEY-005",
+    "topic": "jailbreak_env",
+    "subject": "Odyssey (iOS 13.0-13.7): rootful, Procursus, libhooker, Sileo",
+    "versions": {
+      "from": "13.0",
+      "to": "13.7"
+    },
+    "summary": "Odyssey: iOS 13.0-13.7 (A9-A13 incl. A12/A13 per site), rootful Procursus bootstrap with libhooker and Sileo.",
+    "details": "Old-ABI arm64e required for A12/A13 tweaks on iOS 13.",
+    "symbols": [
+      "libhooker"
+    ],
+    "keywords": [
+      "Odyssey",
+      "오디세이",
+      "iOS 13",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://theodyssey.dev/"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-TAURINE-006",
+    "topic": "jailbreak_env",
+    "subject": "Taurine (iOS 14.0-14.8.1): rootful, Procursus, libhooker, Sileo; old-ABI shim",
+    "versions": {
+      "from": "14.0",
+      "to": "14.8.1"
+    },
+    "summary": "Taurine: iOS 14.0-14.8.1 rootful with Procursus, libhooker, Sileo. Per Tweak-Tutorial, Taurine embeds the patch letting old-ABI arm64e tweaks load on 14.5+.",
+    "details": "Rootful layout: rootful (iphoneos-arm) packages work unchanged.",
+    "symbols": [
+      "libhooker",
+      "oldabi"
+    ],
+    "keywords": [
+      "Taurine",
+      "타우린",
+      "iOS 14",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://taurine.app/"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:oldabi.md:9"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-FUGU15-007",
+    "topic": "jailbreak_env",
+    "subject": "Fugu15 (iOS 15.0-15.4.1 arm64e): developer jailbreak, no tweak injection",
+    "versions": {
+      "from": "15.0",
+      "to": "15.4.1"
+    },
+    "summary": "Fugu15 (pinauten) was a proof-of-concept: Procursus installed under /private/preboot (/var/jb symlink), no tweak injection. Superseded by Dopamine (opa334), which built on it.",
+    "details": "Established the /var/jb rootless convention.",
+    "symbols": [
+      "/var/jb",
+      "/private/preboot"
+    ],
+    "keywords": [
+      "Fugu15",
+      "푸구15",
+      "iOS 15",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/pinauten/Fugu15"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-XINA-008",
+    "topic": "jailbreak_env",
+    "subject": "XinaA15 (A12+, iOS 15.0-15.1.1 at launch; 15.4.1 later per guide)",
+    "versions": {
+      "from": "15.0",
+      "to": "15.4.1"
+    },
+    "summary": "XinaA15: A12+ semi-untethered jailbreak; launched for 15.0-15.1.1, later versions up to 15.4.1 per ios.cfw.guide. 'Rootful' builds 1.1.3.6-1.1.8 used a /var/jb-style layout with old-ABI patches; 2.0.8+ rootless needs package oldabi-xina for old tweaks. Historically XINA_SUPPORT macros existed for its paths.",
+    "details": "Bootstrap and hooking-library details unverified (sources disagree). Abandoned project.",
+    "symbols": [
+      "XINA_SUPPORT",
+      "oldabi-xina"
+    ],
+    "keywords": [
+      "XinaA15",
+      "지나",
+      "iOS 15",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "community_report",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://ios.cfw.guide/installing-xinaa15"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:oldabi.md:11"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:rootless.h:7"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-DOPAMINE1-009",
+    "topic": "jailbreak_env",
+    "subject": "Dopamine 1.x (iOS 15.0-15.4.1, arm64e): rootless /var/jb, Procursus, ElleKit",
+    "versions": {
+      "from": "15.0",
+      "to": "15.4.1"
+    },
+    "summary": "Dopamine 1.x: rootless, arm64e only, iOS 15.0-15.4.1. Procursus rootless bootstrap (Sileo/Zebra), ElleKit as hooking library; old tweaks need 'Legacy arm64e Support'.",
+    "details": "Rootless Architecture iphoneos-arm64 packages.",
+    "symbols": [
+      "ElleKit",
+      "/var/jb"
+    ],
+    "keywords": [
+      "Dopamine",
+      "도파민",
+      "iOS 15",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://raw.githubusercontent.com/opa334/Dopamine/1.1.11/README.md"
+      },
+      {
+        "type": "url",
+        "ref": "https://ellekit.space/dopamine/"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-DOPAMINE2-010",
+    "topic": "jailbreak_env",
+    "subject": "Dopamine 2.x (iOS 15.0-16.5.1 arm64e / 15.0-16.6.1 arm64)",
+    "versions": {
+      "from": "15.0",
+      "to": "16.6.1"
+    },
+    "summary": "Dopamine 2.x (2.4.7 README): iOS 15.0-16.5.1 on arm64e and 15.0-16.6.1 on arm64; rootless, ElleKit; jbroot at /private/preboot/<hash>/dopamine-XXXXXX/procursus with /var/jb symlink.",
+    "details": "TrollStore-installed Dopamine caveats per ios.cfw.guide.",
+    "symbols": [
+      "ElleKit",
+      "/var/jb"
+    ],
+    "keywords": [
+      "Dopamine 2",
+      "도파민 2",
+      "iOS 16",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://raw.githubusercontent.com/opa334/Dopamine/2.4.7/README.md"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/Dopamine/releases/tag/2.0"
+      },
+      {
+        "type": "url",
+        "ref": "https://ios.cfw.guide/installing-dopamine-trollstore/"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-DOPAMINE3-011",
+    "topic": "jailbreak_env",
+    "subject": "Dopamine (current): iOS 15.0-17.3.1 arm64e, 15.0-18.7.1 & 26.0-26.0.1 on A12/A13 per README",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Current opa334/Dopamine README (fetched 2026): iOS 15.0-17.3.1 (arm64e), iOS 15.0-18.7.1 and 26.0-26.0.1 on A12/A13, iOS 15.0-18.7.1 (arm64). Rootless, ElleKit.",
+    "details": "Ranges are as quoted by a research agent from the default branch README (unpinned) and may change. A12/A13 extended range relies on a separate exploit chain.",
+    "symbols": [
+      "ElleKit",
+      "/var/jb"
+    ],
+    "keywords": [
+      "Dopamine 3",
+      "도파민 3",
+      "iOS 17",
+      "iOS 18",
+      "iOS 26",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/Dopamine"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/Dopamine/releases?page=2",
+        "note": "3.0 release notes"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-PALERA1N-012",
+    "topic": "jailbreak_env",
+    "subject": "palera1n (A8-A11/T2, iOS 15.0+): rootless (-l) or rootful (-f), ElleKit",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "palera1n: checkm8-based semi-tethered jailbreak for A8-A11 and T2, iOS 15.0+. Rootless by default (-l), rootful with -f (fakefs). Package managers Sileo and Zebra; hooking via ElleKit (rootful formerly Substitute, switched to ElleKit). A11: passcode must be disabled (SEP).",
+    "details": "Rootful palera1n installs iphoneos-arm packages on iOS 15+; A8-A11 are arm64-only, so arm64e ABI issues do not apply there.",
+    "symbols": [
+      "ElleKit",
+      "fakefs"
+    ],
+    "keywords": [
+      "palera1n",
+      "팔레라인",
+      "checkm8",
+      "rootful iOS 15",
+      "루트풀 iOS 15",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/palera1n/palera1n"
+      },
+      {
+        "type": "url",
+        "ref": "https://raw.githubusercontent.com/palera1n/palera1n/main/docs/palera1n.1"
+      },
+      {
+        "type": "url",
+        "ref": "https://palera.in/"
+      },
+      {
+        "type": "url",
+        "ref": "https://www.idownloadblog.com/?p=993257",
+        "note": "rootful moved from Substitute to ElleKit (press report)"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-ROOTHIDE-013",
+    "topic": "jailbreak_env",
+    "subject": "RootHide Bootstrap (iOS 15.0-17.0, A8-A17Pro, M1/M2) and Dopamine-roothide",
+    "versions": {
+      "from": "15.0",
+      "to": "17.0"
+    },
+    "summary": "RootHide Bootstrap: TrollStore-installed roothide environment for iOS 15.0-17.0 (A8-A17Pro, M1/M2); by default doesn't inject tweaks into third-party apps. Dopamine-roothide is the Dopamine fork using the roothide scheme. Packages Architecture iphoneos-arm64e; rootless packages need conversion (RootHidePatcher) or rebuilding.",
+    "details": "Hooking library used by roothide (ElleKit fork?) not verified.",
+    "symbols": [
+      "jbroot",
+      "roothide"
+    ],
+    "keywords": [
+      "RootHide",
+      "루트하이드",
+      "Bootstrap",
+      "부트스트랩",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/roothide/Bootstrap"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/roothide/Dopamine-roothide/releases"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/roothide/RootHidePatcher"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-SEROTONIN-014",
+    "topic": "jailbreak_env",
+    "subject": "Serotonin (iOS 16.0-16.6.1): semi-jailbreak on RootHide Bootstrap",
+    "versions": {
+      "from": "16.0",
+      "to": "16.6.1"
+    },
+    "summary": "Serotonin: semi-jailbreak without kernel r/w for tweak injection; replaces launchd -> springboardhook -> ElleKit, requiring RootHide Bootstrap. Only SpringBoard/app-level tweaks; daemons and system-wide hooks limited.",
+    "details": "Use roothide packages.",
+    "symbols": [
+      "ElleKit",
+      "launchd"
+    ],
+    "keywords": [
+      "Serotonin",
+      "세로토닌",
+      "semi-jailbreak",
+      "반탈옥",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/SerotoninApp/Serotonin"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-NATHANLR-015",
+    "topic": "jailbreak_env",
+    "subject": "nathanlr (iOS 16.5.1-16.7 RC, 17.0): semi-jailbreak",
+    "versions": {
+      "from": "16.5.1",
+      "to": "17.0"
+    },
+    "summary": "nathanlr: semi-jailbreak for iOS 16.5.1-16.7 RC and 17.0 (TrollStore-based), rootless-style.",
+    "details": "Tweak compatibility limits not analysed.",
+    "symbols": [],
+    "keywords": [
+      "nathanlr",
+      "semi-jailbreak",
+      "반탈옥",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/verygenericname/nathanlr"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-TROLLSTORE-016",
+    "topic": "jailbreak_env",
+    "subject": "TrollStore (14.0b2-16.6.1, 16.7 RC, 17.0): permanent app signing, not a jailbreak",
+    "versions": {
+      "from": "14.0",
+      "to": "17.0"
+    },
+    "summary": "TrollStore installs arbitrarily-entitled IPAs via a CoreTrust bug; no tweak injection by itself. Several environments (RootHide Bootstrap, nathanlr, Dopamine install path) use it as installer.",
+    "details": "Not a tweak target; relevant for helper apps and jailbreak apps.",
+    "symbols": [],
+    "keywords": [
+      "TrollStore",
+      "트롤스토어",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/TrollStore"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-CHEYOTE-017",
+    "topic": "jailbreak_env",
+    "subject": "Cheyote (iOS 15 rootful by Odyssey Team) - cancelled",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Cheyote, the planned iOS 15 jailbreak from the Odyssey Team, was cancelled and never released.",
+    "details": "Press report only.",
+    "symbols": [],
+    "keywords": [
+      "Cheyote",
+      "치요테",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "community_report",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://www.idownloadblog.com/?p=945558"
+      }
+    ]
+  },
+  {
+    "id": "IOS-JB-SUMMARY-018",
+    "topic": "jailbreak_env",
+    "subject": "Package scheme per jailbreak (summary)",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "rootful (iphoneos-arm, /): Electra, unc0ver, checkra1n, Chimera, Odyssey, Taurine, palera1n -f. rootless (iphoneos-arm64, /var/jb): Dopamine 1/2/3, palera1n -l (default), XinaA15 2.x, nathanlr. roothide (iphoneos-arm64e, random jbroot): RootHide Bootstrap, Dopamine-roothide, Serotonin. Hooking: Substrate/Substitute (unc0ver, checkra1n), libhooker (Electra 2, Chimera, Odyssey, Taurine), ElleKit (Dopamine, palera1n, Serotonin).",
+    "details": "Each entry sourced in its own IOS-JB-* record; XinaA15 and checkra1n details are community_report level.",
+    "symbols": [
+      "iphoneos-arm",
+      "iphoneos-arm64",
+      "iphoneos-arm64e",
+      "ElleKit",
+      "libhooker"
+    ],
+    "keywords": [
+      "jailbreak list",
+      "탈옥 목록",
+      "which package for my jailbreak",
+      "내 탈옥에 맞는 패키지",
+      "jailbreak",
+      "탈옥"
+    ],
+    "evidence": "community_report",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/opa334/Dopamine"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/palera1n/palera1n"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/roothide/Bootstrap"
+      },
+      {
+        "type": "url",
+        "ref": "https://taurine.app/"
+      },
+      {
+        "type": "url",
+        "ref": "https://unc0ver.dev/"
+      }
+    ]
+  }
+]

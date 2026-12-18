@@ -1,0 +1,180 @@
+{
+  "id": "L1ghtmann/IAmLazy",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "IAmLazy",
+    "summary": "Backup/restore of installed tweaks by rebuilding .debs from dpkg's database (app + CLI), with setuid helper and libarchive.",
+    "summary_ko": "dpkg 데이터베이스에서 설치된 트윅을 .deb로 재구성해 백업/복원하는 앱·CLI (setuid 헬퍼, libarchive).",
+    "tier": "core",
+    "reuse_value": 4,
+    "maintenance": "maintained (last push 2024-12)",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "build_notes": "Theos aggregate (App or CLI + AndSoAreYou); needs libarchive headers; ROOTLESS=1 default.",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "13.0+ (rootful), 15.0+ (rootless build)",
+        "evidence": "source_analysis",
+        "source": "control, Makefile"
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "devices": "iPhone, iPad",
+    "archs": [
+      "arm64"
+    ],
+    "package_ids": [
+      "me.lightmann.iamlazy",
+      "me.lightmann.iamlazy-cli"
+    ],
+    "dependencies": [
+      "apt",
+      "uikittools",
+      "firmware (>= 13.0)"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "backup_restore",
+      "files_packages",
+      "system_utility"
+    ],
+    "features": [
+      "IOS-BACKUP-IAMLAZY-REBUILDDEBS-001",
+      "IOS-BACKUP-IAMLAZY-RESTORE-002",
+      "IOS-SYSUTIL-IAMLAZY-SETUIDHELPER-003",
+      "IOS-FILESPKG-IAMLAZY-DPKGLOCK-004"
+    ],
+    "keywords": [
+      "IAmLazy",
+      "트윅 백업",
+      "backup",
+      "restore",
+      "복원",
+      "deb"
+    ],
+    "license_verified": "ISC (LICENSE)",
+    "risk": "Restore installs many packages as root; user-filter queries api.canister.me with package ids.",
+    "related": [
+      "zbrateam/Zebra",
+      "Sileo/Sileo"
+    ],
+    "alternatives": [],
+    "notes": "Filtered backup sends installed package ids to Canister API (network, privacy consideration)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/L1ghtmann/IAmLazy",
+      "owner": "L1ghtmann",
+      "description": "Easily backup and restore your tweaks ",
+      "language": "Objective-C",
+      "license": "ISC",
+      "stars": 70,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-12-01T06:28:33Z",
+      "created_at": "2021-05-24T05:38:05Z",
+      "default_branch": "main",
+      "size_kb": 745,
+      "topics": [
+        "app",
+        "backup",
+        "ios",
+        "restore",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "ISC",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "ISC",
+      "Shared/Reachability/LICENSE.txt": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "53aa190557328028791e8a90b3b11924ae0670a1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 3728,
+      "Header": 285,
+      "C": 391
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.lightmann.andsoareyou",
+        "me.lightmann.iamlazy"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "tool"
+      ],
+      "dependencies": [
+        "apt",
+        "archive",
+        "firmware",
+        "uikittools"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "CoreFoundation",
+      "CoreGraphics",
+      "SafariServices",
+      "SystemConfiguration",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "arpa",
+      "dispatch",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "backup_restore",
+      "homescreen",
+      "files_packages",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "files_packages": 1,
+      "backup_restore": 2,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

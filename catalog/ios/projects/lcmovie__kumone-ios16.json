@@ -1,0 +1,83 @@
+{
+  "id": "lcmovie/kumone-ios16",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/lcmovie/kumone-ios16",
+      "owner": "lcmovie",
+      "description": "Kumone 的 iOS 16 兼容版本，已在 iPhone 13 / iOS 16.0 / TrollStore 实机验证",
+      "language": "Swift",
+      "license": "LGPL-3.0",
+      "stars": 63,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-26T01:38:07Z",
+      "created_at": "2026-08-23T15:52:23Z",
+      "default_branch": "main",
+      "size_kb": 21039,
+      "topics": [
+        "ios",
+        "ios16",
+        "netease-cloud-music",
+        "swiftui",
+        "trollstore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "LGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "LGPL",
+      "COPYING": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "e446891823854e2e51d031dc136e2a633f988f88",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 9972
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "swiftpm"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "audio_media",
+      "music",
+      "ipados"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "audio_media": 1,
+      "music": 1,
+      "ipados": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 1,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

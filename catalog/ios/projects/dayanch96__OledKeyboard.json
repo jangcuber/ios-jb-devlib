@@ -1,0 +1,154 @@
+{
+  "id": "dayanch96/OledKeyboard",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-KEYBOARD-OLEDKB-BLACK-001"
+    ],
+    "categories": [
+      "keyboard",
+      "theming"
+    ],
+    "ios_min": null,
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "?-?",
+        "evidence": "source_analysis",
+        "source": "No TARGET/firmware constraint in Makefile/control; uses UIUserInterfaceStyle (iOS 13+ API) so effectively iOS 13+ (inferred, not gated)."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": true,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "com.dvntm.oledkeyboard"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "OledKeyboard",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "maintenance": "recent (last push 2025-07)",
+    "code_quality": "medium",
+    "summary": "True-black keyboard in dark mode by clearing keyboard backdrops. No license.",
+    "summary_ko": "다크모드 키보드를 완전 검정으로. 라이선스 없음 → 참고 전용.",
+    "related": [],
+    "alternatives": [],
+    "notes": "Trivial to reimplement.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/dayanch96/OledKeyboard",
+      "owner": "dayanch96",
+      "description": "OLED Dark Mode for iOS System Keyboard",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 82,
+      "forks": 13,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-07-21T13:39:22Z",
+      "created_at": "2024-10-12T06:54:45Z",
+      "default_branch": "main",
+      "size_kb": 1860,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "f955bac45912f6bbae38825d8fc6244f75a2f180",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 87
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.dvntm.oledkeyboard"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UIInputView",
+      "UIKBVisualEffectView",
+      "UIKeyboard",
+      "UIKeyboardDockView",
+      "UIPredictionViewController"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "keyboard",
+      "dock",
+      "display",
+      "theming",
+      "files_packages"
+    ],
+    "category_scores": {
+      "dock": 2,
+      "keyboard": 7,
+      "display": 2,
+      "theming": 2,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

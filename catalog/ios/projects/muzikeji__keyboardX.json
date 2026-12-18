@@ -1,0 +1,216 @@
+{
+  "id": "muzikeji/keyboardX",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "keyboardX",
+    "summary": "Keyboard toolbar + clipboard manager (GPL, includes Kayoko code)",
+    "summary_ko": "키보드 툴바/제스처 + 클립보드 관리자(GPL, Kayoko 코드 포함). iOS 15+.",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "categories": [
+      "keyboard",
+      "system_utility"
+    ],
+    "notes": "Derived from Kayoko (COPYING.Kayoko-GPL-3.0) and TypeX; GPL.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "AGPL-3.0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/muzikeji/keyboardX",
+      "owner": "muzikeji",
+      "description": "键盘增强 + 剪贴板管理 二合一 iOS 插件（Kayoko + TypeX 合并）· 支持 rootless / roothide · AGPL-3.0",
+      "language": "Objective-C",
+      "license": "AGPL-3.0",
+      "stars": 1,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-24T14:36:02Z",
+      "created_at": "2026-10-14T11:13:35Z",
+      "default_branch": "main",
+      "size_kb": 3713,
+      "topics": [
+        "agpl",
+        "clipboard",
+        "ios",
+        "ios-tweak",
+        "jailbreak",
+        "keyboard",
+        "mobilesubstrate",
+        "objective-c",
+        "roothide",
+        "rootless",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "COPYING.Kayoko-GPL-3.0": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "de88e636cda48c9de83d7434987251a20f7b4d24",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 7256,
+      "Objective-C": 54013,
+      "Objective-C++": 2248,
+      "Logos": 2321
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.muzi.keyboardx"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "roothide",
+        "sqlite3",
+        "substrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "druid",
+        "pasted"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "CaptainHook",
+      "CommonCrypto",
+      "CoreFoundation",
+      "CoreGraphics",
+      "ImageIO",
+      "JavaScriptCore",
+      "PhotosUI",
+      "Preferences",
+      "QuartzCore",
+      "SafariServices",
+      "SpringBoardServices",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "mach",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "BBServer",
+      "DRPasteAnnouncer",
+      "FBSScene",
+      "FBScene",
+      "PBCFUserNotificationPasteAnnouncer",
+      "PBDruidRemotePasteAnnouncer",
+      "SBAlertItem",
+      "SBApplicationController",
+      "SBCoverSheetPrimarySlidingViewController",
+      "SBDockView",
+      "SBHIconManager",
+      "SBHLibrarySearchController",
+      "SBHomeScreenViewController",
+      "SBMainDisplaySystemGestureManager",
+      "SBMainSwitcherControllerCoordinator",
+      "SBMainSwitcherViewController",
+      "SBSpotlightMultiplexingViewController",
+      "SBSystemApertureContainerView",
+      "STUIStatusBar",
+      "STUIStatusBar_Wrapper",
+      "SpringBoard",
+      "UIAlertController",
+      "UICalloutBar",
+      "UIDictationController",
+      "UIInputSetHostView",
+      "UIInputSwitcherView",
+      "UIKBInputBackdropView",
+      "UIKeyboardAutocorrectionController",
+      "UIKeyboardDockItem",
+      "UIKeyboardDockItemButton",
+      "UIKeyboardDockView",
+      "UIKeyboardImpl",
+      "UIKeyboardLayoutStar",
+      "UIKeyboardMenuView",
+      "UIPredictionViewController",
+      "UISearchBar",
+      "UIStatusBar",
+      "UIStatusBarWindow",
+      "UIStatusBar_Modern",
+      "UISystemKeyboardDockController",
+      "UITextField",
+      "UITextView",
+      "UIViewController",
+      "UIWindowScene",
+      "_UIEditMenuPresentation",
+      "_UIHostedWindow",
+      "_UIKeyboardTextSelectionInteraction",
+      "_UIStatusBar",
+      "_UISystemGestureWindow"
+    ],
+    "hooked_class_count": 49,
+    "hook_method_count": 45,
+    "categories_auto": [
+      "keyboard",
+      "statusbar",
+      "dock",
+      "homescreen",
+      "springboard",
+      "gestures"
+    ],
+    "category_scores": {
+      "springboard": 5,
+      "homescreen": 6,
+      "dock": 7,
+      "statusbar": 12,
+      "notifications": 2,
+      "gestures": 4,
+      "multitasking": 4,
+      "floating_windows": 4,
+      "keyboard": 21,
+      "animations": 1,
+      "tweak_prefs": 1,
+      "dynamic_island": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

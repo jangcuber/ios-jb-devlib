@@ -1,0 +1,149 @@
+{
+  "id": "zephyranthess/repo",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/zephyranthess/repo",
+      "owner": "zephyranthess",
+      "description": "zephyra: CarCast (any app on CarPlay, iOS 17-27), Tidy (storage & memory cleaner), LineFix and SpeedBoost. Rootless jailbreak tweaks. Sileo repo: https://zephyranthess.github.io/repo/",
+      "language": "Objective-C",
+      "license": "Apache-2.0",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-02T19:46:09Z",
+      "created_at": "2026-11-02T18:54:04Z",
+      "default_branch": "main",
+      "size_kb": 554,
+      "topics": [
+        "carplay",
+        "ios-tweak",
+        "jailbreak",
+        "sileo-repo",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0",
+      "CarCast/LICENSE-carplay-cast": "Apache-2.0",
+      "CarCast/layout/usr/share/doc/com.yasin.carcast/LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "a452428d6c2974f5d5969bccdc1536f9959d655c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 3472,
+      "Logos": 777,
+      "Header": 329
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.yasin.carcast",
+        "com.yasin.linefix",
+        "com.yasin.speedboost",
+        "com.yasin.tidy"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "sqlite3"
+      ],
+      "target_bundles": [
+        "com.apple.CarPlayApp",
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "mach",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CALayer",
+      "CRCarPlayAppPolicyEvaluator",
+      "DBApplicationInfo",
+      "DBApplicationLaunchInfo",
+      "DBDashboard",
+      "DBIconModel",
+      "FBSApplicationLibraryConfiguration",
+      "FBScene",
+      "SBSuspendedUnderLockHostComponent",
+      "SBSuspendedUnderLockManager",
+      "SpringBoard",
+      "UIDevice",
+      "UITraitCollection",
+      "UIWindow"
+    ],
+    "hooked_class_count": 14,
+    "hook_method_count": 22,
+    "categories_auto": [
+      "springboard",
+      "floating_windows",
+      "settings_app",
+      "files_packages",
+      "animations",
+      "homescreen"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "homescreen": 1,
+      "app_settings": 1,
+      "floating_windows": 3,
+      "display": 1,
+      "animations": 2,
+      "settings_app": 3,
+      "tweak_prefs": 1,
+      "files_packages": 3,
+      "ipados": 1,
+      "system_utility": 1,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

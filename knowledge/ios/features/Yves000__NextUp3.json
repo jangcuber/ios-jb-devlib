@@ -1,0 +1,376 @@
+[
+  {
+    "id": "IOS-MUSIC-NEXTUP3-QUEUE-001",
+    "name_ko": "Apple Music 재생 대기열(다음 곡) 읽기 및 다음 곡 건너뛰기/제거",
+    "name_en": "Read Apple Music Up Next queue and remove/skip the next track",
+    "category": "music",
+    "subcategories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "다음 곡",
+      "up next",
+      "재생 대기열",
+      "Music queue",
+      "MPCQueueController",
+      "MPCPlayerResponseTracklist",
+      "MPCPlayerChangeRequest",
+      "performWithCompletion:",
+      "contentItemIdentifier",
+      "다음 곡 건너뛰기"
+    ],
+    "summary": "Inside com.apple.Music (and Podcasts on iOS 18+, which uses the same MediaPlaybackCore stack) the provider captures the live MPCQueueController and the materialised player response: -[MPCPlayerResponseTracklist initWithResponse:] captures responses, and MPCQueueController queue-change selectors (-_currentItemDidChangeFromItem:toItem:, -didSignificantlyChangeItem:, -performSetQueue:loadingItemReady:completion: for iOS 17; -reloadItemsKeepingCurrentItem:, -reloadWithPlaybackContext:completionHandler: for iOS 16; -_commitEdit:, -playerItemDidBecomeCurrent: for iOS 26; -upNextBehaviorDidChange) re-capture and publish a next-up snapshot. Skip = find the MPCPlayerResponseItem whose contentItemIdentifier is the next id, take its -remove command and run +[MPCPlayerChangeRequest requestWithCommandRequests:] -performWithCompletion:; autoplay items are removed directly on the controller (main thread only). 'Play previous next' uses MPMusicPlayerController systemMusicPlayer -prependQueueDescriptor: with a store-ID descriptor.",
+    "call_flow": "Music: MPCQueueController -_currentItemDidChangeFromItem:toItem: (hook) -> NUMusicProvider captureController/queueChanged -> snapshot ; skip request -> responseItemForContentID -> item.remove -> MPCPlayerChangeRequest performWithCompletion:",
+    "project": "Yves000/NextUp3",
+    "commit": "cc55de9d5bb47315987c5ac3538122add4461414",
+    "files": [
+      {
+        "path": "hooks/NUHooksMusicProvider.x",
+        "lines": "1-96",
+        "role": "queue hooks"
+      },
+      {
+        "path": "NUMusicProvider.m",
+        "lines": "840-880",
+        "role": "skip via change request"
+      },
+      {
+        "path": "NUNextUpManager.m",
+        "lines": "1-24",
+        "role": "MPMusicPlayerController prepend descriptor"
+      }
+    ],
+    "classes": [
+      "MPCQueueController",
+      "MPCPlayerResponseTracklist",
+      "MPCPlayerResponseItem",
+      "MPCPlayerChangeRequest",
+      "MPMusicPlayerController",
+      "MPMusicPlayerStoreQueueDescriptor"
+    ],
+    "methods": [
+      "-initWithResponse:",
+      "-_currentItemDidChangeFromItem:toItem:",
+      "-didSignificantlyChangeItem:",
+      "-performSetQueue:loadingItemReady:completion:",
+      "-reloadItemsKeepingCurrentItem:",
+      "-reloadWithPlaybackContext:completionHandler:",
+      "-_commitEdit:",
+      "-playerItemDidBecomeCurrent:",
+      "-upNextBehaviorDidChange",
+      "-remove",
+      "+requestWithCommandRequests:",
+      "-performWithCompletion:",
+      "-prependQueueDescriptor:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "MediaPlaybackCore",
+      "MediaPlayer"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Music",
+      "com.apple.podcasts (iOS 18+)"
+    ],
+    "prefs": "NUPrefs (master switch NUMasterEnabled, per-source bits); change notifications via notify_post.",
+    "ios_versions": {
+      "min": "14.2",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=14.2; Makefile TARGET 14.2 (rootful) / 15.0 (rootless, roothide); code comments document iOS 16/17/18/26 selector differences; README badge iOS 14.2-26."
+    },
+    "version_differences": "iOS 16: reloadItemsKeepingCurrentItem:/reloadWithPlaybackContext:; iOS 17: didSignificantlyChangeItem:/performSetQueue:...; iOS 26: _commitEdit:/playerItemDidBecomeCurrent: (NUHooksMusicProvider.x comments).",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "com.opa334.libsandy",
+      "preferenceloader",
+      "LightMessaging (vendored)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL; mechanisms are documented well enough to re-implement.",
+    "reuse_value": 4,
+    "disable_method": "Master switch in NextUp 3 prefs (most hooks/RPCs gated on NUMasterEnabled); uninstall.",
+    "test_method": "Play an album in Music, open lock screen: Up Next row shows the next track; tap skip and verify it disappears from Music's queue.",
+    "known_issues": "On iOS 16 the display-side enqueue needs NSAppleMusicUsageDescription; hooks/NUHooksTCC.x injects that Info.plist string and forces MPMediaLibrary authorization inside MediaRemoteUI (author notes the iOS 16-only group wedged mediaserverd on 14.2 and is scoped).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-NEXTUP3-IPC-002",
+    "name_ko": "미디어 앱(제공자) ↔ MediaRemoteUI/SpringBoard(표시) 간 LightMessaging + libSandy IPC",
+    "name_en": "Provider (media app) <-> display (MediaRemoteUI/SpringBoard) IPC with LightMessaging + libSandy",
+    "category": "audio_media",
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "keywords": [
+      "앱 간 통신",
+      "IPC",
+      "LightMessaging",
+      "LMStartServiceWithUserInfo",
+      "LMConnectionSendTwoWay",
+      "LMResponseConsumePropertyList",
+      "libSandy",
+      "mach service",
+      "bootstrap",
+      "provider pattern"
+    ],
+    "summary": "Each supported app (Music, Podcasts, YouTube, YouTube Music, Spotify, SoundCloud) runs a provider subclass of NUProviderBase that registers a mach service with LMStartServiceWithUserInfo on the main run loop. The display side (NUNextUpManager in MediaRemoteUI/SpringBoard) picks the connection for the current now-playing source, sends a two-way LightMessaging request (LMConnectionSendTwoWay) and decodes the reply plist (LMResponseConsumePropertyList). Because sandboxed apps cannot normally register/look up arbitrary mach services, libSandy profiles are applied in every %ctor (NUApplySandbox) and lookups are retried when the service is not yet registered. Commands back to providers (skip, jump) use notify_post.",
+    "call_flow": "provider app %ctor -> NUApplySandbox() -> NUProviderBase startServerWithService: -> LMStartServiceWithUserInfo ; display -> NUNextUpManager query -> LMConnectionSendTwoWay(conn) -> LMResponseConsumePropertyList -> snapshot -> NUNextUpDidChangeNotification",
+    "project": "Yves000/NextUp3",
+    "commit": "cc55de9d5bb47315987c5ac3538122add4461414",
+    "files": [
+      {
+        "path": "NUNextUpManager.m",
+        "lines": "40-60",
+        "role": "per-source LMConnection table"
+      },
+      {
+        "path": "NUNextUpManager.m",
+        "lines": "250-335",
+        "role": "two-way query + retry"
+      },
+      {
+        "path": "NUProviderBase.m",
+        "lines": "40-60",
+        "role": "LMStartService provider"
+      }
+    ],
+    "classes": [
+      "NUNextUpManager",
+      "NUProviderBase"
+    ],
+    "methods": [
+      "-query",
+      "-startServerWithService:"
+    ],
+    "functions": [
+      "LMStartServiceWithUserInfo",
+      "LMConnectionSendTwoWay",
+      "LMResponseConsumePropertyList",
+      "notify_post"
+    ],
+    "frameworks": [
+      "Foundation",
+      "libSandy"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.MediaRemoteUI",
+      "com.apple.springboard",
+      "com.apple.Music",
+      "third-party media apps"
+    ],
+    "prefs": "NUPrefs (master switch NUMasterEnabled, per-source bits); change notifications via notify_post.",
+    "ios_versions": {
+      "min": "14.2",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=14.2; Makefile TARGET 14.2 (rootful) / 15.0 (rootless, roothide); code comments document iOS 16/17/18/26 selector differences; README badge iOS 14.2-26."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "com.opa334.libsandy",
+      "preferenceloader",
+      "LightMessaging (vendored)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL; mechanisms are documented well enough to re-implement.",
+    "reuse_value": 4,
+    "disable_method": "Master switch in NextUp 3 prefs (most hooks/RPCs gated on NUMasterEnabled); uninstall.",
+    "test_method": "With Music playing, check display log for LMStartService kr=0 and query replies.",
+    "known_issues": "Requires libSandy (com.opa334.libsandy) for sandboxed apps; first query after boot may fail until the provider registers.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-NEXTUP3-MEDIAREMOTE-003",
+    "name_ko": "MediaRemote로 현재 재생 앱 추적 및 재생 명령 전송 (dlsym)",
+    "name_en": "Track now-playing app and send transport commands via MediaRemote (dlsym)",
+    "category": "audio_media",
+    "subcategories": [
+      "music"
+    ],
+    "keywords": [
+      "MediaRemote",
+      "MRMediaRemoteSendCommand",
+      "MRMediaRemoteRegisterForNowPlayingNotifications",
+      "MRMediaRemoteGetNowPlayingClient",
+      "MRNowPlayingClientGetBundleIdentifier",
+      "kMRMediaRemoteNowPlayingApplicationDidChangeNotification",
+      "현재 재생 앱",
+      "다음 트랙 명령",
+      "now playing info"
+    ],
+    "summary": "MediaRemote.framework is dlopen'ed lazily (already loaded in display processes) and functions are resolved with dlsym: MRMediaRemoteRegisterForNowPlayingNotifications(main queue) plus an NSNotificationCenter observer on kMRMediaRemoteNowPlayingApplicationDidChangeNotification (constant resolved via dlsym, literal fallback); MRMediaRemoteGetNowPlayingClient + MRNowPlayingClientGetBundleIdentifier / ...GetParentAppBundleIdentifier map the now-playing app to a provider source. MRMediaRemoteSendCommand drives next/previous exactly like the player buttons (except Podcasts on iOS 17+, where NextTrack means skip 30s, so a notify is posted to jump instead).",
+    "call_flow": "startNowPlayingTrackingIfNeeded -> MRMediaRemoteRegisterForNowPlayingNotifications -> NowPlayingApplicationDidChange -> refreshNowPlayingApp -> MRMediaRemoteGetNowPlayingClient -> bundle id -> source -> query ; playNextTrack -> MRMediaRemoteSendCommand(kMRNextTrack)",
+    "project": "Yves000/NextUp3",
+    "commit": "cc55de9d5bb47315987c5ac3538122add4461414",
+    "files": [
+      {
+        "path": "NUNextUpManager.m",
+        "lines": "440-520",
+        "role": "MediaRemote dlsym usage"
+      }
+    ],
+    "classes": [
+      "NUNextUpManager"
+    ],
+    "methods": [
+      "-startNowPlayingTrackingIfNeeded",
+      "-registerNowPlayingAppTracking",
+      "-refreshNowPlayingApp",
+      "-playNextTrack"
+    ],
+    "functions": [
+      "MRMediaRemoteSendCommand",
+      "MRMediaRemoteRegisterForNowPlayingNotifications",
+      "MRMediaRemoteGetNowPlayingClient",
+      "MRNowPlayingClientGetBundleIdentifier",
+      "MRNowPlayingClientGetParentAppBundleIdentifier",
+      "dlopen",
+      "dlsym"
+    ],
+    "frameworks": [
+      "MediaRemote"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.MediaRemoteUI",
+      "com.apple.springboard"
+    ],
+    "prefs": "NUPrefs (master switch NUMasterEnabled, per-source bits); change notifications via notify_post.",
+    "ios_versions": {
+      "min": "14.2",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=14.2; Makefile TARGET 14.2 (rootful) / 15.0 (rootless, roothide); code comments document iOS 16/17/18/26 selector differences; README badge iOS 14.2-26."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "com.opa334.libsandy",
+      "preferenceloader",
+      "LightMessaging (vendored)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL; mechanisms are documented well enough to re-implement.",
+    "reuse_value": 5,
+    "disable_method": "Master switch in NextUp 3 prefs (most hooks/RPCs gated on NUMasterEnabled); uninstall.",
+    "test_method": "Switch playback between Music and Spotify; row source follows the now-playing app.",
+    "alternatives": [],
+    "comparison": "dlsym-based MediaRemote access avoids a link-time dependency on the private framework and tolerates missing exports.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-NEXTUP3-ROW-004",
+    "name_ko": "잠금화면/제어센터 미디어 플레이어에 'Up Next' 행 추가 및 플래터 높이 동기화",
+    "name_en": "Inject an Up Next row into lock-screen/CC media player and sync platter height",
+    "category": "lockscreen",
+    "subcategories": [
+      "controlcenter",
+      "music"
+    ],
+    "keywords": [
+      "다음 곡 표시",
+      "up next row",
+      "MRUNowPlayingViewController",
+      "MRUNowPlayingView",
+      "sizeThatFits:",
+      "preferredContentSize",
+      "잠금화면 미디어",
+      "제어센터 미디어",
+      "플래터 높이"
+    ],
+    "summary": "-[MRUNowPlayingViewController viewDidLoad] starts NUNextUpManager and adds an NUNextUpRowView (configured differently for Control Center vs lock screen, host detected from the VC hierarchy and stamped via associated object). It subscribes to NUNextUpDidChangeNotification on every appearance; -[MRUNowPlayingView sizeThatFits:] adds the row height, -bounds is clamped and -layoutSubviews places the row; nu_syncPlatterHeight pushes preferredContentSize and invalidates the lock-screen (cover sheet) or CC module height. Separate hook files cover CC iOS 18/26, legacy CC and Dynamic Island 16/17.",
+    "call_flow": "MRUNowPlayingViewController -viewDidLoad -> nu_ensureRow -> add NUNextUpRowView ; NUNextUpDidChangeNotification -> nu_changed -> nu_syncPlatterHeight -> MRUNowPlayingView -sizeThatFits: (+row) -> preferredContentSize",
+    "project": "Yves000/NextUp3",
+    "commit": "cc55de9d5bb47315987c5ac3538122add4461414",
+    "files": [
+      {
+        "path": "hooks/NUHooksNowPlaying.x",
+        "lines": "14-364",
+        "role": "row injection + sizing"
+      }
+    ],
+    "classes": [
+      "MRUNowPlayingViewController",
+      "MRUNowPlayingView",
+      "NUNextUpRowView"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-viewWillAppear:",
+      "-viewDidDisappear:",
+      "-sizeThatFits:",
+      "-bounds",
+      "-layoutSubviews"
+    ],
+    "functions": [],
+    "frameworks": [
+      "MediaRemoteUI",
+      "MediaControls",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.MediaRemoteUI",
+      "com.apple.springboard"
+    ],
+    "prefs": "NUPrefs (master switch NUMasterEnabled, per-source bits); change notifications via notify_post.",
+    "ios_versions": {
+      "min": "14.2",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=14.2; Makefile TARGET 14.2 (rootful) / 15.0 (rootless, roothide); code comments document iOS 16/17/18/26 selector differences; README badge iOS 14.2-26."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "com.opa334.libsandy",
+      "preferenceloader",
+      "LightMessaging (vendored)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL; mechanisms are documented well enough to re-implement.",
+    "reuse_value": 3,
+    "disable_method": "Master switch in NextUp 3 prefs (most hooks/RPCs gated on NUMasterEnabled); uninstall.",
+    "test_method": "Play music; lock screen and CC players show an Up Next row; platter grows accordingly.",
+    "alternatives": [
+      "IOS-AUDIO-CRESCENDO-LSVOLUME-001"
+    ],
+    "comparison": "Same author/approach as Crescendo (host stamping, preferredContentSize push); NextUp adds its own view while Crescendo re-enables Apple's dormant one.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "id": "IOS-SPRINGBOARD-RESPRINGPROGRESS-BAR-001",
+    "name_ko": "리스프링 중 애플 로고 아래 진행률 막대 표시 (backboardd PUIProgressWindow + CFMessagePort)",
+    "name_en": "Respring progress bar under the Apple logo (backboardd PUIProgressWindow + CFMessagePort IPC)",
+    "category": "springboard",
+    "subcategories": [
+      "animations"
+    ],
+    "keywords": [
+      "RespringProgress",
+      "PUIProgressWindow",
+      "리스프링 진행률",
+      "boot progress bar",
+      "CFMessagePortCreateLocal",
+      "CFMessagePortSendRequest",
+      "backboardd",
+      "애플 로고 진행바"
+    ],
+    "summary": "In backboardd, PUIProgressWindow -initWithProgressBarVisibility:createContext:contextLevel:appearance: is forced to show the bar (%orig(YES, ...)) and opens a local CFMessagePort 'com.ethanarbuckle.launch-progress' on the main queue; each received int (0-100) calls setProgressValue:, _createLayer and setVisible:YES. SpringBoard sends progress through CFMessagePortCreateRemote/CFMessagePortSendRequest from a background queue.",
+    "call_flow": "backboardd: PUIProgressWindow init (hook) -> CFMessagePortCreateLocal ; SpringBoard: progress thread -> CFMessagePortSendRequest(percent) -> receiveProgress -> setProgressValue:",
+    "project": "EthanArbuckle/RespringProgress",
+    "commit": "ee9fb3792bde168eeec67515d93204b29892bc5a",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-42",
+        "role": "backboardd progress window + port"
+      },
+      {
+        "path": "RespringProgress.plist",
+        "lines": "1-1",
+        "role": "filter backboardd + springboard"
+      }
+    ],
+    "classes": [
+      "PUIProgressWindow"
+    ],
+    "methods": [
+      "-initWithProgressBarVisibility:createContext:contextLevel:appearance:",
+      "-setProgressValue:",
+      "-_createLayer",
+      "-setVisible:"
+    ],
+    "functions": [
+      "CFMessagePortCreateLocal",
+      "CFMessagePortSetDispatchQueue",
+      "CFMessagePortCreateRemote",
+      "CFMessagePortSendRequest"
+    ],
+    "frameworks": [
+      "Foundation",
+      "CoreFoundation",
+      "objc runtime"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.backboardd",
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "No firmware bound; comments reference iOS 9 on iPhone 6s+. PUIProgressWindow (backboardd) and SBMappedImageCache/SBUIController are old-iOS classes; hardcoded /var/mobile path.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-2.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-2.0: reuse only in GPL-compatible projects; otherwise re-implement the idea.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall (filter: backboardd + SpringBoard).",
+    "test_method": "Respring and watch progress bar under the Apple logo; check syslog for the launch statistics line.",
+    "known_issues": "CFMessagePort names are blocked by sandbox on newer iOS for some processes; PUIProgressWindow API changed after iOS 9-12.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEBUG-RESPRINGPROGRESS-INITCOUNT-002",
+    "name_ko": "SpringBoard 시작 진행률 추정: SB* 클래스 -init 호출 수 카운트 (런타임 스위즐링)",
+    "name_en": "Estimate SpringBoard launch progress by counting -init calls on SB* classes (runtime swizzling)",
+    "category": "debugging",
+    "subcategories": [
+      "springboard",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "objc_copyClassList",
+      "method_setImplementation",
+      "imp_implementationWithBlock",
+      "SpringBoard launch time",
+      "SBUIController finishLaunching",
+      "SBMappedImageCache persistentCache",
+      "시작 시간 측정",
+      "init 카운트"
+    ],
+    "summary": "Hooks +[SBMappedImageCache persistentCache] (an early SpringBoard entry) and once: iterates objc_copyClassList, swizzles -init on every Nth class whose name starts with 'SB' via imp_implementationWithBlock + method_setImplementation to atomically increment a counter (OSAtomicIncrement64); a background loop converts count/expected into a percentage. It also replaces SBUIController -finishLaunching to stop counting, log the number of inits, estimation error and launch time (clock()) and persist the observed count to /var/mobile/Library/Preferences/com.abusing_sb.plist as the next baseline.",
+    "call_flow": "SpringBoard start -> +[SBMappedImageCache persistentCache] (hook) -> swizzle SB* -init -> counter++ ; progress loop -> send percent ; -[SBUIController finishLaunching] (swizzled) -> NSLog stats -> write baseline plist",
+    "project": "EthanArbuckle/RespringProgress",
+    "commit": "ee9fb3792bde168eeec67515d93204b29892bc5a",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "44-145",
+        "role": "init counting + finishLaunching hook"
+      }
+    ],
+    "classes": [
+      "SBMappedImageCache",
+      "SBUIController"
+    ],
+    "methods": [
+      "+persistentCache",
+      "-init",
+      "-finishLaunching"
+    ],
+    "functions": [
+      "objc_copyClassList",
+      "class_getInstanceMethod",
+      "method_setImplementation",
+      "imp_implementationWithBlock",
+      "OSAtomicIncrement64"
+    ],
+    "frameworks": [
+      "Foundation",
+      "CoreFoundation",
+      "objc runtime"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "No firmware bound; comments reference iOS 9 on iPhone 6s+. PUIProgressWindow (backboardd) and SBMappedImageCache/SBUIController are old-iOS classes; hardcoded /var/mobile path.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-2.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-2.0: reuse only in GPL-compatible projects; otherwise re-implement the idea.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall (filter: backboardd + SpringBoard).",
+    "test_method": "Respring and watch progress bar under the Apple logo; check syslog for the launch statistics line.",
+    "known_issues": "Busy-wait loop on a concurrent queue during launch; swizzling -init on many classes adds startup overhead; classes missing on modern iOS (SBUIController finishLaunching) make it inert or crashy.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "id": "DYY-Studio/LLLLResUpiOS",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/DYY-Studio/LLLLResUpiOS",
+      "owner": "DYY-Studio",
+      "description": "A tweak for Link! Like! LoveLive! (a.k.a. リンクラ) running on jailed iOS to enable HFR & High-Resolution for LiveStream & Story.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 4,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-03T15:52:39Z",
+      "created_at": "2025-10-08T08:07:34Z",
+      "default_branch": "main",
+      "size_kb": 180,
+      "topics": [
+        "ios-tweak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "59857a92b7a8f96d280ec1e492e58288b296c915",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 55,
+      "Logos": 1336,
+      "Objective-C++": 198
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.yyfll.llll"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.oddno.lovelive"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "netinet"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "floating_windows",
+      "files_packages",
+      "system_utility",
+      "debugging",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "floating_windows": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "debugging": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "Tonwalter888/YTUHD",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "YTUHD",
+    "summary": "Fork of PoomSmart/YTUHD (MIT)",
+    "summary_ko": "PoomSmart/YTUHD 포크(MIT).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "Duplicate of PoomSmart/YTUHD.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Tonwalter888/YTUHD",
+      "owner": "Tonwalter888",
+      "description": "YTUHD from PoomSmart but libundirect isn’t required to use. Also works with cyan and theos-jailed.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 34,
+      "forks": 39,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-22T03:12:52Z",
+      "created_at": "2025-10-25T02:42:33Z",
+      "default_branch": "main",
+      "size_kb": 584,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "2a8fa43549e0d231fbbf391402166185538c5efb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 36,
+      "Logos": 1021
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.water888.ytuhd"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0 iphone:clang:latest:15.0 iphone:clang:latest:11.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "PSHeader",
+      "YouTubeHeader",
+      "sys"
+    ],
+    "hooked_classes": [
+      "HAMDefaultABRPolicy",
+      "MLABRPolicy",
+      "MLABRPolicyNew",
+      "MLABRPolicyOld",
+      "MLDefaultPlayerViewFactory",
+      "MLHAMPlayerItem",
+      "MLHAMQueuePlayer",
+      "MLHLSStreamSelector",
+      "MLInnerTubePlayerConfig",
+      "MLPlayerPool",
+      "MLPlayerPoolImpl",
+      "MLVideoDecoderFactory",
+      "NSProcessInfo",
+      "UIDevice",
+      "YTAppSettingsPresentationData",
+      "YTColdConfig",
+      "YTGLMediaPlayerViewFactory",
+      "YTHotConfig",
+      "YTIHamplayerHotConfig",
+      "YTIIosOnesieHotConfig",
+      "YTInlinePlayerBarContainerView",
+      "YTMainAppControlsOverlayView",
+      "YTSettingsGroupData",
+      "YTSettingsSectionItemManager"
+    ],
+    "hooked_class_count": 24,
+    "hook_method_count": 71,
+    "categories_auto": [
+      "app_tweaks_social",
+      "lockscreen",
+      "settings_app",
+      "files_packages",
+      "debugging",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "lockscreen": 1,
+      "settings_app": 1,
+      "files_packages": 1,
+      "debugging": 1,
+      "app_tweaks_social": 21,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

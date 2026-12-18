@@ -1,0 +1,2854 @@
+[
+  {
+    "id": "IOS-STATUSBAR-TRIGGR-RELAYTAP-001",
+    "name_ko": "앱 안 상태바 탭을 SpringBoard로 전달 (UIStatusBarManager handleTapAction 릴레이)",
+    "name_en": "Relay in-app status bar taps to SpringBoard via UIStatusBarManager -handleTapAction:",
+    "category": "statusbar",
+    "subcategories": [
+      "gestures",
+      "actions_automation"
+    ],
+    "keywords": [
+      "status bar tap",
+      "상태바 탭",
+      "상태 표시줄 탭",
+      "앱 안에서 상태바 터치",
+      "handleTapAction",
+      "UIStatusBarManager",
+      "xPosition",
+      "Darwin notification",
+      "notify_get_state",
+      "relay dylib",
+      "상태바 왼쪽 오른쪽 탭"
+    ],
+    "summary": "Since iOS 13 each app handles its own status bar taps (scroll-to-top), so SpringBoard never sees them. Triggr injects a tiny UIKit-only dylib (TriggrRelay) into every .app that hooks -[UIStatusBarManager handleTapAction:], calls %orig, reads the tap's x via the private action's -xPosition and compares with statusBarFrame width to pick a left/right half, then notify_post()s one of three Darwin names. To cost nothing when unused, the relay first reads a 64-bit notify state (com.johndie.triggr/relay-wanted) that SpringBoard sets as a bitmask of which relay events are assigned. SpringBoard listens with notify_register_dispatch and hands the tap to its own timing logic. The relay is not initialised in SpringBoard (it watches its own status bar windows) nor in non-.app processes.",
+    "call_flow": "App: -[UIStatusBarManager handleTapAction:] -> %orig -> [action xPosition] vs statusBarFrame.width/2 -> notify_get_state(relay-wanted) & 1 -> notify_post(statusbar-tap[-left|-right]) => SpringBoard notify_register_dispatch -> TGStatusBarTapped(side)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Relay/Relay.x",
+        "lines": "1-55",
+        "role": "in-app relay hook + ctor gating"
+      },
+      {
+        "path": "Shared/TGRelay.h",
+        "lines": "1-13",
+        "role": "Darwin notification names and wanted bitmask"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2861-2873",
+        "role": "SpringBoard publishes wanted bitmask via notify_set_state"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2929-2939",
+        "role": "SpringBoard listeners"
+      },
+      {
+        "path": "Relay/Makefile",
+        "lines": "1-9",
+        "role": "UIKit-only tweak loaded in all apps"
+      }
+    ],
+    "classes": [
+      "UIStatusBarManager",
+      "UIStatusBarTapAction"
+    ],
+    "methods": [
+      "-handleTapAction:",
+      "-xPosition",
+      "-statusBarFrame"
+    ],
+    "functions": [
+      "notify_register_check",
+      "notify_get_state",
+      "notify_set_state",
+      "notify_post",
+      "notify_register_dispatch"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit .app processes (TriggrRelay)",
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "version_differences": "handleTapAction: exists from iOS 13 (UIStatusBarManager); the code comment says it was verified on-device for every tap in apps. SpringBoard's own bar is handled by a different path (see IOS-STATUSBAR-TRIGGR-HOLDSWIPE-003).",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Status Bar > Tap to e.g. Vibrate, open any app, tap the status bar: action runs once; with nothing assigned, `notifyutil -g com.johndie.triggr/relay-wanted` stays 0 and no posts happen.",
+    "known_issues": "xPosition is a private property of the tap action; falls back to side-less trigger if missing. Single taps on Face ID devices default off because a top tap may start pulling CC/NC.",
+    "alternatives": [
+      "IOS-STATUSBAR-FLEXING-LONGPRESS-001",
+      "IOS-STATUSBAR-FLEXALL-LONGPRESS-001",
+      "IOS-STATUSBAR-TAPPY-TIMETAP-001",
+      "IOS-STATUSBAR-DISCORDSTT-SCROLLTOTOP-001"
+    ],
+    "comparison": "Most robust in-app status bar tap detection found: hooks the per-app entry point (handleTapAction:) rather than _UIStatusBar touches, and keeps the in-app footprint minimal with a notify-state gate. Compare IOS-STATUSBAR-TRIGGR-HOLDSWIPE-003 for SpringBoard-side detection.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-STATUSBAR-TRIGGR-TAPTIMING-002",
+    "name_ko": "상태바 단일/더블 탭 판별과 좌/우 분할 트리거",
+    "name_en": "Status bar single vs double tap disambiguation with left/right halves",
+    "category": "statusbar",
+    "subcategories": [
+      "gestures"
+    ],
+    "keywords": [
+      "status bar double tap",
+      "상태바 두 번 탭",
+      "상태바 더블탭",
+      "double tap timing",
+      "single tap delay",
+      "left right status bar",
+      "TGTapWindow",
+      "dispatch_after generation"
+    ],
+    "summary": "All tap sources (SpringBoard status bar windows and the in-app relay) call one function so behaviour is identical. A tap either completes a pending single tap within 0.35 s (-> double-tap trigger, generation counter cancels the queued single) or starts a 0.35 s dispatch_after that fires the single-tap trigger if no second tap came. If no double tap is assigned the single fires immediately (no latency). Side-specific triggers ('statusbar.left.tap') are used only when assigned, else the plain trigger. Taps arriving <0.6 s after a hold or a swipe that already fired are dropped, because iOS reports the release of a hold/swipe as a tap.",
+    "call_flow": "TGStatusBarTapped(side) -> drop if hold/swipe just fired -> pendingSingle && <0.35s ? TGFire(doubletap) : (no doubletap assigned ? TGFire(tap) : dispatch_after(0.35s, generation check -> TGFire(tap)))",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1838-1918",
+        "role": "side, trigger naming, tap timing"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1252-1255",
+        "role": "timing constants"
+      },
+      {
+        "path": "Shared/TGHardware.h",
+        "lines": "35-45",
+        "role": "single-tap default per device"
+      }
+    ],
+    "classes": [
+      "SpringBoard"
+    ],
+    "methods": [
+      "TGStatusBarTapped()",
+      "TGStatusBarTrigger()"
+    ],
+    "functions": [
+      "dispatch_after",
+      "CACurrentMediaTime"
+    ],
+    "frameworks": [
+      "UIKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Double Tap -> Flashlight and Tap -> Vibrate; double tap fires only flashlight; single tap vibrates after ~0.35 s.",
+    "known_issues": "0.3 s split real double taps (comment), so 0.35 s is used; single-tap actions are delayed by the window whenever a double tap is assigned.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-STATUSBAR-TRIGGR-HOLDSWIPE-003",
+    "name_ko": "SpringBoard 상태바 길게 누르기/스와이프/탭 감지 (UIStatusBar_Base, SBStatusBarWindow)",
+    "name_en": "SpringBoard status bar hold/swipe/tap detection (UIStatusBar_Base recognizers + status bar window sendEvent:)",
+    "category": "statusbar",
+    "subcategories": [
+      "gestures",
+      "lockscreen"
+    ],
+    "keywords": [
+      "status bar long press",
+      "상태바 길게 누르기",
+      "상태바 스와이프",
+      "UIStatusBar_Base",
+      "UIStatusBar_Modern",
+      "STUIStatusBar_Wrapper",
+      "SBStatusBarWindow",
+      "UIStatusBarWindow sendEvent",
+      "status bar hold",
+      "iOS 17 status bar"
+    ],
+    "summary": "SpringBoard's own status bars (Home Screen, Lock Screen, and bars drawn over apps in the switcher window) are covered two ways. (1) %hook UIStatusBar_Base -didMoveToWindow attaches one UILongPressGestureRecognizer (0.5 s) and left/right UISwipeGestureRecognizers per bar instance (associated-object guard), all with cancelsTouchesInView=NO so iOS taps still work; UIStatusBar_Base is the common superclass of iOS 15/16 UIStatusBar_Modern and iOS 17 STUIStatusBar_Wrapper. (2) Taps: -sendEvent: of UIStatusBarWindow, and on iOS 17+ SBStatusBarWindow (a plain UIWindow there) is hooked in a separate %group initialised only when SBStatusBarWindow is not a UIStatusBarWindow subclass; a touch with phase Ended becomes a tap with side computed from window width.",
+    "call_flow": "-[UIStatusBar_Base didMoveToWindow] -> add UILongPress/UISwipe recognizers -> held:/swiped: -> TGFire; -[UIStatusBarWindow|SBStatusBarWindow sendEvent:] -> touch Ended -> TGStatusBarTapped(side) -> %orig",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1920-1985",
+        "role": "recognizer target, didMoveToWindow hook, window sendEvent hooks"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2940-2944",
+        "role": "conditional %init of iOS 17 group"
+      }
+    ],
+    "classes": [
+      "UIStatusBar_Base",
+      "UIStatusBarWindow",
+      "SBStatusBarWindow"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-sendEvent:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "version_differences": "iOS 15/16: UIStatusBar_Modern inside UIStatusBarWindow; iOS 17+: STUIStatusBar_Wrapper and SBStatusBarWindow (plain UIWindow) - handled by runtime class check (Tweak.x 2942-2944).",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "On Home Screen assign Status Bar > Hold; long-press the bar 0.5 s -> action; swipe left/right along the bar -> swipe triggers; repeat on Lock Screen and over an app.",
+    "known_issues": "Swipe down on the bar stays iOS's (CC/NC). A hold's release is reported as a tap by iOS; suppressed by timing in TAPTIMING-002.",
+    "alternatives": [
+      "IOS-STATUSBAR-TRIGGR-RELAYTAP-001",
+      "IOS-STATUSBAR-SWIPE2REC-RECORD-001",
+      "IOS-STATUSBAR-FLEXING-LONGPRESS-001"
+    ],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-DISPATCH-004",
+    "name_ko": "Activator식 트리거→액션 디스패처 (모드/앱별 할당, 빠른 경로)",
+    "name_en": "Activator-style trigger -> action dispatcher with modes, per-app overrides and fast path",
+    "category": "actions_automation",
+    "subcategories": [
+      "tweak_prefs",
+      "springboard"
+    ],
+    "keywords": [
+      "activator alternative",
+      "액티베이터 대체",
+      "trigger action",
+      "트리거 액션",
+      "제스처 액션 할당",
+      "per app assignment",
+      "lock screen mode",
+      "CFPreferencesCopyMultiple",
+      "assignment key",
+      "event dispatcher"
+    ],
+    "summary": "Assignments are stored as one CFPreferences key per '<mode>/<trigger>' (mode = anywhere|home|app|lock|app:<bundle id>|menu/<id>), value a string or array of action ids. TGReadAssignments copies the whole domain with CFPreferencesCopyKeyList+CopyMultiple, builds a dictionary and an NSSet of assigned trigger ids (filtered by TGTriggerFitsHardware so Home-button triggers never count on Face ID phones). Every hook calls TGFire(trigger): set lookup fast path, then mode via SBLockScreenManager -isUILocked / SpringBoard -_accessibilityFrontMostApplication, a block list, the front app's own 'app:<id>' assignment, then mode, then 'anywhere'. Only actions whose availability check passes (dry run) count, so an action whose private API vanished never steals a button. Returns YES if something ran, which hooks use to decide whether to call %orig ('Replace Button Actions').",
+    "call_flow": "hook -> TGFire(trigger) -> tgAssignedTriggers contains? -> TGCurrentMode() -> app:<bundle>/trigger | mode/trigger | anywhere/trigger -> TGPerformable (dry-run) -> banner? -> TGRunActions -> (lock & opens app ? setUnlockActionBlock : TGRunList)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "42-159",
+        "role": "assignment loading, mode, lookup"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1203-1216",
+        "role": "TGFire"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1049-1096",
+        "role": "action lists, pauses, unlock gating"
+      },
+      {
+        "path": "Shared/TGCatalog.h",
+        "lines": "1-60",
+        "role": "domain keys, modes, trigger catalog"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2910-2928",
+        "role": "ctor, prefs-changed and Test notifications"
+      }
+    ],
+    "classes": [
+      "SBLockScreenManager",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-isUILocked",
+      "-_accessibilityFrontMostApplication",
+      "-setUnlockActionBlock:",
+      "-_setPasscodeVisible:animated:"
+    ],
+    "functions": [
+      "CFPreferencesCopyKeyList",
+      "CFPreferencesCopyMultiple",
+      "notify_register_dispatch"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoreFoundation",
+      "LocalAuthentication"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Settings > Triggr > pick a trigger > Test button posts com.johndie.triggr/test, SpringBoard runs the stored assignment immediately.",
+    "known_issues": "Mode detection relies on private SpringBoard selectors (guarded with respondsToSelector). Actions opening apps on the Lock Screen wait for unlock via SBLockScreenManager unlock block (no-op if the API is missing).",
+    "alternatives": [],
+    "comparison": "Cleaner than Activator for a self-contained tweak: pure prefs keys + Darwin notifications, no listener registry; libtriggr (MIT) exists for third-party integration.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-ACTIONTABLE-005",
+    "name_ko": "시스템 액션 테이블 (스크린샷, 홈, 잠금, 제어센터, 알림센터, 스포트라이트, 앱 종료 등)",
+    "name_en": "Built-in system action table with dry-run availability (screenshot, home, lock, CC, NC, Spotlight, quit app, power)",
+    "category": "actions_automation",
+    "subcategories": [
+      "springboard",
+      "controlcenter",
+      "notifications"
+    ],
+    "keywords": [
+      "take screenshot",
+      "스크린샷 찍기",
+      "open control center",
+      "제어센터 열기",
+      "알림센터 열기",
+      "simulate home button",
+      "홈 버튼 시뮬레이션",
+      "lockUIFromSource",
+      "takeScreenshot",
+      "_simulateHomeButtonPressWithCompletion",
+      "presentPowerDownTransientOverlay",
+      "toggleReachability",
+      "terminateApplication",
+      "앱 강제 종료",
+      "vibrate",
+      "진동"
+    ],
+    "summary": "A dispatch_once NSDictionary maps action ids to blocks BOOL(^)(BOOL dryRun); dryRun only checks respondsToSelector so the settings UI and TGFire can treat unavailable actions as unassigned. Mechanisms: screenshot -[SpringBoard takeScreenshot]; home -[SpringBoard _simulateHomeButtonPressWithCompletion:]; switcher -[SBUIController handleHomeButtonDoublePressDown]; reachability -[SBReachabilityManager toggleReachability]; lock -[SBLockScreenManager lockUIFromSource:1 withOptions:nil]; CC -[SBControlCenterController presentAnimated:]; NC -[SBCoverSheetPresentationManager setCoverSheetPresented:animated:withCompletion:]; Spotlight -[SpringBoard toggleSearchFromBreadcrumbSource:withWillBeginHandler:completionHandler:]; quit app -[FBSystemService terminateApplication:forReason:1 andReport:withDescription:completion:]; power-off slider -[SBMainWorkspace presentPowerDownTransientOverlay]; reboot/shutdown -[FBSystemService shutdownAndReboot:]; Siri SiriSimpleActivationSource -activateFromSource:1 (new source each time, 0.5 s delay); vibrate AudioServicesPlaySystemSound(kSystemSoundID_Vibrate); close background apps via SBMainSwitcherControllerCoordinator (iOS 17) / SBMainSwitcherViewController -_deleteAppLayoutsMatchingBundleIdentifier:; screen recording RPScreenRecorder -startSystemRecordingWithMicrophoneEnabled:handler:.",
+    "call_flow": "TGPerform(action) -> main queue -> TGActionTable()[action] block(NO) -> objc_msgSend to SpringBoard singleton (sharedInstance via TGShared)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "325-348",
+        "role": "TGShared/TGCall helpers"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "606-628",
+        "role": "Siri, shutdown"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "665-705",
+        "role": "screen recording, close background apps"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "806-942",
+        "role": "action table"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "973-1010",
+        "role": "TGCanPerform / TGPerform"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBUIController",
+      "SBReachabilityManager",
+      "SBLockScreenManager",
+      "SBControlCenterController",
+      "SBCoverSheetPresentationManager",
+      "FBSystemService",
+      "SBMainWorkspace",
+      "SiriSimpleActivationSource",
+      "RPScreenRecorder",
+      "SBMainSwitcherControllerCoordinator",
+      "SBMainSwitcherViewController"
+    ],
+    "methods": [
+      "-takeScreenshot",
+      "-_simulateHomeButtonPressWithCompletion:",
+      "-handleHomeButtonDoublePressDown",
+      "-toggleReachability",
+      "-lockUIFromSource:withOptions:",
+      "-presentAnimated:",
+      "-setCoverSheetPresented:animated:withCompletion:",
+      "-toggleSearchFromBreadcrumbSource:withWillBeginHandler:completionHandler:",
+      "-terminateApplication:forReason:andReport:withDescription:completion:",
+      "-presentPowerDownTransientOverlay",
+      "-shutdownAndReboot:",
+      "-activateFromSource:",
+      "-startSystemRecordingWithMicrophoneEnabled:handler:",
+      "-_deleteAppLayoutsMatchingBundleIdentifier:"
+    ],
+    "functions": [
+      "AudioServicesPlaySystemSound"
+    ],
+    "frameworks": [
+      "UIKit",
+      "FrontBoard",
+      "ReplayKit",
+      "AudioToolbox"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "version_differences": "iOS 17 moved switcher model to SBMainSwitcherControllerCoordinator (line 683-684). Selectors found by class-dump on iOS 16.7 per comment; every call is respondsToSelector-guarded.",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign each action to Status Bar Double Tap and use Test in Settings; dry-run unavailability shows the action greyed/unassigned.",
+    "known_issues": "Siri activation ignored if sent before source connects (0.5 s delay). Screen-off Siri is skipped.",
+    "alternatives": [
+      "IOS-ACTIONS-DVIRTUALHOME-PERFORMACTION-002",
+      "IOS-HWBTN-DING-SWITCHACTION-001"
+    ],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-TOGGLES-006",
+    "name_ko": "시스템 토글 (Wi-Fi, 블루투스, 비행기, 셀룰러, 방해금지, 다크모드, 나이트시프트, 저전력, 회전잠금, 위치, 자동밝기, 화면 켜짐 유지)",
+    "name_en": "System toggles: Wi-Fi, Bluetooth, airplane, cellular, DND, dark mode, Night Shift, Low Power, rotation lock, location, auto-brightness, keep-awake, ringer mute",
+    "category": "actions_automation",
+    "subcategories": [
+      "controlcenter",
+      "connectivity",
+      "display",
+      "battery_charging"
+    ],
+    "keywords": [
+      "toggle wifi",
+      "와이파이 토글",
+      "블루투스 끄기",
+      "비행기 모드",
+      "저전력 모드 켜기",
+      "다크 모드 전환",
+      "나이트 시프트",
+      "방해금지 모드",
+      "SBWiFiManager",
+      "BluetoothManager",
+      "SBAirplaneModeController",
+      "_PMLowPowerMode",
+      "DNDModeAssertionService",
+      "UISUserInterfaceStyleMode",
+      "CBBlueLightClient",
+      "CTCellularDataPlanSetIsEnabled",
+      "BKSDisplayBrightnessSetAutoBrightnessEnabled",
+      "SBIdleTimerGlobalCoordinator"
+    ],
+    "summary": "Each switch is a {get,set} block pair built at call time from a private singleton, so 'toggle.X', 'on.X', 'off.X' share one implementation. Wi-Fi SBWiFiManager -setWiFiEnabled:; Bluetooth BluetoothManager -setEnabled:; rotation SBOrientationLockManager -lock/-unlock; Low Power _PMLowPowerMode -setPowerMode:fromSource:withCompletion: (dlopen LowPowerMode.framework, source kPMLPMSourceSettings via dlsym); airplane SBAirplaneModeController -setInAirplaneMode:; cellular CTCellularDataPlanSetIsEnabled (dlsym); DND DNDModeAssertionService serviceForClientIdentifier:'com.apple.donotdisturb.control-center.module' take/invalidate assertion; dark mode UISUserInterfaceStyleMode -setModeValue: 1/2; Night Shift CBBlueLightClient -setEnabled: with getBlueLightStatus: struct reverse-engineered; auto-brightness BKSDisplayBrightnessSetAutoBrightnessEnabled + reads com.apple.backboardd BKEnableALS; keep-awake SBIdleTimerGlobalCoordinator -acquireIdleTimerDisableAssertionForReason: kept in memory; location +[CLLocationManager setLocationServicesEnabled:]; mute SBRingerControl -setRingerMuted: (toggleRingerMute is a no-op on devices with a switch).",
+    "call_flow": "TGSwitchAction('toggle.wifi') -> TGSwitchFor(name) -> {get,set} -> set(!get())",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "377-593",
+        "role": "switch implementations and verb parsing"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "335-342",
+        "role": "volume/ringer control owner iOS15 vs 16"
+      }
+    ],
+    "classes": [
+      "SBWiFiManager",
+      "BluetoothManager",
+      "SBOrientationLockManager",
+      "_PMLowPowerMode",
+      "SBAirplaneModeController",
+      "DNDModeAssertionService",
+      "DNDModeAssertionDetails",
+      "UISUserInterfaceStyleMode",
+      "CBBlueLightClient",
+      "SBIdleTimerGlobalCoordinator",
+      "CLLocationManager",
+      "SBRingerControl"
+    ],
+    "methods": [
+      "-setWiFiEnabled:",
+      "-setEnabled:",
+      "-lock",
+      "-unlock",
+      "-setPowerMode:fromSource:withCompletion:",
+      "-setInAirplaneMode:",
+      "-takeModeAssertionWithDetails:error:",
+      "-invalidateAllActiveModeAssertionsWithError:",
+      "-setModeValue:",
+      "-getBlueLightStatus:",
+      "-acquireIdleTimerDisableAssertionForReason:",
+      "+setLocationServicesEnabled:",
+      "-setRingerMuted:"
+    ],
+    "functions": [
+      "CTCellularDataPlanGetIsEnabled",
+      "CTCellularDataPlanSetIsEnabled",
+      "BKSDisplayBrightnessSetAutoBrightnessEnabled",
+      "dlopen",
+      "dlsym"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "BluetoothManager",
+      "LowPowerMode",
+      "DoNotDisturb",
+      "UIKitServices",
+      "CoreBrightness",
+      "CoreTelephony",
+      "BackBoardServices",
+      "CoreLocation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "version_differences": "Volume/ringer controls live on SpringBoard (iOS 16) or SBMainWorkspace (iOS 15) - TGSpringBoardControl. Low Power from CC source shows a one-time alert on 15.8, so Settings source is used.",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign toggle.wifi etc. and Test; compare Control Center state.",
+    "known_issues": "Night Shift status struct layout read from device type encoding; may change. Keep-awake assertion is lost on respring (by design).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-FLASHLIGHT-007",
+    "name_ko": "손전등 켜기/끄기 (SBUIFlashlightController, AVCaptureDevice 대체)",
+    "name_en": "Flashlight toggle via SBUIFlashlightController with AVCaptureDevice torch fallback",
+    "category": "actions_automation",
+    "subcategories": [
+      "controlcenter",
+      "camera"
+    ],
+    "keywords": [
+      "flashlight",
+      "손전등",
+      "플래시 켜기",
+      "torch",
+      "토치",
+      "SBUIFlashlightController",
+      "setLevel",
+      "warmUp",
+      "coolDown",
+      "AVCaptureTorchModeOn",
+      "상태바 두 번 탭 손전등"
+    ],
+    "summary": "Uses Control Center's own SBUIFlashlightController sharedInstance: warmUp then setValue:@1 forKey:@\"level\" (KVC because the level type is not float on iOS 17), coolDown after turning off; state = level > 0. Falls back to public AVCaptureDevice torchMode with lockForConfiguration when the controller is missing. Comment notes iOS 17 SpringBoard cannot drive the torch through AVCaptureDevice, so the CC controller path is primary.",
+    "call_flow": "toggle.flashlight -> TGSwitchFor('flashlight') -> SBUIFlashlightController.sharedInstance -> warmUp -> setValue:@(1.0) forKey:level / setValue:@0 -> coolDown",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "392-418",
+        "role": "flashlight switch"
+      }
+    ],
+    "classes": [
+      "SBUIFlashlightController",
+      "AVCaptureDevice"
+    ],
+    "methods": [
+      "-setLevel:",
+      "-level",
+      "-warmUp",
+      "-coolDown",
+      "-lockForConfiguration:",
+      "-setTorchMode:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoardUI",
+      "AVFoundation"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "version_differences": "iOS 17: level not a float, KVC used; AVCaptureDevice torch from SpringBoard does not work on iOS 17 per comment.",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Status Bar Double Tap -> Toggle Flashlight; double-tap the bar on Home Screen and inside an app.",
+    "known_issues": "Without warmUp the first turn-on may lag.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-SLEEP-008",
+    "name_ko": "화면 끄기/잠금 액션 (SOS 제스처 처리 포함)",
+    "name_en": "Sleep (screen off + lock) action that ends the SOS press count first",
+    "category": "actions_automation",
+    "subcategories": [
+      "lockscreen",
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "lock screen action",
+      "화면 잠그기",
+      "화면 끄기",
+      "sleep device",
+      "_simulateLockButtonPress",
+      "_performSleep",
+      "SBSleepWakeHardwareButtonInteraction",
+      "isSOSGestureActive",
+      "lockUIFromSource",
+      "백라이트 끄기"
+    ],
+    "summary": "'Sleep' behaves like a real lock press (screen off, lock sound/haptic) rather than lockUIFromSource:. It walks SpringBoard -lockHardwareButton -> -buttonActions -> -sleepWakeButtonInteraction; if -isSOSGestureActive (iOS keeps quick presses counting toward Emergency SOS for ~1 s and ignores sleep meanwhile) it sets setSOSGestureActive:NO, then calls -_performSleep. Fallback: -[SpringBoard _simulateLockButtonPress] (verified on 16.7 that it skips -[SBLockHardwareButton singlePress:], so a replaced lock button cannot loop). A plain 'Lock Device' action uses -[SBLockScreenManager lockUIFromSource:1 withOptions:nil]. Backlight dimming helper: SBBacklightController -_animateBacklightToFactor:duration:source:silently:completion:.",
+    "call_flow": "system.sleep -> TGSleepWakeInteraction() -> isSOSGestureActive? setSOSGestureActive:NO -> _performSleep || [SpringBoard _simulateLockButtonPress]",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "630-663",
+        "role": "sleep implementation"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "856-860",
+        "role": "action entry"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "882-888",
+        "role": "lock device"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1582-1597",
+        "role": "backlight helpers"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBLockHardwareButton",
+      "SBLockHardwareButtonActions",
+      "SBSleepWakeHardwareButtonInteraction",
+      "SBBacklightController",
+      "SBLockScreenManager"
+    ],
+    "methods": [
+      "-lockHardwareButton",
+      "-buttonActions",
+      "-sleepWakeButtonInteraction",
+      "-isSOSGestureActive",
+      "-setSOSGestureActive:",
+      "-_performSleep",
+      "-_simulateLockButtonPress",
+      "-_animateBacklightToFactor:duration:source:silently:completion:",
+      "-screenIsOn",
+      "-lockUIFromSource:withOptions:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Lock Triple Press -> Sleep; triple-press: screen dims at 3rd press and sleeps after 0.4 s; 4th press restores backlight (SOS untouched).",
+    "known_issues": "iOS 15/16 SOS counting; uses private interaction object chain.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-RESPRING-009",
+    "name_ko": "리스프링/세이프 모드 액션 (볼륨업 세이프모드 회피)",
+    "name_en": "Respring and ElleKit safe-mode actions (waits for Volume Up release)",
+    "category": "actions_automation",
+    "subcategories": [
+      "springboard",
+      "debugging"
+    ],
+    "keywords": [
+      "respring",
+      "리스프링",
+      "safe mode",
+      "세이프 모드",
+      "exitAndRelaunch",
+      "FBSystemService",
+      ".eksafemode",
+      "ElleKit",
+      "SpringBoard 재시작"
+    ],
+    "summary": "Respring = -[FBSystemService exitAndRelaunch:YES]. ElleKit starts SpringBoard in Safe Mode if Volume Up is held as it launches, so if the trigger was a Volume-Up hold/chord the relaunch is deferred in 0.1 s steps (up to 10 s) while the raw Volume Up press (UIPress type 102 seen in -[SpringBoard _handlePhysicalButtonEvent:]) is still down. 'Safe Mode' action writes /var/mobile/.eksafemode (only when ElleKit's libinjector exists) then resprings.",
+    "call_flow": "system.respring -> TGRelaunchSpringBoard(service,0) -> tgRawVolumeUpDown ? dispatch_after 0.1s retry : [FBSystemService exitAndRelaunch:YES]",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "793-804",
+        "role": "deferred relaunch"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "813-818",
+        "role": "respring action"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "865-878",
+        "role": "safe mode action"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2520-2525",
+        "role": "raw volume-up tracking"
+      }
+    ],
+    "classes": [
+      "FBSystemService",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-exitAndRelaunch:",
+      "-_handlePhysicalButtonEvent:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "FrontBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Volume Up Hold -> Respring; hold up: respring happens only after release, no safe mode.",
+    "known_issues": "Safe mode flag path specific to ElleKit (Dopamine).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-OPENAPP-010",
+    "name_ko": "앱 열기 / 이전 앱으로 전환 (메인스레드 블록 없이)",
+    "name_en": "Open app and switch to last app without blocking SpringBoard's main thread",
+    "category": "actions_automation",
+    "subcategories": [
+      "multitasking",
+      "springboard"
+    ],
+    "keywords": [
+      "open app",
+      "앱 열기",
+      "앱 실행",
+      "last app",
+      "이전 앱",
+      "launchApplicationWithIdentifier:suspended:",
+      "LSApplicationWorkspace openApplicationWithBundleID",
+      "frontDisplayDidChange",
+      "App-prefs",
+      "설정 페이지 열기"
+    ],
+    "summary": "Prefers SpringBoard's in-process -launchApplicationWithIdentifier:suspended:NO; otherwise calls LSApplicationWorkspace -openApplicationWithBundleID: on a background queue because LaunchServices calls back into SpringBoard and a synchronous call stalls it. Last App: %hook SpringBoard -frontDisplayDidChange: records current/previous bundle ids (SBApplication or nil for Home Screen). URLs (incl. 'App-prefs:<page>' since 'prefs:' no longer opens from SpringBoard on iOS 16) go through -[UIApplication openURL:options:completionHandler:]. On the Lock Screen app-opening lists wait for unlock.",
+    "call_flow": "app:<id> -> TGOpenApp -> [SpringBoard launchApplicationWithIdentifier:suspended:] || async [LSApplicationWorkspace openApplicationWithBundleID:]; frontDisplayDidChange: -> tgPreviousApp/tgCurrentApp",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "944-971",
+        "role": "TGOpenApp"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "830-838",
+        "role": "last app"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2503-2519",
+        "role": "front app tracking"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "236-251",
+        "role": "settings page / URL"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "LSApplicationWorkspace"
+    ],
+    "methods": [
+      "-launchApplicationWithIdentifier:suspended:",
+      "-openApplicationWithBundleID:",
+      "-frontDisplayDidChange:",
+      "-openURL:options:completionHandler:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoreServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Shake -> Last App; switch between two apps and shake.",
+    "known_issues": "Lock screen: opens only after unlock (TGNeedsUnlock).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SHORTCUTS-TRIGGR-RUNSHORTCUT-011",
+    "name_ko": "단축어(Shortcuts) 실행 액션 (URL 스킴)",
+    "name_en": "Run a Shortcut by name via shortcuts://run-shortcut URL",
+    "category": "shortcuts",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "run shortcut",
+      "단축어 실행",
+      "shortcuts url scheme",
+      "shortcuts://run-shortcut",
+      "단축어 앱",
+      "Siri Shortcuts",
+      "버튼으로 단축어 실행",
+      "openURL"
+    ],
+    "summary": "Action 'shortcut:<name>' percent-encodes the name with URLQueryAllowedCharacterSet and opens shortcuts://run-shortcut?name=<name> from SpringBoard with -[UIApplication openURL:options:completionHandler:], which foregrounds the Shortcuts app. Because it opens an app, it is flagged by TGActionOpensApp and on the Lock Screen the list is deferred via SBLockScreenManager setUnlockActionBlock + _setPasscodeVisible. (The 2.x changelog says 2.0 runs Shortcuts in the background like Back Tap; that code is not in this GPL source.)",
+    "call_flow": "TGPerform('shortcut:Name') -> stringByAddingPercentEncoding -> TGOpenURL('shortcuts://run-shortcut?name=...') -> UIApplication openURL",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "988-1010",
+        "role": "TGPerform shortcut branch"
+      },
+      {
+        "path": "Shared/TGCatalog.h",
+        "lines": "174-227",
+        "role": "prefixes and TGActionOpensApp"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1064-1096",
+        "role": "unlock deferral"
+      }
+    ],
+    "classes": [
+      "UIApplication",
+      "SBLockScreenManager"
+    ],
+    "methods": [
+      "-openURL:options:completionHandler:",
+      "-setUnlockActionBlock:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 3,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Create shortcut 'Test', assign 'Run Shortcut… Test' to a trigger, fire it: Shortcuts app opens and runs it.",
+    "known_issues": "Foregrounds Shortcuts app; name must match exactly; does not work over Lock Screen without unlock.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-SHELL-012",
+    "name_ko": "SpringBoard에서 셸 명령 실행 + iOS 18용 데몬 대행 (triggrd)",
+    "name_en": "Run shell commands from SpringBoard with posix_spawn, falling back to a launch daemon on iOS 18",
+    "category": "actions_automation",
+    "subcategories": [
+      "system_utility",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "run shell command",
+      "셸 명령 실행",
+      "posix_spawn springboard",
+      "launch daemon",
+      "런치 데몬",
+      "iOS 18 spawn EPERM",
+      "jbroot",
+      "/var/jb/bin/sh",
+      "run queue",
+      "명령어 실행 트리거"
+    ],
+    "summary": "TGSpawnShell posix_spawns the jailbreak's /bin/sh (TGJB path; rootless /var/jb or roothide jbroot()) with stdio to /dev/null and a rootless PATH env; if refused it retries via realpath() (iOS 18 SpringBoard may refuse the symlinked path) and remembers EPERM. On failure the action is written as a plist into /var/tmp/com.johndie.triggr-run (0700) and notify_post(run-request) wakes triggrd, a LaunchDaemon running as mobile that only runs an action string that exactly matches one of the user's saved assignments (re-reads prefs; retries once after 0.5 s for fresh saves). Extension actions run 'sh <Program> <item>' with the item as a separate argv so names are never parsed as code.",
+    "call_flow": "shell:<cmd> -> TGRunShell -> TGSpawnShell(sh -c cmd) -> EPERM? -> TGRunViaDaemon -> write plist + notify_post => triggrd TGDrainQueue -> allowed? -> posix_spawn sh",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "253-323",
+        "role": "spawn and daemon fallback"
+      },
+      {
+        "path": "Daemon/main.m",
+        "lines": "1-94",
+        "role": "triggrd daemon"
+      },
+      {
+        "path": "Shared/TGPaths.h",
+        "lines": "1-13",
+        "role": "rootless/roothide path + PATH"
+      },
+      {
+        "path": "layout/DEBIAN/postinst",
+        "lines": "1-10",
+        "role": "launchctl load of triggrd"
+      }
+    ],
+    "classes": [
+      "NSFileManager"
+    ],
+    "methods": [
+      "-writeToFile:atomically:"
+    ],
+    "functions": [
+      "posix_spawn",
+      "posix_spawn_file_actions_addopen",
+      "realpath",
+      "waitpid",
+      "notify_post",
+      "jbroot"
+    ],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard",
+      "triggrd (LaunchDaemon, mobile)"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "version_differences": "iOS 18: SpringBoard may get EPERM spawning programs -> daemon path.",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign 'Run Command' `touch /var/mobile/tg_test`; fire; file appears. On iOS 18 check /var/tmp/com.johndie.triggr-run drains.",
+    "known_issues": "Commands run as mobile; output discarded. Lock Screen: commands wait for unlock when 'Commands Need Passcode' on.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-API-013",
+    "name_ko": "외부 트윅/CLI용 Darwin 알림 API와 plist 액션 확장",
+    "name_en": "Darwin-notification API, CLI tool and plist-based action extensions",
+    "category": "actions_automation",
+    "subcategories": [
+      "tweak_prefs",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "tweak api",
+      "트윅 API",
+      "darwin notification api",
+      "notify_post",
+      "command line trigger",
+      "CLI 트리거",
+      "action extension plist",
+      "액션 확장",
+      "libtriggr",
+      "EQELinker"
+    ],
+    "summary": "Darwin notifications carry no payload, so SpringBoard registers one name per runnable thing: com.johndie.triggr/api/run/<builtin action>, /trigger/<assigned trigger>, /menu/<id>, only while 'Allow API' is on (never shell/URL/app actions). The 'triggr' CLI validates the id against the shared catalog and notify_post()s. Third-party packages add action categories by dropping a plist in /var/jb/Library/Triggr/Extensions/<name>.plist (Title, ItemsDirectory, ItemsExtension, Program); items stored as 'ext:<name>:<item>'.",
+    "call_flow": "triggr run system.respring -> notify_post(com.johndie.triggr/api/run/system.respring) => SpringBoard notify_register_dispatch handler -> TGCanPerform -> TGRunActions",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1218-1246",
+        "role": "API listeners"
+      },
+      {
+        "path": "CLI/main.m",
+        "lines": "1-84",
+        "role": "CLI"
+      },
+      {
+        "path": "EXTENSIONS.md",
+        "lines": "1-24",
+        "role": "extension plist format"
+      },
+      {
+        "path": "Shared/TGCatalog.h",
+        "lines": "440-500",
+        "role": "extension loading and parsing"
+      }
+    ],
+    "classes": [
+      "SpringBoard"
+    ],
+    "methods": [
+      "TGListenAPI()",
+      "TGUpdateAPI()"
+    ],
+    "functions": [
+      "notify_register_dispatch",
+      "notify_cancel",
+      "notify_post"
+    ],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard",
+      "triggr CLI"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Enable Allow API; `triggr list`; `triggr run system.vibrate`.",
+    "known_issues": "Any process can post Darwin notifications; gated by Allow API and restricted to built-ins/assigned triggers.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HWBTN-TRIGGR-HOME-014",
+    "name_ko": "홈 버튼 단일/더블/트리플/짧게/길게 누르기와 Touch ID 가볍게 두 번 탭",
+    "name_en": "Home button single/double/triple/short-hold/long-hold and Touch ID light double tap",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "home button",
+      "홈 버튼",
+      "홈버튼 두 번 누르기",
+      "홈버튼 길게",
+      "triple press",
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions",
+      "performSinglePressUpActions",
+      "performDoublePressDownActions",
+      "performLongPressActions",
+      "performDoubleTapUpActions",
+      "reachability",
+      "Touch ID double tap"
+    ],
+    "summary": "Hooks SBHomeHardwareButtonActions -performSinglePressUpActions / -performDoublePressDownActions / -performLongPressActions / -performDoubleTapUpActions (light Touch ID double tap that normally toggles Reachability). TGFire returns YES if an action ran; with Replace on, %orig is skipped. iOS never reports a triple, so when a triple is assigned the double press is held for 0.35 s (generation counter) and a third -[SBHomeHardwareButton initialButtonDown:] within that window fires home.triple. Short hold = initialButtonDown/Up duration >= 0.35 s without long press, then swallows the following single press.",
+    "call_flow": "-[SBHomeHardwareButton initialButtonDown:] (triple detection, timestamp) -> -[SBHomeHardwareButtonActions performDoublePressDownActions] -> wait 0.35s -> TGFire(home.double) or %orig",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1248-1352",
+        "role": "home button hooks"
+      }
+    ],
+    "classes": [
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions"
+    ],
+    "methods": [
+      "-initialButtonDown:",
+      "-initialButtonUp:",
+      "-performSinglePressUpActions",
+      "-performDoublePressDownActions",
+      "-performLongPressActions",
+      "-performDoubleTapUpActions"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Touch ID device: assign Home Triple -> Screenshot; triple-click. Unassigned presses behave normally.",
+    "known_issues": "Assigning triple delays double press by 0.35 s. Face ID devices: home triggers filtered out via TGHasHomeButton.",
+    "alternatives": [
+      "IOS-HWBTN-DVIRTUALHOME-TOUCHID-001"
+    ],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HWBTN-TRIGGR-VOLUME-015",
+    "name_ko": "볼륨 버튼 누르기/길게/연속(업→다운) 트리거",
+    "name_en": "Volume button press, hold and up-then-down sequence triggers",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "volume button",
+      "볼륨 버튼",
+      "볼륨 길게 누르기",
+      "볼륨 버튼 단축키",
+      "SBVolumeHardwareButton",
+      "volumeIncreasePress",
+      "volumeDecreasePress",
+      "volume hold",
+      "볼륨 업 다운",
+      "replace volume step"
+    ],
+    "summary": "Hooks -[SBVolumeHardwareButton volumeIncreasePress:] / -volumeDecreasePress: (UIGestureRecognizer state Began/Ended). On Began: if a hold is assigned schedule a 0.5 s dispatch_after (generation-checked) firing volume.uphold; decide whether the system sees the press (calledSystemOnDown) - with Replace on and a press assigned, %orig is skipped so the volume does not change. On Ended the system must see the release if it saw the press; the press trigger fires on release unless a hold fired or it was part of a both-buttons press. Up-then-Down sequences are observed (0.6 s window) without consuming the presses.",
+    "call_flow": "-[SBVolumeHardwareButton volumeIncreasePress:] Began -> TGVolumeBegan(0) -> passToSystem? %orig ; Ended -> TGVolumeEnded(0) -> TGFire(volume.up)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1354-1367",
+        "role": "state struct"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1472-1546",
+        "role": "began/ended logic and hooks"
+      }
+    ],
+    "classes": [
+      "SBVolumeHardwareButton"
+    ],
+    "methods": [
+      "-volumeIncreasePress:",
+      "-volumeDecreasePress:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Volume Down Hold -> Play/Pause; hold down 0.5 s; volume HUD should not step when Replace is on and press assigned.",
+    "known_issues": "SpringBoard reports only one volume button at a time; both-buttons detection needs raw events (see COMBO-016).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HWBTN-TRIGGR-COMBO-016",
+    "name_ko": "버튼 조합 감지 (볼륨 둘 다, 측면+볼륨) - 원시 UIPress 이벤트",
+    "name_en": "Button chords (both volume, side+volume) from raw UIPressesEvent in SpringBoard",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "button combo",
+      "버튼 조합",
+      "측면 버튼 볼륨 동시",
+      "lock + volume",
+      "both volume buttons",
+      "_handlePhysicalButtonEvent",
+      "UIPressesEvent",
+      "UIPress type 102 103 104",
+      "screenshot combo override",
+      "SBCombinationHardwareButtonActions"
+    ],
+    "summary": "SpringBoard's volume button handling reports the first button released when the second goes down, so chords are read from -[SpringBoard _handlePhysicalButtonEvent:] which receives UIPressesEvent with all presses still down: UIPress.type 102 = volume up, 103 = volume down, 104 = side/lock (verified per comments). Both-volume: fire on forming or 0.5 s hold. Side+volume: fires when the chord forms (or press-on-release if a Hold is also assigned); with Replace on it swallows the side button's lock (singlePress: returns early within 5 s) and the volume step, and skips -[SBCombinationHardwareButtonActions performTakeScreenshotAction] on Face ID. Holds always run alongside iOS so power-off slider / Emergency SOS are never blocked.",
+    "call_flow": "-[SpringBoard _handlePhysicalButtonEvent:] -> scan event.allPresses phase<=Stationary -> TGCheckBothVolume / TGCheckSideChords -> TGFire(combo.sideup) -> flags swallow lock/screenshot -> %orig",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1369-1470",
+        "role": "chord state machines"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1770-1776",
+        "role": "screenshot suppression"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2520-2531",
+        "role": "raw event hook"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1687-1691",
+        "role": "lock swallow"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBCombinationHardwareButtonActions",
+      "SBLockHardwareButton",
+      "UIPressesEvent",
+      "UIPress"
+    ],
+    "methods": [
+      "-_handlePhysicalButtonEvent:",
+      "-performTakeScreenshotAction",
+      "-singlePress:",
+      "-allPresses"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Lock+Volume Up Press -> Flashlight; press both on Face ID device: no screenshot, flashlight toggles.",
+    "known_issues": "Press type numbers (102/103/104) are undocumented; checked only while combo triggers assigned.",
+    "alternatives": [
+      "IOS-HWBTN-SAFELOCK-BLOCKBUTTONS-001"
+    ],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HWBTN-TRIGGR-LOCK-017",
+    "name_ko": "잠금(측면) 버튼 단일/더블/트리플/길게 - Touch ID·Face ID 기기별 처리와 SOS 보호",
+    "name_en": "Lock/side button single/double/triple/hold with Face ID vs Home-button paths and SOS safety",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "lock button",
+      "측면 버튼",
+      "전원 버튼 두 번",
+      "잠금 버튼 트리플",
+      "side button double click",
+      "SBLockHardwareButton",
+      "SBLockHardwareButtonActions",
+      "singlePress",
+      "doublePress",
+      "triplePress",
+      "longPress",
+      "Emergency SOS",
+      "Wallet double click"
+    ],
+    "summary": "Counts real button-downs in -[SBLockHardwareButton buttonDown:] (iOS 18 only sends the first press of a burst through performInitialButtonDownActions) and remembers whether the screen was on at the first press (SBBacklightController -screenIsOn) so waking presses are never replaced. Home-button devices: -singlePress: counts presses inside a 0.4 s window and then fires lock.single/double/triple, replaying %orig if nothing was assigned. Face ID devices: iOS reports single/double/triple via separate recognizers (-singlePress:/-doublePress:/-triplePress:, Wallet / Accessibility Shortcut); each report is parked and settled after the press window; a late replay calls SBLockHardwareButtonActions -performSinglePressAction/-performDoublePressActions/-performTriplePressActions directly since stale presses are ignored. >3 presses always go to iOS (SOS). -longPress: fires on Began and swallows the rest of the hold if replaced.",
+    "call_flow": "-[SBLockHardwareButton buttonDown:] count -> -singlePress: / -doublePress: / -triplePress: -> TGLockFaceIDPress or 0.4s window -> TGFire(lock.N) || system replay",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1548-1768",
+        "role": "lock button logic"
+      }
+    ],
+    "classes": [
+      "SBLockHardwareButton",
+      "SBLockHardwareButtonActions",
+      "SBBacklightController"
+    ],
+    "methods": [
+      "-buttonDown:",
+      "-singlePress:",
+      "-doublePress:",
+      "-triplePress:",
+      "-longPress:",
+      "-performInitialButtonDownActions",
+      "-performSinglePressAction",
+      "-performDoublePressActions",
+      "-performTriplePressActions"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "version_differences": "iOS 18: performInitialButtonDownActions only for the first press of a burst (comment line 1672-1673); Face ID vs Home button decided via MGCopyAnswer HomeButtonType.",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Lock Double Press -> Flashlight on Face ID device; double-click side button: flashlight instead of Wallet; quadruple press still SOS.",
+    "known_issues": "Assigning double/triple delays single press by 0.4 s.",
+    "alternatives": [
+      "IOS-HWBTN-LOCKBUTTONX-LONGPRESS-001",
+      "IOS-BATTERY-LOWPOWERSLEEP-LOCKLPM-001"
+    ],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HWBTN-TRIGGR-MUTE-018",
+    "name_ko": "무음(링어) 스위치 전환 트리거",
+    "name_en": "Ringer/mute switch flip triggers (silent, ring, toggled)",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "mute switch",
+      "무음 스위치",
+      "링어 스위치",
+      "ringer switch",
+      "_ringerChanged",
+      "_updateRingerState:withVisuals:updatePreferenceRegister:",
+      "activateRingerHUDFromMuteSwitch",
+      "SBRingerControl",
+      "벨소리 스위치"
+    ],
+    "summary": "A physical flip arrives as -[SpringBoard _ringerChanged:] which applies it via -_updateRingerState:withVisuals:updatePreferenceRegister: (state 1 = Ring, 0 = Silent, verified on 15.8). Triggr flags 'from switch' around _ringerChanged:, and with Replace on returns early from _updateRingerState if an action ran (ringer keeps its state). Without Replace it fires from -[SBRingerControl activateRingerHUDFromMuteSwitch:] after iOS applied the change.",
+    "call_flow": "-[SpringBoard _ringerChanged:] flag -> -_updateRingerState:... -> TGFire(mute.ring|mute.silent|mute.toggle) -> skip %orig ; else -[SBRingerControl activateRingerHUDFromMuteSwitch:] -> TGFire",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1778-1815",
+        "role": "mute switch hooks"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBRingerControl"
+    ],
+    "methods": [
+      "-_ringerChanged:",
+      "-_updateRingerState:withVisuals:updatePreferenceRegister:",
+      "-activateRingerHUDFromMuteSwitch:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Mute Switch > Toggled -> Flashlight; flip the switch.",
+    "known_issues": "Not applicable to iPhone 15 Pro+ Action Button (no switch).",
+    "alternatives": [
+      "IOS-HWBTN-DING-SWITCHACTION-001",
+      "IOS-STATUSBAR-SINGLEMUTE-MUTEICON-001"
+    ],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HWBTN-TRIGGR-TOUCHID-019",
+    "name_ko": "Touch ID 손가락 올림/일치 이벤트 트리거",
+    "name_en": "Touch ID finger-rest and match triggers via SBUIBiometricResource",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "lockscreen",
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "touch id",
+      "터치아이디",
+      "지문 인식 이벤트",
+      "finger rest",
+      "biometric event",
+      "SBUIBiometricResource",
+      "_notifyObserversOfEvent",
+      "지문 올리면 실행"
+    ],
+    "summary": "Hooks -[SBUIBiometricResource _notifyObserversOfEvent:] after %orig; event 1/6 = finger down (debounced 1 s), 4 = match, 2/10 = no match (verified on device per comment). Runs alongside; unlocking is untouched.",
+    "call_flow": "-[SBUIBiometricResource _notifyObserversOfEvent:] -> %orig -> event==1|6 -> TGFire(touchid.rest) ; event==4 -> TGFire(touchid.match)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1817-1836",
+        "role": "biometric hook"
+      }
+    ],
+    "classes": [
+      "SBUIBiometricResource"
+    ],
+    "methods": [
+      "-_notifyObserversOfEvent:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoardUIServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 3,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Finger Rest (Lock Screen) -> Vibrate; rest finger on sensor.",
+    "known_issues": "Event numbers undocumented; Touch ID devices only.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-GESTURES-TRIGGR-EDGE-020",
+    "name_ko": "화면 가장자리 슬라이드 제스처 (SBSystemGestureManager에 시스템 제스처 등록)",
+    "name_en": "Screen-edge slide-in gestures registered as SpringBoard system gestures",
+    "category": "gestures",
+    "subcategories": [
+      "springboard",
+      "multitasking"
+    ],
+    "keywords": [
+      "screen edge gesture",
+      "화면 가장자리 제스처",
+      "엣지 스와이프",
+      "edge swipe",
+      "SBSystemGestureManager",
+      "UIScreenEdgePanGestureRecognizer",
+      "initWithTarget:action:type:options:",
+      "_setEdgeRegionSize",
+      "_isGestureWithTypeAllowed",
+      "system gesture",
+      "앱 위에서 제스처"
+    ],
+    "summary": "Creates UIScreenEdgePanGestureRecognizer subclasses with SpringBoard's private -initWithTarget:action:type:2 options:0 initializer (system gesture routing only feeds edge recognizers that were made this way; real fingers needed, digitizer edge flag) and _setEdgeRegionSize:20, then registers them on +[SBSystemGestureManager mainDisplayManager] -addGestureRecognizer:withType: with custom type numbers (0x7467000+i). Hooks SBSystemGestureManager -_isGestureWithTypeAllowed: / -_shouldEnableSystemGestureWithType: to return YES for these types. Registration waits for -[SBMainDisplaySystemGestureManager _init] (creating the manager earlier aborts on iOS 17). Fires once per slide when translation > 60 pt mostly away from the edge; recognizers fail immediately when the trigger is unassigned or extra fingers appear.",
+    "call_flow": "-[SBMainDisplaySystemGestureManager _init] -> TGUpdateEdgeGestures -> [[TGEdgeRecognizer alloc] initWithTarget:action:type:2 options:0] -> [SBSystemGestureManager.mainDisplayManager addGestureRecognizer:withType:] -> slid: -> TGFire(edge.left)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2205-2320",
+        "role": "edge recognizers and system gesture manager hooks"
+      }
+    ],
+    "classes": [
+      "SBSystemGestureManager",
+      "SBMainDisplaySystemGestureManager",
+      "UIScreenEdgePanGestureRecognizer"
+    ],
+    "methods": [
+      "+mainDisplayManager",
+      "-addGestureRecognizer:withType:",
+      "-removeGestureRecognizer:",
+      "-initWithTarget:action:type:options:",
+      "-_setEdgeRegionSize:",
+      "-_isGestureWithTypeAllowed:",
+      "-_shouldEnableSystemGestureWithType:",
+      "-_init"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "version_differences": "Comment: SBSystemGestureManager is the same on iOS 15-18; iOS 17 aborts if manager created before SpringBoard does.",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Slide In from Left -> App Switcher; slide from the left edge over any app; synthetic (tapctl) touches do not trigger.",
+    "known_issues": "One-finger left slide replaces the app's swipe-back; two-finger variants do not.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-GESTURES-TRIGGR-ICONFLICK-021",
+    "name_ko": "홈 화면 아이콘 플릭(위/아래/좌/우) 제스처",
+    "name_en": "Home Screen icon flick gestures (per-icon custom UIGestureRecognizer)",
+    "category": "gestures",
+    "subcategories": [
+      "homescreen"
+    ],
+    "keywords": [
+      "icon flick",
+      "아이콘 스와이프",
+      "아이콘 위로 밀기",
+      "icon swipe up shortcut",
+      "SBIconView",
+      "addGesturesAndInteractionsIfNecessary",
+      "custom UIGestureRecognizer",
+      "applicationBundleID",
+      "SBIconLocationRoot"
+    ],
+    "summary": "A custom UIGestureRecognizer subclass is attached to every SBIconView in -addGesturesAndInteractionsIfNecessary (and to existing views by walking scene windows when first assigned). It decides within the first 9 pt of movement (just under the scroll view's threshold) and 0.3 s: if the direction's trigger is assigned (per-app 'icon.flickup:<bundle>' first, else plain) it recognises, otherwise fails at once so taps, long-press, page scroll and Spotlight are unaffected. Disabled while editing, for widgets, App Library and non-root locations (checks -location prefix SBIconLocationRoot/Dock/FloatingDock/Folder).",
+    "call_flow": "-[SBIconView addGesturesAndInteractionsIfNecessary] -> add TGFlickRecognizer -> touchesMoved >9pt within 0.3s -> TGFireFlick(icon.flickup:<bundle> || icon.flickup) -> Recognized/Failed",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2000-2095",
+        "role": "flick recognizer and attachment"
+      }
+    ],
+    "classes": [
+      "SBIconView",
+      "SBIcon"
+    ],
+    "methods": [
+      "-addGesturesAndInteractionsIfNecessary",
+      "-isEditing",
+      "-icon",
+      "-location",
+      "-applicationBundleID",
+      "-isWidgetIcon"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoardHome"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Flick Up on Camera icon -> Screen Recording; flick quickly up from the icon.",
+    "known_issues": "Very fast page swipes starting on an icon may be consumed if that direction is assigned.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-GESTURES-TRIGGR-HOMESCREEN-022",
+    "name_ko": "홈 화면 빈 공간 더블탭/핀치/두 손가락 스와이프",
+    "name_en": "Home Screen double-tap empty space, pinch and two-finger swipe gestures",
+    "category": "gestures",
+    "subcategories": [
+      "homescreen"
+    ],
+    "keywords": [
+      "double tap home screen",
+      "홈화면 두 번 탭",
+      "빈 공간 더블탭 잠금",
+      "pinch home screen",
+      "두 손가락 스와이프",
+      "SBRootFolderView",
+      "UIPinchGestureRecognizer",
+      "shouldRecognizeSimultaneously"
+    ],
+    "summary": "On -[SBRootFolderView didMoveToWindow] attaches pinch, two-finger swipe up/down and double-tap recognizers (one shared delegate, cancelsTouchesInView=NO, simultaneous with iOS gestures). gestureRecognizerShouldBegin: returns NO unless the trigger is assigned and the icon manager is not editing / has no open folder; shouldReceiveTouch: rejects double taps whose hit view chain contains IconView/Widget/Dock class names or UIControls, so it only fires on empty space. Pinch decided at end (scale <0.7 in, >1.4 out).",
+    "call_flow": "-[SBRootFolderView didMoveToWindow] -> TGAttachHomeGestures -> recognized: -> TGFire(homescreen.doubletap|pinchin|twoup)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2097-2203",
+        "role": "home screen gestures"
+      }
+    ],
+    "classes": [
+      "SBRootFolderView",
+      "SBIconController"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-iconManager",
+      "-isEditing",
+      "-hasOpenFolder"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Double Tap Empty Space -> Sleep; double-tap between icons.",
+    "known_issues": "Class-name based hit filtering may misjudge custom widget views.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-GESTURES-TRIGGR-SHAKE-023",
+    "name_ko": "흔들기 제스처 감지 (UIApplication motionEnded 릴레이)",
+    "name_en": "Shake gesture via UIApplication -motionEnded:withEvent: relay",
+    "category": "gestures",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "shake",
+      "흔들기",
+      "기기 흔들기 트리거",
+      "shake to undo",
+      "motionEnded",
+      "UIEventSubtypeMotionShake",
+      "UIApplication"
+    ],
+    "summary": "The relay dylib hooks -[UIApplication motionEnded:withEvent:] in every app and SpringBoard (iOS's own shake detection ends at the app object), and posts com.johndie.triggr/shake only when the 'wanted' notify-state bit 2 is set. SpringBoard debounces 1 s. No motion sensor is polled.",
+    "call_flow": "-[UIApplication motionEnded:withEvent:] -> motion==Shake -> TGRelay(shake) => SpringBoard TGShaken -> TGFire(motion.shake)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Relay/Relay.x",
+        "lines": "37-55",
+        "role": "shake hook"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1987-1998",
+        "role": "debounce + fire"
+      }
+    ],
+    "classes": [
+      "UIApplication"
+    ],
+    "methods": [
+      "-motionEnded:withEvent:"
+    ],
+    "functions": [
+      "notify_post"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "all .app processes",
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Shake -> Last App; shake in an app.",
+    "known_issues": "Apps that override motionEnded without calling super on UIApplication may not reach it; Shake to Undo still shows in text fields.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-EVENTS-024",
+    "name_ko": "이벤트 트리거 (Wi-Fi/블루투스 연결, 배터리 %, 충전기, 이어폰, 잠금/화면, 예약 시간) + 루프 방지",
+    "name_en": "Event triggers (Wi-Fi/Bluetooth, battery %, charger, headphones, lock/screen state, scheduled time) with loop prevention",
+    "category": "actions_automation",
+    "subcategories": [
+      "connectivity",
+      "battery_charging",
+      "location_time"
+    ],
+    "keywords": [
+      "automation trigger",
+      "자동화 트리거",
+      "와이파이 연결 시 실행",
+      "충전기 연결 시",
+      "배터리 퍼센트 트리거",
+      "에어팟 연결",
+      "SBWifiManagerLinkDidChangeNotification",
+      "BluetoothDeviceConnectSuccessNotification",
+      "com.apple.springboard.lockstate",
+      "com.apple.springboard.hasBlankedScreen",
+      "IOPSCopyPowerSourcesInfo",
+      "SBAudioRoutesChangedNotification",
+      "scheduled time trigger"
+    ],
+    "summary": "Observers are created only while a matching trigger is assigned (TGUpdateOtherEvents). Wi-Fi: SBWifiManagerLinkDidChangeNotification + SBWiFiManager currentNetworkName for joined/left <SSID>; Bluetooth device connect: BluetoothDeviceConnectSuccessNotification (deduped 3 s since AirPods post 5x); battery: Darwin com.apple.system.powersources.percent + UIDevice notification, level from IOPSCopyPowerSourcesInfo (Current/Max Capacity) with edge crossing semantics; charger: UIDeviceBatteryStateDidChangeNotification; headphones: SpringBoard's SBAudioRoutesChangedNotification + AVAudioSession currentRoute (AVAudioSession route-change does not reach SpringBoard); lock state / screen blank: Darwin com.apple.springboard.lockstate / hasBlankedScreen with notify_get_state; time: one NSTimer for the nearest due time, rescheduled on UIApplicationSignificantTimeChangeNotification. Loops are prevented by stamping per-family 'caused at' times when Triggr's own actions run and ignoring state changes in that family for 1 s.",
+    "call_flow": "TGReadAssignments -> TGUpdateOtherEvents -> add/remove observers -> notification -> TGStateChanged(prev, now) -> caused by Triggr <1s? ignore : TGFire",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2534-2908",
+        "role": "event observers and scheduling"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1012-1047",
+        "role": "caused-state families"
+      }
+    ],
+    "classes": [
+      "SBWiFiManager",
+      "BluetoothManager",
+      "UIDevice",
+      "AVAudioSession",
+      "NSProcessInfo"
+    ],
+    "methods": [
+      "-currentNetworkName",
+      "-wiFiEnabled",
+      "-enabled",
+      "-batteryState",
+      "-currentRoute"
+    ],
+    "functions": [
+      "IOPSCopyPowerSourcesInfo",
+      "IOPSCopyPowerSourcesList",
+      "IOPSGetPowerSourceDescription",
+      "notify_register_dispatch",
+      "notify_get_state"
+    ],
+    "frameworks": [
+      "IOKit",
+      "AVFoundation",
+      "UIKit",
+      "BluetoothManager"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Charger Connected -> Speak battery level; plug in.",
+    "known_issues": "Notification triggers ignore first 15 s after respring; time triggers fire only within 5 min of due time.",
+    "alternatives": [
+      "IOS-HAPTICS-HAPTIX-SYSTEMEVENTS-002"
+    ],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-PROXIMITY-025",
+    "name_ko": "근접 센서 가리기/손 흔들기 트리거",
+    "name_en": "Proximity sensor cover/wave triggers via SBProximitySensorManager",
+    "category": "actions_automation",
+    "subcategories": [
+      "gestures",
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "proximity sensor",
+      "근접 센서",
+      "센서 가리기",
+      "손 흔들기",
+      "wave gesture",
+      "SBProximitySensorManager",
+      "client:wantsProximityDetectionEnabled:",
+      "_setObjectInProximity"
+    ],
+    "summary": "Registers an NSObject as a client with SpringBoard's proximity manager (-[SpringBoard proximitySensorManager] -client:wantsProximityDetectionEnabled:) only while a proximity trigger is assigned and the screen is not blanked (Darwin com.apple.springboard.hasBlankedScreen state). Reads iOS's own updates by hooking SBProximitySensorManager -_setObjectInProximity:detectionMode:[postToApps:]. Wave = covered then uncovered within 0.5 s; cover fires after 0.5 s when wave is also assigned.",
+    "call_flow": "TGUpdateProximity -> client:wantsProximityDetectionEnabled:YES -> -[SBProximitySensorManager _setObjectInProximity:...] -> TGProximityChanged -> TGFire(proximity.cover|wave)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2430-2501",
+        "role": "proximity"
+      }
+    ],
+    "classes": [
+      "SBProximitySensorManager",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-proximitySensorManager",
+      "-client:wantsProximityDetectionEnabled:",
+      "-_setObjectInProximity:detectionMode:",
+      "-_setObjectInProximity:detectionMode:postToApps:"
+    ],
+    "functions": [
+      "notify_register_dispatch"
+    ],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Proximity Wave -> Next Track; wave hand over top of phone.",
+    "known_issues": "Screen may blank while covered depending on iOS behaviour.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-MENU-026",
+    "name_ko": "SpringBoard 오버레이 창 배너와 액션 메뉴 (UIAlertController 액션시트)",
+    "name_en": "SpringBoard overlay window banner and action menu (UIAlertController sheet)",
+    "category": "actions_automation",
+    "subcategories": [
+      "springboard",
+      "floating_windows"
+    ],
+    "keywords": [
+      "action menu",
+      "액션 메뉴",
+      "팝업 메뉴",
+      "overlay window springboard",
+      "오버레이 창",
+      "UIWindowLevelAlert",
+      "initWithWindowScene",
+      "banner pill",
+      "배너 표시"
+    ],
+    "summary": "Creates a UIWindow on the foreground-active UIWindowScene of SpringBoard at UIWindowLevelAlert+1 with a clear root VC; a non-interactive one shows a pill UILabel banner naming what ran (fades after 1.3 s, generation counter), an interactive one presents a UIAlertController action sheet listing the menu's performable actions; picking runs it through the normal unlock rules.",
+    "call_flow": "TGFire -> tgShowBanners ? TGShowBanner(titles) ; menu:<id> -> TGShowMenu -> TGOverlayWindow(YES) -> presentViewController(UIAlertController)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1098-1201",
+        "role": "overlay window, banner, menu"
+      }
+    ],
+    "classes": [
+      "UIWindow",
+      "UIWindowScene",
+      "UIAlertController",
+      "SBApplicationController"
+    ],
+    "methods": [
+      "-initWithWindowScene:",
+      "-presentViewController:animated:completion:",
+      "-applicationWithBundleIdentifier:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Create a Menu, assign to Lock+Volume Up; sheet appears over current app.",
+    "known_issues": "Window must be retained (static) or it disappears.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-TRIGGR-MEDIAVALUES-027",
+    "name_ko": "미디어/볼륨/밝기/AirPlay 액션 (AVSystemController, BrightnessSystemClient, MPAVRoutingController)",
+    "name_en": "Media, volume, brightness and AirPlay actions (AVSystemController, BrightnessSystemClient, MPAVRoutingController)",
+    "category": "audio_media",
+    "subcategories": [
+      "actions_automation",
+      "display"
+    ],
+    "keywords": [
+      "play pause",
+      "재생 일시정지",
+      "다음 곡",
+      "볼륨 설정",
+      "밝기 조절",
+      "airplay 전환",
+      "AVSystemController setVolumeTo:forCategory:",
+      "BrightnessSystemClient DisplayBrightness",
+      "SBMediaController togglePlayPauseForEventSource",
+      "MPAVRoutingController pickRoute",
+      "MPMediaControls",
+      "AVSpeechSynthesizer"
+    ],
+    "summary": "Media: SBMediaController -togglePlayPauseForEventSource:0 / -changeTrack:eventSource: (+1/-1). Volume steps: SpringBoard (iOS16) or SBMainWorkspace (iOS15) -volumeControl, -volumeStepUp/Down (on iOS 15 they only return the step size, so -changeVolumeByDelta: is used), fallback increaseVolume+cancelVolumeEvent (increaseVolume alone repeats). Absolute volume: AVSystemController -setVolumeTo:forCategory: ('Audio/Video' or 'Ringtone'). Brightness: CoreBrightness BrightnessSystemClient -setProperty:@(level) forKey:@\"DisplayBrightness\" (SpringBoard ignores UIScreen.brightness), current from UIScreen. AirPlay picker: MPMediaControls -present; route to named device: MPAVRoutingController setDiscoveryMode:3, fetchAvailableRoutesWithCompletionHandler: retried 10x0.5 s, pickRoute:. Also speak text (AVSpeechSynthesizer) and message alert (CFUserNotificationDisplayNotice).",
+    "call_flow": "volume.media:50 -> TGValueAction -> TGSetVolume(0.5,'Audio/Video') -> [AVSystemController setVolumeTo:forCategory:]",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "168-242",
+        "role": "value actions"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "350-375",
+        "role": "volume step"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "707-791",
+        "role": "AirPlay"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "909-938",
+        "role": "media actions"
+      }
+    ],
+    "classes": [
+      "SBMediaController",
+      "AVSystemController",
+      "BrightnessSystemClient",
+      "MPAVRoutingController",
+      "MPMediaControls",
+      "SBVolumeControl"
+    ],
+    "methods": [
+      "-togglePlayPauseForEventSource:",
+      "-changeTrack:eventSource:",
+      "-setVolumeTo:forCategory:",
+      "-setProperty:forKey:",
+      "-volumeStepUp",
+      "-changeVolumeByDelta:",
+      "-fetchAvailableRoutesWithCompletionHandler:",
+      "-pickRoute:",
+      "-present"
+    ],
+    "functions": [
+      "CFUserNotificationDisplayNotice"
+    ],
+    "frameworks": [
+      "MediaPlayer",
+      "Celestial",
+      "CoreBrightness",
+      "AVFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign actions and use Test; compare Control Center sliders.",
+    "known_issues": "AirPlay devices take ~3 s to be discovered.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HWBTN-TRIGGR-HOMEBUTTONTYPE-028",
+    "name_ko": "홈 버튼 유무(Face ID/Touch ID 기기) 판별 (MGCopyAnswer HomeButtonType)",
+    "name_en": "Detect Home-button vs Face ID layout via MGCopyAnswer(HomeButtonType)",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "system_utility"
+    ],
+    "keywords": [
+      "home button type",
+      "홈 버튼 유무",
+      "Face ID 기기 판별",
+      "MGCopyAnswer",
+      "MobileGestalt",
+      "HomeButtonType",
+      "LABiometryTypeFaceID",
+      "device capability"
+    ],
+    "summary": "dlopen libMobileGestalt and MGCopyAnswer(CFSTR(\"HomeButtonType\")): 2 = no Home button. Hardware-based, so independent of passcode/enrolment. Fallback: LAContext canEvaluatePolicy: then biometryType != FaceID. Used to hide Home/Touch ID triggers and to choose the lock-button code path.",
+    "call_flow": "TGHasHomeButton() -> dlsym(MGCopyAnswer)('HomeButtonType') != 2 || LAContext.biometryType",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Shared/TGHardware.h",
+        "lines": "1-33",
+        "role": "home button detection"
+      }
+    ],
+    "classes": [
+      "LAContext"
+    ],
+    "methods": [
+      "-canEvaluatePolicy:error:",
+      "-biometryType"
+    ],
+    "functions": [
+      "MGCopyAnswer",
+      "dlopen",
+      "dlsym"
+    ],
+    "frameworks": [
+      "MobileGestalt",
+      "LocalAuthentication"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard",
+      "Preferences"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Log TGHasHomeButton() on Touch ID vs Face ID device.",
+    "known_issues": "MGCopyAnswer keys can be obfuscated on newer iOS; fallback covers it.",
+    "alternatives": [
+      "IOS-GESTURES-NEPTUNE-FLUID-001",
+      "IOS-GESTURES-GESTURES13-ENABLE-001",
+      "IOS-GESTURES-HGFULL-ENABLE-001"
+    ],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-TRIGGR-CALLSMUSIC-029",
+    "name_ko": "전화/음악/알림 이벤트 트리거 (CXCallObserver, SBMediaController, NCNotificationDispatcher)",
+    "name_en": "Phone call, music playback and notification-posted triggers",
+    "category": "actions_automation",
+    "subcategories": [
+      "phone_messages",
+      "audio_media",
+      "notifications"
+    ],
+    "keywords": [
+      "incoming call trigger",
+      "전화 올 때 실행",
+      "음악 재생 시 실행",
+      "알림 왔을 때",
+      "CXCallObserver",
+      "SBMediaController _mediaRemoteNowPlayingInfoDidChange",
+      "MRMediaRemoteGetNowPlayingInfo",
+      "NCNotificationDispatcher postNotificationWithRequest",
+      "sectionIdentifier"
+    ],
+    "summary": "Calls: public CXCallObserver delegate in SpringBoard, dedups each call state per UUID (incoming/outgoing/answered/ended). Music: hooks SBMediaController -_mediaRemoteNowPlayingApplicationIsPlayingDidChange: and -_mediaRemoteNowPlayingInfoDidChange:, song identity from dlsym'd MRMediaRemoteGetNowPlayingInfo (title+artist), ignoring the first 15 s after respring. Notifications: hooks NCNotificationDispatcher -postNotificationWithRequest: and only reads request.sectionIdentifier (bundle id), never content.",
+    "call_flow": "CXCallObserver callChanged -> TGFire(call.*); -[SBMediaController _mediaRemote...] -> TGStateChanged(music.started/stopped); -[NCNotificationDispatcher postNotificationWithRequest:] -> TGFireMatching(notification.app:<id>)",
+    "project": "Jond-ie/triggr",
+    "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "2322-2428",
+        "role": "notifications, calls, music"
+      }
+    ],
+    "classes": [
+      "CXCallObserver",
+      "SBMediaController",
+      "NCNotificationDispatcher"
+    ],
+    "methods": [
+      "-callObserver:callChanged:",
+      "-_mediaRemoteNowPlayingInfoDidChange:",
+      "-_mediaRemoteNowPlayingApplicationIsPlayingDidChange:",
+      "-postNotificationWithRequest:",
+      "-sectionIdentifier"
+    ],
+    "functions": [
+      "MRMediaRemoteGetNowPlayingInfo"
+    ],
+    "frameworks": [
+      "CallKit",
+      "MediaRemote",
+      "UserNotificationsKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.triggr, one key per assignment '<mode>/<trigger>' = action id or array; reload on Darwin notification com.johndie.triggr/prefs-changed (TGReadAssignments).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), Makefile TARGET iphone:clang:latest:15.0. Code carries iOS 15/16/17/18 branches (comments 'verified on iOS 15.8/16.7', SBStatusBarWindow iOS 17 group, triggrd for iOS 18). README claims iOS 15-27 for the current (2.x, closed) release; this 1.5.0 source has no explicit upper gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27 for the current (2."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (1.x source only; 2.x is closed). Copying code makes your tweak GPL-3.0 - fine for a personal/GPL tweak; for MIT/closed tweaks re-implement from the described mechanism. libtriggr (MIT) is the intended integration point for other tweaks.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> Triggr -> Enabled off (key Enabled=false empties assignments); or remove the specific assignment; uninstall com.johndie.triggr; ElleKit safe mode (hold volume up during respring).",
+    "test_method": "Assign Incoming Call -> Speak text; call the phone.",
+    "known_issues": "Respring re-posts notifications (first 15 s ignored).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

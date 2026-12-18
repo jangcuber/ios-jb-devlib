@@ -1,0 +1,103 @@
+[
+  {
+    "id": "IOS-BATTERY-QUANTA-CASEPCT-001",
+    "name_ko": "배터리 케이스 결합 잔량을 상태바 배터리에 표시 (_UIStatusBarData setMainBatteryEntry:)",
+    "name_en": "Combined phone + battery-case percentage in the status bar battery (_UIStatusBarData setMainBatteryEntry:)",
+    "category": "battery_charging",
+    "subcategories": [
+      "statusbar"
+    ],
+    "keywords": [
+      "battery case percentage",
+      "배터리 케이스 잔량",
+      "상태바 배터리 퍼센트",
+      "_UIStatusBarData setMainBatteryEntry",
+      "_UIStatusBarDataBatteryEntry detailString",
+      "BCBatteryDeviceController connectedDevices",
+      "IOPSCopyPowerSourcesInfo",
+      "AppleSmartBattery IORegistry",
+      "forceUpdateData",
+      "status bar refresh"
+    ],
+    "summary": "Hooks -[_UIStatusBarData setMainBatteryEntry:]: if BCBatteryDeviceController reports an external power-source battery, computes a capacity-weighted combined percentage (AppleSmartBattery AppleRawMaxCapacity via IORegistryEntryCreateCFProperties, case 'Nominal Capacity' via IOPSCopyPowerSourcesInfo/IOPSGetPowerSourceDescription) and rewrites entry.capacity/state/detailString ('80% + 50%'). BCBatteryDeviceController _handlePSChange triggers a 1 s debounced -[UIStatusBar forceUpdateData:YES] on every tracked UIStatusBar_Base (registered in _initWithFrame:showForegroundView:wantsServer:inProcessStateProvider:).",
+    "call_flow": "BCBatteryDeviceController _handlePSChange -> debounce 1s -> UIStatusBar forceUpdateData: -> _UIStatusBarData setMainBatteryEntry: (rewritten)",
+    "project": "hbang/Quanta",
+    "commit": "afa13d253a81fd0ef14c41071034ec3d6ee5bc36",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "39-140",
+        "role": "data hook, refresh"
+      },
+      {
+        "path": "BatteryProperties.x",
+        "lines": "1-48",
+        "role": "IOKit / IOPS readers"
+      }
+    ],
+    "classes": [
+      "_UIStatusBarData",
+      "_UIStatusBarDataBatteryEntry",
+      "BCBatteryDeviceController",
+      "BCBatteryDevice",
+      "UIStatusBar_Base",
+      "UIStatusBar"
+    ],
+    "methods": [
+      "-setMainBatteryEntry:",
+      "-connectedDevices",
+      "-_handlePSChange",
+      "-forceUpdateData:",
+      "-_initWithFrame:showForegroundView:wantsServer:inProcessStateProvider:"
+    ],
+    "functions": [
+      "IOPSCopyPowerSourcesInfo",
+      "IOPSCopyPowerSourcesList",
+      "IOPSGetPowerSourceDescription",
+      "IOServiceGetMatchingService",
+      "IORegistryEntryCreateCFProperties"
+    ],
+    "frameworks": [
+      "UIKit",
+      "BatteryCenter",
+      "IOKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei prefs pane shows battery health (design/actual capacity, cycle count).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 13.0."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "full",
+    "reuse_notes": "Apache-2.0: keep NOTICE/licence, state changes.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Attach a Smart Battery Case: status bar battery shows weighted %.",
+    "known_issues": "Author notes forceUpdateData polling is 'not the right way'.",
+    "alternatives": [
+      "IOS-STATUSBAR-SINGLEMUTE-MUTEICON-001",
+      "IOS-STATUSBAR-SINGLEVPN-TINT-001",
+      "IOS-STATUSBAR-CATE-CARRIERDATE-001"
+    ],
+    "comparison": "Status bar content customization approaches: (1) data layer - rewrite the data model before views render: SingleMute (_UIStatusBarData*Entry initFromData: on iOS<=16, STUIStatusBar _updateWithAggregatedData:/_updateWithData: + STStatusBarData dataByReplacingEntry:forKey: on iOS 17+), Quanta (_UIStatusBarData setMainBatteryEntry:), cate (SBStatusBarStateAggregator _sbCarrierNameForOperator:, legacy). (2) item/view layer - hook _UIStatusBar*Item applyUpdate:toDisplayItem: or view setters (SingleVPN, Kattery, CompactStatusBar). Data-layer edits are more robust: every status bar (SpringBoard, apps, lock screen) re-renders consistently and system animations keep working; view-layer edits are simpler for colors/glows but must be redone for STUIStatusBar* classes on iOS 17+ (SystemStatusUI). SingleMute/SingleVPN are the best references for iOS 15-17+ dual paths.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

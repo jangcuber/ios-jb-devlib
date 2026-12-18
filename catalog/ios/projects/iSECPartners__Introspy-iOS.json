@@ -1,0 +1,135 @@
+{
+  "id": "iSECPartners/Introspy-iOS",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Blackbox security profiling: hooks crypto/keychain/network APIs and logs calls to a DB.",
+    "summary_ko": "앱 API 호출(암호화·키체인·네트워크) 프로파일링",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "categories": [
+      "debugging",
+      "privacy_security_ux"
+    ],
+    "license_verified": "GPL-2.0 (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "Old (2016); useful for API-tracing hook patterns on own apps.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iSECPartners/Introspy-iOS",
+      "owner": "iSECPartners",
+      "description": "Security profiling for blackbox iOS",
+      "language": "Objective-C",
+      "license": "GPL-2.0",
+      "stars": 739,
+      "forks": 177,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2016-10-26T19:03:16Z",
+      "created_at": "2012-11-28T18:32:29Z",
+      "default_branch": "master",
+      "size_kb": 1565,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-2.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "d1eb2f0e3af3fb619e3e1065f81b25cd25d599d0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2475,
+      "Objective-C++": 99,
+      "Header": 314,
+      "Logos": 1009
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.isecpartners.introspy",
+        "com.isecpartners.introspytestapp"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application",
+        "tweak"
+      ],
+      "dependencies": [
+        "Version: 0.0.1",
+        "applist",
+        "mobilesubstrate",
+        "preferenceloader",
+        "sqlite3"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "Security",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "NSData",
+      "NSFileHandle",
+      "NSFileManager",
+      "NSHTTPCookie",
+      "NSInputStream",
+      "NSOutputStream",
+      "NSURLConnection",
+      "NSURLCredential",
+      "NSUserDefaults",
+      "NSXMLParser",
+      "UIApplication",
+      "UIPasteboard"
+    ],
+    "hooked_class_count": 12,
+    "hook_method_count": 70,
+    "categories_auto": [
+      "files_packages",
+      "tweak_prefs",
+      "dev_runtime",
+      "app_settings",
+      "settings_app",
+      "system_utility"
+    ],
+    "category_scores": {
+      "app_settings": 1,
+      "settings_app": 1,
+      "tweak_prefs": 2,
+      "files_packages": 3,
+      "system_utility": 1,
+      "phone_messages": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "demirfirat/ipadScreen",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "ipadScreen",
+    "summary": "Old iPad as extended Mac display (MIT)",
+    "summary_ko": "구형 iPad를 Mac 확장 디스플레이로(MIT).",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "categories": [
+      "ipados",
+      "display"
+    ],
+    "notes": "Alternative to shuft/opendisplay-legacy-ios.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/demirfirat/ipadScreen",
+      "owner": "demirfirat",
+      "description": "Use an old jailbroken iPad (iOS 6+, tested on iPad 2) as a real extended display for your Mac, over USB or Wi-Fi. Native iOS 6 app with libjpeg-turbo NEON, ~35 fps.",
+      "language": "Swift",
+      "license": "NOASSERTION",
+      "stars": 32,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-09T08:42:42Z",
+      "created_at": "2026-09-24T08:49:39Z",
+      "default_branch": "main",
+      "size_kb": 3482,
+      "topics": [
+        "extended-display",
+        "ios6",
+        "ipad",
+        "jailbreak",
+        "legacy-ios",
+        "libjpeg-turbo",
+        "macos",
+        "objective-c",
+        "screencapturekit",
+        "second-display",
+        "swift",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "98045f48e5b5dd6a37ff45e6fc252df38de430fb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 3725,
+      "Header": 2237,
+      "Objective-C": 2298
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.george.ipadscreen"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreGraphics",
+      "QuartzCore",
+      "Security",
+      "UIKit",
+      "arpa",
+      "mach",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "ipados",
+      "safari",
+      "floating_windows",
+      "keyboard",
+      "display",
+      "external_input"
+    ],
+    "category_scores": {
+      "floating_windows": 1,
+      "keyboard": 1,
+      "display": 1,
+      "safari": 2,
+      "ipados": 3,
+      "external_input": 1,
+      "system_utility": 1,
+      "connectivity": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

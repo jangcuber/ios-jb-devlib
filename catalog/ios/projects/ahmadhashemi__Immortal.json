@@ -1,0 +1,112 @@
+{
+  "id": "ahmadhashemi/Immortal",
+  "platform": "ios",
+  "curated": {
+    "summary": "Prevents expiry of free-signed apps and bypasses the 3-app free signing limit.",
+    "summary_ko": "무료 서명 앱 만료 방지·3개 제한 우회 → 정책상 제외.",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "system_utility"
+    ],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules / g3 task policy. No feature records written.",
+    "notes": "POLICY: circumvents Apple code-signing/provisioning limits (piracy-adjacent).",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "e36737cbb2208916b3b17ddc680d2cbb051ba1d8",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ahmadhashemi/Immortal",
+      "owner": "ahmadhashemi",
+      "description": "Prevent expiration of signed iOS applications & bypass 3 free signed applications per device limit",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 47,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-02-02T11:47:44Z",
+      "created_at": "2017-02-01T18:23:38Z",
+      "default_branch": "master",
+      "size_kb": 14,
+      "topics": [
+        "bigboss",
+        "cydia",
+        "cydia-impactor",
+        "cydiasubstrate",
+        "ios",
+        "jailbreak",
+        "tweak",
+        "yalu"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "e36737cbb2208916b3b17ddc680d2cbb051ba1d8",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 160,
+      "Header": 16
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ahmad.immortal"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "SBFLockScreenDateView",
+      "SBHomeScreenViewController"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "lockscreen",
+      "homescreen",
+      "actions_automation",
+      "files_packages"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "lockscreen": 3,
+      "actions_automation": 1,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

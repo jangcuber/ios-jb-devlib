@@ -1,0 +1,171 @@
+{
+  "id": "atomikpanda/libcolorpicker",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "libcolorpicker",
+    "summary": "Color picker library for tweak preferences: PFSimpleLiteColorCell specifier cell and PFColorAlert popup, 'hex:alpha' color strings.",
+    "summary_ko": "트윅 설정용 색상 선택 라이브러리: PFSimpleLiteColorCell 셀과 PFColorAlert 팝업, 'hex:alpha' 문자열.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "stale (2020-08)",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "build_notes": "Theos library; rootful only; modern replacement often Alderis (package Provides ws.hbang.alderis).",
+    "verification": "source_analysis",
+    "ios_min": "6.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "archs": [
+      "armv7",
+      "armv7s",
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "org.thebigboss.libcolorpicker"
+    ],
+    "dependencies": [
+      "firmware (>= 6.0)"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "tweak_prefs",
+      "theming"
+    ],
+    "features": [
+      "IOS-TWEAKPREFS-LIBCOLORPICKER-CELL-001",
+      "IOS-THEMING-LIBCOLORPICKER-ALERT-002"
+    ],
+    "keywords": [
+      "libcolorpicker",
+      "color picker",
+      "색상 선택",
+      "prefs"
+    ],
+    "license_verified": "MIT (LICENSE.md)",
+    "risk": "low",
+    "related": [
+      "hbang/libcephei",
+      "tomaszpoliszuk/ColorPickerWell"
+    ],
+    "alternatives": [
+      "hbang/Alderis"
+    ],
+    "notes": "control declares Provides me.nepeta.libcolorpicker, ws.hbang.alderis (compat shim)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/atomikpanda/libcolorpicker",
+      "owner": "atomikpanda",
+      "description": "Color Picker Library For iOS",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 38,
+      "forks": 19,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2023-05-05T18:02:33Z",
+      "created_at": "2016-10-05T14:21:04Z",
+      "default_branch": "master",
+      "size_kb": 767,
+      "topics": [
+        "color-picker",
+        "cydia",
+        "jailbreak",
+        "objective-c"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "663cf59bc542aa4f2ed102010f3046f88e90d214",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 993,
+      "Objective-C++": 602,
+      "Header": 500,
+      "Logos": 759
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "org.thebigboss.libcolorpicker"
+      ],
+      "theos_targets": [
+        "iphone:clang:11.2 iphone:clang:9.2:6.0"
+      ],
+      "min_ios_from_target": [
+        "clang"
+      ],
+      "sdk_from_target": [
+        "11.2 iphone"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7",
+        "armv7s"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "library"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Accounts",
+      "CoreGraphics",
+      "QuartzCore",
+      "Social",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "tweak_prefs",
+      "folders",
+      "notifications",
+      "display",
+      "theming",
+      "files_packages"
+    ],
+    "category_scores": {
+      "folders": 1,
+      "notifications": 1,
+      "display": 1,
+      "theming": 1,
+      "tweak_prefs": 3,
+      "files_packages": 1,
+      "siri_search": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

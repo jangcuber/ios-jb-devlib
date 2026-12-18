@@ -1,0 +1,150 @@
+{
+  "id": "fidele007/WhatsAppCustomizer",
+  "platform": "ios",
+  "curated": {
+    "name": "WhatsAppCustomizer",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "WhatsApp chat colours (bubbles, text, timestamps) and font size; archived.",
+    "summary_ko": "WhatsApp 말풍선·글자 색, 글자 크기 변경 (보관됨).",
+    "categories": [
+      "app_tweaks_social",
+      "theming"
+    ],
+    "code_quality": "low",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "CC-BY-4.0 code licence (attribution). Off-area.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "7bb429af04f0a5bea3542c726afe69a1e9cc876a"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/fidele007/WhatsAppCustomizer",
+      "owner": "fidele007",
+      "description": "Make your WhatsApp colorful.",
+      "language": "Logos",
+      "license": "CC-BY-4.0",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-03-08T13:56:45Z",
+      "created_at": "2018-12-18T19:48:37Z",
+      "default_branch": "master",
+      "size_kb": 88,
+      "topics": [
+        "objective-c",
+        "theos",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "CC-BY-4.0",
+    "license_class": "permissive-attribution",
+    "license_files": {
+      "LICENSE": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "7bb429af04f0a5bea3542c726afe69a1e9cc876a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 845,
+      "Header": 436,
+      "Objective-C++": 238
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.fidele007.whatsappcustomizer"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "colorpicker",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "net.whatsapp.WhatsApp"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "QuartzCore"
+    ],
+    "hooked_classes": [
+      "ContactTableViewCell",
+      "ContactsViewController",
+      "UIStatusBarNewUIStyleAttributes",
+      "WAAnimatedCancelLabel",
+      "WAChatBar",
+      "WAChatCellData",
+      "WAChatListHeaderCell",
+      "WAContactInfoTableViewCell",
+      "WAConversationHeaderView",
+      "WADateBubbleView",
+      "WAGroupEventMessageCell",
+      "WALargeMediaMessageCell",
+      "WAMediaDataPresentationController",
+      "WAMessage",
+      "WAMessageAttributedTextSliceView",
+      "WAMessageCell",
+      "WAMessageContainerView",
+      "WAMessageFooterView",
+      "WAMessageMediaSliceView",
+      "WAMessageSenderNameSlice",
+      "WAMessageStatusSlice",
+      "WATabBarController",
+      "WATextMessageCell",
+      "WATheme",
+      "WhatsAppAppDelegate",
+      "_WANoBlurNavigationBar"
+    ],
+    "hooked_class_count": 26,
+    "hook_method_count": 34,
+    "categories_auto": [
+      "location_time",
+      "statusbar",
+      "animations",
+      "theming",
+      "homescreen",
+      "display"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 2,
+      "display": 1,
+      "animations": 2,
+      "theming": 2,
+      "app_tweaks_social": 1,
+      "location_time": 42
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

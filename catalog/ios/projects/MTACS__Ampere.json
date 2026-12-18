@@ -1,0 +1,190 @@
+{
+  "id": "MTACS/Ampere",
+  "platform": "ios",
+  "curated": {
+    "name": "Ampere",
+    "tier": "core",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "iOS 16-style status-bar battery for iOS 14-16 with custom colors, tap-to-toggle Low Power Mode and an expanded battery-stats view on the Low Power CC module (IOKit temperature/cycles/health).",
+    "summary_ko": "iOS 14~16용 iOS 16 스타일 배터리 아이콘(퍼센트 내부 표시·색상), 배터리 탭으로 저전력 모드 토글, 저전력 CC 모듈 확장 시 IOKit 배터리 통계(온도·사이클·성능) 표시.",
+    "ios_min": "14.0",
+    "ios_max": "16.x",
+    "ios_support": [
+      {
+        "range": "14.0-16.x",
+        "evidence": "source_analysis",
+        "source": "control firmware>=14.0 + CF version gates"
+      },
+      {
+        "range": "14-16",
+        "evidence": "developer_claim",
+        "source": "README"
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": true,
+    "package_ids": [
+      "com.mtac.ampere"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 14.2 SDK"
+    ],
+    "categories": [
+      "statusbar",
+      "battery_charging",
+      "controlcenter"
+    ],
+    "keywords": [
+      "Ampere",
+      "배터리 아이콘",
+      "저전력 모드",
+      "IOPMPowerSource",
+      "_UIBatteryView"
+    ],
+    "related": [
+      "kissalexandra/BatteryBuddy",
+      "Andrew6rant/VerticalBatteryDrain",
+      "551UK/Replaced-Screen-Battery"
+    ],
+    "notes": "Good starting point for battery UI + LPM toggle. Fix IOKit leaks before reuse.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-BATTERY-AMPERE-IOKITSTATS-001",
+      "IOS-BATTERY-AMPERE-LPMTOGGLE-002",
+      "IOS-STATUSBAR-AMPERE-IOS16STYLE-003",
+      "IOS-CONTROLCENTER-AMPERE-LPMSTATS-004"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/MTACS/Ampere",
+      "owner": "MTACS",
+      "description": "Source for Ampere tweak for iOS 14 - 16",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 58,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-12-26T01:00:39Z",
+      "created_at": "2022-12-03T23:26:42Z",
+      "default_branch": "1.1",
+      "size_kb": 11078,
+      "topics": [
+        "battery-information",
+        "ios15",
+        "jailbreak-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "059f2f6dcbf4c55b5fd343b96303603b5ee466ff",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 309,
+      "Logos": 696,
+      "Objective-C": 914
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mtac.ampere"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.CarPlayApp",
+        "com.apple.DashBoard",
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "DashBoard"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "IOKit",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "BCUIRowView",
+      "CCUIContentModuleContainerViewController",
+      "CCUIToggleViewController",
+      "_UIBatteryView",
+      "_UIStaticBatteryView",
+      "_UIStatusBarBatteryItem",
+      "_UIStatusBarDataBatteryEntry"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 49,
+    "categories_auto": [
+      "battery_charging",
+      "statusbar",
+      "controlcenter",
+      "notifications",
+      "files_packages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "statusbar": 4,
+      "controlcenter": 4,
+      "notifications": 1,
+      "battery_charging": 8,
+      "files_packages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

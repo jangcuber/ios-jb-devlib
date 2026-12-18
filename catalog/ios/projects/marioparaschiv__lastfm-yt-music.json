@@ -1,0 +1,145 @@
+{
+  "id": "marioparaschiv/lastfm-yt-music",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/marioparaschiv/lastfm-yt-music",
+      "owner": "marioparaschiv",
+      "description": "🎶 Last.fm integration for the YouTube Music iOS app.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 14,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-29T18:14:28Z",
+      "created_at": "2024-08-18T10:53:52Z",
+      "default_branch": "main",
+      "size_kb": 47,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "d78acbf4f4aee64c7ce53d139189c962c6b47de0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 280,
+      "Logos": 2438,
+      "Header": 499
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.starkayc.ytmlastfm"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtubemusic"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "MediaPlayer",
+      "SafariServices",
+      "Security",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "APMAEU",
+      "APMIdentity",
+      "ASWApp",
+      "ASWUtilities",
+      "CHRAppState",
+      "CHRInfoPlistUtil",
+      "EXPApp",
+      "FIRApp",
+      "FIRInstallationsIIDTokenStore",
+      "FIROptions",
+      "GAZAppInfo",
+      "GCKBUtils",
+      "GPCDeviceInfo",
+      "GULAppEnvironmentUtil",
+      "GULKeychainStorage",
+      "GVROverlayView",
+      "MLHAMPlayerItem",
+      "NSBundle",
+      "NSFileManager",
+      "OGLBundle",
+      "OGLGM2AccountSelectorViewController",
+      "OGLPhenotypeFlagServiceImpl",
+      "SFAuthenticationViewController",
+      "SSOBundleIdServiceImpl",
+      "SSOConfiguration",
+      "SSOFolsomKeychainUtils",
+      "SSOKeychainCore",
+      "SSOKeychainHelper",
+      "YTMAvatarAccountView",
+      "YTMContentViewController",
+      "YTMFirstTimeSignInViewController",
+      "YTPlayerViewController",
+      "YTVersionUtils"
+    ],
+    "hooked_class_count": 33,
+    "hook_method_count": 50,
+    "categories_auto": [
+      "app_tweaks_social",
+      "audio_media",
+      "homescreen",
+      "display",
+      "theming",
+      "settings_app"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "display": 1,
+      "theming": 1,
+      "audio_media": 2,
+      "settings_app": 1,
+      "app_tweaks_social": 11,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

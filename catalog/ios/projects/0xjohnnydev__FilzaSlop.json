@@ -1,0 +1,114 @@
+{
+  "id": "0xjohnnydev/FilzaSlop",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/0xjohnnydev/FilzaSlop",
+      "owner": "0xjohnnydev",
+      "description": "FilzaJailedDS fork with container access for iOS 18, iOS 26, and iOS 27 beta 1–4. See README for per-bug status.",
+      "language": "Objective-C",
+      "license": "NONE",
+      "stars": 481,
+      "forks": 61,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-28T05:22:30Z",
+      "created_at": "2026-08-11T00:50:45Z",
+      "default_branch": "main",
+      "size_kb": 1233,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "Resources/WallpaperSamples/Cipher by mightycooldude12/LICENSE-GPL-3.0.txt": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "9e8867bb031eea5649fa881e2ebf26ae03ca2a3b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 8356,
+      "Header": 2952,
+      "C": 10471
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.local.filzaescaped"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "sandbox",
+        "z"
+      ],
+      "target_bundles": [
+        "com.apple.mobile.MobileHouseArrest",
+        "com.tigisoftware.Filza"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "IOSurface",
+      "UIKit",
+      "choma",
+      "libkern",
+      "mach",
+      "objc",
+      "os",
+      "sys",
+      "uuid",
+      "xpc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "actions_automation",
+      "theming",
+      "system_utility",
+      "app_dev"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "theming": 1,
+      "files_packages": 2,
+      "system_utility": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-IMREAD-MARKREAD-001",
+    "name_ko": "메시지 알림을 지우면 해당 iMessage 읽음 처리",
+    "name_en": "Mark an iMessage as read when its notification is cleared",
+    "category": "notifications",
+    "subcategories": [
+      "phone_messages"
+    ],
+    "keywords": [
+      "알림 지우면 읽음",
+      "메시지 읽음 처리",
+      "mark as read on clear",
+      "IMChatRegistry existingChatWithChatIdentifier:",
+      "IMChat markMessageAsRead:",
+      "IMDaemonController connectToDaemon",
+      "NCNotificationMasterList removeNotificationRequest:",
+      "requestsClearingNotificationRequests"
+    ],
+    "summary": "Distinguishes user clears from internal removals: NCBulletinNotificationSource -dispatcher:requestsClearingNotificationRequests: sets a counter, NCBulletinActionRunner -executeAction:… with UNNotificationDismissActionIdentifier sets 1. NCNotificationMasterList -removeNotificationRequest: for com.apple.MobileSMS reads context.userInfo CKBBContextKeyMessageGUID / CKBBUserInfoKeyChatIdentifier, then on a serial queue (after IMDaemonController -connectToDaemon) finds the IMChat, loads messages up to the GUID and calls -markMessageAsRead:. SpringBoard gets IMCore access by overriding IMDaemonController -_capabilities / -processCapabilities; IMCore's main-queue assertions are suppressed by MSHookFunction on dispatch_assert_queue(_barrier) while a flag is set. Chat registry warmed every 3 h from CSCoverSheetViewController -viewDidLoad.",
+    "call_flow": "clear -> requestsClearingNotificationRequests (count) -> NCNotificationMasterList -removeNotificationRequest: -> IMChatRegistry -> IMChat -markMessageAsRead:",
+    "project": "3h6-1/IMRead",
+    "commit": "e2c5e082ac3ffae13d8f46480833b51630576d43",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-135",
+        "role": "whole tweak"
+      },
+      {
+        "path": "Shared.h",
+        "lines": "1-51",
+        "role": "private interfaces"
+      }
+    ],
+    "classes": [
+      "NCNotificationMasterList",
+      "NCBulletinActionRunner",
+      "NCBulletinNotificationSource",
+      "IMDaemonController",
+      "IMChatRegistry",
+      "IMChat",
+      "CSCoverSheetViewController"
+    ],
+    "methods": [
+      "-removeNotificationRequest:",
+      "-executeAction:fromOrigin:endpoint:withParameters:completion:",
+      "-dispatcher:requestsClearingNotificationRequests:",
+      "-_capabilities",
+      "-processCapabilities",
+      "-connectToDaemon",
+      "-existingChatWithChatIdentifier:",
+      "-loadMessagesUpToGUID:date:limit:loadImmediately:",
+      "-messageForGUID:",
+      "-markMessageAsRead:"
+    ],
+    "functions": [
+      "MSHookFunction",
+      "dispatch_assert_queue",
+      "dispatch_assert_queue_barrier"
+    ],
+    "frameworks": [
+      "UserNotificationsKit",
+      "IMCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control firmware (>= 15.0); TARGET 16.5:15.0; processCapabilities hook marked 'for iOS 16+'.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT. Adapt carefully: it spoofs IMDaemonController capabilities and hooks libdispatch assertions process-wide.",
+    "reuse_value": 4,
+    "disable_method": "Uninstall.",
+    "test_method": "Receive an iMessage, clear the notification from LS, open Messages on another device: read receipt sent / unread badge gone.",
+    "known_issues": "Busy-loop up to 8000 messageForGUID: calls; suppressing dispatch assertions can hide real threading bugs; capability bitmask constants are hard-coded.",
+    "alternatives": [],
+    "comparison": "Only operates on the device owner's own Messages data (no external transfer).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

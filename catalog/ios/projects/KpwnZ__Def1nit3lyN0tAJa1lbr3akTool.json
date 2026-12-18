@@ -1,0 +1,142 @@
+{
+  "id": "KpwnZ/Def1nit3lyN0tAJa1lbr3akTool",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Jailbreak tool for iOS 16.0-16.6.1 (exploit chain).",
+    "summary_ko": "iOS 16 탈옥 도구 (익스플로잇)",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "system_utility"
+    ],
+    "license_verified": "GPL-3.0 (GitHub)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "exploit",
+    "notes": "RESTRICTED reference (jailbreak tool (research reference)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "features": [],
+    "restricted": "jailbreak tool (research reference)",
+    "policy_history": "Policy: excluded from the library (no feature records). Jailbreak exploits are out of scope."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/KpwnZ/Def1nit3lyN0tAJa1lbr3akTool",
+      "owner": "KpwnZ",
+      "description": "A jailbreak tool for all arm64 devices on iOS 16.0 to iOS 16.6.1",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 412,
+      "forks": 50,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-02-18T01:37:22Z",
+      "created_at": "2023-11-19T04:17:03Z",
+      "default_branch": "main",
+      "size_kb": 39305,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "security"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "LICENSE_Dopamine": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "16a5c732084639160de83edecbfb51077cfe153d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 208390,
+      "Objective-C": 5521,
+      "Objective-C++": 3213,
+      "C": 854,
+      "Logos": 127
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [
+        "iphone:clang:16.2:15.0",
+        "jailbreakd",
+        "jbctl",
+        "jbinit",
+        "launchdhook.dylib",
+        "systemhook.dylib"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.2"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "IOKit",
+      "IOSurface",
+      "Security",
+      "UIKit",
+      "XCTest",
+      "bsm",
+      "device",
+      "dispatch",
+      "libjailbreak",
+      "libkern",
+      "mach",
+      "mach_debug",
+      "net",
+      "netinet",
+      "objc",
+      "os",
+      "sys",
+      "uuid",
+      "xpc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "system_utility",
+      "ipados",
+      "connectivity",
+      "app_dev"
+    ],
+    "category_scores": {
+      "ipados": 1,
+      "system_utility": 2,
+      "connectivity": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,579 @@
+[
+  {
+    "id": "IOS-ABI-ARM64E-001",
+    "topic": "abi",
+    "subject": "arm64e ABI change: old ABI (Xcode <= 11.7, iOS 12-13) vs new ABI (Xcode 12 / clang 12, iOS 14+)",
+    "versions": {
+      "from": "14.0",
+      "to": null
+    },
+    "summary": "Apple changed the arm64e (PAC) ABI with iOS 14 / Xcode 12 / clang 12. arm64e binaries from the new toolchain do not load on iOS 12.0-13.7 arm64e devices (A12+), and new toolchains cannot emit the old ABI. To support arm64e on iOS 12/13 build with Xcode 11.x's toolchain; otherwise raise the deployment target to 14.0. Theos warns when ARCHS contains arm64e, deploy target < 14.0 and clang >= 12.0.0.",
+    "details": "arm64 (A7-A11) is unaffected. Supporting iOS 13 and iOS 15+ in one project therefore means two builds: rootful with the old-ABI toolchain, rootless with the new one (see IOS-ABI-ARM64E-003).",
+    "symbols": [
+      "arm64e",
+      "PAC",
+      "ptrauth",
+      "Xcode 11.7",
+      "Xcode 12",
+      "clang 12.0.0",
+      "IPHONEOS_DEPLOYMENT_TARGET"
+    ],
+    "keywords": [
+      "arm64e ABI",
+      "arm64e 에이비아이",
+      "oldabi",
+      "old ABI",
+      "구 ABI",
+      "new ABI",
+      "신 ABI",
+      "PAC",
+      "포인터 인증",
+      "A12 tweak crash",
+      "트윅 로드 안됨 A12"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:makefiles/targets/_common/iphone.mk:90"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:makefiles/targets/_common/iphone.mk:97"
+      },
+      {
+        "type": "url",
+        "ref": "https://theos.dev/docs/arm64e-deployment"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:oldabi.md:4"
+      }
+    ]
+  },
+  {
+    "id": "IOS-ABI-OLDABI-002",
+    "topic": "abi",
+    "subject": "Running old-ABI arm64e tweaks on iOS 14.5+ / 15+: jailbreak-side shims",
+    "versions": {
+      "from": "14.5",
+      "to": null
+    },
+    "summary": "Per the Tweak-Tutorial: Apple broke old-ABI support from iOS 14.5; Taurine and XinaA15 'rootful' (1.1.3.6-1.1.8) embed patches; XinaA15 rootless (2.0.8+) needs package oldabi-xina; Dopamine needs the optional 'Legacy arm64e Support' package from the ElleKit repo. On iOS 15+ the shim is more invasive and can cause instability, so rebuilding with the new ABI is preferred.",
+    "details": "rootless-patcher adds an old-ABI dependency automatically when it detects an old-ABI arm64e binary. qnblackcat/rootless-tweaks exists specifically to recompile open-source tweaks so Dopamine users don't need Legacy arm64e Support.",
+    "symbols": [
+      "oldabi",
+      "Legacy arm64e Support",
+      "oldabi-xina",
+      "arm64e"
+    ],
+    "keywords": [
+      "oldabi",
+      "레거시 arm64e 지원",
+      "Legacy arm64e Support",
+      "old tweak crash dopamine",
+      "도파민 구트윅"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:oldabi.md:6"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:oldabi.md:16"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:oldabi.md:18"
+      },
+      {
+        "type": "repo",
+        "ref": "qnblackcat/rootless-tweaks@33b4ae25d9810c48e81335cbe70b8f23472940af:README.md:2"
+      }
+    ]
+  },
+  {
+    "id": "IOS-ABI-ARM64E-003",
+    "topic": "toolchain",
+    "subject": "Supporting iOS 11-14 rootful (old ABI) and iOS 15+ rootless (new ABI) from one Makefile",
+    "versions": {
+      "from": "11.0",
+      "to": null
+    },
+    "summary": "Cylinder Reborn: default build = rootless, TARGET iphone:clang:latest:15.0; `make package ROOTFUL=1` builds iOS 11-14 with PREFIX=$(THEOS)/toolchain/Xcode.xctoolchain/usr/bin/ (Command Line Tools for Xcode 11.5 unpacked) and TARGET iphone:clang:13.7:11.0 (arm64) / 13.7:12.0 (arm64e), because iOS 12/13 only load arm64e built with the pre-iOS-14 ABI.",
+    "details": "The rootless build also adds -fno-ptrauth-objc-class-ro; the Makefile gives no reason for that flag (not analysed here).",
+    "symbols": [
+      "PREFIX",
+      "TARGET",
+      "Xcode.xctoolchain",
+      "ROOTFUL",
+      "-fno-ptrauth-objc-class-ro"
+    ],
+    "keywords": [
+      "old toolchain",
+      "구 툴체인",
+      "Xcode 11 toolchain",
+      "dual ABI build",
+      "이중 빌드"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:Makefile:9"
+      },
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:Makefile:13"
+      },
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:Makefile:27"
+      }
+    ]
+  },
+  {
+    "id": "IOS-TOOLCHAIN-HOST-004",
+    "topic": "toolchain",
+    "subject": "New arm64e ABI builds need macOS (Linux/WSL toolchains can't), CI workaround",
+    "versions": {
+      "from": "14.0",
+      "to": null
+    },
+    "summary": "Theos docs: building for the new arm64e ABI is currently only possible on macOS; Linux/WSL users build arm64e via a macOS GitHub Actions runner (Tweak-Tutorial provides a workflow using theos/theos + theos/sdks iPhoneOS14.5.sdk), or fall back to allemande (doesn't work with Swift, e.g. Cephei 2.0) or the oldabi dependency.",
+    "details": "Theos itself runs on macOS 10.9+, Linux 3.16+, Windows 10 (WSL) and iOS. Statement dated Nov 2023 in the tutorial; re-check current Theos docs.",
+    "symbols": [
+      "Theos",
+      "WSL",
+      "GitHub Actions",
+      "macos-latest",
+      "allemande",
+      "iPhoneOS14.5.sdk"
+    ],
+    "keywords": [
+      "build on linux",
+      "리눅스 빌드",
+      "WSL theos",
+      "윈도우 테오스",
+      "github actions tweak build",
+      "CI 빌드"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://theos.dev/docs/rootless"
+      },
+      {
+        "type": "url",
+        "ref": "https://theos.dev/docs/installation"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:oldabi.md:23"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/Tweak-Tutorial@a8c9ba71d0a1b12f27f69974147100fdd93128b3:oldabi.md:37"
+      }
+    ]
+  },
+  {
+    "id": "IOS-TOOLCHAIN-ARCHS-005",
+    "topic": "toolchain",
+    "subject": "Theos default ARCHS by target/deploy version",
+    "versions": {
+      "from": "11.0",
+      "to": null
+    },
+    "summary": "If ARCHS is unset, Theos picks arm64 arm64e when deploy target >= 11.0 and target SDK >= 12.1 (arm64 only with an older SDK); armv7 arm64 (arm64e) for deploy >= 7.0. Set ARCHS explicitly (arm64 arm64e) for tweaks: SpringBoard on A12+ is arm64e, on A11 and older arm64.",
+    "details": "Source: makefiles/targets/_common/iphone.mk.",
+    "symbols": [
+      "ARCHS",
+      "arm64",
+      "arm64e",
+      "armv7",
+      "_TARGET_VERSION_GE_12_1"
+    ],
+    "keywords": [
+      "ARCHS",
+      "아키텍처 설정",
+      "arm64 arm64e"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:makefiles/targets/_common/iphone.mk:50"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:makefiles/targets/_common/iphone.mk:52"
+      }
+    ]
+  },
+  {
+    "id": "IOS-TOOLCHAIN-CFVER-006",
+    "topic": "toolchain",
+    "subject": "kCFCoreFoundationVersionNumber values and IS_IOS_OR_NEWER macros (version.h)",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Theos <version.h>: iOS 10.0 = 1348.00, 11.0 = 1443.00, 12.0 = 1556.00, 13.0 = 1665.15, 14.0 = 1751.108, 15.0 = 1854, 16.0 = 1946.102, 17.0 = 2048.1, 18.0 = 3000 (constants continue to iOS 27). Macros IS_IOS_OR_NEWER(iOS_15_0), IS_IOS_OR_OLDER, IS_IOS_BETWEEN compare kCFCoreFoundationVersionNumber.",
+    "details": "Pitfall: CCSupport defines its own kCFCoreFoundationVersionNumber_iOS_16_0 as 1932.101 (an early value) while Theos uses 1946.102 - local #defines guarded by #ifndef can silently differ. Theos itself recommends feature detection where possible; @available(iOS x, *) or respondsToSelector:/objc_getClass checks are the common alternatives (SixLS even uses systemVersion floatValue).",
+    "symbols": [
+      "kCFCoreFoundationVersionNumber",
+      "kCFCoreFoundationVersionNumber_iOS_15_0",
+      "IS_IOS_OR_NEWER",
+      "IS_IOS_BETWEEN",
+      "@available"
+    ],
+    "keywords": [
+      "iOS version check",
+      "iOS 버전 확인",
+      "version gate",
+      "버전 분기",
+      "CoreFoundation version"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:version.h:305"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:version.h:341"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:version.h:436"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Defines.h:18"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:version.h:433"
+      }
+    ]
+  },
+  {
+    "id": "IOS-TOOLCHAIN-RUNTIME-007",
+    "topic": "toolchain",
+    "subject": "Runtime class/selector detection instead of version numbers",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Robust multi-version tweaks resolve classes with objc_getClass/NSClassFromString and check instancesRespondToSelector: before %init of a group, passing the resolved class (%init(Group, OldName = cls)). Examples: MacStatusBarAndDock (STUI vs UIKit status bar, SBRingerControl selector variants), Jikan (CSProminentSubtitleDateView selectors), Velvet3 (%init only if the NC class exists), Triggr (respondsToSelector on every private call).",
+    "details": "Hooking a class that doesn't exist on the running iOS is a common respring-loop cause; guarded %init avoids it.",
+    "symbols": [
+      "objc_getClass",
+      "NSClassFromString",
+      "instancesRespondToSelector:",
+      "%init",
+      "%group"
+    ],
+    "keywords": [
+      "safe hooking",
+      "안전한 후킹",
+      "class not found crash",
+      "클래스 없음 크래시",
+      "safe mode loop",
+      "리스프링 루프"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:tabmute/TabMute.x:417"
+      },
+      {
+        "type": "repo",
+        "ref": "waruhachi/Jikan@b6ca064583a89c978726d9de409faf52e07073b3:Tweak/Jikan.x:283"
+      },
+      {
+        "type": "repo",
+        "ref": "belubruh123/Velvet3@352267e108ff059869228396c1f0be20fd2dd251:src/Tweak.x:461"
+      }
+    ]
+  },
+  {
+    "id": "IOS-TOOLCHAIN-LDID-008",
+    "topic": "toolchain",
+    "subject": "Code signing: ldid fakesign (+entitlements)",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Theos signs with ldid (found in PATH or SDK bin) - tweaks only need a fake signature (ldid -S); executables needing entitlements use ldid -S<ents.xml> (-M merges). Use ProcursusTeam/ldid. Converters re-sign after patching Mach-Os (rootless-patcher repack: ldid -S; Procursus-style: ldid -Hsha256 -s).",
+    "details": "Jailbreaks (Dopamine/ElleKit, palera1n) accept ad-hoc/fake-signed tweak dylibs via their trust-cache/injection mechanisms; no developer certificate needed.",
+    "symbols": [
+      "ldid",
+      "TARGET_CODESIGN",
+      "-S",
+      "-M",
+      "entitlements.plist"
+    ],
+    "keywords": [
+      "code signing",
+      "코드 서명",
+      "fakesign",
+      "가짜 서명",
+      "ldid",
+      "entitlements",
+      "엔타이틀먼트"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/theos@bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd:makefiles/targets/_common/darwin_head.mk:35"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:layout/Library/Application Support/rootless-patcher/repack-rootless.sh:11"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/ProcursusTeam/ldid/blob/master/docs/ldid.1"
+      }
+    ]
+  },
+  {
+    "id": "IOS-TOOLCHAIN-SWIFT-009",
+    "topic": "toolchain",
+    "subject": "Swift / Orion tweaks: runtime >= iOS 12.2, Orion runtime packages",
+    "versions": {
+      "from": "12.2",
+      "to": null
+    },
+    "summary": "Swift runtime ships with iOS 12.2+; older iOS needs org.swift.libswift (Depends: firmware (>= 12.2) | org.swift.libswift). Orion (Swift hooking DSL) runtime is split into packages dev.theos.orion12 ('iOS 12-13', firmware >= 12.2 << 14.0) and dev.theos.orion14 ('iOS 14-18', firmware >= 14.0 << 26.0), both providing dev.theos.orion and depending on mobilesubstrate (>= 0.9.5000). Orion cannot hook Swift code itself.",
+    "details": "The orion14 firmware upper bound '<< 26.0' in this checkout means an updated runtime is required for iOS 26+. SixLS's control shows the libswift alternative dependency pattern.",
+    "symbols": [
+      "Orion",
+      "dev.theos.orion",
+      "dev.theos.orion14",
+      "dev.theos.orion12",
+      "org.swift.libswift",
+      "firmware (>= 12.2)"
+    ],
+    "keywords": [
+      "swift tweak",
+      "스위프트 트윅",
+      "Orion",
+      "오리온",
+      "libswift"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/orion@762159dc214d5aafa2edfc7554c659fc3c658b5b:Makefile:19"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/orion@762159dc214d5aafa2edfc7554c659fc3c658b5b:Makefile:23"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/orion@762159dc214d5aafa2edfc7554c659fc3c658b5b:control:5"
+      },
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:control:3"
+      },
+      {
+        "type": "url",
+        "ref": "https://theos.dev/docs/swift"
+      }
+    ]
+  },
+  {
+    "id": "IOS-HOOK-LIBS-010",
+    "topic": "toolchain",
+    "subject": "Hooking/injection library per jailbreak (Substrate / Substitute / libhooker / ElleKit)",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Cydia Substrate (saurik): classic rootful (unc0ver on non-A12; checkra1n default per secondary sources). Substitute (comex/sbingner): bundled by unc0ver for A12+, early Chimera, optional on Electra. libhooker (CoolStar): Electra 2.0, Chimera 1.4+/1.5, Odyssey, Taurine. ElleKit (Substrate + libhooker API reimplementation): Dopamine, palera1n (rootless and, since 2024, rootful), Serotonin. Tweaks using the MSHookMessageEx/MSHookFunction API or Logos work on all of them; libhooker-only APIs (LHHookFunctions) need libhooker or ElleKit.",
+    "details": "ElleKit's control Provides mobilesubstrate (= 99) and org.coolstar.libhooker (= 1.6.9) and Conflicts/Replaces Substrate/libhooker/Substitute, so Depends: mobilesubstrate resolves to ElleKit.",
+    "symbols": [
+      "MSHookMessageEx",
+      "MSHookFunction",
+      "LHHookFunctions",
+      "CydiaSubstrate",
+      "Substitute",
+      "libhooker",
+      "ElleKit"
+    ],
+    "keywords": [
+      "hooking library",
+      "후킹 라이브러리",
+      "substrate",
+      "서브스트레이트",
+      "ellekit",
+      "엘키트",
+      "libhooker",
+      "substitute"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://github.com/evelyneee/ellekit"
+      },
+      {
+        "type": "url",
+        "ref": "https://libhooker.com/docs/index.html"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/sbingner/substitute"
+      },
+      {
+        "type": "url",
+        "ref": "https://unc0ver.dev/"
+      },
+      {
+        "type": "url",
+        "ref": "https://theodyssey.dev/"
+      },
+      {
+        "type": "url",
+        "ref": "https://taurine.app/"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/tealbathingsuit/ellekit/blob/main/packaging/control"
+      },
+      {
+        "type": "url",
+        "ref": "https://www.idownloadblog.com/?p=993257",
+        "note": "palera1n rootful switched to ElleKit (community report)"
+      }
+    ]
+  },
+  {
+    "id": "IOS-ABI-DEVICES-011",
+    "topic": "abi",
+    "subject": "arm64 vs arm64e devices and what to ship",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "A12 and newer SoCs run arm64e (pointer authentication); A7-A11 run arm64. A tweak deb should contain both slices (ARCHS = arm64 arm64e). Jailbreak tool ranges are often split this way (e.g. Dopamine 2.x: iOS 15.0-16.5.1 arm64e, 15.0-16.6.1 arm64; palera1n only A8-A11/T2).",
+    "details": "Old-ABI vs new-ABI matters only for the arm64e slice (IOS-ABI-ARM64E-001).",
+    "symbols": [
+      "arm64",
+      "arm64e",
+      "A12",
+      "PAC",
+      "ARCHS"
+    ],
+    "keywords": [
+      "A12 이상",
+      "arm64e device",
+      "기기 아키텍처",
+      "which arch"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "url",
+        "ref": "https://raw.githubusercontent.com/opa334/Dopamine/2.4.7/README.md"
+      },
+      {
+        "type": "url",
+        "ref": "https://github.com/palera1n/palera1n"
+      },
+      {
+        "type": "repo",
+        "ref": "belubruh123/Velvet3@352267e108ff059869228396c1f0be20fd2dd251:README.md:16"
+      }
+    ]
+  },
+  {
+    "id": "IOS-TOOLCHAIN-SDK-012",
+    "topic": "toolchain",
+    "subject": "Typical SDK/TARGET choices seen in maintained tweaks",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Rootless builds: TARGET iphone:clang:16.5:15.0 (AltList, CCSupport, PullOver Pro port) or iphone:clang:15.6:15.0 (SBTweaker) / latest:15.0 (Cephei, Cylinder Reborn). Rootful legacy: iphone:clang:14.5:<min> (AltList 7.0, CCSupport 11.0) or 13.7 SDK with an Xcode 11 toolchain for old-ABI arm64e. CI examples use theos/sdks iPhoneOS14.5.sdk.",
+    "details": "SDK must contain the frameworks you link; private headers come from theos/headers (vendor/include).",
+    "symbols": [
+      "TARGET",
+      "iphone:clang:16.5:15.0",
+      "theos/sdks",
+      "SDKVERSION"
+    ],
+    "keywords": [
+      "SDK version",
+      "SDK 버전",
+      "deployment target",
+      "최소 iOS 버전"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "opa334/AltList@9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7:Makefile:2"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Makefile:2"
+      },
+      {
+        "type": "repo",
+        "ref": "kolbicz/SBTweaker@48adf01d6a3a311e4ee7e22769cce68fe52645e4:Makefile:5"
+      },
+      {
+        "type": "repo",
+        "ref": "hbang/libcephei@7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57:Makefile:5"
+      }
+    ]
+  },
+  {
+    "id": "IOS-ENT-013",
+    "topic": "toolchain",
+    "subject": "Entitlements notes for tweaks vs jailbreak apps",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Tweak dylibs run inside the host process and inherit its entitlements/sandbox - they don't carry their own. Standalone jailbreak apps/daemons need entitlements applied with ldid; roothide documents platform-application, com.apple.private.security.no-sandbox, storage.AppBundles and storage.AppDataContainers. rootless-patcher preserves existing entitlements when re-signing.",
+    "details": "Sandboxed app processes cannot read /var/jb files freely; prefs are usually read via CFPreferences / NSUserDefaults suites or a helper (libSandy etc., not analysed here).",
+    "symbols": [
+      "entitlements",
+      "platform-application",
+      "com.apple.private.security.no-sandbox",
+      "ldid -S"
+    ],
+    "keywords": [
+      "entitlements",
+      "엔타이틀먼트",
+      "sandbox",
+      "샌드박스",
+      "daemon"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "roothide/Developer@c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b:README.md:33"
+      },
+      {
+        "type": "repo",
+        "ref": "NightwindDev/rootless-patcher@dc564b613421908bde2dd3d16ac120876adf3aeb:WRITEUP.md:8"
+      }
+    ]
+  }
+]

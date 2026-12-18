@@ -1,0 +1,142 @@
+{
+  "id": "Kc57/iHide",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Utility to hide jailbreak from apps (detection bypass).",
+    "summary_ko": "앱의 탈옥 탐지 우회 유틸리티",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "privacy_security_ux"
+    ],
+    "license_verified": "NONE",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "detection bypass",
+    "notes": "RESTRICTED reference (jailbreak-detection hiding on own device). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "features": [],
+    "restricted": "jailbreak-detection hiding on own device",
+    "policy_history": "Policy: excluded from the library (no feature records). README: bypasses common jailbreak detection methods."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Kc57/iHide",
+      "owner": "Kc57",
+      "description": "A utility for hiding jailbreak from iOS applications",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 117,
+      "forks": 26,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-02-19T19:23:59Z",
+      "created_at": "2021-08-31T20:24:19Z",
+      "default_branch": "main",
+      "size_kb": 378,
+      "topics": [
+        "ios",
+        "jailbreak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "50d6b4eb1125628ccfdc899509786f6ae27ebbff",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 230,
+      "Header": 45,
+      "Objective-C": 121,
+      "C": 136
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.kc57.ihide"
+      ],
+      "theos_targets": [
+        "iphone:11.2:10.0",
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "10.0",
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "applist",
+        "com.rpetrich.rocketbootstrap",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "sys"
+    ],
+    "hooked_classes": [
+      "NSFileManager",
+      "NSString",
+      "NSURL",
+      "UIApplication"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "files_packages",
+      "springboard",
+      "settings_app",
+      "tweak_prefs",
+      "system_utility",
+      "notifications"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "notifications": 1,
+      "app_settings": 1,
+      "animations": 1,
+      "settings_app": 2,
+      "tweak_prefs": 2,
+      "files_packages": 4,
+      "system_utility": 2,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

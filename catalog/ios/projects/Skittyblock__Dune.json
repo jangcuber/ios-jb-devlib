@@ -1,0 +1,164 @@
+{
+  "id": "Skittyblock/Dune",
+  "platform": "ios",
+  "curated": {
+    "name": "Dune",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "summary": "Open-source iOS 13-like dark mode for iOS 11/12 (notifications, folders, CC, widgets).",
+    "summary_ko": "iOS 11/12용 iOS 13 스타일 다크 모드.",
+    "categories": [
+      "theming",
+      "notifications"
+    ],
+    "code_quality": "medium",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "rootful": true,
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "9b1df9790230115b7553cc9dbadf36889018d7f9"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Skittyblock/Dune",
+      "owner": "Skittyblock",
+      "description": "A free, open-source, iOS 13-like dark mode for iOS 11 and 12",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 75,
+      "forks": 16,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-07-27T23:44:41Z",
+      "created_at": "2019-02-26T00:02:51Z",
+      "default_branch": "master",
+      "size_kb": 587,
+      "topics": [
+        "cydia",
+        "ios",
+        "ios-tweak",
+        "logos",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "9b1df9790230115b7553cc9dbadf36889018d7f9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1335,
+      "Header": 282,
+      "Objective-C": 49
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.skitty.dune"
+      ],
+      "theos_targets": [
+        "iphone:clang::11.0"
+      ],
+      "min_ios_from_target": [
+        "11.0"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "BSUIEmojiLabelView",
+      "CALayer",
+      "CCUIContentModuleContainerViewController",
+      "CCUIDuneButton",
+      "CCUILabeledRoundButton",
+      "NCNotificationListCellActionButton",
+      "NCNotificationLongLookView",
+      "NCNotificationShortLookView",
+      "NCNotificationViewControllerView",
+      "NCToggleControl",
+      "SBDockView",
+      "SBFloatingDockPlatterView",
+      "SBFolderBackgroundView",
+      "SBFolderIconBackgroundView",
+      "SBFolderIconImageView",
+      "SBUIActionView",
+      "SBUIIconForceTouchWrapperViewController",
+      "SPUIHeaderBlurView",
+      "UIActivityIndicatorView",
+      "UIButton",
+      "UIKBRenderConfig",
+      "UILabel",
+      "UITextView",
+      "UIView",
+      "WGShortLookStyleButton",
+      "WGWidgetPlatterView"
+    ],
+    "hooked_class_count": 26,
+    "hook_method_count": 65,
+    "categories_auto": [
+      "notifications",
+      "folders",
+      "controlcenter",
+      "dock",
+      "widgets",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "dock": 4,
+      "folders": 6,
+      "controlcenter": 6,
+      "notifications": 10,
+      "floating_windows": 2,
+      "keyboard": 2,
+      "display": 1,
+      "theming": 1,
+      "files_packages": 1,
+      "ipados": 2,
+      "siri_search": 2,
+      "widgets": 4
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

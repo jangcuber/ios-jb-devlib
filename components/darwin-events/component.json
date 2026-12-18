@@ -1,0 +1,85 @@
+{
+  "id": "darwin-events",
+  "platform": "ios",
+  "name": "Darwin notification & system event helpers",
+  "name_ko": "시스템 이벤트 처리 + 설정 변경 감지 (Darwin notify)",
+  "summary": "Block-based notify_register_dispatch / notify_post / notify_set_state wrappers, CFNotificationCenter Darwin variant, DLDeviceIsLocked(), coalescing settings-change observer for '<domain>/ReloadPrefs', and a list of system notification names with evidence (notifications.json).",
+  "keywords": [
+    "Darwin notification",
+    "notify_register_dispatch",
+    "notify_post",
+    "notify_get_state",
+    "CFNotificationCenterGetDarwinNotifyCenter",
+    "com.apple.springboard.lockstate",
+    "hasBlankedScreen",
+    "lockcomplete",
+    "battery",
+    "배터리",
+    "잠금",
+    "lock state",
+    "ringer",
+    "settings change"
+  ],
+  "language": "Objective-C",
+  "files": [
+    "src/DLDarwinEvents.h",
+    "src/DLDarwinEvents.m",
+    "notifications.json"
+  ],
+  "depends_on": [],
+  "license": "MIT",
+  "provenance": [
+    {
+      "project": "Jond-ie/triggr",
+      "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+      "path": "Tweak/Tweak.x:2465,2636,2828",
+      "relation": "inspired-by",
+      "license": "GPL-3.0",
+      "notes": "notification names + state semantics only (facts); no code copied"
+    },
+    {
+      "project": "Jond-ie/pulloverpro",
+      "commit": "076da8f07e707453bc58ed9baadeefb40f0e93e4",
+      "path": "Tweak/Tweak.xm:30,236",
+      "relation": "inspired-by",
+      "license": "GPL-3.0",
+      "notes": "lockstate state==0 -> unlocked"
+    },
+    {
+      "project": "Lessica/TrollSpeed",
+      "commit": "a609be260c8261ead36509c3bc4ded8479da9c40",
+      "path": "sources/HUDRootViewController.mm:37-38,523-532",
+      "relation": "inspired-by",
+      "license": "MIT",
+      "notes": "CFNotificationCenter Darwin observers for lockstate / LaunchServices.ApplicationsChanged"
+    }
+  ],
+  "provenance_note": "original code written for devlib (MIT). GPL/AGPL projects listed are studied for mechanism/facts only; nothing copied.",
+  "private_api": [
+    {
+      "symbol": "com.apple.springboard.lockstate / hasBlankedScreen (Darwin names)",
+      "kind": "undocumented notification names",
+      "evidence": "source_analysis",
+      "source": "see notifications.json",
+      "ios": "used by triggr (iOS 15-18 per its README/CHANGELOG, developer_claim)"
+    },
+    {
+      "symbol": "com.apple.springboard.lockcomplete, com.apple.springboard.ringerstate",
+      "kind": "undocumented notification names",
+      "evidence": "unverified",
+      "source": "not found in any cloned repo",
+      "ios": null
+    }
+  ],
+  "build_status": "build_verified",
+  "build_check": "compiled (-Werror, arm64+arm64e, rootless, TARGET iphone:clang:16.5:15.0) inside templates cc-module, common-library; .deb produced on 2026-12-18; not run on a device",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "archs": "arm64 arm64e",
+    "scheme": "rootless"
+  },
+  "date": "2026-12-18",
+  "usage": "id t=DLDarwinObserve(DLNotifyLockState, ^(NSString *n, uint64_t state){...}); DLObserveSettingsChanges(@\"com.me.x\", 0.3, ^{...});"
+}

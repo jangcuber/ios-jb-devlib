@@ -1,0 +1,116 @@
+{
+  "id": "TheGithubJoshua/springtweaked",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Small set of SpringBoard tweaks in a single Tweak.x.",
+    "summary_ko": "단일 Tweak.x의 소소한 SpringBoard 트윅 모음.",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "springboard",
+      "homescreen"
+    ],
+    "verification": "metadata_only",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT; small, not deep-analysed."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/TheGithubJoshua/springtweaked",
+      "owner": "TheGithubJoshua",
+      "description": "Some subtle but neccessary Springboard tweaks.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-01-24T20:23:34Z",
+      "created_at": "2024-01-23T16:48:56Z",
+      "default_branch": "main",
+      "size_kb": 5,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "321162506a27827b766be8e17d3b242ff6e27f0f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 36
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.joshua.springtweaked"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox"
+    ],
+    "hooked_classes": [
+      "MTLumaDodgePillSettings",
+      "SBButtonEventsHandler",
+      "SBCoverSheetBlurView",
+      "SBDockView"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "dock",
+      "springboard",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "dock": 2,
+      "animations": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

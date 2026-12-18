@@ -1,0 +1,158 @@
+{
+  "id": "nobottomline/rctl",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/nobottomline/rctl",
+      "owner": "nobottomline",
+      "description": "Self-hosted browser remote control for jailbroken iOS devices, with LAN and opt-in VPS relay access.",
+      "language": "Swift",
+      "license": "Apache-2.0",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-12T21:03:44Z",
+      "created_at": "2026-06-11T19:53:00Z",
+      "default_branch": "main",
+      "size_kb": 6208,
+      "topics": [
+        "cydia",
+        "golang",
+        "installer5",
+        "ios",
+        "ios14",
+        "ipad",
+        "jailbreak",
+        "objective-c-plus-plus",
+        "remote-access",
+        "remote-control",
+        "self-hosted",
+        "sileo",
+        "theos",
+        "webrtc",
+        "zebra"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0",
+      "web/legacy/vendor/LICENSE.xterm.txt": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "60b3ecd382f0edc439cf7f777281e568e84c9056",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 1608,
+      "Objective-C++": 11382,
+      "C++": 2885,
+      "C": 244,
+      "Logos": 1922,
+      "Swift": 54917
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.greatlove.rctl"
+      ],
+      "theos_targets": [
+        "iphone:clang:15.6:15.0 iphone:clang:14.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "15.6"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "mediaserverd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "Accelerate",
+      "AudioToolbox",
+      "AudioUnit",
+      "CommonCrypto",
+      "CoreFoundation",
+      "CoreGraphics",
+      "CoreMedia",
+      "CoreSurface",
+      "CoreVideo",
+      "IOKit",
+      "IOSurface",
+      "ImageIO",
+      "QuartzCore",
+      "UIKit",
+      "VideoToolbox",
+      "arpa",
+      "dispatch",
+      "mach",
+      "mbedtls",
+      "net",
+      "netinet",
+      "nlohmann",
+      "objc",
+      "opus",
+      "sys"
+    ],
+    "hooked_classes": [
+      "NSBundle"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "ipados",
+      "homescreen",
+      "actions_automation",
+      "keyboard",
+      "camera",
+      "audio_media"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "keyboard": 1,
+      "camera": 1,
+      "audio_media": 1,
+      "safari": 1,
+      "photos": 1,
+      "files_packages": 1,
+      "ipados": 3,
+      "shortcuts": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

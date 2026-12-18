@@ -1,0 +1,1423 @@
+[
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "WebKit",
+      "MobileSafari (private)",
+      "SafariServices"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-LOCKTAB-001",
+    "name_ko": "사파리 탭 잠금 (닫기 방지)",
+    "name_en": "Locked tabs: prevent closing specific Safari tabs",
+    "category": "safari",
+    "subcategories": [
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "locked tabs",
+      "탭 잠금",
+      "탭 닫기 방지",
+      "prevent tab close",
+      "TabController",
+      "canCloseItem",
+      "_closeTabDocuments",
+      "tabCollectionView:canCloseItem:",
+      "SafariPlus"
+    ],
+    "summary": "Adds a per-TabDocument 'locked' property (persisted via SPCacheManager keyed by tab UUID). TabController close paths are filtered: -tabCollectionView:canCloseItem: (12.2+) / -tiltedTabView:canCloseItem: / -tabOverview:canCloseItem: return NO for locked tabs (disables swipe-to-close), and -_closeTabDocuments:animated:... (11+) removes locked documents from the array before %orig; -closeAllOpenTabsAnimated:exitTabView: keeps the tab view open if locked tabs remain. Lock buttons are added to tab thumbnails (TabThumbnailView/TabBarItemView hooks).",
+    "call_flow": "user taps lock button on tab thumbnail -> -[TabController toggleLockedStateForItem:] (%new) -> setLocked:forTabDocuments: (optional LAContext auth) -> TabDocument.locked -> writeLockStateToCache; on close: -[TabController _closeTabDocuments:...] -> filter locked -> %orig(filtered)",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/TabController.xm",
+        "lines": "266-295,385-541,556-655",
+        "role": "close-path filtering + lock toggle"
+      },
+      {
+        "path": "MobileSafari/Hooks/TabDocument.xm",
+        "lines": "188-260",
+        "role": "locked property, cache persistence, lock button update"
+      }
+    ],
+    "classes": [
+      "TabController",
+      "TabDocument",
+      "TiltedTabView",
+      "TabOverview",
+      "TabBar"
+    ],
+    "methods": [
+      "-tabCollectionView:canCloseItem:",
+      "-tiltedTabView:canCloseItem:",
+      "-tabOverview:canCloseItem:",
+      "-tabBar:canCloseItem:",
+      "-_closeTabDocuments:animated:temporarily:allowAddingToRecentlyClosedTabs:keepWebViewAlive:",
+      "-closeAllOpenTabsAnimated:exitTabView:temporarily:",
+      "-tabDocumentDidUpdateUUID:previousUUID:"
+    ],
+    "test_method": "Enable Locked Tabs, lock a tab in the tab switcher, try swipe-to-close and 'Close All Tabs': the locked tab must survive; relaunch Safari, lock state should persist (UUID cache).",
+    "known_issues": "-closeAllOpenTabsAnimated:exitTabView:temporarily: no longer exists on 12.2+ (TODO comment line 559); on iOS 14 several TabController methods are objc_direct and need libundirect rebinding.",
+    "comparison": "Filtering at the bulk close method (_closeTabDocuments) plus canCloseItem covers swipe, button and 'close all' paths in one place — more robust than hooking individual UI buttons.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "mixed",
+    "frameworks": [
+      "LocalAuthentication",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 5,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-BIOAUTH-001",
+    "name_ko": "Face ID/Touch ID로 탭/개인정보 모드 보호",
+    "name_en": "Biometric (Face ID/Touch ID) gate for tab access and private mode",
+    "category": "safari",
+    "subcategories": [
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "biometric",
+      "Face ID",
+      "Touch ID",
+      "생체 인증",
+      "페이스아이디",
+      "LAContext",
+      "evaluatePolicy",
+      "LAPolicyDeviceOwnerAuthenticationWithBiometrics",
+      "locked tab access",
+      "private browsing lock"
+    ],
+    "summary": "Helper requestAuthentication(reason, block) wraps LAContext -evaluatePolicy:LAPolicyDeviceOwnerAuthenticationWithBiometrics and runs the success block on the caller's queue. Hooks call it before letting %orig proceed: -[TabController setActiveTabDocument:animated:deferActivation:] defers %orig into the success block for locked tabs (one-shot accessAuthenticated flag), lock/unlock toggles and private-mode switching are wrapped the same way. A global skipBiometricProtection flag bypasses prompts for automatic actions (auto-close, mode switch on resume).",
+    "call_flow": "-[TabController setActiveTabDocument:...] -> locked && !accessAuthenticated -> requestAuthentication() -> LAContext evaluatePolicy -> success -> dispatch main -> %orig",
+    "files": [
+      {
+        "path": "MobileSafari/Util.xm",
+        "lines": "799-839",
+        "role": "requestAuthentication helper (LAContext)"
+      },
+      {
+        "path": "MobileSafari/Hooks/TabController.xm",
+        "lines": "509-540,657-690",
+        "role": "gating lock toggles and tab activation"
+      }
+    ],
+    "classes": [
+      "LAContext",
+      "TabController"
+    ],
+    "methods": [
+      "-evaluatePolicy:localizedReason:reply:",
+      "-canEvaluatePolicy:error:",
+      "-setActiveTabDocument:animated:deferActivation:"
+    ],
+    "test_method": "Enable Biometric Protection > Access locked tab; switch to a locked tab -> Face ID prompt must appear and tab only activates on success.",
+    "known_issues": "Calling %orig inside an async block works with Logos (captures args) but the original call returns before auth — callers expecting synchronous activation may misbehave. Error -2 (user cancel) is silently ignored.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "WebKit",
+      "MobileSafari (private)"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-HTTPS-001",
+    "name_ko": "강제 HTTPS (예외 사이트 지원)",
+    "name_en": "Force HTTPS by rewriting main-frame navigation",
+    "category": "safari",
+    "subcategories": [
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "force https",
+      "HTTPS 강제",
+      "https 전환",
+      "decidePolicyForNavigationAction",
+      "WKNavigationAction",
+      "TabDocument",
+      "_WKWebsitePolicies",
+      "WKNavigationActionPolicyCancel"
+    ],
+    "summary": "TabDocument (Safari's WKNavigationDelegate) is hooked at -webView:decidePolicyForNavigationAction:decisionHandler: (version-specific variants: iOS 13 adds preferences: and a 2-arg decisionHandler that is wrapped with a fresh _WKWebsitePolicies). For main-frame http:// requests not on the exception list, it calls decisionHandler(Cancel) and re-issues -[WKWebView loadRequest:] with the scheme replaced by https. NSError -_sf_recoverableByPageFormatMenu is also hooked so failures stay recoverable.",
+    "call_flow": "WebKit -> -[TabDocument webView:decidePolicyForNavigationAction:preferences:decisionHandler:] -> handleForceHTTPSForNavigationAction -> http && !exception -> decisionHandler(Cancel) -> webView loadRequest(https URL)",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/TabDocument.xm",
+        "lines": "429-457,757-782,871-902,924-958,1072-1090",
+        "role": "navigation policy hooks per iOS version"
+      }
+    ],
+    "classes": [
+      "TabDocument",
+      "WKWebView",
+      "NSError"
+    ],
+    "methods": [
+      "-webView:decidePolicyForNavigationAction:decisionHandler:",
+      "-webView:decidePolicyForNavigationAction:preferences:decisionHandler:",
+      "-_webView:decidePolicyForNavigationAction:decisionHandler:",
+      "-_sf_recoverableByPageFormatMenu"
+    ],
+    "test_method": "Enable Force HTTPS, open http://example.com -> URL bar must show https://; add host to exceptions -> stays http.",
+    "known_issues": "Sites without HTTPS fail to load until added to exceptions; only main frame is upgraded.",
+    "alternatives": [],
+    "functions": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "WebKit",
+      "MobileSafari (private)",
+      "SafariServices"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-NEWTAB-001",
+    "name_ko": "링크를 항상 새 탭(백그라운드)에서 열기",
+    "name_en": "Always open links in a new (background) tab",
+    "category": "safari",
+    "subcategories": [],
+    "keywords": [
+      "open in new tab",
+      "새 탭에서 열기",
+      "백그라운드 탭",
+      "link activated",
+      "WKNavigationTypeLinkActivated",
+      "loadURLInNewTab:inBackground:animated:",
+      "LSAppLink",
+      "universal link"
+    ],
+    "summary": "Same navigation-policy hook: for WKNavigationTypeLinkActivated whose URL (minus #/?) differs from the current page, it first resolves LSAppLink synchronously (semaphore) so universal links that should open an app still run %orig, otherwise cancels and calls -[BrowserController loadURLInNewTab:inBackground:animated:] (or loadURLInNewWindow: on old iOS). For background opens it animates the tapped element into the tab button via _requestActivatedElementAtPosition + _animateElement:toBarItem:.",
+    "call_flow": "decidePolicyForNavigationAction -> handleAlwaysOpenInNewTabForNavigationAction -> LSAppLink check -> decisionHandler(Cancel) -> BrowserController loadURLInNewTab:inBackground:animated: -> animateElement:toBarItem:",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/TabDocument.xm",
+        "lines": "333-427,871-902",
+        "role": "new-tab redirection"
+      }
+    ],
+    "classes": [
+      "TabDocument",
+      "BrowserController",
+      "LSAppLink",
+      "WKWebView"
+    ],
+    "methods": [
+      "-loadURLInNewTab:inBackground:animated:",
+      "-loadURLInNewWindow:inBackground:animated:",
+      "+getAppLinkWithURL:completionHandler:",
+      "-_requestActivatedElementAtPosition:completionBlock:",
+      "-_animateElement:toBarItem:"
+    ],
+    "test_method": "Enable option, tap any link -> opens in new tab; tap a universal link (e.g. App Store) -> app still opens.",
+    "known_issues": "dispatch_semaphore_wait on main thread while resolving LSAppLink can stall UI briefly; iOS 14 loadURLInNewTab 7-arg variant is objc_direct (rebound in Undirector.xmi).",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "WebKit",
+      "MobileSafari (private)",
+      "SafariServices"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-CTXMENU-001",
+    "name_ko": "링크 길게 누르기 메뉴에 항목 추가 (반대 모드로 열기)",
+    "name_en": "Add items to Safari link long-press/context menu",
+    "category": "safari",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "context menu",
+      "길게 누르기 메뉴",
+      "링크 메뉴 추가",
+      "open in private",
+      "_WKElementAction",
+      "_SFLinkPreviewHelper",
+      "menuElementsForSuggestedActions",
+      "UIAction",
+      "_actionsForElement"
+    ],
+    "summary": "Pre-iOS13 the long-press sheet is built by -[TabDocument _actionsForElement:...]; the hook appends _WKElementAction objects (elementActionWithTitle:actionHandler:) e.g. 'Open in Private/Normal Mode' (inserts new tab with opposite privateBrowsing) and both 'Open in Background'/'Open in New Tab'. On iOS 13+ the UIContextMenu is built by _SFLinkPreviewHelper -menuElementsForSuggestedActions:, hooked to insert UIActions.",
+    "call_flow": "long press link -> TabDocument _actionsForElement:... / _SFLinkPreviewHelper menuElementsForSuggestedActions: -> %orig -> addAdditionalActionsForElement:toActions: -> new _WKElementAction / UIAction -> TabController _insertNewBlankTabDocumentWithPrivateBrowsing:...",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/TabDocument.xm",
+        "lines": "87-186,533-600,904-980",
+        "role": "context menu injection (legacy + UIContextMenu)"
+      }
+    ],
+    "classes": [
+      "TabDocument",
+      "_SFLinkPreviewHelper",
+      "_WKElementAction",
+      "TabController"
+    ],
+    "methods": [
+      "-_actionsForElement:orFallbackURL:defaultActions:previewViewController:",
+      "-menuElementsForSuggestedActions:",
+      "+elementActionWithTitle:actionHandler:",
+      "-_insertNewBlankTabDocumentWithPrivateBrowsing:inBackground:animated:"
+    ],
+    "test_method": "Long-press a link: menu shows 'Open in Private Mode'; choose it -> new private tab loads the URL.",
+    "known_issues": "iOS 11.2 and earlier needed a manual private-mode toggle workaround (comment at TabDocument.xm ~572).",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "WebKit",
+      "MobileSafari (private)",
+      "SafariServices"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-URLSWIPE-001",
+    "name_ko": "주소창/툴바 스와이프 제스처로 탭 동작 실행",
+    "name_en": "URL bar / toolbar swipe gestures mapped to tab actions",
+    "category": "safari",
+    "subcategories": [
+      "gestures",
+      "actions_automation"
+    ],
+    "keywords": [
+      "url bar swipe",
+      "주소창 스와이프",
+      "툴바 스와이프",
+      "UISwipeGestureRecognizer",
+      "_SFNavigationBarURLButton",
+      "BrowserController",
+      "handleGesture",
+      "close tab gesture",
+      "새 탭 제스처"
+    ],
+    "summary": "After -[BrowserController _initSubviews] the hook grabs the navigation bar's _URLOutline (_SFNavigationBarURLButton) ivar and attaches UISwipeGestureRecognizers (left/right/down) targeting a %new selector; BrowserToolbar -initWithPlacement: does the same for the bottom bar. The %new -handleGesture: switch maps enum actions to Safari internals: close active tab, new tab (-[TabController newTab] or newTabKeyPressed), duplicate, switch mode, reload, scroll, etc.",
+    "call_flow": "-[BrowserController _initSubviews] -> %orig -> MSHookIvar(navigationBar, _URLOutline) addGestureRecognizer(UISwipeGestureRecognizer) -> navigationBarURLWasSwiped: -> handleGesture:(pref action) -> TabController/TabDocument call",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/BrowserController.xm",
+        "lines": "70-110,476-551",
+        "role": "recognizers + action dispatcher"
+      },
+      {
+        "path": "MobileSafari/Hooks/BrowserToolbar.xm",
+        "lines": "176-377",
+        "role": "toolbar swipe recognizers"
+      }
+    ],
+    "classes": [
+      "BrowserController",
+      "_SFNavigationBarURLButton",
+      "BrowserToolbar",
+      "TabController"
+    ],
+    "methods": [
+      "-_initSubviews",
+      "-handleGesture:",
+      "-navigationBarURLWasSwiped:",
+      "-toolbarWasSwiped:",
+      "-initWithPlacement:",
+      "-newTabKeyPressed"
+    ],
+    "test_method": "Set URL-bar swipe left = Close tab; swipe left on the address field -> active tab closes.",
+    "known_issues": "Swipe recognizers on the URL button can conflict with Safari's own tab-swipe (iOS 15+ bottom bar) — not handled since tweak stops at 14.x.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "WebKit",
+      "MobileSafari (private)",
+      "SafariServices"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-TOOLBAR-001",
+    "name_ko": "사파리 툴바 버튼 순서 변경/커스텀 버튼 추가",
+    "name_en": "Reorder Safari toolbar buttons and add custom bar items",
+    "category": "safari",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "toolbar order",
+      "툴바 버튼 순서",
+      "버튼 추가",
+      "SFBarRegistration",
+      "orderForToolbarWithLayout:persona:",
+      "_UIBarButtonItemForBarItem:",
+      "_itemReceivedTap:",
+      "BrowserToolbar",
+      "custom bar button"
+    ],
+    "summary": "iOS 13+ Safari builds toolbars through SFBarRegistration with integer bar-item ids. The hook replaces -orderForToolbarWithLayout:persona: with a user order (top bar split around a 'search bar space' sentinel for layouts 0/1, bottom bar layout 2), maps extra items to ids >= 10, and resolves them in -_UIBarButtonItemForBarItem: / -_barItemForUIBarButtonItem: to UIBarButtonItems stored on BrowserToolbar (downloads, reload, clear data). -_itemReceivedTap: dispatches custom ids to BrowserController actions. Pre-13 uses BrowserToolbar -defaultItems/-dynamicItemsForOrder:.",
+    "call_flow": "SFBarRegistration initWithBar:... -> orderForToolbarWithLayout:persona: (custom NSOrderedSet) -> _UIBarButtonItemForBarItem:(>=10) -> BrowserToolbar._downloadsItem etc. -> tap -> _itemReceivedTap: -> BrowserController downloadsFromButtonBar/clearData",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/SFBarRegistration.xm",
+        "lines": "77-140,248-260,377-504",
+        "role": "order + item mapping + tap dispatch"
+      },
+      {
+        "path": "MobileSafari/Hooks/BrowserToolbar.xm",
+        "lines": "394-460,726-800",
+        "role": "pre-iOS13 item arrays + tab count"
+      }
+    ],
+    "classes": [
+      "SFBarRegistration",
+      "BrowserToolbar",
+      "_SFToolbar"
+    ],
+    "methods": [
+      "-orderForToolbarWithLayout:persona:",
+      "-initWithBar:barManager:layout:persona:",
+      "-_UIBarButtonItemForBarItem:",
+      "-_barItemForUIBarButtonItem:",
+      "-_itemReceivedTap:",
+      "-dynamicItemsForOrder:",
+      "-defaultItems"
+    ],
+    "test_method": "Enable custom bottom order with Downloads + Reload, relaunch Safari; buttons appear in order and trigger actions.",
+    "known_issues": "Bar-item integer ids are Safari-version specific; the >=10 range may collide with future Apple items.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "WebKit",
+      "MobileSafari (private)",
+      "SafariServices"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-SEARCHENGINE-001",
+    "name_ko": "사파리 사용자 지정 검색 엔진 추가",
+    "name_en": "Inject a custom search engine into Safari",
+    "category": "safari",
+    "subcategories": [
+      "siri_search"
+    ],
+    "keywords": [
+      "custom search engine",
+      "검색 엔진 변경",
+      "사용자 지정 검색엔진",
+      "SearchEngineController",
+      "SearchEngineInfo",
+      "_SFSearchEngineInfo",
+      "_populateSearchEngines",
+      "defaultSearchEngine",
+      "{searchTerms}"
+    ],
+    "summary": "After -[SearchEngineController _populateSearchEngines] it builds a SearchEngineInfo (_SFSearchEngineInfo on newer iOS) from a dictionary (SearchEngineIdentifier required on 14.5+, SearchURLTemplate with {searchTerms}, SuggestionsURLTemplate, ShortName) via +engineFromDictionary:withController: (<=14.4) or -initWithDictionary:usingContext: (14.5+), isa-swizzles it to a subclass SPSearchEngineInfo that fixes query extraction, appends it to the engines array (or KVC _searchEngines) and returns it from -defaultSearchEngine / -defaultSearchEngineIfPopulated.",
+    "call_flow": "SearchEngineController _populateSearchEngines -> %orig -> SearchEngineInfo from dict -> object_setClass(SPSearchEngineInfo) -> engines addObject -> defaultSearchEngine returns custom",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/SearchEngineController.xm",
+        "lines": "25-196",
+        "role": "subclass + engine injection"
+      }
+    ],
+    "classes": [
+      "SearchEngineController",
+      "SearchEngineInfo",
+      "_SFSearchEngineInfo"
+    ],
+    "methods": [
+      "-_populateSearchEngines",
+      "-defaultSearchEngine",
+      "-defaultSearchEngineIfPopulated",
+      "+engineFromDictionary:withController:",
+      "-initWithDictionary:usingContext:",
+      "-userVisibleQueryFromSearchURL:"
+    ],
+    "functions": [
+      "object_setClass"
+    ],
+    "test_method": "Set custom URL https://duckduckgo.com/?q={searchTerms}; type a query in the address bar -> opens DuckDuckGo.",
+    "known_issues": "Settings > Safari > Search Engine list does not show the custom engine (only the in-app controller is patched).",
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "WebKit",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-UPLOAD-001",
+    "name_ko": "웹 파일 업로드에 로컬 파일 선택 옵션 추가",
+    "name_en": "Upload any local file via WKFileUploadPanel menu",
+    "category": "safari",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "upload any file",
+      "파일 업로드",
+      "로컬 파일 선택",
+      "WKFileUploadPanel",
+      "_chooseFiles:displayString:iconImage:",
+      "contextMenuInteraction:configurationForMenuAtLocation:",
+      "UIDocumentMenuViewController",
+      "file picker"
+    ],
+    "summary": "WebKit's <input type=file> handler WKFileUploadPanel is hooked: on iOS 14 the UIContextMenuConfiguration's actionProvider is wrapped to insert a 'Local Files' UIAction; on <=13 -_showDocumentPickerMenu adds an option to UIDocumentMenuViewController. The action presents a custom file browser (SPFilePickerNavigationController) and the %new delegate callback passes selected file URLs to the private -_chooseFiles:displayString:iconImage: (or -_cancel).",
+    "call_flow": "<input type=file> tap -> WKFileUploadPanel contextMenuInteraction:configurationForMenuAtLocation: -> wrapped actionProvider adds UIAction -> _showFilePicker -> SPFilePicker -> filePicker:didSelectFiles: -> _chooseFiles:displayString:iconImage:",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/WKFileUploadPanel.xm",
+        "lines": "30-127",
+        "role": "menu injection + file selection"
+      }
+    ],
+    "classes": [
+      "WKFileUploadPanel",
+      "UIContextMenuConfiguration",
+      "UIDocumentMenuViewController"
+    ],
+    "methods": [
+      "-contextMenuInteraction:configurationForMenuAtLocation:",
+      "-_showDocumentPickerMenu",
+      "-_chooseFiles:displayString:iconImage:",
+      "-_cancel",
+      "-_presentPopoverWithContentViewController:animated:",
+      "-_presentFullscreenViewController:animated:"
+    ],
+    "test_method": "Open a page with a file input, tap it -> 'Local Files' entry -> select /var/mobile file -> page receives file.",
+    "known_issues": "Reading arbitrary paths requires sandbox extension (libSandy SafariPlus_FileAccess profile).",
+    "comparison": "Wrapping actionProvider keeps Apple's original items and is less fragile than rebuilding the UIMenu.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "mixed",
+    "frameworks": [
+      "WebKit",
+      "Foundation",
+      "UserNotifications",
+      "AVFoundation"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-DOWNLOAD-001",
+    "name_ko": "사파리 다운로드 가로채기 + 백그라운드 다운로드 매니저",
+    "name_en": "Intercept downloadable responses into a background NSURLSession download manager",
+    "category": "safari",
+    "subcategories": [
+      "files_packages",
+      "notifications"
+    ],
+    "keywords": [
+      "download manager",
+      "다운로드 매니저",
+      "파일 다운로드",
+      "decidePolicyForNavigationResponse",
+      "canShowMIMEType",
+      "backgroundSessionConfigurationWithIdentifier",
+      "NSURLSessionDownloadTask",
+      "UNUserNotificationCenter",
+      "HLS download"
+    ],
+    "summary": "TabDocument's navigation-response policy hook checks MIME type (!canShowMIMEType, video/*, audio/*, PDF); it cancels WebKit's load, copies response cookies into NSHTTPCookieStorage so NSURLSession is authenticated, builds SPDownloadInfo from the private _request and presents a download alert. SPDownloadManager runs a background NSURLSession (identifier com.opa334.SafariPlus.sharedSession, plus an AVAssetDownload session for HLS), reconnects tasks on relaunch, resumes failed tasks from resume data and posts UNUserNotification/UILocalNotification on completion.",
+    "call_flow": "WebKit response -> TabDocument webView:decidePolicyForNavigationResponse: -> handleDownloadAlertForNavigationResponse -> decisionHandler(Cancel) -> cookies -> SPDownloadManager presentDownloadAlertWithDownloadInfo -> NSURLSession background task -> downloadFinished -> sendNotificationWithTitle",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/TabDocument.xm",
+        "lines": "459-531",
+        "role": "response interception"
+      },
+      {
+        "path": "MobileSafari/Classes/SPDownloadManager.mm",
+        "lines": "171-260,370-404,503-546",
+        "role": "background session, reconnect, notifications"
+      }
+    ],
+    "classes": [
+      "TabDocument",
+      "WKNavigationResponse",
+      "NSURLSession",
+      "UNUserNotificationCenter"
+    ],
+    "methods": [
+      "-webView:decidePolicyForNavigationResponse:decisionHandler:",
+      "+backgroundSessionConfigurationWithIdentifier:",
+      "-addNotificationRequest:withCompletionHandler:",
+      "-getAllTasksWithCompletionHandler:"
+    ],
+    "test_method": "Tap a link to a .zip -> SafariPlus alert -> Download -> background Safari; notification arrives on completion; file in configured folder.",
+    "known_issues": "blob: URLs unsupported (explicit early return); Safari needs entitlement/plist spoof in SpringBoard to show notifications (see IOS-NOTIF-SAFARIPLUS-ENTSPOOF-001).",
+    "alternatives": [
+      "IOS-NOTIF-SAFARIPLUS-ENTSPOOF-001"
+    ],
+    "functions": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "MobileCoreServices/CoreServices (LaunchServices)",
+      "SpringBoard"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "none (always active in SpringBoard)",
+    "disable_method": "Uninstall package (SafariPlusSB.dylib filter com.apple.springboard) or safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-NOTIF-SAFARIPLUS-ENTSPOOF-001",
+    "name_ko": "앱에 로컬 알림 권한 부여 (LSBundleProxy 엔타이틀먼트 스푸핑)",
+    "name_en": "Let a stock app post local notifications by spoofing LSBundleProxy entitlements in SpringBoard",
+    "category": "notifications",
+    "subcategories": [
+      "springboard",
+      "safari"
+    ],
+    "keywords": [
+      "local notification",
+      "로컬 알림 허용",
+      "aps-environment",
+      "SBAppUsesLocalNotifications",
+      "LSBundleProxy",
+      "entitlementValuesForKeys",
+      "objectsForInfoDictionaryKeys",
+      "SBApplication initWithApplicationInfo",
+      "엔타이틀먼트 스푸핑"
+    ],
+    "summary": "A SpringBoard-injected companion hooks LSBundleProxy so that, only for com.apple.mobilesafari, -entitlementValuesForKeys: / -entitlementValueForKey:ofClass:valuesOfClass: report aps-environment=production and -objectsForInfoDictionaryKeys: / -objectForInfoDictionaryKey:ofClass:valuesOfClass: report SBAppUsesLocalNotifications=1 (patching the _values ivar of the returned LSPropertyList via MSHookIvar). iOS 9 and below patch -entitlements and -[SBApplication initWithApplicationInfo:bundle:infoDictionary:] instead. This makes SpringBoard register the app with the notification system.",
+    "call_flow": "SpringBoard (UserNotifications server) queries LSBundleProxy entitlements/Info.plist for bundle -> hook injects aps-environment & SBAppUsesLocalNotifications -> app appears in notification settings -> UNUserNotificationCenter requests from Safari are delivered",
+    "files": [
+      {
+        "path": "SpringBoard/Hooks/SpringBoard.xm",
+        "lines": "23-165",
+        "role": "LSBundleProxy / SBApplication spoof (iOS10+ / <=9 groups)"
+      }
+    ],
+    "classes": [
+      "LSBundleProxy",
+      "SBApplication"
+    ],
+    "methods": [
+      "-entitlementValuesForKeys:",
+      "-entitlementValueForKey:ofClass:valuesOfClass:",
+      "-objectsForInfoDictionaryKeys:",
+      "-objectForInfoDictionaryKey:ofClass:valuesOfClass:",
+      "-entitlements",
+      "-initWithApplicationInfo:bundle:infoDictionary:"
+    ],
+    "test_method": "After respring, Settings > Notifications should list Safari; a finished SafariPlus download posts a banner.",
+    "known_issues": "Relies on LSPropertyList private ivar _values; keyed on a single bundle id. Useful pattern for any tweak that adds notifications to an app lacking the entitlement.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "14.8.1",
+      "notes": "initUndirection returns early below iOS 14 (kCFCoreFoundationVersionNumber gate) and on 32-bit; byte signatures were collected for 14.x builds only.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "WebKit",
+      "MobileSafari (private)",
+      "SafariServices"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 5,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "com.opa334.libundirect"
+    ],
+    "id": "IOS-DEVRUNTIME-SAFARIPLUS-UNDIRECT-001",
+    "name_ko": "objc_direct 메서드 재바인딩 (libundirect, iOS 14 Safari)",
+    "name_en": "Rebind objc_direct (inlined) methods with libundirect byte-pattern search",
+    "category": "dev_runtime",
+    "subcategories": [
+      "safari"
+    ],
+    "keywords": [
+      "objc_direct",
+      "libundirect",
+      "direct method",
+      "메서드 후킹 불가",
+      "패턴 스캔",
+      "byte pattern",
+      "libundirect_find",
+      "libundirect_rebind",
+      "libundirect_dsc_rebind",
+      "LIBUNDIRECT_CLASS_ADD_GETTER"
+    ],
+    "summary": "Since iOS 14 many MobileSafari methods are compiled with objc_direct, so they no longer exist in the ObjC method list and cannot be %hook'ed or messaged. initUndirection() (iOS 14+, 64-bit only) uses libundirect_find(image, bytes, len, firstByte) to locate the function body by a unique instruction byte signature (with masks for arm64 vs arm64e variants) and libundirect_rebind() to re-add it to the class as a real ObjC method with a type encoding; libundirect_dsc_rebind handles dyld-shared-cache images (SafariServices). Simple ivar getters are re-implemented with LIBUNDIRECT_CLASS_ADD_GETTER and %new methods. Afterwards normal Logos hooks on those selectors work.",
+    "call_flow": "%ctor -> initUndirection() -> libundirect_find(\"MobileSafari\", sig, len, ifArm64eElse(..)) -> libundirect_rebind(ptr, class, @selector(..), types) -> later %init hooks apply to rebound selectors",
+    "files": [
+      {
+        "path": "MobileSafari/Undirector.xmi",
+        "lines": "1-120,198-260",
+        "role": "getter re-implementations + pattern search/rebind"
+      },
+      {
+        "path": "MobileSafari/Init.xm",
+        "lines": "64-118",
+        "role": "initUndirection before other %init"
+      }
+    ],
+    "classes": [
+      "BrowserController",
+      "TabController",
+      "TabDocument",
+      "_SFNavigationBar"
+    ],
+    "methods": [
+      "-loadURLInNewTab:title:UUID:inBackground:animated:fromExternalApplication:restoringCloudTab:",
+      "-_updateDisableBarHiding",
+      "-setFavoritesState:animated:catalogVC:",
+      "-_closeTabDocuments:animated:temporarily:allowAddingToRecentlyClosedTabs:keepWebViewAlive:"
+    ],
+    "functions": [
+      "libundirect_find",
+      "libundirect_find_with_options_and_mask",
+      "libundirect_rebind",
+      "libundirect_dsc_rebind"
+    ],
+    "test_method": "On iOS 14, log class_getInstanceMethod(BrowserController, sel) after initUndirection -> non-NULL; features depending on rebound methods work.",
+    "known_issues": "Byte signatures are brittle: each Safari build can need new patterns (multiple fallbacks in code). Failure leaves the selector missing -> hooks silently no-op.",
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "mixed",
+    "frameworks": [
+      "Foundation",
+      "libSandy"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 5,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "com.opa334.libsandy"
+    ],
+    "id": "IOS-PREFS-SAFARIPLUS-LIBSANDY-001",
+    "name_ko": "샌드박스 앱에서 트윅 설정 plist 읽기/쓰기 (libSandy)",
+    "name_en": "Read/write tweak prefs from a sandboxed app via libSandy profile",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "safari",
+      "app_settings"
+    ],
+    "keywords": [
+      "libSandy",
+      "sandbox extension",
+      "샌드박스 설정 접근",
+      "환경설정 읽기",
+      "libSandy_applyProfile",
+      "NSUserDefaults initWithSuiteName",
+      "HBPreferences",
+      "Darwin notification",
+      "cfprefsd"
+    ],
+    "summary": "Inside MobileSafari (sandboxed), SPPreferenceManager calls libSandy_applyProfile(\"SafariPlus_Preferences\"); the profile plist in /Library/libSandy grants a com.apple.app-sandbox.read-write extension for /var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist only to com.apple.mobilesafari. Then NSUserDefaults initWithSuiteName:<absolute plist path> works; on <iOS 11 it falls back to Cephei HBPreferences. Live reload via Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "call_flow": "SPPreferenceManager init -> libSandy_applyProfile -> sandbox extension issued by libSandy daemon -> NSUserDefaults(suite=abs path) registerDefaults -> CFNotificationCenterAddObserver(ReloadPrefs)",
+    "files": [
+      {
+        "path": "MobileSafari/Classes/SPPreferenceManager.mm",
+        "lines": "50-60,260-290",
+        "role": "profile apply + defaults"
+      },
+      {
+        "path": "layout/Library/libSandy/SafariPlus_Preferences.plist",
+        "lines": "1-28",
+        "role": "libSandy profile"
+      }
+    ],
+    "classes": [
+      "NSUserDefaults",
+      "HBPreferences"
+    ],
+    "methods": [
+      "-initWithSuiteName:",
+      "-registerDefaults:"
+    ],
+    "functions": [
+      "libSandy_applyProfile",
+      "CFNotificationCenterAddObserver"
+    ],
+    "test_method": "Change a setting in prefs bundle -> Safari reflects it without relaunch; verify libSandyWorks flag (kLibSandyErrorXPCFailure path) in logs.",
+    "known_issues": "If libSandy daemon is missing the read fails silently (libSandyWorks=NO).",
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "WebKit",
+      "MobileSafari (private)",
+      "SafariServices"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-LIFECYCLE-001",
+    "name_ko": "사파리 종료/백그라운드 시 탭 자동 닫기·데이터 삭제·모드 전환",
+    "name_en": "Auto-close tabs / clear data / force browsing mode on app background or resume",
+    "category": "safari",
+    "subcategories": [
+      "actions_automation",
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "auto close tabs",
+      "자동 탭 닫기",
+      "방문 기록 자동 삭제",
+      "private mode on resume",
+      "applicationDidEnterBackground",
+      "_applicationWillEnterForeground",
+      "applicationWillTerminate",
+      "Application",
+      "clearData"
+    ],
+    "summary": "Hooks Safari's UIApplication subclass `Application`: -_applicationDidEnterBackground: (13+) / -applicationDidEnterBackground: and -applicationWillTerminate iterate all BrowserControllers (multi-window) and run %new -autoCloseAction (close tabs of chosen mode via closeTabDocuments helper) and -clearData; -_applicationWillEnterForeground: calls -modeSwitchAction: to force normal/private mode. Biometric prompts are suppressed for these automatic actions via skipBiometricProtection.",
+    "call_flow": "UIKit lifecycle -> -[Application _applicationDidEnterBackground:] -> for BrowserController in browserControllers() -> autoCloseAction / clearData; resume -> modeSwitchAction:",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/Application.xm",
+        "lines": "224-312",
+        "role": "lifecycle hooks"
+      },
+      {
+        "path": "MobileSafari/Hooks/BrowserController.xm",
+        "lines": "252-335",
+        "role": "clearData/autoCloseAction/modeSwitchAction"
+      }
+    ],
+    "classes": [
+      "Application",
+      "BrowserController",
+      "TabController"
+    ],
+    "methods": [
+      "-_applicationDidEnterBackground:",
+      "-applicationDidEnterBackground:",
+      "-_applicationWillEnterForeground:",
+      "-applicationWillTerminate",
+      "-autoCloseAction",
+      "-modeSwitchAction:",
+      "-clearData"
+    ],
+    "test_method": "Enable auto-close on minimize for private tabs; open private tabs, go home, return -> private tabs gone.",
+    "known_issues": "applicationWillTerminate is not called when killed from the app switcher while suspended, so 'on close' is best-effort.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "WebKit",
+      "MobileSafari (private)",
+      "SafariServices"
+    ],
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-DESKTOP-001",
+    "name_ko": "탭 전환기 데스크톱 모드 전역 스위치 / 사용자 에이전트 변경",
+    "name_en": "Global desktop-mode switch in tab switcher and custom user agent",
+    "category": "safari",
+    "subcategories": [
+      "ipados"
+    ],
+    "keywords": [
+      "desktop mode",
+      "데스크톱 모드",
+      "user agent",
+      "사용자 에이전트 변경",
+      "tiltedTabViewToolbarItems",
+      "_setCustomUserAgent:",
+      "desktopModeState",
+      "TabController",
+      "SafariWebView"
+    ],
+    "summary": "-[TabController tiltedTabViewToolbarItems] is modified to insert a UIButton (SF Symbol desktopcomputer) and a Tab Manager bar button; pressing toggles a %property desktopButtonSelected persisted per BrowserController UUID, then -updateUserAgents walks all tabs and calls %new -sp_updateCustomUserAgent on SafariWebView, which sets desktopModeState (state+1) or -_setCustomUserAgent: with the user string, then reloads non-blank tabs. -[TabDocument _createDocumentViewWithConfiguration:] applies it to new tabs.",
+    "call_flow": "tab switcher toolbar -> tiltedTabViewDesktopModeButtonPressed -> updateUserAgents -> SafariWebView sp_updateCustomUserAgent (desktopModeState / _setCustomUserAgent:) -> sp_applyCustomUserAgent reload",
+    "files": [
+      {
+        "path": "MobileSafari/Hooks/TabController.xm",
+        "lines": "40-265",
+        "role": "toolbar button + state persistence"
+      },
+      {
+        "path": "MobileSafari/Hooks/SafariWebView.xm",
+        "lines": "110-145",
+        "role": "UA application"
+      },
+      {
+        "path": "MobileSafari/Hooks/TabDocument.xm",
+        "lines": "828-836",
+        "role": "apply on new tab"
+      }
+    ],
+    "classes": [
+      "TabController",
+      "SafariWebView",
+      "WKWebView",
+      "TabDocument"
+    ],
+    "methods": [
+      "-tiltedTabViewToolbarItems",
+      "-tiltedTabViewDidPresent:",
+      "-_setCustomUserAgent:",
+      "-setCustomUserAgent:",
+      "-_createDocumentViewWithConfiguration:"
+    ],
+    "test_method": "Open tab switcher, tap desktop icon -> all tabs reload with desktop UA (check whatismybrowser.com).",
+    "known_issues": "tiltedTabViewDidPresent: hook marked TODO for iOS 13+ (tabCollectionViewDidPresent:); toolbar index juggling assumes Apple's item order.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "opa334/SafariPlus",
+    "commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": "14.8.1",
+      "notes": "control Depends firmware (>=8.0); README claims 8.0-14.8.1; code gates on kCFCoreFoundationVersionNumber iOS 8/9/10/11/12.2/13/14 groups.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "WebCore",
+      "libxpc"
+    ],
+    "target_processes": [
+      "com.apple.WebKit.WebContent"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "reuse_notes": "MIT (Lars Fröder): copying allowed with copyright notice. Safari private classes change every major iOS; re-verify selectors.",
+    "prefs": "SPPreferenceManager: NSUserDefaults(suite=/var/mobile/Library/Preferences/com.opa334.safariplusprefs.plist) via libSandy profile on iOS 11+, HBPreferences on older; Darwin notification com.opa334.safariplusprefs/ReloadPrefs.",
+    "disable_method": "Toggle the feature in Settings > Safari Plus (posts com.opa334.safariplusprefs/ReloadPrefs; master 'tweakEnabled' skips all %init at launch, needs Safari relaunch); or uninstall com.opa334.safariplus / safe mode.",
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect (iOS14)",
+      "Cephei (<iOS11)",
+      "libcscolorpicker | Alderis"
+    ],
+    "id": "IOS-SAFARI-SAFARIPLUS-WCMEDIA-001",
+    "name_ko": "WebContent 프로세스 C++ 후킹으로 동영상 URL 추출 + XPC 응답 주입",
+    "name_en": "Hook WebCore HTMLMediaElement in WebContent and answer custom XPC requests for the video URL",
+    "category": "safari",
+    "subcategories": [
+      "audio_media",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "WebContent",
+      "HTMLMediaElement",
+      "동영상 다운로드",
+      "video url",
+      "C++ hook",
+      "MSHookFunction",
+      "xpc_connection_set_event_handler",
+      "WebCore",
+      "mangled symbol",
+      "XPC"
+    ],
+    "summary": "A second dylib filtered to com.apple.WebKit.WebContent hooks mangled WebCore C++ symbols (HTMLMediaElement::loadResource with two signature variants, destructor D0, enterFullscreen(unsigned)/(), exitFullscreen) to maintain a map element-pointer -> media URL and remember the URL of the element currently fullscreen. It also hooks xpc_connection_set_event_handler and wraps the handler of the UI-process connection: a dictionary with key 'safari-plus-fetch-video-url' is answered with xpc_dictionary_create_reply containing 'video-url', others fall through. This lets MobileSafari obtain the real media URL for the download button on the fullscreen player.",
+    "call_flow": "WebCore HTMLMediaElement::loadResource -> hook caches URL; enterFullscreen -> currentFullscreenVideoURL; Safari UI sends XPC dict {safari-plus-fetch-video-url} -> wrapped handler -> reply {video-url}",
+    "files": [
+      {
+        "path": "WebContent/HTMLMediaElement.xm",
+        "lines": "88-140,196-275",
+        "role": "C++ hooks + XPC handler wrapping"
+      },
+      {
+        "path": "WebContent/SafariPlusWC.plist",
+        "lines": "1",
+        "role": "filter com.apple.WebKit.WebContent"
+      }
+    ],
+    "classes": [
+      "WebCore::HTMLMediaElement"
+    ],
+    "methods": [
+      "HTMLMediaElement::loadResource(const URL&, ContentType&, const String&)",
+      "HTMLMediaElement::enterFullscreen(unsigned)",
+      "HTMLMediaElement::exitFullscreen()",
+      "HTMLMediaElement::~HTMLMediaElement()"
+    ],
+    "functions": [
+      "WebCore::HTMLMediaElement::loadResource",
+      "WebCore::HTMLMediaElement::enterFullscreen",
+      "WebCore::HTMLMediaElement::~HTMLMediaElement",
+      "xpc_connection_set_event_handler",
+      "xpc_dictionary_create_reply",
+      "MSHookFunction"
+    ],
+    "test_method": "Play a <video> fullscreen in Safari, tap SafariPlus download button in AVPlaybackControlsView -> correct URL offered.",
+    "known_issues": "Mangled names change across WebKit versions (two fallbacks present); piggybacking on WebKit's XPC connection may break if Apple validates message keys.",
+    "alternatives": []
+  }
+]

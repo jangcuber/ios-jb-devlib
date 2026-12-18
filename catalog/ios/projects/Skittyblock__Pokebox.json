@@ -1,0 +1,143 @@
+{
+  "id": "Skittyblock/Pokebox",
+  "platform": "ios",
+  "curated": {
+    "name": "Pokebox",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "summary": "Pokémon-style notification banners: typewriter text, bottom banners via 180° rotation, custom fonts (iOS 12-14).",
+    "summary_ko": "포켓몬 대화상자 스타일 알림: 타자기 텍스트, 180도 회전 하단 배너, 커스텀 폰트 (iOS 12-14).",
+    "categories": [
+      "notifications",
+      "theming"
+    ],
+    "ios_min": "11.0",
+    "rootful": true,
+    "package_ids": [
+      "xyz.skitty.pokebox"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-NOTIFICATIONS-POKEBOX-TEXTBOX-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "9e77ceda4ca435b85b72576036724bd7bc4fec90"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Skittyblock/Pokebox",
+      "owner": "Skittyblock",
+      "description": "Pokémon style notifications for iOS",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 39,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-08-19T06:21:10Z",
+      "created_at": "2020-03-31T22:52:40Z",
+      "default_branch": "master",
+      "size_kb": 108,
+      "topics": [
+        "cydia",
+        "ios",
+        "ios-tweak",
+        "logos",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "9e77ceda4ca435b85b72576036724bd7bc4fec90",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 781,
+      "Header": 135,
+      "Objective-C": 64
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.skitty.pokebox"
+      ],
+      "theos_targets": [
+        "iphone:clang::11.0"
+      ],
+      "min_ios_from_target": [
+        "11.0"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UserNotifications"
+    ],
+    "hooked_classes": [
+      "BSUIEmojiLabelView",
+      "NCBannerPresentationTransitionDelegate",
+      "NCNotificationContentView",
+      "NCNotificationShortLookView",
+      "NCNotificationShortLookViewController",
+      "NCNotificationViewControllerView",
+      "PLPlatterHeaderContentView",
+      "PLPlatterView",
+      "UILabel"
+    ],
+    "hooked_class_count": 9,
+    "hook_method_count": 28,
+    "categories_auto": [
+      "notifications",
+      "photos",
+      "animations"
+    ],
+    "category_scores": {
+      "notifications": 15,
+      "animations": 2,
+      "photos": 4
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

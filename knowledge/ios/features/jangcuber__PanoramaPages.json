@@ -1,0 +1,195 @@
+[
+  {
+    "project": "jangcuber/PanoramaPages",
+    "commit": "645761059e2ac620663983f3f45d81fe2883a641",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "class_getInstanceMethod",
+      "method_setImplementation",
+      "objc_lookUpClass"
+    ],
+    "subcategories": [
+      "homescreen",
+      "animations"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-CYLREBORN-PAGESCROLL-001",
+      "IOS-ANIMATIONS-CYLINDER-PAGESCROLL-001"
+    ],
+    "comparison": "Page-scroll effects: Cylinder-Reborn (MIT, iOS 11-14 rootful / 15+ rootless) is the maintained fork of rweichler/cylinder with modern visible-page APIs, entry caching and launch-zoom alignment - prefer it over the original. PanoramaPages (MIT, 14+) moves the wallpaper/panorama rather than icons and uses runtime swizzling; combinable with Cylinder since they hook different targets (both observe SBRootFolderView scrolling).",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit",
+      "QuartzCore"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "PPPreferencesSnapshot reloaded on Darwin notification (PPPreferencesDidChange, PPRuntime.m 1856-1900); custom panorama image decoded on a background queue with size/aspect limits (PPRuntime.m 73-79).",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware (>= 14.0, << 18.0) for rootful; README claims rootless/roothide packages iOS 15-27 and device confirmation 14-18 (+26 Dopamine) - developer_claim. Wallpaper fallback only 14-17; 18+ needs custom image."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2026 jangcuber).",
+    "disable_method": "Toggle enabled (restores owned wallpaper transform, removes layer).",
+    "id": "IOS-THEMING-PANORAMA-PARALLAX-001",
+    "name_ko": "홈 화면 페이지 스크롤에 따라 파노라마 배경 이동",
+    "name_en": "Pan a panorama wallpaper as Home Screen pages scroll",
+    "category": "theming",
+    "keywords": [
+      "panorama wallpaper",
+      "scrolling wallpaper",
+      "파노라마 배경화면",
+      "스크롤 배경",
+      "페이지 패럴랙스",
+      "SBRootFolderView scrollViewDidScroll:",
+      "SBIconScrollView setContentOffset:",
+      "method_setImplementation",
+      "CGAffineTransform",
+      "wallpaper transform"
+    ],
+    "summary": "Installs hooks at runtime (class_getInstanceMethod + method_setImplementation, no Logos) on SBRootFolderView -layoutSubviews/-didMoveToWindow/-scrollViewDidScroll:, SBHomeScreenViewController -viewDidAppear:, and SBIconScrollView -setContentOffset:(animated:). PPApplyForScrollView computes normalized page progress from contentOffset/adjustedContentInset and either translates a custom CALayer panorama image or applies a CGAffineTransform to the located Home Screen wallpaper view (found by scoring candidate views in the home hierarchy), remembering the base transform to restore it.",
+    "call_flow": "page scroll -> SBRootFolderView -scrollViewDidScroll: (runtime hook) -> PPDispatchApply -> PPApplyForScrollView -> panorama layer position / wallpaper transform",
+    "files": [
+      {
+        "path": "Sources/Tweak.xm",
+        "lines": "1-10",
+        "role": "%ctor -> PPInstallRuntime"
+      },
+      {
+        "path": "Sources/PPRuntime.m",
+        "lines": "1032-1160",
+        "role": "apply per scroll progress"
+      },
+      {
+        "path": "Sources/PPRuntime.m",
+        "lines": "1500-1620",
+        "role": "hook implementations"
+      },
+      {
+        "path": "Sources/PPRuntime.m",
+        "lines": "1721-1830",
+        "role": "hook installation"
+      },
+      {
+        "path": "Sources/PPRuntime.m",
+        "lines": "223-460",
+        "role": "wallpaper view discovery/adoption"
+      }
+    ],
+    "classes": [
+      "SBRootFolderView",
+      "SBHomeScreenViewController",
+      "SBIconScrollView",
+      "CALayer"
+    ],
+    "methods": [
+      "-scrollViewDidScroll:",
+      "-setContentOffset:",
+      "-setContentOffset:animated:",
+      "-layoutSubviews",
+      "-didMoveToWindow",
+      "-viewDidAppear:",
+      "-setCurrentPageIndex:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Select a wide image; swipe pages: background pans continuously.",
+    "known_issues": "Wallpaper view discovery is heuristic; iOS 18+ requires custom image."
+  },
+  {
+    "project": "jangcuber/PanoramaPages",
+    "commit": "645761059e2ac620663983f3f45d81fe2883a641",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "PPLiquidAssCompatibilityDeactivate"
+    ],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit",
+      "QuartzCore"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "PPPreferencesSnapshot reloaded on Darwin notification (PPPreferencesDidChange, PPRuntime.m 1856-1900); custom panorama image decoded on a background queue with size/aspect limits (PPRuntime.m 73-79).",
+    "ios_versions": {
+      "min": "26.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Per README/developer claim; not verified."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2026 jangcuber).",
+    "disable_method": "Toggle enabled (restores owned wallpaper transform, removes layer).",
+    "id": "IOS-THEMING-PANORAMA-LIQUIDGLASS-002",
+    "name_ko": "iOS 26 Liquid Glass 호환 처리 (파노라마 배경)",
+    "name_en": "iOS 26 Liquid Glass compatibility layer for custom panorama",
+    "category": "theming",
+    "keywords": [
+      "liquid glass",
+      "iOS 26",
+      "리퀴드 글래스",
+      "iOS 26 호환",
+      "PPLiquidAssCompatibility",
+      "panorama backdrop"
+    ],
+    "summary": "Separate module (PPLiquidAssCompatibility.m, ~970 lines) activated/deactivated from PPApplyForScrollView to keep the custom panorama backdrop working with iOS 26 Liquid Glass home screen materials (README mentions 0.3.1 restoring panorama on iOS 26 Dopamine). Details not traced line-by-line.",
+    "call_flow": "PPApplyForScrollView -> PPLiquidAssCompatibilityActivate/Deactivate",
+    "files": [
+      {
+        "path": "Sources/PPLiquidAssCompatibility.m",
+        "lines": "1-969",
+        "role": "iOS 26 compatibility"
+      },
+      {
+        "path": "Sources/PPRuntime.m",
+        "lines": "1032-1045",
+        "role": "deactivate on disable"
+      }
+    ],
+    "classes": [
+      "UIView",
+      "CALayer"
+    ],
+    "methods": [
+      "-layoutSubviews"
+    ],
+    "reuse_value": 2,
+    "test_method": "iOS 26 device: panorama visible behind glass dock/folders.",
+    "known_issues": "Only shallowly analysed."
+  }
+]

@@ -1,0 +1,182 @@
+{
+  "id": "Hoangdus/Speedster",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "Speedster",
+    "summary": "Animation speed tweak (iOS 13+): app open/close spring response & bounce, folder springs, in-app CASpringAnimation, wake/sleep, switcher zoom, icon fly-in and jiggle removal.",
+    "summary_ko": "애니메이션 속도 트윅(iOS 13+): 앱 열기/닫기 스프링 속도·바운스, 폴더 애니메이션, 앱 내부 스프링, 화면 켜짐/꺼짐, 앱 전환기 확대, 아이콘 날아오기·흔들림 제거.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "slow",
+    "code_quality": "low",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "13.0+",
+        "evidence": "developer_claim",
+        "source": "control Depends"
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "com.hoangdus.speedster"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 13.7 SDK"
+    ],
+    "categories": [
+      "animations",
+      "folders",
+      "multitasking"
+    ],
+    "features": [
+      "IOS-ANIMATIONS-SPEEDSTER-APPLAUNCH-001",
+      "IOS-FOLDERS-SPEEDSTER-FOLDERANIM-002",
+      "IOS-ANIMATIONS-SPEEDSTER-INAPP-003",
+      "IOS-ANIMATIONS-SPEEDSTER-WAKE-004",
+      "IOS-ANIMATIONS-SPEEDSTER-EXTRAS-005"
+    ],
+    "keywords": [
+      "Speedster",
+      "faster animations",
+      "애니메이션 빠르게"
+    ],
+    "risk": "Setter hooks are global across all settings instances.",
+    "known_conflicts": "Other animation-speed tweaks (SBTweaker drag coefficient, NoSlowAnimations).",
+    "related": [
+      "kolbicz/SBTweaker"
+    ],
+    "alternatives": [
+      "singhofmarco/NoSlowAnimations",
+      "kolbicz/SBTweaker"
+    ],
+    "notes": "GPL-3.0. Referenced by SBTweaker for the wake/sleep mapping. Valuable mainly as a map of which SpringBoard settings objects drive which animations."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Hoangdus/Speedster",
+      "owner": "Hoangdus",
+      "description": "Faster iOS animation",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 54,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-02-06T03:49:05Z",
+      "created_at": "2021-07-26T16:04:25Z",
+      "default_branch": "main",
+      "size_kb": 135,
+      "topics": [
+        "ios",
+        "jailbreak-tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "b1bbbf98ac5607ff3280e7568d892ac5b31bdd94",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 427,
+      "Objective-C": 129,
+      "Header": 18
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.hoangdus.speedster"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CASpringAnimation",
+      "CSCoverSheetTransitionSettings",
+      "SBFAnimationSettings",
+      "SBFFluidBehaviorSettings",
+      "SBFWakeAnimationSettings",
+      "SBFluidSwitcherAnimationSettings",
+      "SBIconView"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 14,
+    "categories_auto": [
+      "animations",
+      "homescreen",
+      "lockscreen",
+      "multitasking",
+      "ipados",
+      "folders"
+    ],
+    "category_scores": {
+      "homescreen": 3,
+      "folders": 1,
+      "lockscreen": 3,
+      "multitasking": 3,
+      "animations": 12,
+      "theming": 1,
+      "ipados": 3,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "M4cs/Ocean",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/M4cs/Ocean",
+      "owner": "M4cs",
+      "description": "Ocean Tweak for Sileo",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 10,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-01-18T22:45:05Z",
+      "created_at": "2018-12-27T03:55:55Z",
+      "default_branch": "master",
+      "size_kb": 356,
+      "topics": [
+        "ios",
+        "jailbreak-tweak",
+        "jailbreak-tweaks",
+        "objective-c",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "d63c3136306517d3f8224b62be5a5f384492f9d1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 656,
+      "Objective-C": 140,
+      "Header": 180
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "tk.oceantweak.ocean"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.creaturecoding.libcspreferences",
+        "com.creaturesurvive.libcscolorpicker",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "org.coolstar.SileoStore"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CSPrefs",
+      "Headers",
+      "MessageUI",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CSTextRenderView",
+      "DepictionHeaderView",
+      "DepictionSubheaderView",
+      "DepictionTabView",
+      "DepictionTableButtonView",
+      "DepictionTableTextView",
+      "DownloadConfirmButton",
+      "FeaturedAutoStackView",
+      "FeaturedBannersView",
+      "FeaturedButton",
+      "FeaturedHeaderView",
+      "FeaturedPackageView",
+      "FeaturedViewController",
+      "InstallViewController",
+      "NSURL",
+      "NewsViewController",
+      "PackageCollectionViewCell",
+      "PackageListHeader",
+      "PackageListViewController",
+      "PackageQueueButton",
+      "PackageViewController",
+      "SettingsHeaderContainerView",
+      "SourceProgressIndicatorView",
+      "UIApplication",
+      "UIButton",
+      "UIButtonLabel",
+      "UICollectionView",
+      "UIImageView",
+      "UILabel",
+      "UINavigationBar",
+      "UINavigationButton",
+      "UIScrollView",
+      "UISearchBarTextField",
+      "UISegmentedControl",
+      "UITabBar",
+      "UITabBarButton",
+      "UITableView",
+      "UITableViewCell",
+      "UITableViewCellSelectedBackground",
+      "UIView",
+      "UIViewController",
+      "WKPreferences",
+      "WKWebView",
+      "_UIBarBackground",
+      "_UIButtonBarStackView",
+      "_UIVisualEffectSubview",
+      "__FakeMarqueeLabel"
+    ],
+    "hooked_class_count": 47,
+    "hook_method_count": 65,
+    "categories_auto": [
+      "files_packages",
+      "safari",
+      "theming",
+      "homescreen",
+      "actions_automation",
+      "display"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "display": 1,
+      "theming": 2,
+      "safari": 4,
+      "files_packages": 14,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

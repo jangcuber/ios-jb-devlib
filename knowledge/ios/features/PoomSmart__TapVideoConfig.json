@@ -1,0 +1,103 @@
+[
+  {
+    "id": "IOS-CAMERA-TAPVIDEOCFG-VIDEOCFG-001",
+    "name_ko": "카메라 앱에서 해상도/프레임률 표시를 탭해 비디오 구성 변경",
+    "name_en": "Tap the Camera framerate indicator to change video resolution/fps",
+    "category": "camera",
+    "subcategories": [
+      "app_settings"
+    ],
+    "keywords": [
+      "카메라 해상도 변경",
+      "video resolution fps",
+      "4K 60fps 전환",
+      "CAMViewfinderViewController",
+      "CAMFramerateIndicatorView",
+      "CAMCaptureCapabilities isSupportedVideoConfiguration:forMode:device:",
+      "CAMUserPreferenceVideoConfiguration",
+      "com.apple.camera",
+      "videoConfiguration",
+      "슬로모 설정"
+    ],
+    "summary": "Inside the Camera app, -[CAMViewfinderViewController _createFramerateIndicatorViewIfNecessary] (and the iOS 13+ _videoConfigurationStatusIndicator, plus its DidTapFramerate/Resolution delegate methods) attach a tap gesture that shows a UIAlertController listing all VideoConfigurationMode values accepted by -[CAMCaptureCapabilities isSupportedVideoConfiguration:forMode:device:]. Choosing one writes CAMUserPreferenceVideoConfiguration (or ...SlomoConfiguration for mode 2) into the com.apple.camera CFPreferences domain and calls -readUserPreferencesAndHandleChangesWithOverrides: (iOS 13+) / -_readUserPreferencesAndHandleChanges so the capture graph reconfigures. -interactiveVideoFormatControlAlwaysEnabled returns true and CAMFramerateIndicatorView -_updateAppearance draws a combined 'HD · 60' label with Camera fonts.",
+    "call_flow": "tap framerate indicator -> -changeVideoConfigurationMode: -> CAMCaptureCapabilities isSupportedVideoConfiguration -> alert -> CFPreferencesSetAppValue(CAMUserPreferenceVideoConfiguration, com.apple.camera) -> -readUserPreferencesAndHandleChangesWithOverrides:",
+    "project": "PoomSmart/TapVideoConfig",
+    "commit": "e3c4a939f6621de1f166323cfc737e9463cc562a",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "27-85",
+        "role": "video configuration enum"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "87-167",
+        "role": "indicator label"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "169-275",
+        "role": "viewfinder hooks + selection"
+      }
+    ],
+    "classes": [
+      "CAMViewfinderViewController",
+      "CAMFramerateIndicatorView",
+      "CAMCaptureCapabilities",
+      "CAMUserPreferences",
+      "CAMControlStatusIndicator"
+    ],
+    "methods": [
+      "-_createFramerateIndicatorViewIfNecessary",
+      "-_createVideoConfigurationStatusIndicatorIfNecessary",
+      "-videoConfigurationStatusIndicatorDidTapFramerate:",
+      "-_updateFramerateIndicatorTextForGraphConfiguration:",
+      "-_shouldHideFramerateIndicatorForGraphConfiguration:",
+      "-interactiveVideoFormatControlAlwaysEnabled",
+      "-isSupportedVideoConfiguration:forMode:device:",
+      "-readUserPreferencesAndHandleChangesWithOverrides:",
+      "-_writeUserPreferences",
+      "-_updateAppearance"
+    ],
+    "functions": [
+      "CFPreferencesSetAppValue",
+      "CFPreferencesAppSynchronize",
+      "CAMLocalizedFrameworkString"
+    ],
+    "frameworks": [
+      "CameraUI",
+      "CameraKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.camera"
+    ],
+    "prefs": "Writes Apple's own camera prefs domain com.apple.camera.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware>=11.0; @available(iOS 13) branches for status indicator and preference reload; upper bound not stated."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "PSHeader (build)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE).",
+    "reuse_value": 4,
+    "disable_method": "Uninstall; Camera's own settings revert on next change.",
+    "test_method": "Open Camera > Video, tap the 'HD · 30' indicator, pick 4k60.",
+    "known_issues": "Enum ordering mirrors Apple's private CAMVideoConfiguration; new values in future iOS will show as Unknown.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

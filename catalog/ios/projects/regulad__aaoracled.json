@@ -1,0 +1,140 @@
+{
+  "id": "regulad/aaoracled",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Daemon making a device act as an App Attest oracle for other devices.",
+    "summary_ko": "App Attest 챌린지를 대신 통과시키는 오라클 데몬",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "privacy_security_ux"
+    ],
+    "license_verified": "AGPL-3.0 (GitHub)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "security bypass",
+    "notes": "Policy: excluded from the library (no feature records). Defeats app attestation (security control bypass).",
+    "features": [],
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/regulad/aaoracled",
+      "owner": "regulad",
+      "description": "Shows Apple App Attest has no tamper detection or device binding: an attestation oracle daemon for jailbroken iOS",
+      "language": "Objective-C",
+      "license": "AGPL-3.0",
+      "stars": 9,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-12T03:04:53Z",
+      "created_at": "2026-09-09T03:14:24Z",
+      "default_branch": "master",
+      "size_kb": 247,
+      "topics": [
+        "app-attest",
+        "devicecheck",
+        "frida",
+        "ghidra",
+        "ios",
+        "jailbreak",
+        "objective-c",
+        "reverse-engineering",
+        "roothide",
+        "secure-enclave",
+        "security-research"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "fb6d88bef4299cbdb0d380ce27a3b4de990d56b4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 803,
+      "Objective-C": 916,
+      "Header": 168
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.regulad.aaoracled"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.opa334.libsandy",
+        "ellekit"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "devicecheckd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "DeviceCheck",
+      "Security",
+      "UIKit",
+      "arpa",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "DCClientHandler",
+      "LSBundleRecord"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 7,
+    "categories_auto": [
+      "files_packages",
+      "ipados",
+      "system_utility",
+      "dev_runtime",
+      "theming",
+      "debugging"
+    ],
+    "category_scores": {
+      "theming": 1,
+      "files_packages": 3,
+      "ipados": 3,
+      "system_utility": 2,
+      "debugging": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

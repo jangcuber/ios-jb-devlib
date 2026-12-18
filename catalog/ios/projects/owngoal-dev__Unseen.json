@@ -1,0 +1,120 @@
+{
+  "id": "owngoal-dev/Unseen",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/owngoal-dev/Unseen",
+      "owner": "owngoal-dev",
+      "description": "Reduce ordinary iOS apps' ability to detect screenshots, screen recordings, and hidden layer flags.",
+      "language": "Objective-C++",
+      "license": "MIT",
+      "stars": 62,
+      "forks": 11,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-20T14:58:34Z",
+      "created_at": "2026-06-04T10:44:21Z",
+      "default_branch": "main",
+      "size_kb": 671,
+      "topics": [
+        "coreanimation",
+        "ios",
+        "jailbreak",
+        "privacy",
+        "screen-recording",
+        "screenshots",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "cb7fbe4bb038760b3282d18a5c5e963f42e4feb2",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C++": 1491,
+      "Objective-C": 585,
+      "Header": 1329,
+      "Swift": 117
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.82flex.unseen"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "dobby",
+        "firmware",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.backboardd",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "mach",
+      "net",
+      "netinet",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "app_dev"
+    ],
+    "category_scores": {
+      "app_dev": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

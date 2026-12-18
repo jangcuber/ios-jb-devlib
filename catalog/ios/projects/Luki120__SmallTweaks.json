@@ -1,0 +1,210 @@
+{
+  "id": "Luki120/SmallTweaks",
+  "platform": "ios",
+  "curated": {
+    "name": "SmallTweaks",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "summary": "Collection of small SpringBoard/app tweaks (Arizona, DNDTimer, IWantTranslucent, Isla, ...).",
+    "summary_ko": "작은 SpringBoard/앱 트윅 모음 (Arizona, DNDTimer, Isla 등).",
+    "categories": [
+      "springboard",
+      "controlcenter",
+      "lockscreen"
+    ],
+    "notes": "MPL-2.0 (file-level copyleft → adapt with care). Not deep-analysed; DNDTimer and Isla may be relevant for CC/DI.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Luki120/SmallTweaks",
+      "owner": "Luki120",
+      "description": "Small tweaks which are either on my personal repo or unreleased",
+      "language": "Objective-C",
+      "license": "MPL-2.0",
+      "stars": 21,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2024-12-08T07:38:59Z",
+      "created_at": "2021-01-04T04:17:57Z",
+      "default_branch": "main",
+      "size_kb": 753,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "objective-c"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MPL-2.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "SpringBoard/NetflixToggle/NetflixToggle/Resources/LICENSE": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "112b385f22f937c41bd275695784d5b7008a6cb0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2878,
+      "Header": 400,
+      "Objective-C++": 161
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.luki.arizona",
+        "me.luki.arres",
+        "me.luki.autorespring",
+        "me.luki.byebyeadvisorylabel",
+        "me.luki.canna",
+        "me.luki.dndtimer",
+        "me.luki.elixir",
+        "me.luki.fixstarplus",
+        "me.luki.fucksignalexpiry",
+        "me.luki.fuckthatanimation",
+        "me.luki.hello",
+        "me.luki.hislerim",
+        "me.luki.igconfirm",
+        "me.luki.isla",
+        "me.luki.iwanttranslucent",
+        "me.luki.kaia",
+        "me.luki.kaiatoggle",
+        "me.luki.legacyrings",
+        "me.luki.netflixcctoggle",
+        "me.luki.netflixtoggle",
+        "me.luki.reachspring",
+        "me.luki.ren",
+        "me.luki.selene",
+        "me.luki.shakespring",
+        "me.luki.stealthcc",
+        "me.luki.wisteria",
+        "me.luki.zaire",
+        "me.luki.zira",
+        "me.luki.zohopoptoroot"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0",
+        "iphone:clang:latest:latest"
+      ],
+      "min_ios_from_target": [
+        "14.0",
+        "latest"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.mrgcgamer.libgcuniversal",
+        "com.opa334.ccsupport",
+        "gcuniversal",
+        "kitten",
+        "love.litten.libkitten",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.mobileslideshow",
+        "com.apple.springboard",
+        "com.burbn.instagram",
+        "com.creaturecoding.tweaksettings",
+        "com.disney.starplus",
+        "com.netflix.Netflix",
+        "com.zoho.zmail",
+        "org.whispersystems.signal"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "ControlCenterUIKit",
+      "FrontBoardServices",
+      "GcUniversal",
+      "SpringBoardServices"
+    ],
+    "hooked_classes": [
+      "AppExpiryImpl",
+      "BBServer",
+      "BNContentViewControllerView",
+      "CCUIButtonModuleView",
+      "CCUIStatusLabel",
+      "CCUIStatusLabelViewController",
+      "FlipConvert_PlaceHolder",
+      "MTMaterialView",
+      "NFUIPlaybackAdvisoryController",
+      "NSBundle",
+      "NSProcessInfo",
+      "PSCapacityBarCell",
+      "PXGadgetUIViewController",
+      "PXNavigationListGadget",
+      "PrysmMainPageViewController",
+      "SBBacklightController",
+      "SBDockView",
+      "SBFLockScreenDateView",
+      "SBHomeScreenViewController",
+      "SBReachabilityManager",
+      "SBSleepWakeHardwareButtonInteraction",
+      "SBUIController",
+      "SBUIProudLockIconView",
+      "STStorageController",
+      "TPNumberPadButton",
+      "UIAirDropGroupActivityCell",
+      "UIShareGroupActivityCell",
+      "UIWindow",
+      "_UIActivityContentCollectionView"
+    ],
+    "hooked_class_count": 29,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "controlcenter",
+      "lockscreen",
+      "photos",
+      "homescreen",
+      "theming",
+      "dock"
+    ],
+    "category_scores": {
+      "homescreen": 3,
+      "dock": 2,
+      "lockscreen": 4,
+      "aod": 2,
+      "controlcenter": 6,
+      "notifications": 2,
+      "hardware_buttons": 2,
+      "theming": 3,
+      "photos": 4,
+      "settings_app": 2,
+      "files_packages": 1,
+      "shortcuts": 1,
+      "connectivity": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

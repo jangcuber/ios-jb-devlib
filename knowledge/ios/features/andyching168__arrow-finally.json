@@ -1,0 +1,127 @@
+[
+  {
+    "id": "IOS-EXTINPUT-ARROWFINALLY-CURSOR-001",
+    "name_ko": "iPad 마우스 포인터를 macOS 화살표로 교체(호버 모양 유지·회전·접근성 크기·자동 숨김) — pointeruid PUIDPointerShapeView",
+    "name_en": "Replace the iPadOS round pointer with a macOS-style arrow (keep hover shapes, rotation, accessibility size, auto-hide) — pointeruid PUIDPointerShapeView",
+    "category": "external_input",
+    "subcategories": [
+      "ipados",
+      "theming"
+    ],
+    "keywords": [
+      "mouse cursor",
+      "마우스 커서",
+      "포인터 모양",
+      "화살표 커서",
+      "iPad mouse pointer",
+      "macOS arrow",
+      "pointeruid",
+      "PUIDPointerShapeView",
+      "PSPointerShape",
+      "customShapeWithPath:",
+      "setPointerShape:animated:completion:",
+      "트랙패드 포인터",
+      "pointer auto hide"
+    ],
+    "summary": "Injects only into the pointeruid daemon (filter Executables = pointeruid; %ctor checks processName and that PUIDPointerShapeView, PUIDPointerRenderingRootViewController and PUIDPointerController exist). PUIDPointerShapeView -setPointerShape:animated:completion: is hooked: when the incoming PSPointerShape is the system (round) shape (shapeType == 1) it substitutes +[PSPointerShape customShapeWithPath:] built from an NSCursor.arrow-like CGPath with the hotspot at (0,0), scaled by 1.40 * accessibility pointer size * -_axPointerZoomScaleFactor and rotated for the display's interface orientation; it sets shapeMaterialReplacementColor black and adds a white CAShapeLayer outline. Any non-system shape (text I-beam, button snapping, app custom pointers) restores the saved colour and passes through. -_didUpdateToOrientation:duration:rotationDirection: and -layoutSubviews keep per-display orientation (external displays), PUIDPointerController -_handleAccessibilityPointerSizePreferencesDidChange rebuilds the path, and PUIDPointerRenderingRootViewController -setPointerState:... fully hides the composition while the pointer is auto-hidden to avoid a blurred leftover.",
+    "call_flow": "pointeruid: PUIDPointerShapeView -setPointerShape:(system) -> ArrowPointerShape(scale, orientation) -> +[PSPointerShape customShapeWithPath:] -> %orig(replacement) -> black fill + outline layer ; non-system shape -> restore + %orig ; orientation/size/auto-hide hooks -> RefreshActiveArrow / SetPointerActuallyHidden",
+    "project": "andyching168/arrow-finally",
+    "commit": "7e0afdf79306ac8ba8f5333f7348d31bfd78bf26",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "9-60",
+        "role": "local private class declarations (PSPointerShape, PUID*, FBSOrientationObserver)"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "143-200",
+        "role": "arrow path, scale, custom PSPointerShape, outline layer"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "337-501",
+        "role": "hooks and %ctor process/class gate"
+      },
+      {
+        "path": "ArrowFinally.plist",
+        "lines": "1-7",
+        "role": "filter Executables pointeruid"
+      }
+    ],
+    "classes": [
+      "PUIDPointerShapeView",
+      "PUIDPointerRenderingRootViewController",
+      "PUIDPointerController",
+      "PSPointerShape",
+      "PUIDPointerState",
+      "FBSOrientationObserver",
+      "CAShapeLayer"
+    ],
+    "methods": [
+      "-setPointerShape:animated:completion:",
+      "+customShapeWithPath:",
+      "-shapeType",
+      "-_didUpdateToOrientation:duration:rotationDirection:",
+      "-layoutSubviews",
+      "-_handleAccessibilityPointerPreferencesDidChange",
+      "-setPointerState:options:updateHandlerCollection:error:",
+      "-_handleAccessibilityPointerSizePreferencesDidChange",
+      "-_axPointerZoomScaleFactor"
+    ],
+    "functions": [
+      "CGPathCreateMutable",
+      "CGPathCreateCopyByTransformingPath",
+      "objc_setAssociatedObject"
+    ],
+    "frameworks": [
+      "UIKit",
+      "QuartzCore",
+      "CoreGraphics",
+      "PointerUIServices",
+      "FrontBoardServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "pointeruid"
+    ],
+    "prefs": "None; follows Settings > Accessibility > Pointer Control (size, auto-hide).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:15.0, control 'firmware (>= 15.0)'; runtime gate is class existence only.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README: device-tested by the author on iPad mini 6, iPadOS 17.0 (21A329), Dopamine rootless + ElleKit; iPadOS 15-17 'have the same private classes' but untested."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile THEOS_PACKAGE_SCHEME = rootless, ARCHS arm64 arm64e; control Architecture iphoneos-arm (rewritten by the rootless scheme at packaging)."
+    },
+    "dependencies": [
+      "ellekit"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE).",
+    "reuse_value": 4,
+    "disable_method": "Uninstall (no prefs). Because only pointeruid is injected, a crash just restarts that daemon; killall pointeruid reloads after removal.",
+    "test_method": "Connect a mouse/trackpad to the iPad: the idle pointer is a black arrow with white outline; hovering text shows the I-beam, buttons still snap; rotate the iPad and change Pointer Size: arrow follows; enable auto-hide: no blurred remnant.",
+    "known_issues": "Relies on shapeType == 1 meaning 'system shape' and on private pointeruid classes; iPadOS updates may break it (README). Custom path shapes do not get Apple's automatic scaling, hence the manual rebuild on size changes.",
+    "alternatives": [
+      "IOS-EXTINPUT-TROLLPAD-POINTER-001",
+      "IOS-EXTINPUT-STAGEPAD-VHID-001"
+    ],
+    "comparison": "TrollPad enables UIPointerInteraction/hover on iPhone and StagePad synthesises a virtual HID mouse; arrow-finally is the only analysed record that customises the rendered pointer, and it does so out-of-process in pointeruid instead of in every app.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

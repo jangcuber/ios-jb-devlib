@@ -1,0 +1,146 @@
+{
+  "id": "Skittyblock/QuietDown",
+  "platform": "ios",
+  "curated": {
+    "name": "QuietDown",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "Mute notifications per app for a period, via an icon shortcut item or swipe-up; hooks dispatcher, banner, sound and screen-wake layers (iOS 11+).",
+    "summary_ko": "앱 아이콘 메뉴/스와이프로 앱별 알림을 일정 시간 음소거. 디스패처·배너·소리·화면켜짐 각각 후킹 (iOS 11+).",
+    "categories": [
+      "notifications",
+      "homescreen"
+    ],
+    "ios_min": "11.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "xyz.skitty.quietdown"
+    ],
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-NOTIFICATIONS-QUIETDOWN-MUTE-001",
+      "IOS-HOMESCREEN-QUIETDOWN-SHORTCUT-002"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "a2962f2686162c3ff50cf8da9f0e9828f13459d0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Skittyblock/QuietDown",
+      "owner": "Skittyblock",
+      "description": "Mute notifications for certain time periods",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 14,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-02-25T03:12:48Z",
+      "created_at": "2019-07-28T22:01:10Z",
+      "default_branch": "master",
+      "size_kb": 43,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "a2962f2686162c3ff50cf8da9f0e9828f13459d0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 349,
+      "Header": 80,
+      "Objective-C": 19
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.skitty.quietdown"
+      ],
+      "theos_targets": [
+        "iphone:clang::11.0"
+      ],
+      "min_ios_from_target": [
+        "11.0"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CSNotificationDispatcher",
+      "SBDashBoardNotificationDispatcher",
+      "SBIconView",
+      "SBNCScreenController",
+      "SBNCSoundController",
+      "SBNotificationBannerDestination",
+      "SBUIAppIconForceTouchController",
+      "SBUIAppIconForceTouchControllerDataProvider",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 9,
+    "hook_method_count": 15,
+    "categories_auto": [
+      "notifications",
+      "springboard",
+      "homescreen",
+      "lockscreen",
+      "files_packages"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 2,
+      "lockscreen": 2,
+      "notifications": 7,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

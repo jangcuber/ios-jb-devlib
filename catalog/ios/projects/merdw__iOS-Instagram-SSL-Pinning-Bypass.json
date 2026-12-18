@@ -1,0 +1,100 @@
+{
+  "id": "merdw/iOS-Instagram-SSL-Pinning-Bypass",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "iOS-Instagram-SSL-Pinning-Bypass",
+    "summary": "Instagram SSL pinning bypass (GPL)",
+    "summary_ko": "인스타그램 SSL 피닝 우회.",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "RESTRICTED reference (SSL-pinning bypass (traffic research on own device)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "GPL-3.0",
+    "exclusion_reason": "Policy: security control bypass.",
+    "restricted": "SSL-pinning bypass (traffic research on own device)",
+    "policy_history": "Policy: security control bypass."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/merdw/iOS-Instagram-SSL-Pinning-Bypass",
+      "owner": "merdw",
+      "description": "Bypass Instagram SSL pinning on iOS devices. Latest version Instagram v374.1.10",
+      "language": null,
+      "license": "GPL-3.0",
+      "stars": 50,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-08T02:20:39Z",
+      "created_at": "2023-03-23T18:31:20Z",
+      "default_branch": "main",
+      "size_kb": 26,
+      "topics": [
+        "burpsuite",
+        "esign",
+        "frida",
+        "instagram",
+        "ios",
+        "mitmproxy",
+        "pinning",
+        "ssl",
+        "ssl-bypass",
+        "ssl-pinning",
+        "trollstore",
+        "unpinned",
+        "unpinning"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "efe8f9cee36611ee6920632bc340cc1722a7f6ac",
+    "remote_status": "ok",
+    "languages_loc": {},
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "app_tweaks_social": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

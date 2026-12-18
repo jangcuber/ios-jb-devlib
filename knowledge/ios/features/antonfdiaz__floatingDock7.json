@@ -1,0 +1,80 @@
+[
+  {
+    "project": "antonfdiaz/floatingDock7",
+    "commit": "72f19d26ece59aa140ba83bcf063206f7f25cce7",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-DOCK-NEONBOARD-DOCKBG-007",
+      "IOS-DOCK-DOCKCTRL-BACKGROUND-006",
+      "IOS-DOCK-SPRINGLICIOUS-DOCKBG-001",
+      "IOS-DOCK-DOCKCTRL-FLOATINGIPHONE-001"
+    ],
+    "comparison": "Dock background: DockController (GPL, iOS 11+) is the most complete (hide, color, force light/dark material, floating dock aware); Springlicious (MIT) hides via setBackgroundAlpha: 0 / colors via setBackgroundView: but sets alpha inside -frame getter; NeonBoard applies theme images (<=14); floatingDock7 is iOS 7 cosmetic layer styling only. | Floating dock: DockController enables the real iPad floating dock on iPhone (+isFloatingDockSupported, iOS 11+); floatingDock7 only rounds the classic iOS 7 dock view.",
+    "id": "IOS-DOCK-FLOATINGDOCK7-ROUNDED-001",
+    "name_ko": "iOS 7 독을 둥근 플로팅 독 모양으로 (모서리·테두리·높이 축소)",
+    "name_en": "iOS 7 rounded 'floating' dock look (corner radius, border, inset frame)",
+    "category": "dock",
+    "keywords": [
+      "floating dock",
+      "rounded dock",
+      "플로팅 독",
+      "둥근 독",
+      "독 모서리",
+      "SBDockView",
+      "layoutSubviews",
+      "cornerRadius",
+      "iOS 7"
+    ],
+    "summary": "In -[SBDockView layoutSubviews] sets layer.cornerRadius (default 25), clipsToBounds, optional 1pt white 30% border, insets the frame by 5pt horizontally and heightSubtract vertically, and nudges subviews up. Purely cosmetic (no iPad floating-dock classes).",
+    "call_flow": "SBDockView -layoutSubviews (hook) -> layer styling + frame inset",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-73",
+        "role": "prefs + SBDockView hook"
+      }
+    ],
+    "classes": [
+      "SBDockView"
+    ],
+    "methods": [
+      "-layoutSubviews"
+    ],
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "QuartzCore"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.t0nchi7.floatingdock7prefs.plist (enabled, noBorderColor, cornerRadius, heightSubtract), Darwin notification com.t0nchi7.floatingdock7prefs/settingschanged.",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "7.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:7.1:7.1; name targets iOS 7."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2025 Antonfdiaz).",
+    "reuse_value": 1,
+    "disable_method": "Toggle enabled off.",
+    "test_method": "iOS 7 device: dock appears as inset rounded platter.",
+    "known_issues": "Mutating self.frame inside layoutSubviews shrinks repeatedly on every layout pass (frame inset accumulates)."
+  }
+]

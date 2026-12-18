@@ -1,0 +1,384 @@
+[
+  {
+    "id": "IOS-ANIMATIONS-CYLINDER-PAGESCROLL-001",
+    "name_ko": "홈 화면 페이지 스와이프 시 아이콘 3D 애니메이션 (스크롤 오프셋 기반)",
+    "name_en": "Home screen page-scroll icon animations driven by scroll offset (Cylinder)",
+    "category": "animations",
+    "subcategories": [
+      "homescreen"
+    ],
+    "keywords": [
+      "Cylinder",
+      "page scroll animation",
+      "페이지 넘김 효과",
+      "홈 화면 스크롤 애니메이션",
+      "SBFolderView scrollViewDidScroll",
+      "SBIconListView",
+      "CATransform3D",
+      "cube effect",
+      "아이콘 회전"
+    ],
+    "summary": "%hook SBFolderView (SBIconController before iOS 7) -scrollViewDidScroll: calls page_swipe(), which for each SBIconListView intersecting the visible rect computes offset = contentOffset.x - page.origin.x and, when |offset| < page width, sorts icons (icon_sort) and calls manipulate(view, offset, randSeed) to let the selected Lua effects set transforms/alpha. Rotations are detected by scroll view size change and skipped; scrollViewDidEndDecelerating/EndScrollingAnimation reset every page (identity transform, restored layer position, alpha 1). scrollViewWillBeginDragging moves the scroll view behind the dock on iOS<7 / iOS 13 root folder; updateVisibleColumnRange...iconVisibilityHandling: forced to 0 on iOS 13 so off-screen icons stay rendered.",
+    "call_flow": "SBFolderView -scrollViewDidScroll: (hook) -> page_swipe(scrollView) -> per visible SBIconListView: sort_icons_for_list -> manipulate(view, offset, seed) (Lua) ; -scrollViewDidEndDecelerating: -> end_scroll -> reset_icon_layout",
+    "project": "rweichler/cylinder",
+    "commit": "8ee61c2032c9f715dba17cf199cedaa4977b7a69",
+    "files": [
+      {
+        "path": "src/tweak/tweak.x",
+        "lines": "1-100",
+        "role": "page_swipe + reset helpers"
+      },
+      {
+        "path": "src/tweak/tweak.x",
+        "lines": "205-276",
+        "role": "SBFolderView scroll hooks"
+      },
+      {
+        "path": "src/tweak/tweak.x",
+        "lines": "314-327",
+        "role": "ctor: class selection by iOS version"
+      }
+    ],
+    "classes": [
+      "SBFolderView",
+      "SBRootFolderView",
+      "SBIconController",
+      "SBIconListView",
+      "SBIconList"
+    ],
+    "methods": [
+      "-scrollViewDidScroll:",
+      "-scrollViewDidEndDecelerating:",
+      "-scrollViewDidEndScrollingAnimation:",
+      "-scrollViewWillBeginDragging:",
+      "-updateVisibleColumnRangeWithTotalLists:columnsPerList:iconVisibilityHandling:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "QuartzCore",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "/var/mobile/Library/Preferences/com.r333d.cylinder.plist (enabled, effects array, randomize); Darwin notification com.r333d.cylinder/settingsChanged -> load_that_shit() re-inits Lua.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "how2build.lua control Depends firmware (>= 3.0); code branches for iOS <7 (SBIconList/SBIconController), 7+ (SBFolderView) and 13 (SBRootFolderView, updateVisibleColumnRange...). Hardcoded rootful paths (/Library/Cylinder, /var/mobile/Library/Preferences). No evidence for iOS 14+; last push 2021-01. Maintained MIT fork: ryannair05/Cylinder-Reborn.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "LuaJIT (static libluajit.a)"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license in repo (GitHub: NONE) → reference only. The fork ryannair05/Cylinder-Reborn is MIT (copyright Reed Weichler + Ryan Nair) — reuse code from there instead.",
+    "reuse_value": 3,
+    "disable_method": "Settings toggle 'enabled' (closes Lua state); uninstall deb; Substrate/ElleKit safe mode.",
+    "test_method": "Enable an effect, swipe home screen pages; transforms reset after deceleration; rotate device mid-scroll to confirm rotation is ignored.",
+    "known_issues": "Rootful-era code; class names differ on modern iOS (verify SBIconListView/SBFolderView before porting). See ryannair05/Cylinder-Reborn for modern iOS.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ANIMATIONS-CYLINDER-LUA-002",
+    "name_ko": "SpringBoard에 LuaJIT 내장해 사용자 스크립트로 애니메이션 정의",
+    "name_en": "Embedded LuaJIT scripting engine in SpringBoard for user-defined effects",
+    "category": "animations",
+    "subcategories": [
+      "dev_runtime",
+      "theming"
+    ],
+    "keywords": [
+      "LuaJIT",
+      "lua scripting tweak",
+      "luaL_loadfile",
+      "lua_pcall",
+      "/Library/Cylinder",
+      "스크립트로 애니메이션",
+      "사용자 스크립트",
+      "errors.log",
+      "effect scripts"
+    ],
+    "summary": "init_lua creates a fresh lua_State with standard libs, overrides print (writes print.log), exposes BASE_TRANSFORM, subviews(), popup() and a UIView metatable. Each enabled effect /Library/Cylinder/<folder>/<name>.lua is loaded with luaL_loadfile, gets its own _ENV (metatable __index to globals) where dofile/loadfile are wrapped to resolve relative to the effect folder, and must return a function(page, offset, screen_width, screen_height) kept in the registry. manipulate() calls all (or one random) effect per page with lua_pcall; failing scripts are logged to errors.log, reported via a notification, and removed; when none remain Lua is closed and the tweak disables itself. PERSPECTIVE_DISTANCE is set lazily because UIScreen access at SpringBoard load bootlooped old iOS.",
+    "call_flow": "load_that_shit() -> init_lua(effects, random) -> create_state() -> open_script() (luaL_loadfile + set_environment + pcall -> function ref) ; manipulate() -> manipulate_step() -> lua_pcall(func, page, offset, w, h) -> on error remove_script + error_notification",
+    "project": "rweichler/cylinder",
+    "commit": "8ee61c2032c9f715dba17cf199cedaa4977b7a69",
+    "files": [
+      {
+        "path": "src/tweak/luashit.m",
+        "lines": "1-260",
+        "role": "state creation, script env, loading"
+      },
+      {
+        "path": "src/tweak/luashit.m",
+        "lines": "350-422",
+        "role": "per-frame invocation + error handling"
+      },
+      {
+        "path": "src/scripts/EXAMPLE.lua",
+        "lines": "1-60",
+        "role": "effect script contract"
+      }
+    ],
+    "classes": [
+      "lua_State (LuaJIT C API)"
+    ],
+    "methods": [
+      "init_lua()",
+      "create_state()",
+      "open_script()",
+      "manipulate()"
+    ],
+    "functions": [
+      "luaL_newstate",
+      "luaL_openlibs",
+      "luaL_loadfile",
+      "lua_pcall",
+      "luaL_ref",
+      "lua_setupvalue"
+    ],
+    "frameworks": [
+      "UIKit",
+      "QuartzCore",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "how2build.lua control Depends firmware (>= 3.0); code branches for iOS <7 (SBIconList/SBIconController), 7+ (SBFolderView) and 13 (SBRootFolderView, updateVisibleColumnRange...). Hardcoded rootful paths (/Library/Cylinder, /var/mobile/Library/Preferences). No evidence for iOS 14+; last push 2021-01. Maintained MIT fork: ryannair05/Cylinder-Reborn.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "LuaJIT (static libluajit.a)"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license in repo (GitHub: NONE) → reference only. The fork ryannair05/Cylinder-Reborn is MIT (copyright Reed Weichler + Ryan Nair) — reuse code from there instead.",
+    "reuse_value": 3,
+    "disable_method": null,
+    "test_method": null,
+    "known_issues": "OS_DANGER list (exit/remove/rename/execute...) is declared but never applied, so scripts get full os/io libs inside SpringBoard — only install trusted effects. JIT note: comment says JIT issues on arm64.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ANIMATIONS-CYLINDER-LUABRIDGE-003",
+    "name_ko": "Lua↔UIView/CALayer 브리지 (alpha, transform, rotate/translate/scale)",
+    "name_en": "Lua <-> UIView/CALayer bridge via metatables (alpha, transform, rotate/translate/scale)",
+    "category": "animations",
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "keywords": [
+      "lua UIView bridge",
+      "metatable __index",
+      "l_push_view",
+      "lightuserdata",
+      "CATransform3D lua",
+      "rotate translate scale",
+      "icon[i]",
+      "page.width",
+      "레이어 변환"
+    ],
+    "summary": "Views are pushed as lightuserdata with a shared metatable: __index on a number returns the i-th icon (sorted order from icon_sort) for list views; string keys resolve via an index table (x, y, width, height, alpha, transform, rotate, translate, scale, subviews...). __newindex sets alpha (NaN-checked) or layer properties; transform tables (16 numbers) are converted to/from CATransform3D with malformed-matrix errors. rotate/translate/scale methods concatenate CATransform3DRotate/Translate/Scale on the view's layer and save the original layer position so it can be restored.",
+    "call_flow": "Lua: page:rotate(a,1,0,0) -> l_uiview_index -> l_transform_rotate -> CATransform3DRotate(layer.transform) -> layer.transform",
+    "project": "rweichler/cylinder",
+    "commit": "8ee61c2032c9f715dba17cf199cedaa4977b7a69",
+    "files": [
+      {
+        "path": "src/tweak/lua_UIView.m",
+        "lines": "1-268",
+        "role": "metatable + get/set transform"
+      },
+      {
+        "path": "src/tweak/lua_UIView_index.m",
+        "lines": "1-306",
+        "role": "index table + rotate/translate/scale"
+      },
+      {
+        "path": "src/tweak/CALayer+Cylinder.m",
+        "lines": "1-41",
+        "role": "save/restore position"
+      },
+      {
+        "path": "src/tweak/icon_sort.m",
+        "lines": "1-85",
+        "role": "icon ordering"
+      }
+    ],
+    "classes": [
+      "UIView",
+      "CALayer",
+      "SBIconListView"
+    ],
+    "methods": [
+      "-savePosition",
+      "-restorePosition"
+    ],
+    "functions": [
+      "CATransform3DRotate",
+      "CATransform3DTranslate",
+      "CATransform3DScale",
+      "lua_pushlightuserdata"
+    ],
+    "frameworks": [
+      "UIKit",
+      "QuartzCore",
+      "SpringBoard"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "how2build.lua control Depends firmware (>= 3.0); code branches for iOS <7 (SBIconList/SBIconController), 7+ (SBFolderView) and 13 (SBRootFolderView, updateVisibleColumnRange...). Hardcoded rootful paths (/Library/Cylinder, /var/mobile/Library/Preferences). No evidence for iOS 14+; last push 2021-01. Maintained MIT fork: ryannair05/Cylinder-Reborn.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "LuaJIT (static libluajit.a)"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license in repo (GitHub: NONE) → reference only. The fork ryannair05/Cylinder-Reborn is MIT (copyright Reed Weichler + Ryan Nair) — reuse code from there instead.",
+    "reuse_value": 3,
+    "disable_method": null,
+    "test_method": null,
+    "known_issues": "Lightuserdata = raw pointers; a script holding a view across frames could touch a deallocated view.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HOMESCREEN-CYLINDER-FRAMEFIX-004",
+    "name_ko": "변환 적용된 아이콘/페이지의 frame/레이아웃 보정 (SBIconView/SBIconListView 훅)",
+    "name_en": "Keep icon/page layout correct under 3D transforms (frame/setFrame/showAllIcons hooks)",
+    "category": "homescreen",
+    "subcategories": [
+      "animations"
+    ],
+    "keywords": [
+      "SBIconView frame",
+      "setFrame transform",
+      "showAllIcons",
+      "scrunch fix",
+      "아이콘 위치 보정",
+      "transform 상태 frame",
+      "wallpaperRelativeBounds",
+      "SBFolderIconBackgroundView"
+    ],
+    "summary": "While Cylinder transforms are applied, -frame on SBIconListView/SBIconView returns the untransformed frame computed from the saved layer position/bounds; -setFrame: temporarily resets transform and position, calls %orig, then re-applies the transform. -showAllIcons swaps all transforms to identity around %orig (the 'scrunch fix'); iOS 6 showIconImagesFromColumn:toColumn: forced to render all columns; addSubview marks the list for re-sort; SBFolderIconBackgroundView -wallpaperRelativeBounds is clamped to the screen to fix iOS 7 folder blur glitches.",
+    "call_flow": "SpringBoard layout -> -[SBIconView setFrame:] (hook) -> identity transform + restorePosition -> %orig -> reapply transform",
+    "project": "rweichler/cylinder",
+    "commit": "8ee61c2032c9f715dba17cf199cedaa4977b7a69",
+    "files": [
+      {
+        "path": "src/tweak/tweak.x",
+        "lines": "102-203",
+        "role": "SBIconList/SBIcon hooks"
+      },
+      {
+        "path": "src/tweak/tweak.x",
+        "lines": "278-289",
+        "role": "folder blur clamp"
+      }
+    ],
+    "classes": [
+      "SBIconListView",
+      "SBIconView",
+      "SBFolderIconBackgroundView"
+    ],
+    "methods": [
+      "-frame",
+      "-setFrame:",
+      "-showAllIcons",
+      "-addSubview:",
+      "-showIconImagesFromColumn:toColumn:totalColumns:visibleIconsJitter:",
+      "-wallpaperRelativeBounds",
+      "-dealloc"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "QuartzCore",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "how2build.lua control Depends firmware (>= 3.0); code branches for iOS <7 (SBIconList/SBIconController), 7+ (SBFolderView) and 13 (SBRootFolderView, updateVisibleColumnRange...). Hardcoded rootful paths (/Library/Cylinder, /var/mobile/Library/Preferences). No evidence for iOS 14+; last push 2021-01. Maintained MIT fork: ryannair05/Cylinder-Reborn.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "LuaJIT (static libluajit.a)"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license in repo (GitHub: NONE) → reference only. The fork ryannair05/Cylinder-Reborn is MIT (copyright Reed Weichler + Ryan Nair) — reuse code from there instead.",
+    "reuse_value": 3,
+    "disable_method": null,
+    "test_method": null,
+    "known_issues": "Overriding -frame on SpringBoard views can confuse other icon tweaks that read frames during scroll.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

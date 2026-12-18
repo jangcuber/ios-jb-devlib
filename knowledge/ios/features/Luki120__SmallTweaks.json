@@ -1,0 +1,210 @@
+[
+  {
+    "id": "IOS-PHOTOS-SMALLTWEAKS-KAIA-001",
+    "name_ko": "사진 앱 '가려진 항목' 앨범 열 때 Touch ID/암호 요구 + 제어센터 토글 (Kaia)",
+    "name_en": "Require Touch ID / passcode before opening the Photos 'Hidden' album, with a CC toggle (Kaia)",
+    "category": "photos",
+    "subcategories": [
+      "privacy_security_ux",
+      "controlcenter"
+    ],
+    "keywords": [
+      "hidden album lock",
+      "가려진 앨범 잠금",
+      "사진 앱 잠금",
+      "숨긴 사진 암호",
+      "photos app lock",
+      "LAContext",
+      "evaluatePolicy",
+      "PXNavigationListGadget",
+      "tableView:didSelectRowAtIndexPath:",
+      "PXGadgetUIViewController",
+      "NSDistributedNotificationCenter",
+      "Touch ID 사진"
+    ],
+    "summary": "Adds an authentication gate (it does not bypass one). In MobileSlideShow it MSHookMessageEx-hooks PXNavigationListGadget -tableView:didSelectRowAtIndexPath:: when the toggle is on and the tapped cell is a PXNavigationListCell at row 1 (the Hidden album in the Utilities list on the targeted iOS 14 layout), it first runs LAContext -evaluatePolicy:LAPolicyDeviceOwnerAuthentication and only calls the original on success (on the main queue), otherwise deselects. PXGadgetUIViewController -_applicationDidEnterBackground: pops to root so the album is closed when the app backgrounds. The toggle state lives in a CCUIToggleModule bundle (NSUserDefaults in SpringBoard) and is synchronised to Photos via NSDistributedNotificationCenter (KaiaDidSelectToggleNotification / KaiaDidRetrieveToggleStateNotification request-reply).",
+    "call_flow": "Photos: PXNavigationListGadget -viewDidLoad -> observe KaiaDidSelectToggleNotification + post KaiaDidRetrieveToggleStateNotification -> (SpringBoard KaiaToggle -setToggleState posts state) ; tap row 1 -> hooked didSelectRow -> LAContext evaluatePolicy -> success ? orig didSelectRow : deselect ; app background -> popToRootViewController",
+    "project": "Luki120/SmallTweaks",
+    "commit": "112b385f22f937c41bd275695784d5b7008a6cb0",
+    "files": [
+      {
+        "path": "Apps/Kaia/Tweak/Tweak.m",
+        "lines": "1-77",
+        "role": "Photos hooks + auth gate"
+      },
+      {
+        "path": "Apps/Kaia/KaiaToggle/KaiaToggle.m",
+        "lines": "1-48",
+        "role": "CC toggle + distributed notification state sync"
+      },
+      {
+        "path": "Apps/Kaia/Headers/Common.h",
+        "lines": "1-5",
+        "role": "notification names, NSDistributedNotificationCenter decl"
+      },
+      {
+        "path": "Apps/Kaia/Tweak/Kaia.plist",
+        "lines": "1-1",
+        "role": "filter com.apple.mobileslideshow"
+      }
+    ],
+    "classes": [
+      "PXNavigationListGadget",
+      "PXGadgetUIViewController",
+      "PXNavigationListCell",
+      "LAContext",
+      "KaiaToggle",
+      "CCUIToggleModule",
+      "NSDistributedNotificationCenter"
+    ],
+    "methods": [
+      "-tableView:didSelectRowAtIndexPath:",
+      "-viewDidLoad",
+      "-_applicationDidEnterBackground:",
+      "-evaluatePolicy:localizedReason:reply:",
+      "-setSelected:",
+      "-isSelected"
+    ],
+    "functions": [
+      "MSHookMessageEx",
+      "class_addMethod"
+    ],
+    "frameworks": [
+      "UIKit",
+      "LocalAuthentication",
+      "ControlCenterUIKit",
+      "PhotosUICore"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.mobileslideshow",
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults key kaiaToggleSelected in the CC bundle's (SpringBoard) defaults; pushed to Photos with NSDistributedNotificationCenter.",
+    "ios_versions": {
+      "min": "14.5",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Apps/Kaia/Makefile TARGET iphone:clang:14.5:latest (Theos 'latest' deployment = SDK version). Row index 1 assumption matches the iOS 14 Photos Utilities list; no runtime version gate."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "control Architecture iphoneos-arm; KaiaToggle installs to /Library/ControlCenter/Bundles/ with no rootless prefix handling."
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "CCSupport (to show the CC toggle)"
+    ],
+    "license": "MPL-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "MPL-2.0 (README + LICENSE): file-level copyleft — modified MPL files stay MPL and must be shared if distributed; can be combined with code under other licenses. Visual assets have a separate restrictive notice.",
+    "reuse_value": 3,
+    "disable_method": "Turn the Kaia CC toggle off (didSelectRow passes straight through) or uninstall.",
+    "test_method": "Enable the toggle, open Photos > Albums > Hidden: a Touch ID / passcode sheet appears; cancel = stays on the list. Open it, background Photos, reopen: back at the root list.",
+    "known_issues": "Row index 1 is hard-coded — on other iOS versions/locales with a different Utilities order it may gate the wrong row. Since iOS 16 Apple locks the Hidden album natively with Face ID (Settings > Photos > Use Face ID), making this redundant.",
+    "alternatives": [],
+    "comparison": "No other analysed Photos-app auth gate; iOS 16+ has a native option.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-THEMING-SMALLTWEAKS-SELENE-002",
+    "name_ko": "잠금화면 세 번 탭으로 현재 배경화면을 사진 앱에 저장 — LockBackground.cpbitmap 디코드 (Selene)",
+    "name_en": "Triple-tap the lock screen to save the current wallpaper to Photos — decode LockBackground.cpbitmap (Selene)",
+    "category": "theming",
+    "subcategories": [
+      "photos",
+      "lockscreen",
+      "gestures"
+    ],
+    "keywords": [
+      "save wallpaper",
+      "배경화면 저장",
+      "잠금화면 배경 추출",
+      "cpbitmap",
+      "CPBitmapCreateImagesFromData",
+      "LockBackground.cpbitmap",
+      "LockBackgrounddark.cpbitmap",
+      "UIImageWriteToSavedPhotosAlbum",
+      "CSCoverSheetViewController",
+      "세 번 탭",
+      "wallpaper export"
+    ],
+    "summary": "Hooks CSCoverSheetViewController -viewDidLoad (MSHookMessageEx) and adds a 3-tap UITapGestureRecognizer via class_addMethod'ed methods. On triple tap it shows an action sheet; on confirm it reads /var/mobile/Library/SpringBoard/LockBackground.cpbitmap (or LockBackgrounddark.cpbitmap for the dark variant when present), decodes it with the private AppSupport function CPBitmapCreateImagesFromData(), wraps the first CGImage in a UIImage and saves it with UIImageWriteToSavedPhotosAlbum. The gesture is re-created when the prefs bundle posts SeleneDidCreateTapGestureNotification, so enabling/disabling needs no respring.",
+    "call_flow": "CSCoverSheetViewController -viewDidLoad -> createTapGesture (3 taps) -> selene_didTripleTap -> UIAlertController -> saveWall -> NSData(LockBackground[dark].cpbitmap) -> CPBitmapCreateImagesFromData -> UIImage -> UIImageWriteToSavedPhotosAlbum",
+    "project": "Luki120/SmallTweaks",
+    "commit": "112b385f22f937c41bd275695784d5b7008a6cb0",
+    "files": [
+      {
+        "path": "SpringBoard/Selene/Selene.m",
+        "lines": "1-130",
+        "role": "whole tweak"
+      },
+      {
+        "path": "SpringBoard/Selene/Common/Common.h",
+        "lines": "1-9",
+        "role": "prefs suite me.luki.seleneprefs, notification name, rootless.h"
+      }
+    ],
+    "classes": [
+      "CSCoverSheetViewController",
+      "UITapGestureRecognizer",
+      "UIAlertController",
+      "NSDistributedNotificationCenter"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-createTapGesture",
+      "-selene_didTripleTap",
+      "-saveWall"
+    ],
+    "functions": [
+      "CPBitmapCreateImagesFromData",
+      "UIImageWriteToSavedPhotosAlbum",
+      "MSHookMessageEx",
+      "class_addMethod"
+    ],
+    "frameworks": [
+      "UIKit",
+      "AppSupport"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite me.luki.seleneprefs (yes = enabled, wallType 0 dark-if-present / 1 light); SeleneDidCreateTapGestureNotification re-reads them.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "SpringBoard/Selene/Makefile TARGET iphone:clang:latest:14.0. CSCoverSheetViewController exists iOS 13+; cpbitmap wallpaper files are pre-iOS 16 (PosterBoard stores wallpapers differently on 16+), but there is no code gate."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "control Architecture iphoneos-arm; Common.h imports <rootless.h> but the wallpaper paths are absolute /var/mobile paths (not jbroot), so rootless builds would still read the right files."
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MPL-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "MPL-2.0 (README + LICENSE): file-level copyleft — modified MPL files stay MPL and must be shared if distributed; can be combined with code under other licenses. Visual assets have a separate restrictive notice.",
+    "reuse_value": 3,
+    "disable_method": "Turn 'yes' off in Selene prefs (gesture removed on notification) or uninstall.",
+    "test_method": "Enable, lock, triple-tap the lock screen and confirm: the wallpaper appears in Photos > Recents at full resolution.",
+    "known_issues": "Fails on iOS 16+ where lock-screen wallpapers are PosterBoard posters (no LockBackground.cpbitmap). Photo library permission for SpringBoard is assumed. Triple tap may conflict with other lock-screen gestures.",
+    "alternatives": [],
+    "comparison": "Only analysed implementation of exporting the stock wallpaper; the cpbitmap decode is reusable for any SpringBoard .cpbitmap cache.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

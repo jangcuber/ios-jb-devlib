@@ -1,0 +1,145 @@
+{
+  "id": "tomaszpoliszuk/HomeScreenQuickActions",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Control Home Screen icon quick actions (3D Touch/long-press menu): hide/rename items, per-app settings (iOS 13+).",
+    "summary_ko": "홈 화면 아이콘 빠른 동작(길게 누르기 메뉴) 제어: 항목 숨김/이름 변경, 앱별 설정(iOS 13+).",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "categories": [
+      "homescreen",
+      "actions_automation"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "13.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). GPL-3.0 -> reference-only code; good selector map for SBIconView application shortcut items. Candidate for a future deep pass."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tomaszpoliszuk/HomeScreenQuickActions",
+      "owner": "tomaszpoliszuk",
+      "description": "Control Home Screen Quick Actions on your device",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 33,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-06-19T04:59:13Z",
+      "created_at": "2020-05-27T21:51:14Z",
+      "default_branch": "master",
+      "size_kb": 3450,
+      "topics": [
+        "ios",
+        "ipad",
+        "iphone",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "dd4580310765574f837b2fff92592f6ddf335ca3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1525,
+      "Header": 220,
+      "Objective-C++": 303
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tomaszpoliszuk.homescreenquickactions"
+      ],
+      "theos_targets": [
+        "iphone:clang::13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "SBBookmarkIcon",
+      "SBHHomeScreenSettings",
+      "SBHIconViewContextMenuWrapperViewController",
+      "SBIconView",
+      "SKRemoteProductActivityViewController",
+      "UIActivityContentViewController",
+      "UICollectionReusableView",
+      "_UIContextMenuActionsListSeparatorView",
+      "_UIContextMenuActionsListView",
+      "_UIInterfaceActionBlankSeparatorView",
+      "_UIInterfaceActionVibrantSeparatorView"
+    ],
+    "hooked_class_count": 11,
+    "hook_method_count": 17,
+    "categories_auto": [
+      "homescreen",
+      "dock",
+      "folders",
+      "actions_automation",
+      "app_settings",
+      "floating_windows"
+    ],
+    "category_scores": {
+      "homescreen": 8,
+      "dock": 1,
+      "folders": 1,
+      "actions_automation": 1,
+      "app_settings": 1,
+      "floating_windows": 1,
+      "settings_app": 1,
+      "files_packages": 1,
+      "ipados": 1,
+      "widgets": 1,
+      "privacy_security_ux": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "regulad/RadarSDKFraudShim",
+  "platform": "ios",
+  "curated": {
+    "summary": "PoC tweak overriding Radar SDK's fraud 'compromised' verdict.",
+    "summary_ko": "Radar SDK 부정 탐지(compromised) 판정 우회 → 정책상 제외.",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "app_dev"
+    ],
+    "notes": "POLICY: fraud/jailbreak-detection bypass. No analysis, no feature records.",
+    "verification": null,
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/regulad/RadarSDKFraudShim",
+      "owner": "regulad",
+      "description": "PoC overriding RadarSDKFraud's isJailbroken() to show the iOS App Attest vs. Play Integrity asymmetry",
+      "language": "Logos",
+      "license": "AGPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-22T17:44:55Z",
+      "created_at": "2026-08-29T16:24:33Z",
+      "default_branch": "master",
+      "size_kb": 33,
+      "topics": [
+        "app-attest",
+        "ellekit",
+        "ios",
+        "jailbreak-detection",
+        "radar",
+        "responsible-disclosure",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "9e4efa049a9f61537b7ba14faaf7555c666f5b65",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 382
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.regulad.radarsdkfraudshim"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "roothide"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "objc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "statusbar",
+      "app_dev"
+    ],
+    "category_scores": {
+      "statusbar": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

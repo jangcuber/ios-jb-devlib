@@ -1,0 +1,106 @@
+{
+  "id": "BaklaLabs/BaklaFox",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/BaklaLabs/BaklaFox",
+      "owner": "BaklaLabs",
+      "description": "A Gecko-powered browser for iOS 13 and 14, built for TrollStore and jailbroken devices.",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 9,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-11T13:31:40Z",
+      "created_at": "2026-07-11T10:03:32Z",
+      "default_branch": "main",
+      "size_kb": 1926,
+      "topics": [
+        "browser",
+        "firefox",
+        "gecko",
+        "ios",
+        "ios13",
+        "ios14",
+        "jailbreak",
+        "trollstore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "LICENSE.firefox": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "e4e7c1a44f9bf8f8c3e7417e7a36c575b54c9dad",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 54053,
+      "Header": 418,
+      "Objective-C++": 40,
+      "Objective-C": 1374,
+      "C": 61
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "GeckoView",
+      "UIKit",
+      "arpa",
+      "netinet",
+      "objc",
+      "os",
+      "sys",
+      "xpc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "safari",
+      "theming",
+      "homescreen",
+      "battery_charging",
+      "display",
+      "audio_media"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "battery_charging": 1,
+      "display": 1,
+      "theming": 2,
+      "audio_media": 1,
+      "safari": 3,
+      "files_packages": 1,
+      "debugging": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

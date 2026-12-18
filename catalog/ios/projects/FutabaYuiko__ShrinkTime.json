@@ -1,0 +1,133 @@
+{
+  "id": "FutabaYuiko/ShrinkTime",
+  "platform": "ios",
+  "curated": {
+    "name": "ShrinkTime",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "low",
+    "summary": "Scales the iOS 16 lock screen time label to 0.78 by finding the largest label in CSProminentDisplayView.",
+    "summary_ko": "iOS 16 잠금화면 시계 라벨을 찾아 0.78배로 축소하는 휴리스틱 트윅.",
+    "categories": [
+      "lockscreen"
+    ],
+    "ios_min": "16.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.yuikovfa.shrinktime"
+    ],
+    "buildable": "unknown",
+    "notes": "Tiered reference-only on quality (heuristic), license is MIT.",
+    "features": [
+      "IOS-LOCKSCREEN-SHRINKTIME-SCALE-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "25a518d15f72786dab5a471bc4544556296b0fa4"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/FutabaYuiko/ShrinkTime",
+      "owner": "FutabaYuiko",
+      "description": "⁠A lightweight jailbreak tweak to scale down the iOS 16 lock screen clock/date to 0.78x.⁠",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-07T02:53:36Z",
+      "created_at": "2026-06-13T14:04:18Z",
+      "default_branch": "main",
+      "size_kb": 7,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "25a518d15f72786dab5a471bc4544556296b0fa4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 73
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.yuikovfa.shrinktime"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CSProminentDisplayView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "lockscreen",
+      "system_utility",
+      "springboard",
+      "battery_charging",
+      "animations",
+      "debugging"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "lockscreen": 4,
+      "battery_charging": 1,
+      "animations": 1,
+      "system_utility": 2,
+      "debugging": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

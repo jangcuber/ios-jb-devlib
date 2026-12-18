@@ -1,0 +1,147 @@
+{
+  "id": "epeth0mus/carplay-netflix",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "carplay-netflix",
+    "summary": "Repack of EthanArbuckle/carplay-cast (Apache-2.0)",
+    "summary_ko": "carplay-cast 재패키지(Apache-2.0). 이름만 변경된 prefs/plist.",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "categories": [
+      "floating_windows",
+      "springboard"
+    ],
+    "notes": "Duplicate of EthanArbuckle/carplay-cast; use upstream.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "Apache-2.0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/epeth0mus/carplay-netflix",
+      "owner": "epeth0mus",
+      "description": "Watch Netflix on Apple Carplay with this iOS Tweak",
+      "language": "Objective-C++",
+      "license": "Apache-2.0",
+      "stars": 13,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-06-03T12:32:38Z",
+      "created_at": "2024-06-03T12:21:14Z",
+      "default_branch": "main",
+      "size_kb": 47,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "695d209916b4bba85979ab2b0ff7cf3f37a9c5e2",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 125,
+      "Objective-C": 294,
+      "Objective-C++": 884,
+      "Logos": 853
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.cortex.carplayenable"
+      ],
+      "theos_targets": [
+        "iphone:clang:13.5.1:13.5.1"
+      ],
+      "min_ios_from_target": [
+        "13.5.1"
+      ],
+      "sdk_from_target": [
+        "13.5.1"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.CarPlayApp",
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "mach",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CARAppDockViewController",
+      "CARApplication",
+      "CARApplicationLaunchInfo",
+      "CARIconView",
+      "FBScene",
+      "SBDeviceApplicationSceneView",
+      "SBIconListGridLayoutConfiguration",
+      "SBMainSwitcherViewController",
+      "SBSceneView",
+      "SBSuspendedUnderLockManager",
+      "SpringBoard",
+      "UIApplication",
+      "UIScreen",
+      "UIWindow",
+      "_CARDashboardHomeViewController"
+    ],
+    "hooked_class_count": 15,
+    "hook_method_count": 27,
+    "categories_auto": [
+      "floating_windows",
+      "springboard",
+      "homescreen",
+      "dock",
+      "multitasking",
+      "display"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 2,
+      "dock": 2,
+      "actions_automation": 1,
+      "multitasking": 2,
+      "floating_windows": 4,
+      "display": 2,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

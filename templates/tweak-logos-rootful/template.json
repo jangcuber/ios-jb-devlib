@@ -1,0 +1,37 @@
+{
+  "id": "tweak-logos-rootful",
+  "platform": "ios",
+  "summary": "Logos tweak for rootful jailbreaks (iOS 12-14 era, installs under /), with devlib components",
+  "summary_ko": "rootful(iphoneos-arm, iOS 12~) Logos 트윅. arm64e 구 ABI 주의사항 포함",
+  "keywords": [
+    "logos",
+    "rootful",
+    "tweak",
+    "iphoneos-arm",
+    "unc0ver",
+    "checkra1n",
+    "arm64e abi"
+  ],
+  "language": "Logos/Objective-C",
+  "package_scheme": "rootful",
+  "theos_target": "iphone:clang:14.5:12.0",
+  "archs": "arm64 arm64e",
+  "based_on": "theos NIC iphone/tweak",
+  "components": [
+    "jb-paths",
+    "safe-mode",
+    "local-log",
+    "version-compat"
+  ],
+  "license": "MIT",
+  "build_status": "build_verified",
+  "build_log": "==> Warning: Building for iOS 12.0, but the current toolchain can’t produce arm64e binaries for iOS earlier than 14.0. More information: https://theos.dev/docs/arm64e-deployment\nld: warning: -multiply_defined is obsolete\ndm.pl: building package `com.devlib.proberootful:iphoneos-arm' in `./packages/com.devlib.proberootful_0.0.1_iphoneos-arm.deb'\nBuilt OK. arm64 slice minos 12.0; arm64e slice minos 14.0 (new ABI) -> arm64e devices on iOS 12-13 need an old-ABI (Xcode 11) toolchain",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS14.5",
+    "xcode": "Xcode 27.3"
+  },
+  "date": "2026-12-18",
+  "instantiate": "python3 -I tools/new_project.py tweak-logos-rootful <dest> --name MyTweak [--bundle-id com.me.mytweak] [--author Me]",
+  "next_steps": "cd <dest> && make package (THEOS must be set)"
+}

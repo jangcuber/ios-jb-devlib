@@ -1,0 +1,133 @@
+{
+  "id": "andyching168/arrow-finally",
+  "platform": "ios",
+  "curated": {
+    "name": "arrow-finally",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "macOS-style arrow pointer for iPadOS 17 while preserving native hover shapes.",
+    "summary_ko": "iPadOS 17에 macOS식 화살표 포인터.",
+    "categories": [
+      "ipados",
+      "external_input"
+    ],
+    "notes": "Out of g4 scope (pointer). MIT.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/andyching168/arrow-finally",
+      "owner": "andyching168",
+      "description": "A macOS-style arrow cursor for jailbroken iPadOS 17.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-13T08:33:33Z",
+      "created_at": "2026-08-09T19:05:04Z",
+      "default_branch": "main",
+      "size_kb": 48,
+      "topics": [
+        "ellekit",
+        "ios-jailbreak",
+        "ipad",
+        "jailbreak-tweak",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "7e0afdf79306ac8ba8f5333f7348d31bfd78bf26",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 502
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.andyching.ipadarrowcursor"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "pointeruid"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreGraphics",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "PUIDPointerController",
+      "PUIDPointerRenderingRootViewController",
+      "PUIDPointerShapeView"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "photos",
+      "files_packages",
+      "ipados",
+      "external_input",
+      "dev_runtime",
+      "keyboard"
+    ],
+    "category_scores": {
+      "keyboard": 1,
+      "photos": 6,
+      "files_packages": 4,
+      "ipados": 3,
+      "external_input": 2,
+      "system_utility": 1,
+      "privacy_security_ux": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

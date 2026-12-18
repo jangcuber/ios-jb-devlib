@@ -1,0 +1,391 @@
+[
+  {
+    "project": "DGh0st/HSWidgets",
+    "commit": "e36abcb90392da2af9d447350a07f604b4b9c319",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-WIDGETS-SBTWEAKER-ANYROW-004",
+      "IOS-WIDGETS-RWB-RBSHAPE-001"
+    ],
+    "comparison": "Widgets: HSWidgets (MIT) adds widgets to the Home Screen on iOS 10-13 by reserving icon grid cells (pre-native widgets); on iOS 17+ SBTweaker lets native widgets sit on any row/column of custom grids; RemoveWidgetBackground (MIT, 15-17) restyles native widgets inside chronod. Different layers - not mutually exclusive.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome",
+      "WidgetKit-less (WG* Today widgets)"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Widget layouts persisted per page index in /var/mobile/Library/Preferences/com.dgh0st.hswidget.widgetlayouts.plist (Tweak.xm 15, 60-147): WidgetOriginRow/Col, WidgetNumRows/Cols, WidgetClass, WidgetOptions; saved when editing ends.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": "13.x",
+      "evidence": "source_analysis",
+      "notes": "Hook comments mark iOS 10-12 and iOS 13 selector variants (Tweak.xm 166-265, Dragging.xm); control has no firmware bound. Not adapted to iOS 14 native widgets."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2019 DGh0st / Deep Patel).",
+    "disable_method": "Remove widgets in edit mode or uninstall com.dgh0st.hswidgets (layout plist remains).",
+    "id": "IOS-WIDGETS-HSWIDGETS-GRIDRESERVE-001",
+    "name_ko": "홈 화면 아이콘 그리드에 위젯 자리 확보 (아이콘 좌표 재배치)",
+    "name_en": "Reserve icon grid cells for widgets on Home Screen pages (pre-iOS 14)",
+    "category": "widgets",
+    "keywords": [
+      "home screen widgets",
+      "widgets on home screen",
+      "홈 화면 위젯",
+      "아이콘 자리 확보",
+      "위젯 그리드",
+      "SBIconListView",
+      "originForIconAtCoordinate:metrics:",
+      "coordinateAtPoint:",
+      "_maxIconCount",
+      "setVisibleColumnRange:",
+      "SBIconListModel"
+    ],
+    "summary": "Attaches an HSWidgetPageController to each root SBIconListView (%property, created in initWithModel:… for SBRootFolderWithDock, not dock). SBIconListModel gets %property pageLayoutType and widgetViewControllers. Icon placement is shifted around occupied widget cells by remapping the coordinate passed to -originForIconAtCoordinate:(metrics:) and inverting it in -coordinateAtPoint:/-rowAtPoint:/-columnAtPoint: for drag targeting; -model reduces _maxIconCount (MSHookIvar) by the cells widgets occupy; -layoutIconsIfNeeded:… lays out widget views first; iOS 13 -setVisibleColumnRange: forced to all columns so widgets aren't culled.",
+    "call_flow": "SBIconListView init -> HSWidgetPageController ; layoutIconsIfNeeded (hook) -> layoutWidgetPage -> originForIconAtCoordinate:(remapped) ; -model -> _maxIconCount reduced",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "17-60",
+        "role": "coordinate helpers"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "163-299",
+        "role": "SBIconListView hooks"
+      },
+      {
+        "path": "SBIconListModel.xm",
+        "lines": "1-50",
+        "role": "model properties + space notifications"
+      }
+    ],
+    "classes": [
+      "SBIconListView",
+      "SBRootIconListView",
+      "SBDockIconListView",
+      "SBIconListModel",
+      "SBRootFolderWithDock"
+    ],
+    "methods": [
+      "-initWithModel:layoutProvider:iconLocation:orientation:iconViewProvider:",
+      "-initWithModel:orientation:viewMap:",
+      "-layoutIconsIfNeeded:animationType:options:",
+      "-setVisibleColumnRange:",
+      "-originForIconAtCoordinate:metrics:",
+      "-coordinateAtPoint:",
+      "-rowAtPoint:metrics:",
+      "-columnAtPoint:metrics:fractionOfDistanceThroughColumn:",
+      "-model",
+      "-addIcon:asDirty:",
+      "-removeIconAtIndex:"
+    ],
+    "version_differences": "iOS 10: layoutIconsIfNeeded:domino:; 11-12: …animationType:; 13: …animationType:options: + layoutProvider init + visible column range.",
+    "reuse_value": 4,
+    "test_method": "iOS 13 device: edit mode, add Clock widget 2x4: icons flow around it; drag icons around the widget.",
+    "known_issues": "Obsolete on iOS 14+ where native widgets exist; MRC code (manual release)."
+  },
+  {
+    "project": "DGh0st/HSWidgets",
+    "commit": "e36abcb90392da2af9d447350a07f604b4b9c319",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "mixed",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome",
+      "WidgetKit-less (WG* Today widgets)"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Widget layouts persisted per page index in /var/mobile/Library/Preferences/com.dgh0st.hswidget.widgetlayouts.plist (Tweak.xm 15, 60-147): WidgetOriginRow/Col, WidgetNumRows/Cols, WidgetClass, WidgetOptions; saved when editing ends.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": "13.x",
+      "evidence": "source_analysis",
+      "notes": "Hook comments mark iOS 10-12 and iOS 13 selector variants (Tweak.xm 166-265, Dragging.xm); control has no firmware bound. Not adapted to iOS 14 native widgets."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2019 DGh0st / Deep Patel).",
+    "disable_method": "Remove widgets in edit mode or uninstall com.dgh0st.hswidgets (layout plist remains).",
+    "id": "IOS-WIDGETS-HSWIDGETS-PLUGINAPI-002",
+    "name_ko": "홈 화면 위젯 플러그인 API (번들 로더, HSWidgetViewController 서브클래스)",
+    "name_en": "Plugin API for third-party Home Screen widgets (bundle loader + HSWidgetViewController)",
+    "category": "widgets",
+    "keywords": [
+      "widget plugin",
+      "widget API",
+      "위젯 플러그인",
+      "위젯 개발 API",
+      "번들 로드",
+      "HSWidgetViewController",
+      "HSWidgetLoader",
+      "/Library/HSWidgets",
+      "principalClass",
+      "NSBundle load"
+    ],
+    "summary": "HSWidgetLoader enumerates /Library/HSWidgets, loads each NSBundle and keeps its principalClass (must subclass HSWidgetViewController). The API (api/HSWidgetViewController.h) defines class methods minimumSize, widgetDisplayInfo, canAddWidgetForAvailableGridPositions:, allowedInstancesPerPage, preference/options controllers, and instance methods for frame/expand/shrink/zoom-animation view. HSWidgetPageController restores widgets per page from saved layouts (NSClassFromString(WidgetClass) + isSubclassOfClass check) and handles add/close/settings/drag. Docs and a theos_template are included.",
+    "call_flow": "SpringBoard launch -> HSWidgetLoader loadAllWidgets -> NSBundle load -> principalClass ; page configure -> configureWidgetsIfNeededWithIndex: -> [widgetClass initForWidgetFrame:withOptions:]",
+    "files": [
+      {
+        "path": "HSWidgetLoader.mm",
+        "lines": "1-95",
+        "role": "bundle loader"
+      },
+      {
+        "path": "api/HSWidgetViewController.h",
+        "lines": "40-75",
+        "role": "public widget API"
+      },
+      {
+        "path": "HSWidgetPageController.xm",
+        "lines": "194-268",
+        "role": "restore widgets from layout"
+      },
+      {
+        "path": "HSWidgetPageController.xm",
+        "lines": "677-775",
+        "role": "add widget"
+      }
+    ],
+    "classes": [
+      "HSWidgetLoader",
+      "HSWidgetViewController",
+      "HSWidgetPageController",
+      "NSBundle"
+    ],
+    "methods": [
+      "+loadAllWidgets",
+      "+availableHSWidgetClasses",
+      "-configureWidgetsIfNeededWithIndex:",
+      "-addWidgetOfClass:withWidgetFrame:options:",
+      "-initForWidgetFrame:withOptions:",
+      "+minimumSize",
+      "+widgetDisplayInfo"
+    ],
+    "reuse_value": 4,
+    "test_method": "Build theos_template widget, install bundle to /Library/HSWidgets, respring, add from edit mode.",
+    "known_issues": "Loads arbitrary bundles from /Library/HSWidgets into SpringBoard."
+  },
+  {
+    "project": "DGh0st/HSWidgets",
+    "commit": "e36abcb90392da2af9d447350a07f604b4b9c319",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome",
+      "WidgetKit-less (WG* Today widgets)"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Widget layouts persisted per page index in /var/mobile/Library/Preferences/com.dgh0st.hswidget.widgetlayouts.plist (Tweak.xm 15, 60-147): WidgetOriginRow/Col, WidgetNumRows/Cols, WidgetClass, WidgetOptions; saved when editing ends.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": "13.x",
+      "evidence": "source_analysis",
+      "notes": "Hook comments mark iOS 10-12 and iOS 13 selector variants (Tweak.xm 166-265, Dragging.xm); control has no firmware bound. Not adapted to iOS 14 native widgets."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2019 DGh0st / Deep Patel).",
+    "disable_method": "Remove widgets in edit mode or uninstall com.dgh0st.hswidgets (layout plist remains).",
+    "id": "IOS-WIDGETS-HSWIDGETS-TODAYHOST-003",
+    "name_ko": "Today(오늘 보기) 위젯을 홈 화면에 호스팅",
+    "name_en": "Host Today View (WG) widgets on the Home Screen",
+    "category": "widgets",
+    "keywords": [
+      "today widget",
+      "WGWidgetHostingViewController",
+      "오늘 보기 위젯",
+      "위젯 호스팅",
+      "WGWidgetPlatterView",
+      "WGWidgetShortLookView",
+      "WGWidgetDiscoveryController",
+      "WGWidgetInfo maximumContentHeightForCompactDisplayMode"
+    ],
+    "summary": "hstodaywidget subproject wraps a WGWidgetHostingViewController in a WGWidgetShortLookView (iOS 10-ish) or WGWidgetPlatterView (later, materialGroupNameBase WGWidgetListViewControllerGroupName) and sizes it from SBIconController widgetGroupViewController:sizeForInterfaceOrientation: or WGWidgetDiscoveryController's group view controller, with compact/expanded heights from WGWidgetInfo.",
+    "call_flow": "HSTodayWidgetViewController -> WGWidgetHostingViewController for chosen WGWidgetInfo -> platter view -> calculatedFrame (compact/expanded height)",
+    "files": [
+      {
+        "path": "hstodaywidget/HSTodayWidgetViewController.x",
+        "lines": "40-100",
+        "role": "platter creation"
+      },
+      {
+        "path": "hstodaywidget/HSTodayWidgetViewController.x",
+        "lines": "190-265",
+        "role": "width/height calculation"
+      }
+    ],
+    "classes": [
+      "WGWidgetHostingViewController",
+      "WGWidgetPlatterView",
+      "WGWidgetShortLookView",
+      "WGWidgetDiscoveryController",
+      "WGWidgetGroupViewController",
+      "WGWidgetInfo",
+      "SBIconController"
+    ],
+    "methods": [
+      "-initWithFrame:andCornerRadius:",
+      "-setMaterialGroupNameBase:",
+      "-widgetGroupViewController:sizeForInterfaceOrientation:",
+      "-_widgetDiscoveryController",
+      "+maximumContentHeightForCompactDisplayMode"
+    ],
+    "reuse_value": 3,
+    "test_method": "Add Today widget (e.g. Weather) to a page on iOS 13.",
+    "known_issues": "WG* classes replaced by Chrono/WidgetKit on iOS 14+."
+  },
+  {
+    "project": "DGh0st/HSWidgets",
+    "commit": "e36abcb90392da2af9d447350a07f604b4b9c319",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome",
+      "WidgetKit-less (WG* Today widgets)"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Widget layouts persisted per page index in /var/mobile/Library/Preferences/com.dgh0st.hswidget.widgetlayouts.plist (Tweak.xm 15, 60-147): WidgetOriginRow/Col, WidgetNumRows/Cols, WidgetClass, WidgetOptions; saved when editing ends.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": "13.x",
+      "evidence": "source_analysis",
+      "notes": "Hook comments mark iOS 10-12 and iOS 13 selector variants (Tweak.xm 166-265, Dragging.xm); control has no firmware bound. Not adapted to iOS 14 native widgets."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2019 DGh0st / Deep Patel).",
+    "disable_method": "Remove widgets in edit mode or uninstall com.dgh0st.hswidgets (layout plist remains).",
+    "id": "IOS-WIDGETS-HSWIDGETS-EDITDRAG-004",
+    "name_ko": "편집 모드에서 위젯 드래그·추가·삭제 및 아이콘 드래그 조정",
+    "name_en": "Widget edit mode: add/close/drag widgets and coordinate with icon dragging",
+    "category": "widgets",
+    "keywords": [
+      "edit mode",
+      "drag widget",
+      "위젯 편집 모드",
+      "위젯 드래그",
+      "위젯 추가 버튼",
+      "iconViewCanBeginDrags:",
+      "iconDragManagerIconDraggingDidChange:",
+      "setEditing:withFeedbackBehavior:",
+      "_shouldRespondToIconCloseBoxes"
+    ],
+    "summary": "Editing state from -[SBHIconManager setEditing:withFeedbackBehavior:] (13) / -[SBIconController setIsEditing:withFeedbackBehavior:] (10-12) is forwarded to page controllers which show add/close/settings accessories; Dragging.xm hooks iconViewCanBeginDrags:/_iconCanBeGrabbed: (block while dragging a widget), uninstallIcon:… and iconDragManager… callbacks to recompute free space; layouts are saved on -[SBRootFolderController setEditing:animated:] end.",
+    "call_flow": "enter edit -> SBHIconManager -setEditing:withFeedbackBehavior: (hook) -> HSWidgetPageController setEditing: ; exit edit -> SBRootFolderController -setEditing:animated: -> write layouts plist",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "69-161",
+        "role": "root folder controller: load/save layouts, sidebar"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "301-319",
+        "role": "editing forwarders"
+      },
+      {
+        "path": "Dragging.xm",
+        "lines": "1-102",
+        "role": "drag/uninstall hooks"
+      },
+      {
+        "path": "HSWidgetPageController.xm",
+        "lines": "343-445",
+        "role": "editing UI + close"
+      }
+    ],
+    "classes": [
+      "SBRootFolderController",
+      "SBIconController",
+      "SBHIconManager",
+      "SBRootFolderView"
+    ],
+    "methods": [
+      "-setEditing:animated:",
+      "-setIsEditing:withFeedbackBehavior:",
+      "-setEditing:withFeedbackBehavior:",
+      "-iconViewCanBeginDrags:",
+      "-_iconCanBeGrabbed:",
+      "-_shouldRespondToIconCloseBoxes",
+      "-uninstallIcon:animate:completion:",
+      "-iconDragManagerIconDraggingDidChange:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Edit mode: drag widget to another position; exit edit; respring; position persists."
+  }
+]

@@ -1,0 +1,179 @@
+{
+  "id": "waruhachi/Jikan",
+  "platform": "ios",
+  "curated": {
+    "name": "Jikan",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "summary": "Time-to-full-charge on the lock screen (date line, inline widget, platter) with IOKit battery data and CoreML/history estimators; target-reached notification via its own BBDataProvider.",
+    "summary_ko": "잠금화면에 충전 완료 예상 시간 표시(날짜 줄/인라인 위젯/플래터). IOKit 배터리 정보, CoreML·이력 기반 추정, 자체 BBDataProvider로 목표 도달 알림.",
+    "categories": [
+      "battery_charging",
+      "lockscreen",
+      "notifications"
+    ],
+    "ios_min": "14.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "moe.waru.jikan"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 16.5 SDK"
+    ],
+    "buildable": "unknown",
+    "notes": "Has unit tests (tests/). Also a PowerHelper CLI tool with SMC reader (not analysed).",
+    "features": [
+      "IOS-BATTERY_CHARGING-JIKAN-LSESTIMATE-001",
+      "IOS-NOTIFICATIONS-JIKAN-DATAPROVIDER-002",
+      "IOS-BATTERY_CHARGING-JIKAN-IOKIT-003"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "b6ca064583a89c978726d9de409faf52e07073b3"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/waruhachi/Jikan",
+      "owner": "waruhachi",
+      "description": "Show estimate time left to full charge on your lock screen",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 61,
+      "forks": 14,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-21T20:17:38Z",
+      "created_at": "2025-06-05T16:25:01Z",
+      "default_branch": "main",
+      "size_kb": 15591,
+      "topics": [
+        "battery",
+        "ios",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "b6ca064583a89c978726d9de409faf52e07073b3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 1047,
+      "Objective-C": 8048,
+      "Logos": 332
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "moe.waru.jikan"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootful",
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "BulletinBoard",
+      "CommonCrypto",
+      "CoreFoundation",
+      "CoreML",
+      "IOKit",
+      "MobileGestalt",
+      "Preferences",
+      "QuartzCore",
+      "SpringBoard",
+      "UIKit",
+      "dispatch",
+      "mach",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "BBDataProviderConnection",
+      "BBServer",
+      "CHUISWidgetHostViewController",
+      "CSComplicationWrapperViewController",
+      "CSCoverSheetView",
+      "CSCoverSheetViewController",
+      "CSProminentSubtitleDateView",
+      "CSQuickActionsView",
+      "CSTeachableMomentsContainerView",
+      "JikanQuickActionControl",
+      "NCNotificationListCountIndicatorView",
+      "SBFLockScreenDateSubtitleDateView",
+      "SBUICallToActionLabel",
+      "_UIBatteryView"
+    ],
+    "hooked_class_count": 14,
+    "hook_method_count": 22,
+    "categories_auto": [
+      "lockscreen",
+      "notifications",
+      "battery_charging",
+      "widgets",
+      "homescreen",
+      "display"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "lockscreen": 9,
+      "notifications": 5,
+      "battery_charging": 4,
+      "display": 1,
+      "settings_app": 1,
+      "widgets": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

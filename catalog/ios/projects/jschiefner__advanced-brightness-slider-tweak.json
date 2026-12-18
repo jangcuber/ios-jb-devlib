@@ -1,0 +1,166 @@
+{
+  "id": "jschiefner/advanced-brightness-slider-tweak",
+  "platform": "ios",
+  "curated": {
+    "name": "Advanced Brightness Slider",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Extends the CC brightness slider below minimum by switching to Reduce White Point; shows version-specific SpringBoard brightness APIs (iOS 13-15).",
+    "summary_ko": "제어 센터 밝기 슬라이더를 최소값 아래로 확장(화이트 포인트 감소로 전환). iOS 13~15 버전별 SpringBoard 밝기 API 예시.",
+    "ios_min": "13.0",
+    "ios_max": "15.x",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.jschiefner.advancedbrightnessslider"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 14.5 SDK"
+    ],
+    "categories": [
+      "display",
+      "controlcenter"
+    ],
+    "keywords": [
+      "brightness",
+      "밝기",
+      "white point",
+      "SBDisplayBrightnessController"
+    ],
+    "notes": "GPL-3.0 → reference-only reuse.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-DISPLAY-ABS-BRIGHTNESS-001",
+      "IOS-CONTROLCENTER-ABS-SLIDER-002"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/jschiefner/advanced-brightness-slider-tweak",
+      "owner": "jschiefner",
+      "description": "iOS Tweak that manipulates the brightness slider in the control center so the display brightness and the white point intensity can be modified",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 37,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-09-27T12:56:28Z",
+      "created_at": "2021-08-04T16:58:53Z",
+      "default_branch": "main",
+      "size_kb": 12959,
+      "topics": [
+        "brightness",
+        "display",
+        "ios",
+        "jailbreak",
+        "slider",
+        "theos",
+        "tweak",
+        "whitepoint"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "6d77a742b859603c7b8763df126faad1dc4d485a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 453,
+      "Header": 114
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.jschiefner.advancedbrightnessslider"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:14.5"
+      ],
+      "min_ios_from_target": [
+        "14.5"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "mobilesubstrate",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CCUICAPackageView",
+      "CCUIContinuousSliderView",
+      "PrysmSliderViewController",
+      "SCDisplaySliderModuleViewController"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 12,
+    "categories_auto": [
+      "controlcenter",
+      "display",
+      "files_packages",
+      "homescreen",
+      "actions_automation",
+      "shortcuts"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "controlcenter": 5,
+      "actions_automation": 1,
+      "display": 2,
+      "files_packages": 2,
+      "shortcuts": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

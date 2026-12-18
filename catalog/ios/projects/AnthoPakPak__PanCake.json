@@ -1,0 +1,111 @@
+{
+  "id": "AnthoPakPak/PanCake",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/AnthoPakPak/PanCake",
+      "owner": "AnthoPakPak",
+      "description": "Interactive dismiss gesture on the whole screen in all apps (Jailbreak iOS tweak)",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 48,
+      "forks": 19,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-02-07T14:33:54Z",
+      "created_at": "2019-08-12T19:37:05Z",
+      "default_branch": "master",
+      "size_kb": 331,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "b073ffd8200e63d8e1539447a1cb888af8fe197f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 102,
+      "Objective-C": 192,
+      "Logos": 261
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.anthopak.pancake"
+      ],
+      "theos_targets": [
+        "iphone:clang:11.2:11.0 #12.2 my Xcode SDK, 11.0 my iOS target",
+        "simulator:clang:latest:7.0 iphone:clang:11.2:11.0"
+      ],
+      "min_ios_from_target": [
+        "11.0 #12.2 my Xcode SDK, 11.0 my iOS target",
+        "7.0 iphone"
+      ],
+      "sdk_from_target": [
+        "11.2",
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "x86_64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "applist",
+        "firmware",
+        "mobilesubstrate",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "UINavigationController",
+      "UIView",
+      "_UINavigationInteractiveTransitionBase"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "animations",
+      "gestures"
+    ],
+    "category_scores": {
+      "gestures": 1,
+      "animations": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

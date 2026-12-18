@@ -1,0 +1,133 @@
+{
+  "id": "Sohday67/YouHideIsland",
+  "platform": "ios",
+  "curated": {
+    "name": "YouHideIsland",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Keeps the Dynamic Island hidden while YouTube is foreground by deferring MPNowPlayingInfoCenter updates until background.",
+    "summary_ko": "YouTube가 전면일 때 MPNowPlayingInfoCenter 업데이트를 백그라운드 전환 시까지 보류해 다이내믹 아일랜드를 숨김.",
+    "ios_min": "14.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "categories": [
+      "dynamic_island",
+      "audio_media"
+    ],
+    "keywords": [
+      "dynamic island",
+      "now playing"
+    ],
+    "notes": "App-specific; YTLite add-on. No paid-feature unlocking in this repo.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-DYNISLAND-YOUHIDE-DEFERNP-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Sohday67/YouHideIsland",
+      "owner": "Sohday67",
+      "description": "a YTLITE tweak that stops the dynamic island from showing when the youtube app is in the foregorund",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-02-08T10:12:03Z",
+      "created_at": "2026-02-08T10:09:39Z",
+      "default_branch": "main",
+      "size_kb": 4,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "26851b3281ce9ce1487a86d5af10695b9449c5da",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 134
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.youhideisland.tweak"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "MediaPlayer",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "MPNowPlayingInfoCenter"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "audio_media",
+      "music",
+      "lockscreen",
+      "actions_automation",
+      "display",
+      "animations"
+    ],
+    "category_scores": {
+      "lockscreen": 1,
+      "actions_automation": 1,
+      "display": 1,
+      "animations": 1,
+      "audio_media": 2,
+      "music": 2,
+      "app_tweaks_social": 1,
+      "phone_messages": 1,
+      "dynamic_island": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

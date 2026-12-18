@@ -1,0 +1,166 @@
+{
+  "id": "alienjax/Jax-Riffle",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Paged dock: swipe dock left/right for up to 10 pages of 4 apps, folders allowed in dock (iOS 15-16 rootless).",
+    "summary_ko": "독을 좌우로 스와이프해 최대 10페이지(페이지당 4앱) 표시, 독 안 폴더 허용(iOS 15~16 rootless).",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "categories": [
+      "dock"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "15.0",
+    "ios_max": "16.x",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). No LICENSE -> reference-only. Alternative to Infinidock16/SlideyDock16 (paging instead of free scroll)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/alienjax/Jax-Riffle",
+      "owner": "alienjax",
+      "description": "Swipe the dock to reveal more pages of apps, like inside a folder. Rootless tweak for iOS 15–16 (Dopamine).",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 3,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-06T23:42:49Z",
+      "created_at": "2026-11-24T20:52:29Z",
+      "default_branch": "main",
+      "size_kb": 454,
+      "topics": [
+        "dock",
+        "dopamine",
+        "infinidock",
+        "ios",
+        "jailbreak",
+        "pages",
+        "repo",
+        "rootless",
+        "springboard",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "5d68d1cea5e0a4b409b05d80cb0cef7c0832e719",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 107,
+      "Logos": 3716,
+      "Objective-C": 143
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.alienjax.riffle"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "mach",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "JRFRootFolderStandIn",
+      "SBDefaultIconModelStore",
+      "SBDockIconListView",
+      "SBDockView",
+      "SBFloatingDockView",
+      "SBHDefaultIconListLayoutProvider",
+      "SBHIconManager",
+      "SBHomeHardwareButtonActions",
+      "SBIconController",
+      "SBIconListGridLayoutConfiguration",
+      "SBIconListModel",
+      "SBIconListViewDraggingDestinationDelegate",
+      "SBUIController",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 14,
+    "hook_method_count": 42,
+    "categories_auto": [
+      "homescreen",
+      "dock",
+      "springboard",
+      "hardware_buttons",
+      "system_utility",
+      "debugging"
+    ],
+    "category_scores": {
+      "springboard": 4,
+      "homescreen": 12,
+      "dock": 7,
+      "folders": 1,
+      "gestures": 1,
+      "hardware_buttons": 3,
+      "floating_windows": 2,
+      "animations": 1,
+      "settings_app": 1,
+      "files_packages": 2,
+      "ipados": 2,
+      "system_utility": 3,
+      "debugging": 3,
+      "dev_runtime": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

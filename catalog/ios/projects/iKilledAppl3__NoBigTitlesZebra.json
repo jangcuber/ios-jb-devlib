@@ -1,0 +1,119 @@
+{
+  "id": "iKilledAppl3/NoBigTitlesZebra",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Removes large navigation titles in Zebra.",
+    "summary_ko": "Zebra의 큰 제목(large titles) 제거",
+    "tier": "candidate",
+    "reuse_value": 1,
+    "categories": [
+      "files_packages"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iKilledAppl3/NoBigTitlesZebra",
+      "owner": "iKilledAppl3",
+      "description": "Removes the large titles in the navigation bar for Zebra",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-09-02T07:37:51Z",
+      "created_at": "2019-09-02T07:24:24Z",
+      "default_branch": "master",
+      "size_kb": 7,
+      "topics": [
+        "chimera",
+        "cydia",
+        "cydia-tweak",
+        "ikilledappl3",
+        "iphone",
+        "logos",
+        "objective-c",
+        "objective-c-plus-plus",
+        "unc0ver",
+        "zebra"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "bb43f1e6dc1dd273049f5a7503823b68dccf39a2",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 32
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ikilledappl3.nobigtitleszebra"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "xyz.willy.zebra"
+      ],
+      "target_bundles": [
+        "xyz.willy.Zebra"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UINavigationBar",
+      "UINavigationBarItem"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "files_packages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "files_packages": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

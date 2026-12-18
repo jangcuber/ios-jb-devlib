@@ -1,0 +1,118 @@
+{
+  "id": "mbucc9000/SendLater",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/SendLater",
+      "owner": "mbucc9000",
+      "description": "Schedule texts in iOS 6 Messages: touch and hold Send, pick a time, and the iPhone sends it then, even with Messages closed.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:55:09Z",
+      "created_at": "2026-10-23T00:54:58Z",
+      "default_branch": "main",
+      "size_kb": 72,
+      "topics": [
+        "cydia",
+        "imessage",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "messages",
+        "scheduled-messages",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "6306e874171d7c54747f87d53a34f5b11d79a7ba",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 3140,
+      "Logos": 68,
+      "Header": 194
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.sendlater"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CKConversation",
+      "CKMessageEntryView",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "phone_messages",
+      "springboard",
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "homescreen": 1,
+      "animations": 1,
+      "files_packages": 2,
+      "phone_messages": 6,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

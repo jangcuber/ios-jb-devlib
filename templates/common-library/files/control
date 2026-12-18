@@ -1,0 +1,9 @@
+Package: __BUNDLE_ID__
+Name: __NAME__
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: __NAME__ - shared devlib runtime framework (prefs, Darwin events, actions, overlay, buttons, gestures, per-app profiles)
+Maintainer: __AUTHOR__
+Author: __AUTHOR__
+Section: Development
+Depends: mobilesubstrate (>= 0.9.5000)

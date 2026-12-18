@@ -1,0 +1,480 @@
+[
+  {
+    "id": "IOS-CONTROLCENTER-MAGMAEVO-LAYERCOLOR-001",
+    "name_ko": "CALayer 색상 setter 가로채기로 제어 센터 토글 색상 변경",
+    "name_en": "Recolor CC toggles by intercepting CALayer color setters",
+    "category": "controlcenter",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "제어센터 색상",
+      "control center colors",
+      "토글 색 변경",
+      "CALayer setBackgroundColor",
+      "setContentsMultiplyColor",
+      "CAShapeLayer setFillColor",
+      "_viewControllerForAncestor",
+      "CCUIButtonModuleViewController",
+      "moduleIdentifier",
+      "CC theme"
+    ],
+    "summary": "Instead of hooking every module, MagmaEvo hooks the CALayer setters globally (-setBackgroundColor:, -setBorderColor:, -setContentsMultiplyColor:, CAShapeLayer -setFillColor:, -setOpacity:) in SpringBoard. getColorForLayer walks up superlayers to the first layer with a delegate view, finds its _viewControllerForAncestor and, if it is a CC module VC (CCUIButtonModuleViewController, HUCCModuleContentViewController, AXCC/HACC/WSUI controllers), substitutes a color looked up by '<moduleIdentifier>Enabled|Disabled' (identifier from parent CCUIContentModuleContainerViewController). forceLayerUpdate() re-assigns each sublayer's colors recursively to retrigger the hook after a state change (CCUIButtonModuleView -setSelected:, -didMoveToWindow). Handles CAML glyphs (CCUICAPackageView) and MTMaterialView/_MTBackdropView overlays.",
+    "call_flow": "CCUIButtonModuleView -setSelected: -> -magmaEvoColorize -> forceLayerUpdate(sublayers) -> CALayer -setBackgroundColor:/-setContentsMultiplyColor: (hook) -> getColorForLayer -> delegate._viewControllerForAncestor -> getToggleColor(identifier+state) -> %orig(newColor)",
+    "project": "NoisyFlake/MagmaEvo",
+    "commit": "86035b89b492f863235847204eb149798694ba28",
+    "files": [
+      {
+        "path": "source/MECALayers.x",
+        "lines": "1-120",
+        "role": "CALayer hooks + color resolver"
+      },
+      {
+        "path": "source/METoggles.x",
+        "lines": "1-150",
+        "role": "toggle views, identifier lookup, default colors"
+      }
+    ],
+    "classes": [
+      "CALayer",
+      "CAShapeLayer",
+      "CCUIButtonModuleView",
+      "CCUIButtonModuleViewController",
+      "CCUIContentModuleContainerViewController",
+      "CCUICAPackageView",
+      "MTMaterialView",
+      "HUCCHomeButton",
+      "AXCCIconViewController"
+    ],
+    "methods": [
+      "-setBackgroundColor:",
+      "-setBorderColor:",
+      "-setContentsMultiplyColor:",
+      "-setFillColor:",
+      "-setOpacity:",
+      "-setSelected:",
+      "-didMoveToWindow",
+      "-_viewControllerForAncestor",
+      "-moduleIdentifier"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterUI",
+      "ControlCenterUIKit",
+      "MaterialKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /User/Library/Preferences/com.noisyflake.magmaevo.plist via MagmaPrefs singleton; Darwin notification com.noisyflake.magmaevo/update -> reload -> local NSNotification com.noisyflake.magmaevo/reload that every hooked view observes (addUniqueObserver) to recolor live.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=12.0; code branches iOS 12 (_MTBackdropView, CCUIModuleSliderView) vs 13+ (MTMaterialView, CCUIContinuousSliderView) and handles iOS 14 MRUNowPlaying* classes; no iOS 15+ specific code seen, upper bound not verified. [crossval 2026-12-18: max was unverified -> null]"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.ccsupport",
+      "com.spark.libsparkcolourpicker"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2023 NoisyFlake): copy with notice. Hard-coded rootful paths (/User/Library/Preferences, /Library/MobileSubstrate) must be jbroot-wrapped for rootless.",
+    "reuse_value": 4,
+    "disable_method": "Toggle 'enabled' off (each %ctor only %init's when enabled; respring); uninstall com.noisyflake.magmaevo.",
+    "test_method": "Set a color for com.apple.control-center.OrientationLockModuleEnabled in prefs and toggle orientation lock in CC.",
+    "known_issues": "Global CALayer hooks run for every layer in SpringBoard (perf cost; early-outs on nil/transparent colors). Relies on private _viewControllerForAncestor.",
+    "alternatives": [],
+    "comparison": "",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONNECTIVITY-MAGMAEVO-CONNMODULE-002",
+    "name_ko": "제어 센터 연결성 모듈(Wi-Fi/블루투스/셀룰러/비행기) 버튼 색상·순서 변경",
+    "name_en": "Recolor and reorder CC Connectivity module buttons (Wi-Fi/Bluetooth/Cellular/Airplane)",
+    "category": "connectivity",
+    "subcategories": [
+      "controlcenter",
+      "theming"
+    ],
+    "keywords": [
+      "연결성 모듈",
+      "connectivity module",
+      "와이파이 토글 색",
+      "블루투스 토글",
+      "CCUIConnectivityModuleViewController",
+      "_setupPortraitButtons",
+      "portraitButtonViewControllers",
+      "CCUIRoundButton",
+      "CCUIConnectivityWifiViewController",
+      "비행기 모드 토글 순서"
+    ],
+    "summary": "CCUIConnectivityModuleViewController -_setupPortraitButtons/-_setupLandscapeButtons are hooked to reorder portraitButtonViewControllers/landscapeButtonViewControllers by class name stored in prefs keys connectivityPosition0..5 (first run writes the discovered order to the plist). CCUIRoundButton -_updateForStateChange recolors selectedStateBackgroundView per button class (CCUIConnectivityAirplane/Wifi/Bluetooth/CellularData/Hotspot/AirDropViewController, defaults = Apple colors) and supports a glyph-only mode. %ctor force-loads ConnectivityModule.bundle (and dlopens QuickCC/WeatherVane) before %init so the class exists.",
+    "call_flow": "%ctor -> [NSBundle ConnectivityModule.bundle load] -> %init ; CC open -> CCUIConnectivityModuleViewController -_setupPortraitButtons -> evoGetToggleOrder -> setPortraitButtonViewControllers: ; CCUIRoundButton -_updateForStateChange -> magmaEvoColorize",
+    "project": "NoisyFlake/MagmaEvo",
+    "commit": "86035b89b492f863235847204eb149798694ba28",
+    "files": [
+      {
+        "path": "source/MEConnectivity.x",
+        "lines": "1-164",
+        "role": "round button colors, reorder, ctor bundle load"
+      }
+    ],
+    "classes": [
+      "CCUIConnectivityModuleViewController",
+      "CCUIRoundButton",
+      "CCUILabeledRoundButtonViewController",
+      "CCUIConnectivityButtonViewController"
+    ],
+    "methods": [
+      "-_setupPortraitButtons",
+      "-_setupLandscapeButtons",
+      "-setPortraitButtonViewControllers:",
+      "-setLandscapeButtonViewControllers:",
+      "-_updateForStateChange",
+      "-useAlternateBackground",
+      "-isEnabled"
+    ],
+    "functions": [
+      "dlopen"
+    ],
+    "frameworks": [
+      "ControlCenterUI",
+      "ControlCenterUIKit",
+      "MaterialKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /User/Library/Preferences/com.noisyflake.magmaevo.plist via MagmaPrefs singleton; Darwin notification com.noisyflake.magmaevo/update -> reload -> local NSNotification com.noisyflake.magmaevo/reload that every hooked view observes (addUniqueObserver) to recolor live.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=12.0; code branches iOS 12 (_MTBackdropView, CCUIModuleSliderView) vs 13+ (MTMaterialView, CCUIContinuousSliderView) and handles iOS 14 MRUNowPlaying* classes; no iOS 15+ specific code seen, upper bound not verified."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.ccsupport",
+      "com.spark.libsparkcolourpicker"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2023 NoisyFlake): copy with notice. Hard-coded rootful paths (/User/Library/Preferences, /Library/MobileSubstrate) must be jbroot-wrapped for rootless.",
+    "reuse_value": 4,
+    "disable_method": "Toggle 'enabled' off (each %ctor only %init's when enabled; respring); uninstall com.noisyflake.magmaevo.",
+    "test_method": "Open CC: connectivity buttons follow configured order/colors; toggle Wi-Fi to see enabled color.",
+    "known_issues": "Writes prefs plist from SpringBoard; positions limited to 6 buttons.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-MAGMAEVO-BACKGROUND-003",
+    "name_ko": "제어 센터 배경색·하단 정렬·상태바 숨김 및 다크/라이트 프리셋 자동 전환",
+    "name_en": "CC background color, bottom alignment, hidden header and auto light/dark presets",
+    "category": "controlcenter",
+    "subcategories": [
+      "theming",
+      "statusbar"
+    ],
+    "keywords": [
+      "제어센터 배경",
+      "control center background",
+      "CCUIModularControlCenterOverlayViewController",
+      "overlayBackgroundView",
+      "overlayHeaderView",
+      "presentAnimated:withCompletionHandler:",
+      "다크모드 프리셋",
+      "traitCollectionDidChange:",
+      "CC bottom alignment"
+    ],
+    "summary": "CCUIModularControlCenterOverlayViewController: -presentAnimated:withCompletionHandler: disables non-blur CAFilters on overlayBackgroundView's backdrop and sets a custom background color, and scrolls overlayScrollView to the bottom for 'bottom' alignment; -viewWillLayoutSubviews/-dismissAnimated: keep the header (status bar) pocket positioned; -overlayHeaderView returns nil to hide it. CCUIContentModuleContentContainerView -didMoveToWindow colors each module's _moduleMaterialView by module type. UIRootSceneWindow -traitCollectionDidChange: and NCTToggleModule -setSelected: (Noctis) load a light/dark preset plist.",
+    "call_flow": "CC present -> -presentAnimated:withCompletionHandler: -> magmaEvoColorizeMain (filters, backgroundColor) ; dark mode switch -> UIRootSceneWindow -traitCollectionDidChange: -> MagmaPrefs -loadPresetForStyle: -> post reload",
+    "project": "NoisyFlake/MagmaEvo",
+    "commit": "86035b89b492f863235847204eb149798694ba28",
+    "files": [
+      {
+        "path": "source/MEMisc.x",
+        "lines": "1-181",
+        "role": "overlay VC, container, status bar, presets"
+      },
+      {
+        "path": "source/MagmaPrefs.m",
+        "lines": "20-80",
+        "role": "prefs singleton + preset loading"
+      }
+    ],
+    "classes": [
+      "CCUIModularControlCenterOverlayViewController",
+      "CCUIContentModuleContentContainerView",
+      "_UIStatusBar",
+      "UIRootSceneWindow",
+      "NCTToggleModule",
+      "CCUIHeaderPocketView"
+    ],
+    "methods": [
+      "-presentAnimated:withCompletionHandler:",
+      "-dismissAnimated:withCompletionHandler:",
+      "-viewWillLayoutSubviews",
+      "-overlayHeaderView",
+      "-didMoveToWindow",
+      "-traitCollectionDidChange:",
+      "-setForegroundColor:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterUI",
+      "ControlCenterUIKit",
+      "MaterialKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /User/Library/Preferences/com.noisyflake.magmaevo.plist via MagmaPrefs singleton; Darwin notification com.noisyflake.magmaevo/update -> reload -> local NSNotification com.noisyflake.magmaevo/reload that every hooked view observes (addUniqueObserver) to recolor live.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=12.0; code branches iOS 12 (_MTBackdropView, CCUIModuleSliderView) vs 13+ (MTMaterialView, CCUIContinuousSliderView) and handles iOS 14 MRUNowPlaying* classes; no iOS 15+ specific code seen, upper bound not verified."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.ccsupport",
+      "com.spark.libsparkcolourpicker"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2023 NoisyFlake): copy with notice. Hard-coded rootful paths (/User/Library/Preferences, /Library/MobileSubstrate) must be jbroot-wrapped for rootless.",
+    "reuse_value": 3,
+    "disable_method": "Toggle 'enabled' off (each %ctor only %init's when enabled; respring); uninstall com.noisyflake.magmaevo.",
+    "test_method": "Set miscMainBackground color and miscMainAlignment=bottom; open CC.",
+    "alternatives": [
+      "IOS-CONTROLCENTER-PROPERCC-IPADBG-001"
+    ],
+    "comparison": "ProperCCBackground only shrinks the iPad CC blur to the module area; MagmaEvo replaces the background color entirely and handles alignment.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-MAGMAEVO-SLIDERS-004",
+    "name_ko": "밝기/볼륨 슬라이더 및 볼륨 HUD 색상 변경 (클래스 버전별 %init)",
+    "name_en": "Recolor brightness/volume sliders and volume HUD (version-dependent %init class)",
+    "category": "controlcenter",
+    "subcategories": [
+      "audio_media",
+      "display",
+      "theming"
+    ],
+    "keywords": [
+      "밝기 슬라이더 색",
+      "볼륨 슬라이더 색",
+      "CCUIContinuousSliderView",
+      "CCUIModuleSliderView",
+      "SBElasticSliderView",
+      "SBElasticVolumeViewController",
+      "MediaControlsVolumeSliderView",
+      "%init(SliderClass=)",
+      "reduceTransparencyEnabled"
+    ],
+    "summary": "A placeholder %hook SliderClass is bound at runtime with %init(SliderClass=cls) where cls is CCUIContinuousSliderView on iOS 13+ or CCUIModuleSliderView on iOS 12 — a clean pattern for hooking a class that was renamed. -didMoveToWindow clears _backgroundView color (CALayer hook supplies it), refreshes the CAML glyph (_compensatingGlyphPackageView) and disables MTMaterialLayer reduceMotion/reduceTransparency so the color stays visible. The SpringBoard volume HUD slider (SBElasticSliderView) is included when slidersVolumeSystem is on; MediaControlsVolumeSliderView handles the media volume slider. CALayer -setOpacity: is forced 0/1 on glyphs of CCUIDisplayModuleViewController/CCUIAudioModuleViewController/SBElasticVolumeViewController when a custom glyph color is set.",
+    "call_flow": "%ctor -> NSClassFromString(iOS>=13 ? CCUIContinuousSliderView : CCUIModuleSliderView) -> %init(SliderClass=cls) -> -didMoveToWindow -> magmaEvoColorize -> CALayer hooks",
+    "project": "NoisyFlake/MagmaEvo",
+    "commit": "86035b89b492f863235847204eb149798694ba28",
+    "files": [
+      {
+        "path": "source/MESliders.x",
+        "lines": "1-60",
+        "role": "slider hooks"
+      },
+      {
+        "path": "source/MESliders.x",
+        "lines": "130-137",
+        "role": "dynamic class %init"
+      },
+      {
+        "path": "source/MECALayers.x",
+        "lines": "19-41",
+        "role": "glyph opacity override"
+      }
+    ],
+    "classes": [
+      "CCUIContinuousSliderView",
+      "CCUIModuleSliderView",
+      "SBElasticSliderView",
+      "SBElasticVolumeViewController",
+      "MediaControlsVolumeSliderView",
+      "CCUIDisplayModuleViewController",
+      "CCUIAudioModuleViewController",
+      "MTMaterialLayer"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-initWithFrame:",
+      "-setOpacity:",
+      "-setReduceTransparencyEnabled:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterUI",
+      "ControlCenterUIKit",
+      "MaterialKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /User/Library/Preferences/com.noisyflake.magmaevo.plist via MagmaPrefs singleton; Darwin notification com.noisyflake.magmaevo/update -> reload -> local NSNotification com.noisyflake.magmaevo/reload that every hooked view observes (addUniqueObserver) to recolor live.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=12.0; code branches iOS 12 (_MTBackdropView, CCUIModuleSliderView) vs 13+ (MTMaterialView, CCUIContinuousSliderView) and handles iOS 14 MRUNowPlaying* classes; no iOS 15+ specific code seen, upper bound not verified."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.ccsupport",
+      "com.spark.libsparkcolourpicker"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2023 NoisyFlake): copy with notice. Hard-coded rootful paths (/User/Library/Preferences, /Library/MobileSubstrate) must be jbroot-wrapped for rootless.",
+    "reuse_value": 3,
+    "disable_method": "Toggle 'enabled' off (each %ctor only %init's when enabled; respring); uninstall com.noisyflake.magmaevo.",
+    "test_method": "Change slider colors in prefs; open CC brightness/volume; press volume buttons with slidersVolumeSystem on.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-MAGMAEVO-NOWPLAYING-005",
+    "name_ko": "제어 센터/잠금화면 미디어 컨트롤(재생 버튼·시간바·라벨) 색상 변경",
+    "name_en": "Recolor Now Playing media controls (transport buttons, time bar, labels) in CC/lock screen",
+    "category": "audio_media",
+    "subcategories": [
+      "controlcenter",
+      "music",
+      "theming"
+    ],
+    "keywords": [
+      "미디어 컨트롤 색상",
+      "now playing controls color",
+      "MRUNowPlayingTransportControlsView",
+      "MediaControlsTransportStackView",
+      "MRUNowPlayingTimeControlsView",
+      "MRUNowPlayingLabelView",
+      "MRPlatterViewController",
+      "재생 버튼 색",
+      "CSMediaControlsViewController"
+    ],
+    "summary": "Covers both generations of the media platter: iOS 13 MediaControls* classes (MediaControlsTransportStackView, MediaControlsTimeControl, MediaControlsHeaderView, MediaControlsMaterialView) and iOS 14 MediaRemoteUI MRUNowPlaying* classes (MRUNowPlayingTransportControlsView -updateResponse, MRUNowPlayingTimeControlsView/-LabelView -updateVisualStyling, MRUNowPlayingRoutingButton). Buttons' imageView images are switched to template rendering and tinted from prefs (mediaControlsLeft/Middle/RightButton). Lock-screen instances are detected via parent VC class (CSMediaControlsViewController, SBDashBoardMediaControlsViewController, MRUCoverSheetViewController) and skipped unless enabled. Also restyles NextUp's header view.",
+    "call_flow": "MRUNowPlayingTransportControlsView -updateResponse/-didMoveToWindow -> magmaEvoColorize -> parent VC check -> leftButton/middleButton/rightButton tintColor",
+    "project": "NoisyFlake/MagmaEvo",
+    "commit": "86035b89b492f863235847204eb149798694ba28",
+    "files": [
+      {
+        "path": "source/MEMediaControls.x",
+        "lines": "1-243",
+        "role": "media control hooks iOS 13/14"
+      }
+    ],
+    "classes": [
+      "MRUNowPlayingTransportControlsView",
+      "MRUNowPlayingTimeControlsView",
+      "MRUNowPlayingLabelView",
+      "MRUNowPlayingRoutingButton",
+      "MRUNowPlayingView",
+      "MediaControlsTransportStackView",
+      "MediaControlsTimeControl",
+      "MediaControlsHeaderView",
+      "MediaControlsMaterialView",
+      "MRPlatterViewController"
+    ],
+    "methods": [
+      "-updateResponse",
+      "-updateVisualStyling",
+      "-didMoveToWindow",
+      "-layoutSubviews",
+      "-_updateStyle",
+      "-setStyle:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "MediaRemoteUI",
+      "MediaControls",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /User/Library/Preferences/com.noisyflake.magmaevo.plist via MagmaPrefs singleton; Darwin notification com.noisyflake.magmaevo/update -> reload -> local NSNotification com.noisyflake.magmaevo/reload that every hooked view observes (addUniqueObserver) to recolor live.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=12.0; code branches iOS 12 (_MTBackdropView, CCUIModuleSliderView) vs 13+ (MTMaterialView, CCUIContinuousSliderView) and handles iOS 14 MRUNowPlaying* classes; no iOS 15+ specific code seen, upper bound not verified."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.ccsupport",
+      "com.spark.libsparkcolourpicker"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2023 NoisyFlake): copy with notice. Hard-coded rootful paths (/User/Library/Preferences, /Library/MobileSubstrate) must be jbroot-wrapped for rootless.",
+    "reuse_value": 3,
+    "disable_method": "Toggle 'enabled' off (each %ctor only %init's when enabled; respring); uninstall com.noisyflake.magmaevo.",
+    "test_method": "Play music, open CC; buttons tinted with configured colors.",
+    "alternatives": [
+      "IOS-AUDIO-MPCC-COLOR-001"
+    ],
+    "comparison": "MusicPlayerControlsColor (iOS 16) targets the same MRUNowPlaying* views by stubbing -updateVisualStyling and setting user colors in -didMoveToSuperview; MagmaEvo (iOS 12-14) tints button images and also supports iOS 13 MediaControls* classes.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

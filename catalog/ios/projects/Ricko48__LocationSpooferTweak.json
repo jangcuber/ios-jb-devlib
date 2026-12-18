@@ -1,0 +1,108 @@
+{
+  "id": "Ricko48/LocationSpooferTweak",
+  "platform": "ios",
+  "curated": {
+    "summary": "Companion tweak for the LocationSpoofer app: feeds fake coordinates to apps.",
+    "summary_ko": "앱에 가짜 위치 제공(위치 스푸핑) → 정책상 제외.",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "location_time"
+    ],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules / g3 task policy. No feature records written.",
+    "notes": "RESTRICTED reference (own-device location spoofing). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "af843455eef27561d86b9f4381b85ee3d60b66b0",
+    "restricted": "own-device location spoofing",
+    "policy_history": "POLICY: location spoofing toward third-party apps (spoofing rule of the g3 task; commonly used to defeat location checks). Coordinator may override if owner-only testing use is intended."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Ricko48/LocationSpooferTweak",
+      "owner": "Ricko48",
+      "description": "Theos tweak for the application LocationSpoofer.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 5,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-01-15T23:32:37Z",
+      "created_at": "2021-12-15T17:21:33Z",
+      "default_branch": "master",
+      "size_kb": 14,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "af843455eef27561d86b9f4381b85ee3d60b66b0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 81
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "cz.muni.locationspoofertweak"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7",
+        "armv7s"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.corelocation"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreLocation"
+    ],
+    "hooked_classes": [
+      "CLLocation"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "location_time",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "location_time": 3,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

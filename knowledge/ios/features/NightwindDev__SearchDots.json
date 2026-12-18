@@ -1,0 +1,180 @@
+[
+  {
+    "project": "NightwindDev/SearchDots",
+    "commit": "0b892b342ec1a5276fe6e3af053705ad0323d2d1",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "siri_search"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-SBTWEAKER-PAGEDOTS-011",
+      "IOS-HOMESCREEN-NEONBOARD-PAGEDOTS-006",
+      "IOS-HOMESCREEN-SEARCHDOTS-TAP-002",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003"
+    ],
+    "comparison": "Page dots: SBTweaker offsets dots/Search pill via transform (iOS 15+, MIT); NeonBoard swaps dot images (theme, <=14); SearchDots (GPL) rebuilds SBIconListPageControl into a Search pill with tap actions on 15.0-15.7 (native on 16+); Springlicious only hides dots (setHidden YES).",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome",
+      "MaterialKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "loadWithoutRespring() re-reads prefs on each tap/layout (tweakEnabled, action spotlight/appLibrary, hideBackground).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "15.7",
+      "evidence": "source_analysis",
+      "notes": "README: compatible with iOS 15.0-15.7; @available(iOS 15) branches with iOS 14 fallbacks; Makefile deployment 14.0."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0.",
+    "disable_method": "Toggle off in prefs (live).",
+    "id": "IOS-HOMESCREEN-SEARCHDOTS-PILL-001",
+    "name_ko": "iOS 16 스타일 검색 알약을 페이지 점 위치에 (iOS 15 포팅)",
+    "name_en": "iOS 16-style Search pill in place of page dots (iOS 15 port)",
+    "category": "homescreen",
+    "keywords": [
+      "search pill",
+      "page dots",
+      "검색 버튼",
+      "페이지 점 대체",
+      "iOS 16 검색",
+      "SBIconListPageControl",
+      "MTMaterialView materialViewWithRecipe:options:",
+      "_UIPageControlContentView",
+      "layoutPageControlWithMetrics:"
+    ],
+    "summary": "Adds %property searchIcon/searchLabel/blurView to SBIconListPageControl; addSearchPill creates an MTMaterialView (recipe 19, options 2 on iOS 15) with a magnifying-glass SF Symbol and localized 'Search' label, hides the dot content (_UIPageControlContentView newLayout/layoutSubviews), keeps the control visible for single pages (setHidesForSinglePage:), and SBRootFolderView layoutPageControlWithMetrics:/_updateDockOffscreenFractionWithMetrics: reposition it.",
+    "call_flow": "SBIconListPageControl -didMoveToWindow/-layoutSubviews (hook) -> addSearchPill -> MTMaterialView + label ; SBRootFolderView -layoutPageControlWithMetrics: (frame)",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "54-117",
+        "role": "root folder + page control content view"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "158-295",
+        "role": "pill creation and layout"
+      }
+    ],
+    "classes": [
+      "SBIconListPageControl",
+      "SBRootFolderView",
+      "_UIPageControlContentView",
+      "MTMaterialView"
+    ],
+    "methods": [
+      "-layoutPageControlWithMetrics:",
+      "-_updateDockOffscreenFractionWithMetrics:",
+      "-setHidesForSinglePage:",
+      "+materialViewWithRecipe:options:",
+      "-didMoveToWindow",
+      "-layoutSubviews"
+    ],
+    "reuse_value": 3,
+    "test_method": "iOS 15: page dots replaced by 'Search' pill above dock."
+  },
+  {
+    "project": "NightwindDev/SearchDots",
+    "commit": "0b892b342ec1a5276fe6e3af053705ad0323d2d1",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "gestures",
+      "siri_search"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-SBTWEAKER-PAGEDOTS-011",
+      "IOS-HOMESCREEN-NEONBOARD-PAGEDOTS-006",
+      "IOS-HOMESCREEN-SEARCHDOTS-PILL-001",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003"
+    ],
+    "comparison": "Page dots: SBTweaker offsets dots/Search pill via transform (iOS 15+, MIT); NeonBoard swaps dot images (theme, <=14); SearchDots (GPL) rebuilds SBIconListPageControl into a Search pill with tap actions on 15.0-15.7 (native on 16+); Springlicious only hides dots (setHidden YES).",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome",
+      "MaterialKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "loadWithoutRespring() re-reads prefs on each tap/layout (tweakEnabled, action spotlight/appLibrary, hideBackground).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "15.7",
+      "evidence": "source_analysis",
+      "notes": "README: compatible with iOS 15.0-15.7; @available(iOS 15) branches with iOS 14 fallbacks; Makefile deployment 14.0."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0.",
+    "disable_method": "Toggle off in prefs (live).",
+    "id": "IOS-HOMESCREEN-SEARCHDOTS-TAP-002",
+    "name_ko": "페이지 점(검색 알약) 탭 시 Spotlight 또는 앱 보관함 열기",
+    "name_en": "Tap page control to open Spotlight or App Library",
+    "category": "homescreen",
+    "keywords": [
+      "tap page dots",
+      "open spotlight",
+      "페이지 점 탭",
+      "스포트라이트 열기",
+      "앱 보관함 열기",
+      "searchBarDidFocus",
+      "presentLibraryAnimated:completion:",
+      "presentLibraryOverlayForIconManager:",
+      "tapGestureDidUpdate:",
+      "actsAsButton"
+    ],
+    "summary": "-[SBIconListPageControl tapGestureDidUpdate:] (when not editing, MSHookIvar _isEditing on the ancestor VC) calls a new handler: Spotlight via -[SBIconController searchBarDidFocus], App Library via -presentLibraryAnimated:completion: + containerViewController setActive: (iOS 15) or -presentLibraryOverlayForIconManager: (14). -actsAsButton forced YES.",
+    "call_flow": "tap dots -> SBIconListPageControl -tapGestureDidUpdate: (hook) -> newTapGesture: -> SBIconController searchBarDidFocus / presentLibraryAnimated:",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "122-196",
+        "role": "tap handling"
+      }
+    ],
+    "classes": [
+      "SBIconListPageControl",
+      "SBIconController",
+      "SBLibraryViewController"
+    ],
+    "methods": [
+      "-tapGestureDidUpdate:",
+      "-actsAsButton",
+      "-searchBarDidFocus",
+      "-presentLibraryAnimated:completion:",
+      "-libraryViewController",
+      "-presentLibraryOverlayForIconManager:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Tap pill: Spotlight opens (or App Library per setting)."
+  }
+]

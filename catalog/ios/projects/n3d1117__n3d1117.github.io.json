@@ -1,0 +1,167 @@
+{
+  "id": "n3d1117/n3d1117.github.io",
+  "platform": "ios",
+  "curated": {
+    "summary": "Personal Cydia repo site; includes small tweaks (NoAppThinning, Runaway network speed in status bar, OutOfSight).",
+    "summary_ko": "개인 Cydia 저장소 사이트(라이선스 없음).",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "categories": [
+      "statusbar"
+    ],
+    "notes": "No licence; mostly repo packaging.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/n3d1117/n3d1117.github.io",
+      "owner": "n3d1117",
+      "description": "Cydia repo for my personal iOS tweaks: Runaway, OutOfSight and more",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 30,
+      "forks": 11,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-05-29T09:33:03Z",
+      "created_at": "2019-07-08T08:11:09Z",
+      "default_branch": "master",
+      "size_kb": 219,
+      "topics": [
+        "cydia",
+        "cydia-repo",
+        "ios",
+        "logos",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "408022f9e8000b5e97469fb9dd582fc989a4579c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 689,
+      "Header": 24,
+      "Objective-C": 46
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "it.ned.noappthinning",
+        "it.ned.outofsight",
+        "it.ned.outofsight14",
+        "it.ned.runaway",
+        "it.ned.slimshady"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "MobileGestalt",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.AppStore",
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "appstored",
+        "itunesstored"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "LocalAuthentication",
+      "MobileGestalt",
+      "Preferences",
+      "UIKit",
+      "net",
+      "objc"
+    ],
+    "hooked_classes": [
+      "AMSDevice",
+      "CSFixedFooterView",
+      "CSPageControl",
+      "CSQuickActionsViewController",
+      "CSTeachableMomentsContainerView",
+      "CSTeachableMomentsContainerViewController",
+      "DNDNotificationsService",
+      "Device",
+      "MTStaticColorPillView",
+      "NCNotificationListSectionRevealHintView",
+      "SBCoverSheetPresentationManager",
+      "SBDeviceApplicationSceneStatusBarBreadcrumbProvider",
+      "SBFLockScreenDateView",
+      "SBIconController",
+      "SBMainDisplayPolicyAggregator",
+      "SBStatusBarStateAggregator",
+      "SBTodayViewSpotlightPresenter",
+      "SSDevice",
+      "UIKBRenderConfig",
+      "XDCDevice",
+      "_UIBatteryView",
+      "_UIStatusBarPillView",
+      "_UIStatusBarRoundedCornerView",
+      "_UIStatusBarStringView"
+    ],
+    "hooked_class_count": 24,
+    "hook_method_count": 47,
+    "categories_auto": [
+      "statusbar",
+      "lockscreen",
+      "homescreen",
+      "notifications",
+      "keyboard",
+      "battery_charging"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "folders": 1,
+      "lockscreen": 4,
+      "statusbar": 12,
+      "notifications": 2,
+      "keyboard": 2,
+      "battery_charging": 2,
+      "files_packages": 2,
+      "ipados": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

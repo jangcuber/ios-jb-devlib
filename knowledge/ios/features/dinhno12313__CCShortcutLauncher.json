@@ -1,0 +1,198 @@
+[
+  {
+    "id": "IOS-CONTROLCENTER-CCSHORTCUT-PROVIDER-001",
+    "name_ko": "CCSupport 모듈 프로바이더로 슬롯 수만큼 CC 모듈 동적 제공 + 리스프링 없이 재로드",
+    "name_en": "CCSupport module provider exposing N dynamic CC modules, reloaded without respring",
+    "category": "controlcenter",
+    "subcategories": [
+      "shortcuts",
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "CC 모듈 프로바이더",
+      "CCSupport provider",
+      "numberOfProvidedModules",
+      "moduleInstanceForModuleIdentifier:",
+      "listControllerForModuleIdentifier:",
+      "settingsIconForModuleIdentifier:",
+      "com.opa334.ccsupport/ReloadProviders",
+      "다중 모듈",
+      "동적 모듈"
+    ],
+    "summary": "Bundle principal class CCShortcutLauncherProvider implements the CCSupport provider protocol: -numberOfProvidedModules returns the user's slot count, -identifierForModuleAtIndex: builds 'base.slotN' identifiers, -moduleInstanceForModuleIdentifier: returns a CCShortcutLauncher (CCUIToggleModule-style) for that slot, -displayNameForModuleIdentifier:/-settingsIconForModuleIdentifier: provide per-slot names and rendered icons, and -listControllerForModuleIdentifier: loads the preference bundle (path derived from the provider's own bundle path so rootless/rootful prefixes both work) to return a per-slot PSListController. When Settings instantiates the provider (non-SpringBoard) it posts the Darwin notification 'com.opa334.ccsupport/ReloadProviders' so SpringBoard re-reads providers without a respring.",
+    "call_flow": "Settings > Control Center -> CCSupport -> provider init -> post ReloadProviders -> SpringBoard reload ; CC builds modules -> numberOfProvidedModules -> moduleInstanceForModuleIdentifier:",
+    "project": "dinhno12313/CCShortcutLauncher",
+    "commit": "c00293ac38ab1b6c3a3fac71234959f940acc988",
+    "files": [
+      {
+        "path": "CCShortcutLauncherProvider.m",
+        "lines": "1-130",
+        "role": "provider"
+      },
+      {
+        "path": "CSLSlotPreferences.m",
+        "lines": "110-190",
+        "role": "slot ids + prefs"
+      },
+      {
+        "path": "CSLSlotPreferences.m",
+        "lines": "381-389",
+        "role": "reload notification"
+      }
+    ],
+    "classes": [
+      "CCShortcutLauncherProvider",
+      "CCShortcutLauncher",
+      "PSListController"
+    ],
+    "methods": [
+      "-numberOfProvidedModules",
+      "-identifierForModuleAtIndex:",
+      "-moduleInstanceForModuleIdentifier:",
+      "-displayNameForModuleIdentifier:",
+      "-settingsIconForModuleIdentifier:",
+      "-providesListControllerForModuleIdentifier:",
+      "-listControllerForModuleIdentifier:"
+    ],
+    "functions": [
+      "CFNotificationCenterPostNotification"
+    ],
+    "frameworks": [
+      "ControlCenterUIKit",
+      "Preferences"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.Preferences",
+      "CSLResolverDaemon"
+    ],
+    "prefs": "CFPreferences com.dinhnguyenx.ccshortcutlauncher (slot count, per-slot shortcut entries, icons); catalog refreshed by a resolver daemon.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "17.3",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=16.0, <<17.4; Makefile TARGET iphone:clang:16.5:16.0, THEOS_PACKAGE_SCHEME rootless. WFSpringBoardWorkflowRunnerClient availability is version-sensitive."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "com.opa334.ccsupport (>= 1.3.11)",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 5,
+    "disable_method": "Remove modules in Settings > Control Center; uninstall.",
+    "test_method": "Set slot count to 3 in prefs; Settings > Control Center lists 3 modules without respring.",
+    "alternatives": [
+      "IOS-CONTROLCENTER-CCSUPPORT-PROVIDER-003",
+      "IOS-CONTROLCENTER-CCSUPPORT-HOMEPROVIDER-006"
+    ],
+    "comparison": "Concrete third-party use of the CCSupport provider API documented in CCSupport records; adds the ReloadProviders trick.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SHORTCUTS-CCSHORTCUT-BGRUN-002",
+    "name_ko": "단축어를 앱 전환 없이 백그라운드 실행 (WFSpringBoardWorkflowRunnerClient)",
+    "name_en": "Run a Shortcut in the background from SpringBoard (WFSpringBoardWorkflowRunnerClient)",
+    "category": "shortcuts",
+    "subcategories": [
+      "controlcenter",
+      "actions_automation"
+    ],
+    "keywords": [
+      "단축어 실행",
+      "run shortcut",
+      "background shortcut",
+      "WFSpringBoardWorkflowRunnerClient",
+      "initWithWorkflowIdentifier:",
+      "WorkflowKit",
+      "VoiceShortcutClient",
+      "Shortcuts.sqlite",
+      "ZSHORTCUT",
+      "제어센터 단축어"
+    ],
+    "summary": "On CC tap the module runs the slot's shortcut (or shows a picker popup when several): WorkflowKit and VoiceShortcutClient are dlopen'd, WFSpringBoardWorkflowRunnerClient is created with -initWithWorkflowIdentifier:(UUID) and -start is called; completion is tracked by polling -isRunning (0.5 s, then 5 s after 60 s) with a generation counter so only one run is active. A separate resolver daemon reads /var/mobile/Library/Shortcuts/Shortcuts.sqlite (ZSHORTCUT table, column detection via PRAGMA table_info) to build the name->workflow UUID catalog, watching the DB/WAL with dispatch sources and debouncing refreshes.",
+    "call_flow": "CC tap -> setSelected: -> runShortcutNamed:workflowID: -> CSLStartBackgroundShortcutNamed -> dlopen WorkflowKit -> WFSpringBoardWorkflowRunnerClient initWithWorkflowIdentifier: -> start -> poll isRunning",
+    "project": "dinhno12313/CCShortcutLauncher",
+    "commit": "c00293ac38ab1b6c3a3fac71234959f940acc988",
+    "files": [
+      {
+        "path": "CCShortcutLauncherBackgroundRunner.m",
+        "lines": "1-178",
+        "role": "background runner"
+      },
+      {
+        "path": "CCShortcutLauncher.m",
+        "lines": "73-200",
+        "role": "module tap + popup"
+      },
+      {
+        "path": "CSLResolverDaemon/main.m",
+        "lines": "1-140",
+        "role": "Shortcuts DB catalog"
+      }
+    ],
+    "classes": [
+      "WFSpringBoardWorkflowRunnerClient"
+    ],
+    "methods": [
+      "-initWithWorkflowIdentifier:",
+      "-start",
+      "-isRunning",
+      "-setSelected:",
+      "-refreshState"
+    ],
+    "functions": [
+      "dlopen",
+      "sqlite3_open_v2",
+      "sqlite3_prepare_v2",
+      "dispatch_source_create"
+    ],
+    "frameworks": [
+      "WorkflowKit",
+      "VoiceShortcutClient",
+      "SQLite"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.Preferences",
+      "CSLResolverDaemon"
+    ],
+    "prefs": "CFPreferences com.dinhnguyenx.ccshortcutlauncher (slot count, per-slot shortcut entries, icons); catalog refreshed by a resolver daemon.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "17.3",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=16.0, <<17.4; Makefile TARGET iphone:clang:16.5:16.0, THEOS_PACKAGE_SCHEME rootless. WFSpringBoardWorkflowRunnerClient availability is version-sensitive."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "com.opa334.ccsupport (>= 1.3.11)",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 5,
+    "disable_method": "Remove modules in Settings > Control Center; uninstall.",
+    "test_method": "Assign a shortcut that shows a notification to slot 1; tap the CC module: it runs without opening Shortcuts.",
+    "known_issues": "Reads the Shortcuts database directly (schema can change between iOS versions); capped below iOS 17.4.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

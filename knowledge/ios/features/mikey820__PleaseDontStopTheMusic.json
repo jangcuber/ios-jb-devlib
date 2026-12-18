@@ -1,0 +1,86 @@
+[
+  {
+    "id": "IOS-AUDIO-PDSTM-NOPAUSE-001",
+    "name_ko": "다른 앱이 배경 음악을 끊지 않도록 AVAudioSession MixWithOthers 강제",
+    "name_en": "Keep background music playing by forcing other apps' AVAudioSession to MixWithOthers",
+    "category": "audio_media",
+    "subcategories": [
+      "app_tweaks_social"
+    ],
+    "keywords": [
+      "음악 끊김 방지",
+      "don't pause music",
+      "background music",
+      "AVAudioSessionCategoryOptionMixWithOthers",
+      "isOtherAudioPlaying",
+      "SoloAmbient to Ambient",
+      "setCategory:mode:options:error:",
+      "setActive:withOptions:error:",
+      "오디오 세션",
+      "notify_post"
+    ],
+    "summary": "Injected into apps. When another app's audio is already playing (AVAudioSession isOtherAudioPlaying), every setCategory: variant (incl. routeSharingPolicy:) turns SoloAmbient into Ambient and ORs in AVAudioSessionCategoryOptionMixWithOthers, and setActive:/setActive:withOptions: re-apply that before activation, so the 'intruder' app becomes a secondary source and the music app keeps primary + Now Playing controls. Special case for TikTok (Live PiP needs a primary session): TikTok posts a Darwin notify 'com.pdstm.pip.begin' on activation/foreground and the background music app reacts by switching its own session to MixWithOthers.",
+    "call_flow": "intruder app setCategory:(Playback) (hook) -> isOtherAudioPlaying ? options |= MixWithOthers -> %orig ; TikTok active -> notify_post -> music app PDSTMGoSecondary -> setCategory MixWithOthers + setActive",
+    "project": "mikey820/PleaseDontStopTheMusic",
+    "commit": "85b34128a921ef665c0bac980f5f6cd891e775a8",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-148",
+        "role": "entire tweak"
+      }
+    ],
+    "classes": [
+      "AVAudioSession"
+    ],
+    "methods": [
+      "-setCategory:error:",
+      "-setCategory:mode:options:error:",
+      "-setCategory:mode:routeSharingPolicy:options:error:",
+      "-setCategory:withOptions:error:",
+      "-setActive:error:",
+      "-setActive:withOptions:error:",
+      "-isOtherAudioPlaying"
+    ],
+    "functions": [
+      "notify_post",
+      "CFNotificationCenterAddObserver"
+    ],
+    "frameworks": [
+      "AVFoundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "UIKit apps"
+    ],
+    "prefs": "none (bundle ids hard-coded for TikTok)",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware>=14.0; public API only."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file: reference-only. The technique is a few lines of public AVAudioSession API.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Play Music, open a game that normally stops it (e.g. Roblox): music continues.",
+    "known_issues": "Apps that rely on exclusive audio (e.g. games' audio ducking) will mix instead.",
+    "alternatives": [
+      "IOS-AUDIO-SOUNDDECK-NATIVEVOL-002"
+    ],
+    "comparison": "SoundDeck applies MixWithOthers centrally when its mixing mode is on; PDSTM only when other audio is already playing.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

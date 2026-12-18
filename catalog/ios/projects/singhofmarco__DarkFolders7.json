@@ -1,0 +1,126 @@
+{
+  "id": "singhofmarco/DarkFolders7",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Dark background for open folders on iOS 7-8 (archived).",
+    "summary_ko": "iOS 7~8 열린 폴더 어두운 배경(보관됨).",
+    "tier": "candidate",
+    "reuse_value": 1,
+    "categories": [
+      "folders",
+      "theming"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "7.0",
+    "ios_max": "8.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT; legacy only."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/singhofmarco/DarkFolders7",
+      "owner": "singhofmarco",
+      "description": "Dark iOS 7/8 Folders",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2026-12-12T16:07:49Z",
+      "created_at": "2014-11-04T18:17:45Z",
+      "default_branch": "master",
+      "size_kb": 15,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "logos",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "8a17f0c1fb8941cbe4a2440710d27d35d92ca034",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 70,
+      "Objective-C++": 31
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.marcosinghof.DarkFolders7"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "SpringBoard",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBFolderBackgroundView",
+      "SBIconBlurryBackgroundView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "homescreen",
+      "theming",
+      "folders",
+      "settings_app",
+      "dev_runtime",
+      "tweak_prefs"
+    ],
+    "category_scores": {
+      "homescreen": 4,
+      "folders": 3,
+      "theming": 4,
+      "settings_app": 2,
+      "tweak_prefs": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "lich4/JBDev",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Xcode-based jailbreak/TrollStore development and debugging toolkit (daemon + tweak + build scripts).",
+    "summary_ko": "Xcode로 탈옥/TrollStore 앱·트윅 개발·디버깅 (Theos 대안)",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "categories": [
+      "dev_runtime",
+      "debugging"
+    ],
+    "license_verified": "NONE (no license file)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "No license ⇒ reference-only. Deep-analysis candidate for debugging workflow.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/lich4/JBDev",
+      "owner": "lich4",
+      "description": "Jailbreak/TrollStore development with Xcode, Next generation of Theos",
+      "language": "Objective-C",
+      "license": "NONE",
+      "stars": 405,
+      "forks": 79,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-06-05T09:06:58Z",
+      "created_at": "2024-05-24T08:50:56Z",
+      "default_branch": "main",
+      "size_kb": 11878,
+      "topics": [
+        "debug",
+        "jailbreak",
+        "lldb",
+        "roothide",
+        "rootless",
+        "theos",
+        "trollstore",
+        "tweak",
+        "xcode"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "0dd6e66182b4f793d2b3d2ef861e280edf4280be",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 693,
+      "Objective-C++": 839,
+      "Objective-C": 500,
+      "Logos": 28
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "chaoge.jbdev",
+        "chaoge.jbdevtest",
+        "chaoge.jbdevtesttweak"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm",
+        "iphoneos-arm64",
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences"
+      ],
+      "target_executables": [
+        "lockdownd",
+        "streaming_zip_conduit"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "LSApplicationWorkspace"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "system_utility",
+      "debugging",
+      "dev_runtime",
+      "app_dev"
+    ],
+    "category_scores": {
+      "system_utility": 1,
+      "debugging": 1,
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

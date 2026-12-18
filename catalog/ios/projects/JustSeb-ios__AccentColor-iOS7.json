@@ -1,0 +1,149 @@
+{
+  "id": "JustSeb-ios/AccentColor-iOS7",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Per-surface colors/gradients for CC, NC, HUD, dock and folders on 32-bit iOS 7.",
+    "summary_ko": "32비트 iOS 7에서 CC/NC/HUD/독/폴더 색·그라데이션.",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "categories": [
+      "theming",
+      "dock",
+      "folders",
+      "controlcenter"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "7.0",
+    "ios_max": "7.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). No LICENSE -> reference-only; 32-bit legacy."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/JustSeb-ios/AccentColor-iOS7",
+      "owner": "JustSeb-ios",
+      "description": "Tweak 32-bit iOS 7 (probado en iPad 3): colores/degradados para CC, NC, HUD, Dock y carpetas. / 32-bit iOS 7 tweak (tested on iPad 3): colors/gradients for CC, NC, HUD, Dock and folders.",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-14T20:49:20Z",
+      "created_at": "2026-12-14T02:25:54Z",
+      "default_branch": "main",
+      "size_kb": 143,
+      "topics": [
+        "ios7",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "6d6c6a331e989ee1505cc038e0c32df6407d323b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1089
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.sebas.accentcolor"
+      ],
+      "theos_targets": [
+        "iphone:clang:9.3:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "9.3"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "QuartzCore",
+      "UIKit",
+      "dispatch",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "PSListController",
+      "SBControlCenterContentContainerView",
+      "SBDockView",
+      "SBFolderIconImageView",
+      "SBFolderView",
+      "SBHUDView",
+      "SBNotificationCenterViewController"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 20,
+    "categories_auto": [
+      "folders",
+      "notifications",
+      "homescreen",
+      "dock",
+      "controlcenter",
+      "audio_media"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 3,
+      "dock": 3,
+      "folders": 5,
+      "controlcenter": 3,
+      "notifications": 4,
+      "display": 1,
+      "animations": 1,
+      "theming": 2,
+      "audio_media": 3,
+      "settings_app": 2,
+      "tweak_prefs": 2,
+      "files_packages": 1,
+      "ipados": 1,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

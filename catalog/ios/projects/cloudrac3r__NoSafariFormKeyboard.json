@@ -1,0 +1,99 @@
+{
+  "id": "cloudrac3r/NoSafariFormKeyboard",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/cloudrac3r/NoSafariFormKeyboard",
+      "owner": "cloudrac3r",
+      "description": "iOS jailbreak tweak to remove the Prev/Next/Done form buttons above the Safari keyboard",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-27T06:15:34Z",
+      "created_at": "2026-09-23T06:27:47Z",
+      "default_branch": "main",
+      "size_kb": 25,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "BSD-2-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "COPYING": "BSD-2-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "bdd2ace84907b8dc7d8730093bf3b91bc0040661",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 16
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "moe.cadence.nosafariformkeyboard"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [
+        "com.apple.mobilesafari",
+        "com.apple.webapp"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "UIWebBrowserView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "files_packages",
+      "dev_runtime",
+      "keyboard",
+      "safari",
+      "debugging",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "keyboard": 1,
+      "safari": 1,
+      "files_packages": 2,
+      "debugging": 1,
+      "phone_messages": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

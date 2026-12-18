@@ -1,0 +1,129 @@
+{
+  "id": "Uraniumm/PrisonFLEX",
+  "platform": "ios",
+  "curated": {
+    "summary": "3-finger long-press on key windows opens FLEX in its window scene (jailed/sideload injection use).",
+    "summary_ko": "세 손가락 길게 눌러 FLEX(MIT). 씬 지정 showExplorerFromScene 예.",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "debugging"
+    ],
+    "notes": "Same %property gesture pattern as FLEXall; adds showExplorerFromScene:.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Uraniumm/PrisonFLEX",
+      "owner": "Uraniumm",
+      "description": "A lightweight FLEX loader for iOS apps, built for jailed tweak injection and LiveContainer-style environments, with support for rootless jailbroken devices.",
+      "language": "Shell",
+      "license": "MIT",
+      "stars": 30,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-13T23:54:55Z",
+      "created_at": "2025-10-13T15:46:26Z",
+      "default_branch": "main",
+      "size_kb": 40,
+      "topics": [
+        "debugging",
+        "flex",
+        "flexloader",
+        "ios",
+        "jailbreak-tweak",
+        "jailed-tweak",
+        "livecontainer",
+        "objective-c",
+        "reverse-engineering",
+        "rootless",
+        "sideloading",
+        "theos",
+        "tweak-injection"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "3b756fac9df09299c8ab2eae6ffa3a5d62e15246",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 53
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.jailedutils.prisonflex"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "library",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UIWindow"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "gestures",
+      "floating_windows",
+      "files_packages",
+      "system_utility",
+      "debugging"
+    ],
+    "category_scores": {
+      "gestures": 2,
+      "floating_windows": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "debugging": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

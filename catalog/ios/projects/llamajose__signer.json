@@ -1,0 +1,107 @@
+{
+  "id": "llamajose/signer",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/llamajose/signer",
+      "owner": "llamajose",
+      "description": "On-device iOS app signer. Sign and install IPAs on your iPhone with an Apple ID or your own .p12. Needs a computer only once, for the pairing file. AltStore/SideStore sources, tweak injection, Cydia/Sileo repos, auto-refresh and auto-update.",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 5,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-17T00:57:38Z",
+      "created_at": "2026-11-16T06:31:57Z",
+      "default_branch": "main",
+      "size_kb": 1398,
+      "topics": [
+        "altstore",
+        "app-signing",
+        "code-signing",
+        "ellekit",
+        "ios",
+        "ios-app",
+        "ipa",
+        "ipa-installer",
+        "iphone",
+        "rust",
+        "sideload",
+        "sideloading",
+        "sidestore",
+        "swiftui",
+        "tweak-injection",
+        "uniffi"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "vendor/isideload/LICENSE": "MIT",
+      "vendor/apple-codesign-quick/LICENSE": "GPL-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "4d1d2468449d3348094ee03f5c63cb43fbb2b8ff",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 10752,
+      "C": 3,
+      "Objective-C": 28
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UIViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "actions_automation",
+      "safari",
+      "tweak_prefs"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "safari": 1,
+      "tweak_prefs": 1,
+      "files_packages": 3,
+      "shortcuts": 1,
+      "debugging": 1,
+      "dev_runtime": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "AnemoneTeam/Anemone-OSS",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "Anemone (OSS components)",
+    "summary": "Open-source core of the Anemone theme engine (iOS 7-10): NSBundle/CGImageSource resource redirection to /Library/Themes, Optitheme cache, live reload, badges/page dots/clock/calendar theming.",
+    "summary_ko": "Anemone 테마 엔진(iOS 7~10) 오픈소스 코어: NSBundle/CGImageSource 리소스 리다이렉트, Optitheme 캐시, 리스프링 없는 적용, 배지/페이지 점/시계/캘린더 테마.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "archived",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "7.0",
+    "ios_max": "10.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "package_ids": [
+      "com.anemonetheming.anemone"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "com.rpetrich.rocketbootstrap",
+      "pincrush"
+    ],
+    "categories": [
+      "theming",
+      "homescreen"
+    ],
+    "features": [
+      "IOS-THEMING-ANEMONE-BUNDLEREDIRECT-001",
+      "IOS-THEMING-ANEMONE-CGIMAGE-002",
+      "IOS-THEMING-ANEMONE-NORESPRING-003"
+    ],
+    "keywords": [
+      "Anemone",
+      "theme engine",
+      "테마 엔진"
+    ],
+    "related": [
+      "ArtikusHG/NeonBoard"
+    ],
+    "alternatives": [
+      "ArtikusHG/NeonBoard"
+    ],
+    "notes": "GPL-3.0; legacy (iOS 7-10). NeonBoard is the modern (iOS 11+) equivalent using _LSBoundIconInfo/_UIAssetManager. Badges.xm/PageDots.xm/Clock.xm/Calendar.xm not analysed."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/AnemoneTeam/Anemone-OSS",
+      "owner": "AnemoneTeam",
+      "description": "Open Source components from Anemone, a theming engine for iOS 7 - 10",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 55,
+      "forks": 15,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-05-31T22:33:10Z",
+      "created_at": "2017-02-02T01:28:30Z",
+      "default_branch": "master",
+      "size_kb": 158,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "11af91106575aeffb6835b5370deed59bda6d1f3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C++": 862,
+      "Logos": 1478,
+      "Header": 610
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.anemonetheming.anemone"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.rpetrich.rocketbootstrap",
+        "firmware",
+        "mobilesubstrate",
+        "pincrush"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "backboardd"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "mach",
+      "objc",
+      "rocketbootstrap",
+      "sys"
+    ],
+    "hooked_classes": [
+      "NSBundle",
+      "SBCalendarApplicationIcon",
+      "SBClockApplicationIconImageView",
+      "SBIconBadgeView",
+      "SBIconListPageControl",
+      "SBIconView",
+      "SBLockScreenViewController",
+      "SpringBoard",
+      "UIApplication"
+    ],
+    "hooked_class_count": 9,
+    "hook_method_count": 20,
+    "categories_auto": [
+      "homescreen",
+      "springboard",
+      "lockscreen",
+      "files_packages",
+      "dev_runtime",
+      "folders"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 6,
+      "folders": 1,
+      "lockscreen": 2,
+      "theming": 1,
+      "files_packages": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

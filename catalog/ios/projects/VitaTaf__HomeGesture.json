@@ -1,0 +1,146 @@
+{
+  "id": "VitaTaf/HomeGesture",
+  "platform": "ios",
+  "curated": {
+    "name": "HomeGesture (VitaTaf)",
+    "summary": "Minimal iOS 11-12 tweak enabling iPhone X home gestures on Home-button devices.",
+    "summary_ko": "홈 버튼 기기에서 iPhone X 홈 제스처를 켜는 최소 구현(iOS 11-12, GPL). BSPlatform homeButtonType 위장 기법의 원조 참고용.",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "11.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "categories": [
+      "gestures",
+      "hardware_buttons"
+    ],
+    "features": [
+      "IOS-GESTURES-HOMEGESTURE-ENABLE-001"
+    ],
+    "alternatives": [
+      "duraidabdul/Neptune",
+      "midnightchip/HomeGesture-Full",
+      "brian9206/HomeDockX"
+    ],
+    "notes": "Old (iOS 11-12) and superseded by HomeGesture-Full/Neptune; GPL-3.0. Kept as the smallest readable reference of the technique.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/VitaTaf/HomeGesture",
+      "owner": "VitaTaf",
+      "description": "Enable iPhone X home gesture on other devices.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 51,
+      "forks": 29,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-12-07T08:00:24Z",
+      "created_at": "2018-01-23T21:00:34Z",
+      "default_branch": "master",
+      "size_kb": 21,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "f29b8e654aeb4c9a7f3e265de8b4c57bd2804c9f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 192
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.VitaTaf.HomeGesture"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "BSPlatform",
+      "CCUIModularControlCenterOverlayViewController",
+      "CCUIOverlayStatusBarPresentationProvider",
+      "CCUIStatusBarStyleSnapshot",
+      "MTLumaDodgePillView",
+      "NCNotificationListSectionRevealHintView",
+      "SBAppSwitcherSettings",
+      "SBClickGestureRecognizer",
+      "SBCoverSheetSlidingViewController",
+      "SBDashBoardTeachableMomentsContainerViewController",
+      "SBDashBoardViewController",
+      "SBDashboardHomeAffordanceView",
+      "SBFluidSwitcherViewController",
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions",
+      "SBLockHardwareButtonActions",
+      "SBPressGestureRecognizer",
+      "SBSceneHandle",
+      "SBWorkspaceDefaults",
+      "SpringBoard",
+      "UIStatusBarServiceItemView"
+    ],
+    "hooked_class_count": 21,
+    "hook_method_count": 27,
+    "categories_auto": [
+      "hardware_buttons",
+      "statusbar",
+      "controlcenter",
+      "gestures",
+      "lockscreen",
+      "multitasking"
+    ],
+    "category_scores": {
+      "springboard": 4,
+      "lockscreen": 5,
+      "statusbar": 7,
+      "controlcenter": 6,
+      "notifications": 3,
+      "gestures": 6,
+      "hardware_buttons": 10,
+      "multitasking": 5,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "debugging": 1,
+      "siri_search": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

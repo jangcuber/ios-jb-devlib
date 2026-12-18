@@ -1,0 +1,182 @@
+{
+  "id": "andyching168/stagepad",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-EXTINPUT-STAGEPAD-VHID-001",
+      "IOS-KEYBOARD-STAGEPAD-KEEPSWKB-001"
+    ],
+    "categories": [
+      "external_input",
+      "ipados",
+      "system_utility",
+      "keyboard"
+    ],
+    "ios_min": "17.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "17.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 17.0); README requires iPadOS 17.0, Dopamine rootless + ElleKit + TrollStore; TARGET latest:15.0."
+      }
+    ],
+    "rootful": false,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "ellekit"
+    ],
+    "package_ids": [
+      "tw.andyching.keepmykeyboard"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "Stagepad",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "active (last push 2026-08; iPadOS 17)",
+    "code_quality": "high",
+    "summary": "Turns the iPad screen into a virtual trackpad for Stage Manager external displays: root daemon creates an IOHIDUserDevice mouse, TrollStore app sends deltas over a 0600 Unix socket; optional tweak keeps the software keyboard with pointer/external display. MIT.",
+    "summary_ko": "iPad 화면을 외장 디스플레이용 가상 트랙패드로. 루트 데몬이 IOHIDUserDevice 가상 마우스 생성, TrollStore 앱이 Unix 소켓으로 입력 전달. 포인터 연결 시에도 화면 키보드 유지 트윅 포함. MIT.",
+    "risk": "Daemon requires private HID entitlements; runs as root.",
+    "related": [
+      "khanhduytran0/TrollPad"
+    ],
+    "alternatives": [],
+    "notes": "Only open virtual-HID implementation in this group; well documented (RESEARCH.md, probes).",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/andyching168/stagepad",
+      "owner": "andyching168",
+      "description": "Use your iPad as a virtual trackpad for Stage Manager external displays.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-13T08:39:29Z",
+      "created_at": "2026-08-13T08:39:10Z",
+      "default_branch": "main",
+      "size_kb": 63,
+      "topics": [
+        "ellekit",
+        "ipad",
+        "ipados",
+        "jailbreak-tweak",
+        "stage-manager",
+        "theos",
+        "trollstore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "2a1fbb75284a255e07319e7126e08768db06e543",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 168,
+      "C": 159,
+      "Objective-C": 1174,
+      "Header": 103
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "tw.andyching.keepmykeyboard"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "firmware"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "IOKit",
+      "UIKit",
+      "dispatch",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "UIKeyboardImpl",
+      "UIKeyboardVisualModeManager"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "keyboard",
+      "ipados",
+      "external_input",
+      "dev_runtime",
+      "multitasking",
+      "display"
+    ],
+    "category_scores": {
+      "multitasking": 1,
+      "keyboard": 5,
+      "display": 1,
+      "files_packages": 1,
+      "ipados": 4,
+      "external_input": 2,
+      "system_utility": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

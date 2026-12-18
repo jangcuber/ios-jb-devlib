@@ -1,0 +1,83 @@
+[
+  {
+    "project": "itsAllexB/SplitViewEnabler-iOS12",
+    "commit": "ae7e89ac1ba5f95ae02fa023df0a0e517bc2a43d",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-IPADOS-SPLITVIEWENABLER-MEDUSA-001",
+    "name_ko": "Slide Over만 되는 iPad에서 Split View 활성화 (medusaCapabilities)",
+    "name_en": "Raise iPad Medusa capability to enable Split View on Slide-Over-only iPads",
+    "category": "ipados",
+    "subcategories": [
+      "multitasking"
+    ],
+    "keywords": [
+      "split view",
+      "화면 분할",
+      "스플릿 뷰 활성화",
+      "iPad mini 2",
+      "medusaCapabilities",
+      "SBPlatformController",
+      "MedusaPinnedAppCapability",
+      "_updateMedusaEnablementAndNotify:",
+      "slide over"
+    ],
+    "summary": "Research notes in the source: on iOS 12.5 SpringBoard, -[SBPlatformController init] computes _medusaCapabilities from MobileGestalt (MedusaFloatingLiveAppCapability=1 Slide Over, MedusaPinnedAppCapability=2 Split View, MedusaOverlayAppCapability=3 Slide Over on Split View) and every gate reads the getter. The tweak hooks only -medusaCapabilities and raises it to the configured mode (2 or 3) when stock >= 1 (never lowers, never enables on devices without Slide Over). Per-app gating (isMedusaCapable) is left alone. On prefs change it calls -[SBMainWorkspace _updateMedusaEnablementAndNotify:YES] so the change applies without respring.",
+    "call_flow": "SpringBoard gates -> -[SBPlatformController medusaCapabilities] -> hook: max(stock, mode) -> Split View allowed; prefs Darwin notif -> SBMainWorkspace _updateMedusaEnablementAndNotify:",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-80",
+        "role": "whole tweak incl. research notes"
+      }
+    ],
+    "classes": [
+      "SBPlatformController",
+      "SBMainWorkspace"
+    ],
+    "methods": [
+      "-medusaCapabilities",
+      "-_updateMedusaEnablementAndNotify:"
+    ],
+    "functions": [
+      "CFPreferencesCopyAppValue",
+      "CFNotificationCenterAddObserver"
+    ],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.itsallexb.splitviewenabler keys enabled, mode (0/2/3); Darwin notification com.itsallexb.splitviewenabler/prefschanged.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": "12.5.x",
+      "notes": "control Depends firmware (>= 12.0), (<< 13.0); research comments for iOS 12.5.x SpringBoard 3757.146.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0-or-later: copying makes your tweak GPL; the mechanism (one getter hook) is trivial to re-implement.",
+    "reuse_value": 3,
+    "disable_method": "Settings > Split View > enabled off (applies live) or mode 0; uninstall.",
+    "test_method": "On iPad mini 2 iOS 12: drag an app from dock to screen edge -> Split View pin appears.",
+    "known_issues": "iOS 12 only; low-RAM devices may kill split apps.",
+    "alternatives": [
+      "IOS-IPADOS-TROLLPAD-MEDUSA-001",
+      "IOS-IPADOS-MILKYWAY-MEDUSA-001"
+    ],
+    "comparison": "Hooking the single getter (this repo) is the minimal and safest approach where the device already supports Slide Over; TrollPad must override many more gates because iPhones have medusa capability 0."
+  }
+]

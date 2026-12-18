@@ -1,0 +1,106 @@
+{
+  "id": "majd/libTransLock",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Brute-forces the 4-digit passcode on iOS 8.",
+    "summary_ko": "iOS 8 4자리 암호 무차별 대입",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "lockscreen"
+    ],
+    "license_verified": "GPL-2.0 (GitHub)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "auth bypass",
+    "notes": "Policy: excluded from the library (no feature records). Authentication bypass.",
+    "features": [],
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/majd/libTransLock",
+      "owner": "majd",
+      "description": "Bruteforce the 4-digit passcode on iOS 8",
+      "language": "Logos",
+      "license": "GPL-2.0",
+      "stars": 121,
+      "forks": 64,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2015-09-09T15:19:34Z",
+      "created_at": "2015-03-23T14:29:44Z",
+      "default_branch": "master",
+      "size_kb": 168,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-2.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "bbd2c97e5e003e7a4c879c8bb58471e3ee3d9eb1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 67
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.freemanrepo.translock"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "SBFDeviceLockController",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "springboard",
+      "lockscreen",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "lockscreen": 2,
+      "animations": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

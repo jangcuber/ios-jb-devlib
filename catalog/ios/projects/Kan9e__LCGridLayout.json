@@ -1,0 +1,100 @@
+{
+  "id": "Kan9e/LCGridLayout",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "LCGridLayout",
+    "summary": "Host-side UI plugin for LiveContainer 3.8+: home-screen-style icon grid for the app list (AGPL-3.0).",
+    "summary_ko": "LiveContainer 3.8+ 호스트 UI 플러그인: '내 앱' 목록을 홈 화면식 아이콘 그리드로(AGPL-3.0).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "app_dev",
+      "homescreen"
+    ],
+    "notes": "Not a jailbreak tweak; LiveContainer plugin. AGPL.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "AGPL-3.0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Kan9e/LCGridLayout",
+      "owner": "Kan9e",
+      "description": "LiveContainer 3.8.0 的图标网格插件：桌面式应用排列、搜索、自定义背景、一键恢复原生列表；不改 IPA、不 hook 任何方法。",
+      "language": "Objective-C",
+      "license": "AGPL-3.0",
+      "stars": 116,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-29T10:05:11Z",
+      "created_at": "2026-11-06T03:14:39Z",
+      "default_branch": "main",
+      "size_kb": 410,
+      "topics": [
+        "dylib",
+        "ios",
+        "livecontainer",
+        "springboard",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "433bc9df9d5ef7f890e536ba0ea757e791cacd27",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 1163
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "LocalAuthentication",
+      "PhotosUI",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "settings_app",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "settings_app": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

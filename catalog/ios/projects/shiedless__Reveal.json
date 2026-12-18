@@ -1,0 +1,117 @@
+{
+  "id": "shiedless/Reveal",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/shiedless/Reveal",
+      "owner": "shiedless",
+      "description": "Minimal read-only skeleton overlay for UE4 on iOS: Metal + ImGui, Theos tweak",
+      "language": "C++",
+      "license": "MIT",
+      "stars": 9,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-30T16:57:48Z",
+      "created_at": "2026-09-22T12:05:04Z",
+      "default_branch": "main",
+      "size_kb": 671,
+      "topics": [
+        "cpp",
+        "imgui",
+        "ios",
+        "metal",
+        "reverse-engineering",
+        "theos",
+        "unreal-engine-4"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "abc0770f9b73bf9beafab682b0a9f6c706e6249e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 12563,
+      "C++": 28184,
+      "Objective-C++": 775
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.reveal.esp"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.tencent.ig"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Carbon",
+      "Metal",
+      "MetalKit",
+      "QuartzCore",
+      "UIKit",
+      "mach",
+      "simd"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "gestures",
+      "display",
+      "theming",
+      "camera",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "gestures": 1,
+      "display": 1,
+      "theming": 1,
+      "camera": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

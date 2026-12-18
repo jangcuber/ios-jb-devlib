@@ -1,0 +1,81 @@
+[
+  {
+    "id": "IOS-STATUSBAR-DISCORDSTT-SCROLLTOTOP-001",
+    "name_ko": "앱 안에서 상태바 탭으로 맨 위/최신으로 스크롤 (UIStatusBarManager handleTapAction:, Discord)",
+    "name_en": "In-app status bar tap scrolls to top / latest message (UIStatusBarManager handleTapAction:, Discord)",
+    "category": "app_tweaks_social",
+    "subcategories": [
+      "statusbar",
+      "gestures"
+    ],
+    "keywords": [
+      "status bar tap scroll to top",
+      "상태바 탭 맨 위로",
+      "UIStatusBarManager handleTapAction",
+      "scrollsToTop custom",
+      "Discord",
+      "DCDMessageViewController",
+      "React Native onChatScrollPosition",
+      "inverted table view"
+    ],
+    "summary": "Tracks DCDMessageViewController instances (inverted chat vs others) in viewDidAppear/viewWillDisappear and hooks -[UIStatusBarManager handleTapAction:] in the Discord process: for the inverted chat list it informs React Native via onChatScrollPosition (isNearTop) and scrolls to the last row (visual top), otherwise scrolls to row 0. Example of using the per-app status bar tap callback when the app's own scrollsToTop doesn't work.",
+    "project": "DimitarNestorov/DiscordScrollToTop",
+    "commit": "6897399b30a908a3601b26acdf7053f451a4849e",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-71",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "UIStatusBarManager",
+      "DCDMessageViewController",
+      "UITableView"
+    ],
+    "methods": [
+      "-handleTapAction:",
+      "-viewDidAppear:",
+      "-viewWillDisappear:",
+      "-scrollToRowAtIndexPath:atScrollPosition:animated:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.hammerandchisel.discord"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 13.0 (UIStatusBarManager handleTapAction: exists iOS 13+)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "EUPL-1.2",
+    "reuse": "adapt",
+    "reuse_notes": "EUPL-1.2 copyleft: derivatives under EUPL or a listed compatible licence (GPL-2.0/3.0 etc.).",
+    "reuse_value": 2,
+    "disable_method": "Uninstall.",
+    "test_method": "Tap status bar in Discord chat: jumps.",
+    "known_issues": "Depends on Discord private classes (app updates break it).",
+    "alternatives": [
+      "IOS-STATUSBAR-TRIGGR-RELAYTAP-001",
+      "IOS-STATUSBAR-FLEXING-LONGPRESS-001"
+    ],
+    "comparison": "Same app-side hook site (UIStatusBarManager handleTapAction:) as Triggr's relay and FLEXing's receiver; here the action is consumed in-app instead of relayed.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

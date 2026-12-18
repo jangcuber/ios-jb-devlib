@@ -1,0 +1,57 @@
+{
+  "id": "error-handling",
+  "platform": "ios",
+  "name": "Error handling & fail-closed guards",
+  "name_ko": "오류 처리 / 페일 클로즈드 가드",
+  "summary": "Objective-C + Swift helpers: NSClassFromString/respondsToSelector guards returning NSError, signature-checked NSInvocation calls (DLInvoke), safe KVC, @try/@catch boundary (DLTry, DL_GUARD macros for Logos hook bodies) with logging, in-memory per-label circuit breaker + global kill switch, Swift Result wrappers (dlClass, dlSelector, dlRun, Result.catching, dlTryObjC). README explains why exceptions in SpringBoard hooks cause respring loops and what @catch cannot catch.",
+  "keywords": [
+    "error handling",
+    "NSError",
+    "NSException",
+    "@try",
+    "@catch",
+    "respring loop",
+    "safe mode",
+    "fail closed",
+    "circuit breaker",
+    "kill switch",
+    "NSClassFromString",
+    "respondsToSelector",
+    "NSInvocation",
+    "valueForKey",
+    "Result",
+    "Swift",
+    "오류 처리",
+    "예외",
+    "리스프링 루프",
+    "안전 모드"
+  ],
+  "language": "Objective-C, Swift",
+  "files": [
+    "src/DLErrorHandling.h",
+    "src/DLErrorHandling.m",
+    "src/DLResult.swift",
+    "src/DLResult+ObjC.swift"
+  ],
+  "license": "MIT",
+  "provenance": [],
+  "requires": {
+    "objc_arc": true,
+    "ios_min": "13.0",
+    "frameworks": [
+      "Foundation"
+    ]
+  },
+  "related_components": [
+    "safe-mode",
+    "local-log"
+  ],
+  "build_status": "build_verified",
+  "build_notes": "2026-12-18: compiled with 0 warnings in (1) Logos tweak probe using DL_GUARD/DL_GUARD_END + DLValueForKey, TARGET iphone:clang:16.5:15.0 ARCHS arm64 arm64e rootless -> .deb; (2) ios-app-objc (ObjC, 16.5 SDK); (3) swiftui-app / ipados-app / automation-approval-app (DLResult.swift + DLResult+ObjC.swift via bridging header, Xcode iPhoneOS27.3.sdk). Compile-only: no runtime/device test.",
+  "usage": "Add \"error-handling\" to a template's components; compile devlib/error-handling/DLErrorHandling.m with -fobjc-arc -Idevlib/error-handling. Swift: add DLResult.swift (no bridging) and optionally DLResult+ObjC.swift with DLErrorHandling.h in the bridging header.",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5 (ObjC/Logos), iPhoneOS27.3 (Swift)",
+    "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)"
+  }
+}

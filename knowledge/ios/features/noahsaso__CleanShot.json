@@ -1,0 +1,101 @@
+[
+  {
+    "id": "IOS-PHOTOS-CLEANSHOT-NOSTATUSBAR-001",
+    "name_ko": "상태바 없이 스크린샷 저장(상단 20pt 잘라내기) — SBScreenShotter saveScreenshot: 대체 + SBScreenFlash",
+    "name_en": "Save screenshots without the status bar (crop top 20 pt) — replace SBScreenShotter -saveScreenshot: and flash via SBScreenFlash",
+    "category": "photos",
+    "subcategories": [
+      "screenshot",
+      "statusbar"
+    ],
+    "keywords": [
+      "screenshot without status bar",
+      "상태바 없는 스크린샷",
+      "스크린샷 자르기",
+      "screenshot crop",
+      "SBScreenShotter",
+      "saveScreenshot:",
+      "SBScreenFlash",
+      "flashWhiteWithCompletion:",
+      "_UICreateScreenUIImage",
+      "UIImageWriteToSavedPhotosAlbum",
+      "스크린샷 플래시"
+    ],
+    "summary": "Replaces SBScreenShotter -saveScreenshot: (the pre-iOS 9.x SpringBoard screenshot saver). If the frontmost app hides its status bar it calls %orig; otherwise it grabs the screen with the private _UICreateScreenUIImage(), triggers the white flash itself ([SBScreenFlash mainScreenFlasher] or +sharedInstance, -flashWhiteWithCompletion: or -flash depending on availability), crops the top 20 pt * screen scale with CGImageCreateWithImageInRect and writes the result with UIImageWriteToSavedPhotosAlbum. Because the stock saver is skipped, this is also the hook point where the flash could be omitted.",
+    "call_flow": "home+lock -> SBScreenShotter -saveScreenshot: (hooked) -> frontmost app statusBarHidden ? %orig : _UICreateScreenUIImage -> SBScreenFlash flash -> crop 20pt*scale -> UIImageWriteToSavedPhotosAlbum",
+    "project": "noahsaso/CleanShot",
+    "commit": "ec93676b90aa05e1f3d30ac64ac70542b201aa0a",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-58",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "SBScreenShotter",
+      "SBScreenFlash",
+      "SpringBoard",
+      "SBApplication"
+    ],
+    "methods": [
+      "-saveScreenshot:",
+      "+mainScreenFlasher",
+      "+sharedInstance",
+      "-flashWhiteWithCompletion:",
+      "-flash",
+      "-_accessibilityFrontMostApplication",
+      "-statusBarHidden"
+    ],
+    "functions": [
+      "_UICreateScreenUIImage",
+      "CGImageCreateWithImageInRect",
+      "UIImageWriteToSavedPhotosAlbum"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoreGraphics"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "No TARGET/firmware bound; ARCHS armv7 armv7s arm64 and SBScreenShotter (replaced by SBScreenshotManager in later iOS) place it in the iOS 7-8 era, but there is no explicit gate.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README: 'Automatically remove your status bar when you take a screenshot!' (no version claim)."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "control Architecture iphoneos-arm; legacy theos layout (include theos/makefiles)."
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, 2017 Noah Saso). Code targets dead SpringBoard classes; reuse the idea, not the hook site.",
+    "reuse_value": 1,
+    "disable_method": "Uninstall the package (no prefs).",
+    "test_method": "On a legacy device take a screenshot in an app with a status bar: saved image height is screen height minus 20 pt and the flash still appears.",
+    "known_issues": "Hard-coded 20 pt (wrong for notched devices); SBScreenShotter does not exist on modern iOS (use SBScreenshotManager / SSScreenCapturer); image is saved twice-free but metadata/HDR from the stock path is lost.",
+    "alternatives": [
+      "IOS-PHOTOS-XRKIT-NOSSPREVIEW-003"
+    ],
+    "comparison": "Historical example of replacing the whole save routine. On iOS 11+ prefer xrkit's single-boolean SSScreenCapturer hook to change preview behaviour and keep Apple's saver.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

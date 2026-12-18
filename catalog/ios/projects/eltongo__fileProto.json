@@ -1,0 +1,92 @@
+{
+  "id": "eltongo/fileProto",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/eltongo/fileProto",
+      "owner": "eltongo",
+      "description": "Source code for fileProto tweak",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 7,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-05-24T04:15:51Z",
+      "created_at": "2016-08-24T18:58:24Z",
+      "default_branch": "master",
+      "size_kb": 13,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "c3a0ac4ba95cd0270d50648e14f2105442a9c6cd",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 133,
+      "Header": 23
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.eltongoci.fileproto"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.mobilesafari"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "objc"
+    ],
+    "hooked_classes": [
+      "BrowserController",
+      "TabDocument"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "safari",
+      "debugging"
+    ],
+    "category_scores": {
+      "safari": 5,
+      "debugging": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

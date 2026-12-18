@@ -1,0 +1,81 @@
+{
+  "id": "hw-buttons",
+  "platform": "ios",
+  "name": "Hardware button gestures",
+  "name_ko": "물리 버튼 이벤트 처리 (볼륨/측면 버튼 길게 누르기·조합)",
+  "summary": "DLPressStateMachine (pure Foundation, host-tested): debounce, single/double/triple, long-press began/ended. DLHardwareButtons.x: SpringBoard hooks installed on demand - -[SpringBoard _handlePhysicalButtonEvent:] raw UIPress types 102/103/104 (observe-only, chords volume-both / side+volume), SBVolumeHardwareButton volumeIncreasePress:/volumeDecreasePress: to optionally consume volume presses (fallback event source). Side button is observe-only.",
+  "keywords": [
+    "volume button",
+    "볼륨 버튼",
+    "long press",
+    "길게 누르기",
+    "double press",
+    "combo",
+    "조합",
+    "SBVolumeHardwareButton",
+    "volumeIncreasePress",
+    "_handlePhysicalButtonEvent",
+    "UIPressesEvent",
+    "UIPress type 102 103 104",
+    "side button",
+    "lock button",
+    "debounce",
+    "state machine"
+  ],
+  "language": "Objective-C/Logos",
+  "files": [
+    "src/DLPressStateMachine.h",
+    "src/DLPressStateMachine.m",
+    "src/DLHardwareButtons.h",
+    "src/DLHardwareButtons.x",
+    "tests/test_press_state_machine.m"
+  ],
+  "depends_on": [
+    "CydiaSubstrate/ElleKit (Logos)",
+    "UIKit",
+    "QuartzCore"
+  ],
+  "license": "MIT",
+  "provenance": [
+    {
+      "project": "Jond-ie/triggr",
+      "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+      "path": "Tweak/Tweak.x:1379-1433,1529-1545,1600-1700,2520-2530",
+      "relation": "inspired-by",
+      "license": "GPL-3.0",
+      "notes": "hook sites, UIPress type numbers and the warning that Face ID side presses / SOS need version-specific handling; state machine and combo logic written independently"
+    }
+  ],
+  "provenance_note": "original code written for devlib (MIT). GPL/AGPL projects listed are studied for mechanism/facts only; nothing copied.",
+  "private_api": [
+    {
+      "symbol": "-[SpringBoard _handlePhysicalButtonEvent:] + UIPress.type 102 (vol up) / 103 (vol down) / 104 (side)",
+      "evidence": "source_analysis",
+      "source": "Jond-ie/triggr Tweak/Tweak.x:1383-1433, 2520-2525",
+      "ios": "triggr 1.x targets iOS 15-18 (README/CHANGELOG developer_claim); earlier iOS null"
+    },
+    {
+      "symbol": "SBVolumeHardwareButton -volumeIncreasePress: / -volumeDecreasePress: (UIGestureRecognizer arg)",
+      "evidence": "source_analysis",
+      "source": "Jond-ie/triggr Tweak/Tweak.x:1529-1545",
+      "ios": "iOS 15-18 per triggr (developer_claim); not checked for <15"
+    },
+    {
+      "symbol": "SBLockHardwareButton -buttonDown:/-singlePress:, SBLockHardwareButtonActions (NOT hooked here)",
+      "evidence": "source_analysis",
+      "source": "Jond-ie/triggr Tweak/Tweak.x:1607-1700 (iOS 16.7/18 differences noted in comments)",
+      "ios": "version-specific"
+    }
+  ],
+  "build_status": "build_verified",
+  "build_check": "compiled (-Werror, arm64+arm64e, rootless, TARGET iphone:clang:16.5:15.0) inside templates common-library; .deb produced on 2026-12-18; not run on a device; host test: clang -fobjc-arc tests/test_press_state_machine.m -> 6/6 PASS on macOS (Xcode 27.3) 2026-12-18",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "archs": "arm64 arm64e",
+    "scheme": "rootless"
+  },
+  "date": "2026-12-18",
+  "usage": "DLHWButtonsInstall(^(DLHWButton b, NSInteger g){ if (b==DLHWButtonVolumeUp && g==DLPressGestureLongBegan) ...; }); DLHWButtonsSetVolumeConsumer(^BOOL(DLHWButton b){ return NO; });"
+}

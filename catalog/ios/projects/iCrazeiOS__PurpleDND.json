@@ -1,0 +1,106 @@
+{
+  "id": "iCrazeiOS/PurpleDND",
+  "platform": "ios",
+  "curated": {
+    "summary": "Recolors Do Not Disturb UI purple.",
+    "summary_ko": "방해금지 UI 보라색(라이선스 없음).",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "categories": [
+      "notifications",
+      "theming"
+    ],
+    "notes": "No licence.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iCrazeiOS/PurpleDND",
+      "owner": "iCrazeiOS",
+      "description": "Jailbreak tweak: Turn the status bar DND icon purple",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-10-26T04:26:23Z",
+      "created_at": "2025-10-26T04:26:22Z",
+      "default_branch": "main",
+      "size_kb": 1,
+      "topics": [
+        "ios-tweak",
+        "jailbreak-tweak",
+        "objective-c",
+        "theos",
+        "theos-tweak",
+        "uikit"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "9887af85b6d76ac6a6ccd0555d53f50c5edc0fe7",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 30
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.icraze.purplednd"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "_UIStatusBarImageView",
+      "_UIStatusBarIndicatorQuietModeItem"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "statusbar",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 5
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

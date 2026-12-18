@@ -1,0 +1,79 @@
+[
+  {
+    "project": "xxhhlk/TapticBoard",
+    "commit": "78b160f4809a172e22998173433d44532d05a80a",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-HAPTICS-TAPTICBOARD-KEYHAPTIC-001",
+    "name_ko": "키보드 타이핑 햅틱 강도/스타일 변경",
+    "name_en": "Custom keyboard typing haptic style",
+    "category": "haptics",
+    "subcategories": [
+      "keyboard"
+    ],
+    "keywords": [
+      "keyboard haptic",
+      "키보드 진동",
+      "타이핑 햅틱",
+      "_UIKeyboardFeedbackGenerator",
+      "_playFeedbackForActionType:withCustomization:",
+      "UIImpactFeedbackGenerator",
+      "Soft Rigid",
+      "haptic feedback"
+    ],
+    "summary": "Hooks the private _UIKeyboardFeedbackGenerator -_playFeedbackForActionType:withCustomization: (called for each key press when system keyboard haptics play) and, after %orig, fires a cached UIImpactFeedbackGenerator with the user's style (Light/Medium/Heavy/Soft/Rigid) and re-prepares it. Style read via CFPreferencesCopyAppValue(com.xxhhlk.tapticboard) and reloaded on Darwin com.xxhhlk.tapticboard.preferencesChanged; skips backboardd/CommCenter/wifid.",
+    "call_flow": "key press -> _UIKeyboardFeedbackGenerator _playFeedbackForActionType:withCustomization: (hooked) -> %orig -> UIImpactFeedbackGenerator impactOccurred",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-118",
+        "role": "hook + prefs"
+      }
+    ],
+    "classes": [
+      "_UIKeyboardFeedbackGenerator",
+      "UIImpactFeedbackGenerator"
+    ],
+    "methods": [
+      "-_playFeedbackForActionType:withCustomization:",
+      "-impactOccurred",
+      "-prepare"
+    ],
+    "functions": [
+      "CFPreferencesCopyAppValue",
+      "CFNotificationCenterAddObserver"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "all processes loading UIKit (no plist filter file in repo)"
+    ],
+    "prefs": "CFPreferences com.xxhhlk.tapticboard key tapticStyle (0-4); Darwin com.xxhhlk.tapticboard.preferencesChanged.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); TARGET 13.7:13.0 (needs iOS 16+ for system keyboard haptics setting? not stated).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Enable keyboard haptics, set style Heavy, type: stronger feedback per key.",
+    "known_issues": "Adds a second haptic on top of the stock one (does not replace it); no TapticBoard.plist filter file present in repo.",
+    "alternatives": []
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "project": "DHowett/preferenceloader",
+    "commit": "c491bfaea2a73368f1b670b7114738e9762b34bd",
+    "license": "LGPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-PREFS-PRELOADER-ENTRY-001",
+    "name_ko": "PreferenceLoader: 설정 앱에 트윅 설정 항목 로드 (/Library/PreferenceLoader/Preferences)",
+    "name_en": "PreferenceLoader: load tweak preference entries into Settings from /Library/PreferenceLoader/Preferences",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "settings_app"
+    ],
+    "keywords": [
+      "preferenceloader",
+      "트윅 설정 등록",
+      "설정 앱 트윅 항목",
+      "PSListController",
+      "PSSpecifier",
+      "entry plist",
+      "/Library/PreferenceLoader/Preferences",
+      "lazyLoadBundle:",
+      "pl_filter CoreFoundationVersion",
+      "PreferenceBundles"
+    ],
+    "summary": "The de-facto mechanism every tweak prefs bundle relies on. Hooks the Settings root list (PrefsListController / PSUIPrefsListController on modern forks) -specifiers: on first call enumerates /Library/PreferenceLoader/Preferences/*.plist, checks pl_filter (CoreFoundationVersion range) via +[PSSpecifier environmentPassesPreferenceLoaderFilter:], converts each 'entry' dict into PSSpecifiers with -specifiersFromEntry:sourcePreferenceLoaderBundlePath:title: (bundle lookup in bundlePath, /Library/PreferenceBundles, /System/Library/PreferenceBundles, or plist-only 'simple' prefs), sorts them, and inserts them as a group into the _specifiers ivar after the TWITTER/General group. PSListController -lazyLoadBundle: is wrapped to show an error pane when a bundle fails to load; -loadSpecifiersFromPlistName:target: and NSBundle +bundleWithPath: add localisation and plist-only prefs support. iPad header tweaks in %group iPad.",
+    "call_flow": "Settings root specifiers (hooked) -> scan PreferenceLoader plists -> filter -> specifiersFromEntry -> insert group -> tap -> lazyLoadBundle: -> tweak PSListController",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "24-130",
+        "role": "root list injection"
+      },
+      {
+        "path": "prefs.xm",
+        "lines": "52-419",
+        "role": "filters, custom/localised bundle controllers, lazy load, entry parsing"
+      }
+    ],
+    "classes": [
+      "PrefsListController",
+      "PSListController",
+      "PrefsRootController",
+      "PSSpecifier",
+      "NSBundle"
+    ],
+    "methods": [
+      "-specifiers",
+      "-specifiersFromEntry:sourcePreferenceLoaderBundlePath:title:",
+      "+environmentPassesPreferenceLoaderFilter:",
+      "-lazyLoadBundle:",
+      "-loadSpecifiersFromPlistName:target:",
+      "+bundleWithPath:",
+      "-getGroup:row:ofSpecifierID:"
+    ],
+    "functions": [
+      "SpecifiersFromPlist",
+      "MSHookIvar"
+    ],
+    "frameworks": [
+      "Preferences"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": "n/a (infrastructure); tweak authors ship layout/Library/PreferenceLoader/Preferences/<Name>.plist with an 'entry' dict.",
+    "ios_versions": {
+      "min": "2.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:2.0:2.0 (this upstream DHowett repo is the legacy rootful version; modern rootless forks exist e.g. ElleKit/Procursus packages). Hooks PrefsListController (pre-iOS 11 name).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "LGPL-3.0: depend on the packaged preferenceloader rather than copying code; copying into a closed tweak requires LGPL compliance.",
+    "reuse_value": 5,
+    "disable_method": "Uninstalling removes all tweak entries from Settings.",
+    "test_method": "Drop a plist with entry{cell=PSLinkCell;bundle=X;isController=1} into /Library/PreferenceLoader/Preferences: entry appears in Settings.",
+    "known_issues": "Upstream is legacy (hard-coded /Library paths, PrefsListController); modern Settings (iOS 18 SwiftUI root) needs updated forks.",
+    "alternatives": []
+  }
+]

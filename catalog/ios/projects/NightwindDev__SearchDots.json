@@ -1,0 +1,145 @@
+{
+  "id": "NightwindDev/SearchDots",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "SearchDots",
+    "summary": "Ports the iOS 16 Home Screen Search pill to iOS 15 by restyling SBIconListPageControl; tap opens Spotlight or App Library.",
+    "summary_ko": "iOS 16 홈 화면 검색 알약을 iOS 15로 포팅(SBIconListPageControl 재구성), 탭 시 Spotlight/앱 보관함.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "archived",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": "15.7",
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.nightwind.searchdots"
+    ],
+    "categories": [
+      "homescreen",
+      "siri_search"
+    ],
+    "features": [
+      "IOS-HOMESCREEN-SEARCHDOTS-PILL-001",
+      "IOS-HOMESCREEN-SEARCHDOTS-TAP-002"
+    ],
+    "keywords": [
+      "SearchDots",
+      "검색 알약"
+    ],
+    "related": [
+      "NightwindDev/VisionSearchPill"
+    ],
+    "alternatives": [
+      "kolbicz/SBTweaker",
+      "ArtikusHG/NeonBoard"
+    ],
+    "notes": "GPL-3.0."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/SearchDots",
+      "owner": "NightwindDev",
+      "description": "Search Pill Ported from iOS 16",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 12,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-09-17T17:43:32Z",
+      "created_at": "2023-05-27T20:10:35Z",
+      "default_branch": "main",
+      "size_kb": 126,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "0b892b342ec1a5276fe6e3af053705ad0323d2d1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 301,
+      "Header": 119,
+      "Objective-C": 173
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.searchdots"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "SBIconListPageControl",
+      "SBRootFolderView",
+      "_UIPageControlContentView"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 15,
+    "categories_auto": [
+      "homescreen",
+      "tweak_prefs",
+      "siri_search"
+    ],
+    "category_scores": {
+      "homescreen": 5,
+      "tweak_prefs": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "zhaojiafu/zhaojiafutheos",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/zhaojiafu/zhaojiafutheos",
+      "owner": "zhaojiafu",
+      "description": "自己学习跟着沐阳学习iOS逆向过程中，模仿frida通用hook，写个theos tweak越狱插件，hook iOS通用一些算法。辅助逆向工具",
+      "language": null,
+      "license": "MulanPSL-2.0",
+      "stars": 47,
+      "forks": 13,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-05-02T05:14:32Z",
+      "created_at": "2025-01-10T02:30:22Z",
+      "default_branch": "main",
+      "size_kb": 4776,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MulanPSL-2.0",
+    "license_class": "unknown",
+    "license_files": {
+      "LICENSE": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "a42eb84ca8024f7858df34bc1ba3e77b35773083",
+    "remote_status": "ok",
+    "languages_loc": {},
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "dev_runtime",
+      "settings_app",
+      "tweak_prefs",
+      "files_packages",
+      "debugging"
+    ],
+    "category_scores": {
+      "settings_app": 1,
+      "tweak_prefs": 1,
+      "files_packages": 1,
+      "debugging": 1,
+      "dev_runtime": 3
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

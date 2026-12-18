@@ -1,0 +1,103 @@
+{
+  "id": "NyaMisty/Surge4Advanced",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Patch for the paid Surge 4 proxy app.",
+    "summary_ko": "Surge 4 패치",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "connectivity"
+    ],
+    "license_verified": "NONE",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "paid-feature unlock",
+    "notes": "Policy: excluded from the library (no feature records). Patching a paid app (description 'Surge 4 Patch'); treated as paid-feature unlock.",
+    "features": [],
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NyaMisty/Surge4Advanced",
+      "owner": "NyaMisty",
+      "description": "Surge 4 Patch",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 163,
+      "forks": 36,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-11-29T07:47:25Z",
+      "created_at": "2021-08-05T04:33:07Z",
+      "default_branch": "master",
+      "size_kb": 12,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "bc402b64574058e64b369c256f5ce6aeb366fb0d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 181
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "moe.misty.surge4-advanced"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.nssurge.inc.surge-ios",
+        "com.nssurge.inc.surge-ios.ne"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation"
+    ],
+    "hooked_classes": [
+      "SGNSARequestHelper",
+      "SGUProFeatureDefine"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [],
+    "category_scores": {},
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

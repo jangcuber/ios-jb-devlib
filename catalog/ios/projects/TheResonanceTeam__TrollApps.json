@@ -1,0 +1,99 @@
+{
+  "id": "TheResonanceTeam/TrollApps",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/TheResonanceTeam/TrollApps",
+      "owner": "TheResonanceTeam",
+      "description": "App Store alternative for TrollStore",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 656,
+      "forks": 32,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-03-13T23:30:16Z",
+      "created_at": "2023-12-05T20:40:20Z",
+      "default_branch": "main",
+      "size_kb": 11397,
+      "topics": [
+        "altstore",
+        "altstore-repo",
+        "altstore-source",
+        "apple",
+        "appstore",
+        "ios",
+        "ios-app",
+        "ios-swift",
+        "ios14",
+        "ios15",
+        "ios16",
+        "ios17",
+        "iphone",
+        "json",
+        "sideload",
+        "sideloading",
+        "sideloading-ipas",
+        "swift",
+        "swiftui",
+        "trollstore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "59c3fc20df2573375cfddcd3501c3d8dae9d8104",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 3477,
+      "Header": 44,
+      "Objective-C": 72
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "files_packages",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "files_packages": 1,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 1,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

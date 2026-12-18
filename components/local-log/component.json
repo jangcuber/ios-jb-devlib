@@ -1,0 +1,30 @@
+{
+  "id": "local-log",
+  "platform": "ios",
+  "name": "Local logging",
+  "name_ko": "로컬 로깅 (os_log + 파일 로그 회전)",
+  "summary": "os_log wrapper (subsystem = bundle id) with optional size-capped, rotated file log under /var/mobile/Library/Logs/<name>/",
+  "keywords": [
+    "log",
+    "os_log",
+    "logging",
+    "file log",
+    "rotation",
+    "debug",
+    "NSLog"
+  ],
+  "language": "Objective-C",
+  "files": [
+    "src/DLLog.h",
+    "src/DLLog.m"
+  ],
+  "depends_on": [
+    "jb-paths"
+  ],
+  "license": "MIT",
+  "provenance": [],
+  "provenance_note": "original code written for devlib; no third-party code copied",
+  "build_status": "build_verified",
+  "build_check": "compiled + linked into templates/tweak-logos-rootless (Theos 13c2237, iPhoneOS16.5 SDK, arm64+arm64e, rootless) and tweak-logos-rootful (iPhoneOS14.5 SDK) on 2026-12-18; not run on a device",
+  "usage": "DLLogSetup(@\"com.me.x\", @\"MyTweak\", 256*1024); DLLog(@\"...\"); DLLogError(@\"...\"); DLLogDebug(@\"...\")"
+}

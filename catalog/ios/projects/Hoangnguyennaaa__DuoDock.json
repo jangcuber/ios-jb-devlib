@@ -1,0 +1,169 @@
+{
+  "id": "Hoangnguyennaaa/DuoDock",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-DOCK-DUODOCK-VERTICAL-001",
+      "IOS-SIRI-DUODOCK-SPOTLIGHT-001"
+    ],
+    "categories": [
+      "dock",
+      "ipados",
+      "theming",
+      "siri_search",
+      "springboard",
+      "homescreen"
+    ],
+    "ios_min": "15.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "15.0-?",
+        "evidence": "source_analysis",
+        "source": "Makefile TARGET latest:15.0; README: optimised for iPadOS 18.6.2 (iPad 9th gen), tested iOS 15.8 iPhone 7 Plus Dopamine rootless (developer_claim)."
+      }
+    ],
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "package_ids": [
+      "com.hoangnguyen.duodock"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "DuoDock",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "maintenance": "active (last push 2026-12; iPadOS 18)",
+    "code_quality": "medium",
+    "summary": "Vertical pill-shaped edge dock for iPad floating dock + Spotlight button + now-playing hub (runtime swizzling). MIT.",
+    "summary_ko": "iPad 플로팅 독을 세로 알약형 가장자리 독으로, Spotlight 버튼, 재생 허브. MIT.",
+    "related": [
+      "khanhduytran0/TrollPad"
+    ],
+    "alternatives": [],
+    "notes": "Large single file with many fallbacks; useful Spotlight-present API probe list.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Hoangnguyennaaa/DuoDock",
+      "owner": "Hoangnguyennaaa",
+      "description": "Modern vertical capsule pill dock tweak with dynamic Spotlight search button for iOS 15 - 16 (Rootless Dopamine / palera1n)",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-04T14:46:19Z",
+      "created_at": "2026-10-28T10:03:03Z",
+      "default_branch": "main",
+      "size_kb": 1029,
+      "topics": [
+        "dock",
+        "dopamine",
+        "ios",
+        "jailbreak",
+        "rootless",
+        "spotlight",
+        "springboard",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "7d9b0e368b022e623711f3c1849e83bd7acedabe",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2494,
+      "Header": 185
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.hoangnguyen.duodock"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "ipados",
+      "siri_search",
+      "dock"
+    ],
+    "category_scores": {
+      "dock": 1,
+      "ipados": 3,
+      "siri_search": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

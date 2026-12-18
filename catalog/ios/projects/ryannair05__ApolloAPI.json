@@ -1,0 +1,107 @@
+{
+  "id": "ryannair05/ApolloAPI",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/ryannair05/ApolloAPI",
+      "owner": "ryannair05",
+      "description": "Use a custom API for Apollo",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 133,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-10-19T02:12:18Z",
+      "created_at": "2023-06-30T22:02:38Z",
+      "default_branch": "master",
+      "size_kb": 81,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "dd39509c2278eb1e101450463e4cd1e676119076",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 23,
+      "Logos": 179,
+      "Objective-C": 173
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ryannair05.apolloapi"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.christianselig.Apollo"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "NSURLSession",
+      "RDKClient",
+      "RDKOAuthCredential",
+      "_TtGC7SwiftUI19UIHostingControllerV6Apollo18WallpaperAlertView_"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "theming",
+      "files_packages",
+      "settings_app",
+      "app_tweaks_social",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "theming": 2,
+      "settings_app": 1,
+      "files_packages": 2,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

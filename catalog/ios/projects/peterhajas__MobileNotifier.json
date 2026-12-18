@@ -1,0 +1,119 @@
+{
+  "id": "peterhajas/MobileNotifier",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/peterhajas/MobileNotifier",
+      "owner": "peterhajas",
+      "description": "iOS Notifications. Done right.",
+      "language": "Objective-C",
+      "license": "BSD-3-Clause",
+      "stars": 304,
+      "forks": 31,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2011-10-17T21:56:21Z",
+      "created_at": "2010-09-11T22:06:51Z",
+      "default_branch": "master",
+      "size_kb": 2456,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "BSD-3-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "BSD-3-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "e1f77bba6f15213d0fd6a3260f15293624e241cd",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2466,
+      "Header": 831,
+      "Logos": 732,
+      "Objective-C++": 85
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.peterhajassoftware.mobilenotifier",
+        "com.peterhajassoftware.mobilenukifier"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "Version: 0.0.1",
+        "libactivator",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "ChatKit",
+      "CoreGraphics",
+      "Preferences",
+      "QuartzCore",
+      "SpringBoard",
+      "UIKit",
+      "libactivator",
+      "objc"
+    ],
+    "hooked_classes": [
+      "AutoFetchRequestPrivate",
+      "ClassName",
+      "SBAlertItemsController",
+      "SBAppSwitcherController",
+      "SBApplication",
+      "SBAwayController",
+      "SBAwayModel",
+      "SBUIController",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 9,
+    "hook_method_count": 28,
+    "categories_auto": [
+      "springboard",
+      "multitasking",
+      "files_packages",
+      "folders",
+      "notifications",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "springboard": 5,
+      "folders": 1,
+      "notifications": 1,
+      "actions_automation": 1,
+      "multitasking": 2,
+      "animations": 1,
+      "audio_media": 1,
+      "files_packages": 2,
+      "system_utility": 1,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

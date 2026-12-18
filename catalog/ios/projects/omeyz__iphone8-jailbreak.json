@@ -1,0 +1,151 @@
+{
+  "id": "omeyz/iphone8-jailbreak",
+  "platform": "ios",
+  "curated": {
+    "summary": "Personal iPhone 8 (palera1n) build log: matrix theme, HUD, SSH, geo-spoof wrapper, nmap/tcpdump wrappers.",
+    "summary_ko": "개인 아이폰8 탈옥 꾸미기 기록·스크립트 모음(MIT). 트윅 코드 아님.",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "categories": [
+      "system_utility",
+      "theming"
+    ],
+    "notes": "Mac-side scripts and docs, not a tweak; no exploit code (uses palera1n). Pentest/geo-spoof wrappers not analysed; do not execute scripts.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/omeyz/iphone8-jailbreak",
+      "owner": "omeyz",
+      "description": "GHOST-8: an iPhone 8 jailbroken with palera1n and reskinned as a pocket Unix terminal — matrix-rain tweaks, a VT323 system font, a SnowBoard icon theme, SSH everywhere and a field kit.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-21T05:45:30Z",
+      "created_at": "2026-11-21T05:45:24Z",
+      "default_branch": "main",
+      "size_kb": 484,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "53c17ead0d7bbbce3f21f0be85a986a170e86846",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1371
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ghost8.font",
+        "com.ghost8.matrixrain",
+        "com.ghost8.snowboard-theme"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "com.spark.snowboard",
+        "ellekit"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreText",
+      "UIKit",
+      "arpa",
+      "mach",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetViewController",
+      "CSStatusBarBackgroundComponent",
+      "CSStatusBarComponent",
+      "CSStatusBarGradientComponent",
+      "SBHCalendarApplicationIcon",
+      "SBHClockApplicationIcon",
+      "SBHClockApplicationIconImageView",
+      "SBHomeScreenViewController",
+      "SBIconListPageControl",
+      "UIFont",
+      "UIImageView",
+      "_UIBatteryView",
+      "_UIStatusBar",
+      "_UIStatusBarBatteryView",
+      "_UIStatusBarForegroundView",
+      "_UIStatusBarImageView",
+      "_UIStatusBarSignalStrengthView",
+      "_UIStatusBarStringView",
+      "_UIStatusBarWifiSignalView"
+    ],
+    "hooked_class_count": 19,
+    "hook_method_count": 52,
+    "categories_auto": [
+      "statusbar",
+      "homescreen",
+      "theming",
+      "battery_charging",
+      "system_utility",
+      "lockscreen"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 6,
+      "lockscreen": 2,
+      "statusbar": 20,
+      "notifications": 1,
+      "actions_automation": 1,
+      "battery_charging": 4,
+      "animations": 1,
+      "theming": 6,
+      "backup_restore": 1,
+      "system_utility": 4,
+      "location_time": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

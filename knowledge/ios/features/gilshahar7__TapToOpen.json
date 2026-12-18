@@ -1,0 +1,84 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-TAPTOOPEN-TAP-001",
+    "name_ko": "잠금화면 알림을 탭해서 열기 (스와이프 대신)",
+    "name_en": "Tap a lock screen notification to open it (instead of swipe)",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen",
+      "gestures"
+    ],
+    "keywords": [
+      "잠금화면 알림 탭",
+      "탭으로 열기",
+      "tap to open notification",
+      "NCNotificationListCell",
+      "_executeDefaultActionIfCompleted",
+      "_defaultActionExecuteThreshold",
+      "setSupportsSwipeToDefaultAction:",
+      "isUILocked"
+    ],
+    "summary": "On NCNotificationListCell -layoutSubviews while [SBLockScreenManager isUILocked], adds a UITapGestureRecognizer to the content view (once) and disables swipe-to-default. On tap (no action buttons revealed, no long look), temporarily sets a flag making -_defaultActionExecuteThreshold return -1, enables swipe support and calls -_executeDefaultActionIfCompleted, which runs the system default action (system still asks for unlock).",
+    "call_flow": "tap -> %new dood: -> changeThreshold=true -> -_executeDefaultActionIfCompleted -> default action (auth by system)",
+    "project": "gilshahar7/TapToOpen",
+    "commit": "8d3bbed89b579ca4ba7d3560badba0e330a1b489",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-57",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "NCNotificationListCell",
+      "NCNotificationShortLookViewController",
+      "SBLockScreenManager"
+    ],
+    "methods": [
+      "-_defaultActionExecuteThreshold",
+      "-_defaultActionOvershootContentOffset",
+      "-layoutSubviews",
+      "-_executeDefaultActionIfCompleted",
+      "-setSupportsSwipeToDefaultAction:",
+      "-isActionButtonsFullyRevealed",
+      "-_presentedLongLookViewController"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "No TARGET; NCNotificationListCell swipe-to-default-action API is iOS 10-11 era (unverified).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT, 57 lines.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall.",
+    "test_method": "Lock (iOS 10/11), tap a notification: passcode prompt then the app opens.",
+    "known_issues": "Checks MSHookIvar _gestureRecognizers == nil to avoid duplicates (fragile).",
+    "alternatives": [],
+    "comparison": "Trick: reuse the swipe path by forcing its threshold instead of invoking actions manually (cf. SixLS actionRunner executeAction).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "id": "Samgisaninja/sillyo",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Samgisaninja/sillyo",
+      "owner": "Samgisaninja",
+      "description": "Sileo compatibility layer for unc0ver",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 24,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-03-03T06:14:49Z",
+      "created_at": "2018-12-31T06:04:28Z",
+      "default_branch": "master",
+      "size_kb": 370,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "00aaf198ac1b8bb623b88ce63190c139612b73a3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 186
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.samgisaninja.sillyo"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "org.coolstar.SileoStore"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "NSConcreteFileHandle",
+      "NSConcreteTask",
+      "NSFileManager",
+      "RepoManager",
+      "URLManager",
+      "WKPreferences",
+      "WKWebView",
+      "rootMeWrapper"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 10,
+    "categories_auto": [
+      "safari",
+      "files_packages"
+    ],
+    "category_scores": {
+      "safari": 4,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

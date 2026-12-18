@@ -1,0 +1,149 @@
+{
+  "id": "Galactic-Dev/Kumquat",
+  "platform": "ios",
+  "curated": {
+    "name": "Kumquat",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Lock-screen music player customiser for iOS 14.2-15: layouts, custom frames, artwork size/corners, auto layout switch with notifications.",
+    "summary_ko": "iOS 14.2~15 잠금화면 음악 플레이어 커스터마이저: 레이아웃, 프레임, 아트워크 크기/모서리, 알림 유무에 따른 자동 전환.",
+    "ios_min": "14.2",
+    "ios_max": "15.x",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "categories": [
+      "lockscreen",
+      "audio_media",
+      "music"
+    ],
+    "keywords": [
+      "Kumquat",
+      "잠금화면 플레이어",
+      "CSMediaControlsViewController"
+    ],
+    "related": [
+      "Yves000/Crescendo"
+    ],
+    "notes": "MIT.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-LOCKSCREEN-KUMQUAT-PLAYERLAYOUT-001",
+      "IOS-LOCKSCREEN-KUMQUAT-NOTIFADAPT-002"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Galactic-Dev/Kumquat",
+      "owner": "Galactic-Dev",
+      "description": "Customize your iOS lockscreen player on iOS 14.2+",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 13,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-06-22T21:52:27Z",
+      "created_at": "2021-03-07T18:03:55Z",
+      "default_branch": "master",
+      "size_kb": 2296,
+      "topics": [
+        "jailbreak",
+        "jailbreak-tweak",
+        "theos",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "31d4dd7476c83929a51d8278c00244e3ca64c3f7",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 487,
+      "Header": 494,
+      "Objective-C": 1179
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.galacticdev.kumquat"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AXNView",
+      "CSMediaControlsViewController",
+      "CSNotificationAdjunctListViewController",
+      "CSQuickActionsViewController",
+      "MPUMarqueeView",
+      "MRUArtworkView",
+      "MRUNowPlayingControlsView",
+      "MRUNowPlayingHeaderView",
+      "MRUNowPlayingTimeControlsView",
+      "MRUNowPlayingTransportControlsView",
+      "MRUNowPlayingView",
+      "MRUNowPlayingVolumeControlsView",
+      "NCNotificationMasterList"
+    ],
+    "hooked_class_count": 13,
+    "hook_method_count": 23,
+    "categories_auto": [
+      "audio_media",
+      "music",
+      "controlcenter",
+      "lockscreen",
+      "notifications"
+    ],
+    "category_scores": {
+      "lockscreen": 3,
+      "controlcenter": 12,
+      "notifications": 2,
+      "audio_media": 16,
+      "music": 13
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

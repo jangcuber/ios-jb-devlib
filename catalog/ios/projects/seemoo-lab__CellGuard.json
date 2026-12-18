@@ -1,0 +1,114 @@
+{
+  "id": "seemoo-lab/CellGuard",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/seemoo-lab/CellGuard",
+      "owner": "seemoo-lab",
+      "description": "CellGuard is a research project that analyzes how cellular networks are operated and possibly surveilled",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 449,
+      "forks": 45,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-25T10:06:57Z",
+      "created_at": "2024-06-14T13:49:15Z",
+      "default_branch": "main",
+      "size_kb": 16686,
+      "topics": [
+        "baseband",
+        "ios"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "7f34b107dfeb2f3c5b70c23e87cae61ce7e99f68",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 52,
+      "Swift": 27689,
+      "Objective-C": 501,
+      "Logos": 152
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "de.tudarmstadt.seemoo.capturepackets",
+        "de.tudarmstadt.seemoo.cellguard",
+        "de.tudarmstadt.seemoo.rotatekeysdaemon"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool",
+        "tweak",
+        "xcodeproj"
+      ],
+      "dependencies": [
+        "${LIBSWIFT}",
+        "de.tudarmstadt.seemoo.rotatekeysdaemon",
+        "ellekit",
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.CoreTelephony"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Network"
+    ],
+    "hooked_classes": [
+      "ClassName"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "homescreen",
+      "files_packages",
+      "debugging",
+      "siri_search",
+      "connectivity"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "files_packages": 1,
+      "debugging": 1,
+      "siri_search": 1,
+      "connectivity": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-PERFECTNOTIF-COLORIZE-001",
+    "name_ko": "앱 아이콘 평균색으로 알림/배너 배경·테두리·글자 색칠",
+    "name_en": "Colorize notifications/banners from the app icon's average colour",
+    "category": "notifications",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "알림 색상",
+      "아이콘 색으로 알림",
+      "colorize notifications",
+      "NCNotificationShortLookView layoutSubviews",
+      "MTMaterialView",
+      "mt_removeAllVisualStyling",
+      "PLPlatterHeaderContentView",
+      "average color"
+    ],
+    "summary": "NCNotificationShortLookView -layoutSubviews takes iconButtons[0].currentImage, averages it by drawing into a 1x1 bitmap context (UIImage mergedColor), applies alpha, computes a contrasting text colour by luminance, strips vibrancy with -mt_removeAllVisualStyling on header/date/content labels (PLPlatterHeaderContentView, NCNotificationContentView ivars) and sets background, corner radius/maskedCorners and border on the MTMaterialView subview. Same for NCNotificationLongLookView and action buttons (NCNotificationListCellActionButtonsView).",
+    "call_flow": "NCNotificationShortLookView -layoutSubviews -> icon mergedColor -> labels textColor + MTMaterialView background/border",
+    "project": "lwlsw/PerfectNotifications",
+    "commit": "936215ba37256f67aa31c8be53492eded1a5bf10",
+    "files": [
+      {
+        "path": "PerfectNotifications.xm",
+        "lines": "40-95",
+        "role": "colour helpers"
+      },
+      {
+        "path": "PerfectNotifications.xm",
+        "lines": "252-468",
+        "role": "colorize group"
+      }
+    ],
+    "classes": [
+      "NCNotificationShortLookView",
+      "NCNotificationLongLookView",
+      "NCNotificationListCellActionButtonsView",
+      "PLPlatterHeaderContentView",
+      "NCNotificationContentView",
+      "MTMaterialView"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-iconButtons",
+      "-mt_removeAllVisualStyling",
+      "-_titleLabel",
+      "-_dateLabel",
+      "-_primaryLabel",
+      "-_secondaryLabel"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UserNotificationsKit",
+      "PlatterKit",
+      "MaterialKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences; each feature is a %group initialised in %ctor only when enabled.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control firmware (>= 13); TARGET 13.2:13.2. iOS 13-14 notification list classes.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.spark.libsparkcolourpicker",
+      "preferenceloader",
+      "ws.hbang.common (>= 1.14)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; exact-time code credited to gilshahar7/ExactTime, averaging colour from alextrob/UIImageAverageColor.",
+    "reuse_value": 4,
+    "disable_method": "Per-feature switches (respring); uninstall.",
+    "test_method": "Receive notifications from apps with distinct icon colours.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-NOTIFICATIONS-VELVET3-BANNER-001",
+      "IOS-NOTIFICATIONS-CUCU-BANNER-001"
+    ],
+    "comparison": "Per-layout colouring on iOS 13-14 platters; Velvet3 styles iOS 15+ banners via its own views.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-PERFECTNOTIF-ONELIST-002",
+    "name_ko": "알림 한 목록으로 합치기 + 아래로 당겨 모두 지우기 + 정확한 경과 시간",
+    "name_en": "One notification list (no history migration), pull-to-clear, exact elapsed time",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen",
+      "gestures"
+    ],
+    "keywords": [
+      "알림 하나의 목록",
+      "당겨서 알림 지우기",
+      "알림 정확한 시간",
+      "one list notifications",
+      "NCNotificationMasterList _isNotificationRequestForIncomingSection:",
+      "migrateNotifications",
+      "clearAllNotificationRequests",
+      "PLPlatterHeaderContentView _updateTextAttributesForDateLabel"
+    ],
+    "summary": "One list: NCNotificationMasterList -_isNotificationRequestForIncomingSection: YES / -_isNotificationRequestForHistorySection: NO, no-op -migrateNotifications / -_migrateNotificationsFromList:…, nil staleness tracker, hidden NCNotificationListSectionRevealHintView. Pull-to-clear: CSCombinedListViewController -scrollViewWillEndDragging:withVelocity:targetContentOffset: with velocity.y < -2 calls incomingSectionList -clearAllNotificationRequests (via MSHookIvar _structuredListViewController -> masterList). Easy swiping: NCNotificationListCell -_actionButtonTriggerDistanceForView: 0. Exact time: PLPlatterHeaderContentView -_updateTextAttributesForDateLabel rewrites the BSUIRelativeDateLabel as 'Xh Ym ago • HH:mm'.",
+    "call_flow": "fast pull down -> CSCombinedListViewController scrollViewWillEndDragging -> incomingSectionList clearAllNotificationRequests",
+    "project": "lwlsw/PerfectNotifications",
+    "commit": "936215ba37256f67aa31c8be53492eded1a5bf10",
+    "files": [
+      {
+        "path": "PerfectNotifications.xm",
+        "lines": "96-250",
+        "role": "list/gesture/time groups"
+      },
+      {
+        "path": "PerfectNotifications.xm",
+        "lines": "470-572",
+        "role": "%ctor conditional init"
+      }
+    ],
+    "classes": [
+      "CSCombinedListViewController",
+      "NCNotificationStructuredListViewController",
+      "NCNotificationMasterList",
+      "NCNotificationStructuredSectionList",
+      "NCNotificationListCell",
+      "NCNotificationListSectionRevealHintView",
+      "PLPlatterHeaderContentView",
+      "BSUIRelativeDateLabel"
+    ],
+    "methods": [
+      "-scrollViewWillEndDragging:withVelocity:targetContentOffset:",
+      "-clearAllNotificationRequests",
+      "-_isNotificationRequestForIncomingSection:",
+      "-_isNotificationRequestForHistorySection:",
+      "-migrateNotifications",
+      "-_actionButtonTriggerDistanceForView:",
+      "-_updateTextAttributesForDateLabel",
+      "-dateLabelDidChange:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UserNotificationsKit",
+      "PlatterKit",
+      "MaterialKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences; each feature is a %group initialised in %ctor only when enabled.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control firmware (>= 13); TARGET 13.2:13.2. iOS 13-14 notification list classes.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.spark.libsparkcolourpicker",
+      "preferenceloader",
+      "ws.hbang.common (>= 1.14)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; exact-time code credited to gilshahar7/ExactTime, averaging colour from alextrob/UIImageAverageColor.",
+    "reuse_value": 4,
+    "disable_method": "Per-feature switches (respring); uninstall.",
+    "test_method": "iOS 13/14: lock, unlock — notifications stay in one list; flick down hard on LS to clear all.",
+    "known_issues": "Pull-to-clear clears without confirmation.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-AXON16-GROUPING-001",
+      "IOS-NOTIFICATIONS-PRIORITYHUB-GROUPING-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

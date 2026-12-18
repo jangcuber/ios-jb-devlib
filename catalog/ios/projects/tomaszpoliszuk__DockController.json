@@ -1,0 +1,204 @@
+{
+  "id": "tomaszpoliszuk/DockController",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "Dock Controller",
+    "summary": "Dock control tweak (iOS 11+): disable dock, iPad floating dock on iPhone (with layout fixes and in-app gesture), dock item counts, recents count, divider, background hide/colour/appearance.",
+    "summary_ko": "독 제어 트윅(iOS 11+): 독 제거, 아이폰에 아이패드 플로팅 독(레이아웃 보정·앱 내 제스처), 독 아이콘/최근 앱 개수, 구분선, 배경 숨김/색상/라이트·다크 강제.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "stale",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "11.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "11.0+",
+        "evidence": "developer_claim",
+        "source": "README/control"
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "devices": "iPhone, iPad",
+    "package_ids": [
+      "com.tomaszpoliszuk.dockcontroller"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.tomaszpoliszuk.colorpickerwell"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "dock",
+      "ipados",
+      "homescreen"
+    ],
+    "features": [
+      "IOS-DOCK-DOCKCTRL-FLOATINGIPHONE-001",
+      "IOS-DOCK-DOCKCTRL-INAPPGESTURE-002",
+      "IOS-DOCK-DOCKCTRL-NODOCK-003",
+      "IOS-DOCK-DOCKCTRL-MAXITEMS-004",
+      "IOS-DOCK-DOCKCTRL-RECENTS-005",
+      "IOS-DOCK-DOCKCTRL-BACKGROUND-006"
+    ],
+    "keywords": [
+      "Dock Controller",
+      "floating dock",
+      "플로팅 독",
+      "독 배경",
+      "독 숨기기"
+    ],
+    "risk": "Structural options need respring; layout fixes use fixed constants.",
+    "known_conflicts": "Other dock tweaks (FloatingDock, DockX, SBTweaker dock count).",
+    "related": [
+      "tomaszpoliszuk/AppLibraryController",
+      "tomaszpoliszuk/HomeScreenQuickActions"
+    ],
+    "alternatives": [
+      "kolbicz/SBTweaker",
+      "zachary7829/Springlicious",
+      "michaelmelita1/Little16",
+      "elevenY123/Infinidock16-test"
+    ],
+    "notes": "GPL-3.0. Best open reference for floating-dock-on-iPhone and dock recents count."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tomaszpoliszuk/DockController",
+      "owner": "tomaszpoliszuk",
+      "description": "Dock Controller - Control Your Dock",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 32,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-06-20T11:23:46Z",
+      "created_at": "2020-07-26T17:25:31Z",
+      "default_branch": "master",
+      "size_kb": 1595,
+      "topics": [
+        "dock",
+        "ios",
+        "ipad",
+        "iphone",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "ebf23361b8686d3578af8c0a963705352e60c70f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 910,
+      "Header": 191,
+      "Objective-C++": 232
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tomaszpoliszuk.dockcontroller"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.chpwn.iconsupport",
+        "com.tomaszpoliszuk.colorpickerwell",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "ColorPickerWell",
+      "FrontBoardServices",
+      "IconSupport",
+      "SpringBoardServices",
+      "UIKit",
+      "libprefs"
+    ],
+    "hooked_classes": [
+      "SBDeckSwitcherModifier",
+      "SBDockSuggestionsIconListView",
+      "SBDockView",
+      "SBFloatingDockController",
+      "SBFloatingDockIconListView",
+      "SBFloatingDockPlatterView",
+      "SBFloatingDockSuggestionsModel",
+      "SBFloatingDockSuggestionsViewController",
+      "SBFloatingDockView",
+      "SBFluidSwitcherViewController",
+      "SBGridSwitcherViewController",
+      "SBHDefaultIconListLayoutProvider",
+      "SBHomeGestureSettings",
+      "SBIconListModel",
+      "SBIconListView",
+      "SBMainSwitcherViewController",
+      "SBRecentDisplayItemsController",
+      "SBRootFolder",
+      "SBRootFolderDockIconListView",
+      "SBRootFolderView",
+      "SBRootFolderWithDock",
+      "SBRootIconListView",
+      "_SBGridFloorSwitcherModifier"
+    ],
+    "hooked_class_count": 23,
+    "hook_method_count": 72,
+    "categories_auto": [
+      "dock",
+      "homescreen",
+      "ipados",
+      "floating_windows",
+      "multitasking",
+      "gestures"
+    ],
+    "category_scores": {
+      "homescreen": 13,
+      "dock": 17,
+      "gestures": 5,
+      "multitasking": 11,
+      "floating_windows": 12,
+      "settings_app": 1,
+      "ipados": 13
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

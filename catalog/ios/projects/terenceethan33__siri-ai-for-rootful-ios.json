@@ -1,0 +1,139 @@
+{
+  "id": "terenceethan33/siri-ai-for-rootful-ios",
+  "platform": "ios",
+  "curated": {
+    "name": "SiriAI",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "summary": "Routes Siri queries to Gemini/ChatGPT/local model and replaces Siri responses (rootful iOS 15-16).",
+    "summary_ko": "Siri 질의를 Gemini/ChatGPT/로컬 AI로 전달해 응답 교체 (rootful iOS 15-16).",
+    "categories": [
+      "siri_search"
+    ],
+    "code_quality": "unknown",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Sends voice queries to third-party APIs with user API key (privacy). Not deep-analysed.",
+    "ios_min": "15.0",
+    "ios_max": "16.0",
+    "rootful": true,
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "a08bd53225184964bb22d1f3fd6d971d76047ba7"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/terenceethan33/siri-ai-for-rootful-ios",
+      "owner": "terenceethan33",
+      "description": "Rootful (iphoneos-arm) Siri Gemini API tweak for iOS 15.0.0 - 16.0.0 (including 15.8.5 - 15.8.8)",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-17T04:26:55Z",
+      "created_at": "2026-12-13T00:38:25Z",
+      "default_branch": "main",
+      "size_kb": 1526,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a08bd53225184964bb22d1f3fd6d971d76047ba7",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 479,
+      "Objective-C": 398,
+      "Header": 5
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.terenceethan33.siriai"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Siri",
+        "com.apple.siri",
+        "com.apple.siri.SiriUI",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "Preferences",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "AFUISiriCompactViewController",
+      "AFUISiriViewController",
+      "SiriUISnippetViewController"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "siri_search",
+      "controlcenter",
+      "notifications",
+      "actions_automation",
+      "settings_app",
+      "shortcuts"
+    ],
+    "category_scores": {
+      "controlcenter": 1,
+      "notifications": 1,
+      "actions_automation": 1,
+      "settings_app": 1,
+      "shortcuts": 1,
+      "phone_messages": 1,
+      "siri_search": 7,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

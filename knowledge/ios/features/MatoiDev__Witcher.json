@@ -1,0 +1,187 @@
+[
+  {
+    "id": "IOS-GESTURES-WITCHER-SWITCHERGESTURE-001",
+    "name_ko": "홈바 스와이프 제스처 가로채기 (SBFluidSwitcherGestureManager 트랜잭션)로 커스텀 앱 전환기 표시",
+    "name_en": "Intercept the home-bar swipe (SBFluidSwitcherGestureManager transactions) to drive a custom app switcher",
+    "category": "gestures",
+    "subcategories": [
+      "multitasking"
+    ],
+    "keywords": [
+      "home bar swipe intercept",
+      "홈바 스와이프 가로채기",
+      "custom app switcher",
+      "커스텀 앱 전환기",
+      "SBFluidSwitcherGestureManager",
+      "fluidSwitcherGestureTransaction:didBeginGesture:",
+      "didUpdateGesture",
+      "gestureEvent locationInContainerView",
+      "peakSpeed",
+      "SBFTouchPassThroughView",
+      "SBDeckSwitcherViewController"
+    ],
+    "summary": "Hooks -[SBFluidSwitcherGestureManager fluidSwitcherGestureTransaction:didBeginGesture:/didUpdateGesture:/didEndGesture:]. Begin: posts NSNotifications to refresh app layouts and show its overlay; Update: reads [[gesture gestureEvent] peakSpeed] and locationInContainerView/phase - slow drags (<2000) are routed to its RouterView and %orig is NOT called (prevents the switcher scaling), fast flicks hide the overlay and fall through to %orig (normal home/switcher). The overlay is attached in -[SBFTouchPassThroughView didMoveToWindow] when its parent VC is SBDeckSwitcherViewController. Optional 'hardware button mode' forces BSPlatform homeButtonType=2 and zero-height MTLumaDodgePillSettings.",
+    "call_flow": "-[SBFluidSwitcherGestureManager fluidSwitcherGestureTransaction:didUpdateGesture:] -> gestureEvent.peakSpeed<2000 -> router handleGestureWithPosition:phase: (skip %orig) | %orig",
+    "project": "MatoiDev/Witcher",
+    "commit": "1f6adf8c7341c3fac52fd5fb6c463fb56881e0b0",
+    "files": [
+      {
+        "path": "Witcher.x",
+        "lines": "212-260",
+        "role": "overlay attach in SBFTouchPassThroughView"
+      },
+      {
+        "path": "Witcher.x",
+        "lines": "447-504",
+        "role": "gesture transaction hooks"
+      },
+      {
+        "path": "Witcher.x",
+        "lines": "513-544",
+        "role": "hardware-button mode"
+      }
+    ],
+    "classes": [
+      "SBFluidSwitcherGestureManager",
+      "SBFluidSwitcherGesture",
+      "SBFTouchPassThroughView",
+      "SBDeckSwitcherViewController",
+      "MTLumaDodgePillSettings",
+      "BSPlatform"
+    ],
+    "methods": [
+      "-fluidSwitcherGestureTransaction:didBeginGesture:",
+      "-fluidSwitcherGestureTransaction:didUpdateGesture:",
+      "-fluidSwitcherGestureTransaction:didEndGesture:",
+      "-gestureEvent",
+      "-locationInContainerView",
+      "-peakSpeed",
+      "-phase",
+      "-didMoveToWindow",
+      "-homeButtonType"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist WITCHER_PLIST_SETTINGS read with dictionaryWithContentsOfFile; Darwin dr.erast.witcherprefs/init.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "15.6.1",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 14.0), firmware (<= 15.6.1); @available(iOS 14) branch for app deletion."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 4,
+    "disable_method": "isEnabled pref; uninstall.",
+    "test_method": "iOS 14-15: slowly drag up the home bar -> Witcher router; fast swipe -> normal home.",
+    "known_issues": "Swallowing didUpdateGesture can desync SpringBoard's gesture state.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-MULTITASK-WITCHER-KILLAPPS-002",
+    "name_ko": "앱 종료/최근 앱 열기 + 햅틱 피드백 (_deleteAppLayoutsMatchingBundleIdentifier)",
+    "name_en": "Kill apps / reopen recent app with haptic feedback (_deleteAppLayoutsMatchingBundleIdentifier:)",
+    "category": "multitasking",
+    "subcategories": [
+      "haptics",
+      "actions_automation"
+    ],
+    "keywords": [
+      "kill all apps",
+      "모든 앱 종료",
+      "앱 강제 종료",
+      "_deleteAppLayoutsMatchingBundleIdentifier",
+      "_deleteAppLayout:forReason:",
+      "recentAppLayouts",
+      "launchApplicationWithIdentifier:suspended:",
+      "UIImpactFeedbackGenerator heavy",
+      "햅틱",
+      "now playing 제외"
+    ],
+    "summary": "Adds %new methods to SBMainSwitcherViewController: getApps (recentAppLayouts), removeAppLayout: (skips SBMediaController nowPlayingApplication unless killNPA; iOS 14+ _deleteAppLayoutsMatchingBundleIdentifier:, else _deleteAppLayout:forReason:1), removeFrontMostApplication:. NSNotification 'ReleaseFrontMostApplication' plays a heavy UIImpactFeedbackGenerator impact then, after 0.35 s, kills the front app (or all apps on Home Screen). 'OpenRecentApplication' launches the previous app with -[SpringBoard launchApplicationWithIdentifier:suspended:NO].",
+    "call_flow": "NSNotification ReleaseFrontMostApplication -> heavy impactOccurred -> dispatch_after 0.35s -> _deleteAppLayoutsMatchingBundleIdentifier:",
+    "project": "MatoiDev/Witcher",
+    "commit": "1f6adf8c7341c3fac52fd5fb6c463fb56881e0b0",
+    "files": [
+      {
+        "path": "Witcher.x",
+        "lines": "40-209",
+        "role": "switcher controller additions"
+      }
+    ],
+    "classes": [
+      "SBMainSwitcherViewController",
+      "SBAppLayout",
+      "SBDisplayItem",
+      "SBMediaController",
+      "SpringBoard",
+      "UIImpactFeedbackGenerator"
+    ],
+    "methods": [
+      "-recentAppLayouts",
+      "-_deleteAppLayoutsMatchingBundleIdentifier:",
+      "-_deleteAppLayout:forReason:",
+      "-allItems",
+      "-nowPlayingApplication",
+      "-launchApplicationWithIdentifier:suspended:",
+      "-impactOccurred"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist WITCHER_PLIST_SETTINGS read with dictionaryWithContentsOfFile; Darwin dr.erast.witcherprefs/init.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "15.6.1",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 14.0), firmware (<= 15.6.1); @available(iOS 14) branch for app deletion."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 4,
+    "disable_method": "isEnabled pref; uninstall.",
+    "test_method": "Trigger kill-all from Witcher UI with music playing: music app survives.",
+    "known_issues": "viewDidLoad hook clears all app layouts at SpringBoard start (by design of the tweak).",
+    "alternatives": [
+      "IOS-ACTIONS-TRIGGR-ACTIONTABLE-005"
+    ],
+    "comparison": "Triggr's close-background-apps (SBMainSwitcherControllerCoordinator fallback for iOS 17) is more version-robust; Witcher targets iOS 14-15 SBMainSwitcherViewController only.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

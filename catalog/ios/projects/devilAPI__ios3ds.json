@@ -1,0 +1,125 @@
+{
+  "id": "devilAPI/ios3ds",
+  "platform": "ios",
+  "curated": {
+    "name": "ios3ds",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "summary": "Runs iPod touch 2G iOS 4.2.1 natively on a Nintendo 3DS (kernel/rootfs port).",
+    "summary_ko": "닌텐도 3DS에서 iOS 4.2.1 구동.",
+    "categories": [
+      "dev_runtime"
+    ],
+    "notes": "Curiosity/porting project; out of scope. GPL-3.0.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/devilAPI/ios3ds",
+      "owner": "devilAPI",
+      "description": "Stock iOS 4.2.1 running natively on the Old Nintendo 3DS ARM11",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 48,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-09T15:51:25Z",
+      "created_at": "2026-11-16T15:38:40Z",
+      "default_branch": "main",
+      "size_kb": 5002,
+      "topics": [
+        "3ds",
+        "3ds-homebrew",
+        "arm11",
+        "bare-metal",
+        "cydia",
+        "darwin",
+        "hackios",
+        "homebrew",
+        "ios",
+        "ios4",
+        "ipod-touch",
+        "jailbreak",
+        "luma3ds",
+        "nintendo-3ds",
+        "pica200",
+        "port",
+        "qemu",
+        "reverse-engineering",
+        "xnu"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "boot/arm9/fatfs/LICENSE.FatFs.txt": "BSD-2-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "2850825e83e840e6298795369ab8bbaaed7a96fd",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 6542,
+      "C": 56295
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "gpod",
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "battery_charging",
+      "homescreen",
+      "audio_media",
+      "springboard",
+      "lockscreen",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 2,
+      "lockscreen": 1,
+      "actions_automation": 1,
+      "battery_charging": 3,
+      "display": 1,
+      "animations": 1,
+      "audio_media": 2,
+      "safari": 1,
+      "files_packages": 1,
+      "shortcuts": 1,
+      "connectivity": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

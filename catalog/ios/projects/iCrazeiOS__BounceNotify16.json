@@ -1,0 +1,111 @@
+{
+  "id": "iCrazeiOS/BounceNotify16",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "BounceNotify port for iOS 16 (icon bounce on notification).",
+    "summary_ko": "알림 시 아이콘 튀기는 BounceNotify iOS 16 포팅.",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "categories": [
+      "notifications",
+      "homescreen"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "16.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). No LICENSE -> reference-only."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iCrazeiOS/BounceNotify16",
+      "owner": "iCrazeiOS",
+      "description": "'BounceNotify8' tweak remade for iOS 16. Incomplete",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 5,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-02-03T06:56:06Z",
+      "created_at": "2024-03-23T02:43:34Z",
+      "default_branch": "main",
+      "size_kb": 5,
+      "topics": [
+        "ios-tweak",
+        "jailbreak-tweak",
+        "objective-c",
+        "theos",
+        "theos-tweak",
+        "uikit"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "bcd97ddc67ff726856000f28da9ff8f7a8f1b4fd",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 67,
+      "Header": 9
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.icraze.bouncenotify16"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBIconView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "homescreen",
+      "animations"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "animations": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "mbucc9000/MessageGIFs",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/MessageGIFs",
+      "owner": "mbucc9000",
+      "description": "GIPHY GIFs in iOS 6 Messages. Touch and hold the camera button, browse or search, and tap a GIF to add it to your message.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-05T03:14:26Z",
+      "created_at": "2026-11-05T03:14:14Z",
+      "default_branch": "main",
+      "size_kb": 71,
+      "topics": [
+        "cydia",
+        "gif",
+        "giphy",
+        "imessage",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "messages",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "33d1398ebfb257e1053b820ddcca598e59f2776f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2036,
+      "Logos": 247,
+      "Header": 134
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.messagegifs"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "ImageIO",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CKTranscriptController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "phone_messages",
+      "settings_app",
+      "homescreen",
+      "actions_automation",
+      "camera",
+      "safari"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "camera": 1,
+      "safari": 1,
+      "settings_app": 2,
+      "tweak_prefs": 1,
+      "files_packages": 1,
+      "phone_messages": 3,
+      "siri_search": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

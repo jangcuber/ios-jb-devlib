@@ -1,0 +1,130 @@
+{
+  "id": "leixueyang/FiveA",
+  "platform": "ios",
+  "curated": {
+    "name": "FiveA",
+    "summary": "Shows 5Gᴀ instead of 5G+ (status bar + CarPlay).",
+    "summary_ko": "상태바/카플레이 5G+ 표시를 5Gᴀ로(MIT). 네트워크 문자열 경로 3가지 참고.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "16.4",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.fivea.glyph"
+    ],
+    "categories": [
+      "statusbar",
+      "connectivity"
+    ],
+    "features": [
+      "IOS-STATUSBAR-FIVEA-NETTYPE-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/leixueyang/FiveA",
+      "owner": "leixueyang",
+      "description": "把 iPhone 状态栏上的 `5G+` 显示成 `5Gᴀ`。",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 6,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-10T05:53:11Z",
+      "created_at": "2026-11-24T07:55:41Z",
+      "default_branch": "main",
+      "size_kb": 25,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "4bb35a4e492cd6483e98ede2ec8c585865fe0dd1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 111
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.fivea.glyph"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:16.4"
+      ],
+      "min_ios_from_target": [
+        "16.4"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.AutoSettings",
+        "com.apple.CarPlay",
+        "com.apple.CarPlayShell",
+        "com.apple.CarPlayUI",
+        "com.apple.SpringBoard",
+        "com.apple.SystemStatusServer"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "NSBundle",
+      "STStatusBarDataCellularEntry",
+      "_UIStatusBarCellularItem"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "statusbar",
+      "files_packages"
+    ],
+    "category_scores": {
+      "statusbar": 5,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

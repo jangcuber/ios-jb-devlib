@@ -1,0 +1,114 @@
+{
+  "id": "itsAllexB/FilesArchiver-iOS12",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/itsAllexB/FilesArchiver-iOS12",
+      "owner": "itsAllexB",
+      "description": "iOS 12 jailbreak tweak: Uncompress and Compress in the Files app (zip incl. password zips, 7z, rar, tar.gz and more).",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-07T03:24:51Z",
+      "created_at": "2026-10-27T16:10:36Z",
+      "default_branch": "main",
+      "size_kb": 760,
+      "topics": [
+        "ios12",
+        "ipad",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "vendor/libarchive/COPYING": "BSD-2-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "95a1aca8ee984d9f77249263af39a960d585daa8",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 913,
+      "Logos": 615,
+      "Header": 2023
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.itsallexb.filesarchiver"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "libarchive13",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.DocumentsApp"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreServices",
+      "FileProvider",
+      "Preferences",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [
+      "DOCTabbedBrowserViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "homescreen",
+      "folders",
+      "settings_app"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "folders": 1,
+      "settings_app": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

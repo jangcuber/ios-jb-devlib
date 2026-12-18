@@ -1,0 +1,130 @@
+{
+  "id": "noahsaso/Bulb",
+  "platform": "ios",
+  "curated": {
+    "name": "Bulb",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "low",
+    "buildable": "unknown",
+    "summary": "Shows a status bar icon while the flashlight is on by hooking AVFlashlight/AVCaptureDevice torch setters (iOS 7-10 era, libstatusbar).",
+    "summary_ko": "AVFlashlight/AVCaptureDevice 토치 setter를 훅해 손전등이 켜져 있을 때 상태바 아이콘 표시 (iOS 7~10 시절, libstatusbar).",
+    "ios_min": "7.0",
+    "ios_max": "10.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "package_ids": [
+      "com.sassoty.bulb"
+    ],
+    "dependencies": [
+      "libstatusbar"
+    ],
+    "categories": [
+      "camera",
+      "statusbar"
+    ],
+    "keywords": [
+      "flashlight",
+      "손전등",
+      "AVFlashlight"
+    ],
+    "notes": "Legacy; documents torch entry points.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CAMERA-BULB-TORCHSTATE-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/noahsaso/Bulb",
+      "owner": "noahsaso",
+      "description": "Cydia tweak that shows a status bar icon when the flash light is turned on",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 9,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-07-05T13:20:04Z",
+      "created_at": "2014-05-12T07:02:15Z",
+      "default_branch": "master",
+      "size_kb": 826,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a4a8b398f13ee767b47b86c1dcf9c7b90c7062da",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 86
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.sassoty.bulb"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "libstatusbar",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "AVCaptureDevice",
+      "AVFlashlight",
+      "AXVisualAlertSBCCQuickLaunchSectionController",
+      "SBCCQuickLaunchSectionController",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "camera",
+      "springboard",
+      "homescreen",
+      "statusbar",
+      "files_packages"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "statusbar": 1,
+      "camera": 4,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "project": "NightwindDev/FloatingSafari",
+    "commit": "7b04a1264e69aa9e64cc258c82ec454a8faa8c97",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "reuse": "full",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "id": "IOS-SAFARI-FLOATSAFARI-CAPSULE-001",
+    "name_ko": "사파리 하단 탭 바를 떠 있는 캡슐(iOS 15 베타 스타일)로",
+    "name_en": "Floating Safari capsule address bar (iOS 15 beta style) with custom bar items",
+    "category": "safari",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "floating safari",
+      "사파리 주소창",
+      "하단 탭바",
+      "capsule",
+      "SFCapsuleCollectionView",
+      "capsuleFrame",
+      "CapsuleNavigationBarRegistration",
+      "_leadingBarItems",
+      "SFFeatureManager preferredCapsuleLayoutStyle",
+      "BrowserToolbar"
+    ],
+    "summary": "Active only when Safari uses the bottom 'Tab Bar' layout ([SFFeatureManager sharedFeatureManager].preferredCapsuleLayoutStyle != 2). SFCapsuleCollectionView -capsuleFrame moves the capsule up from the bottom safe area by 20 pt, -capsuleBackgroundCornerRadius 17, toolbar backdrop alpha tied to minimized state (-_toolbarBackdropAlpha, -_updateToolbarAlpha, -setShowingAlternateToolbarContent:animated:); SFCapsuleCollectionViewItem height 54; BrowserToolbar hidden. CapsuleNavigationBarRegistration stores the original _leadingBarItems/_trailingBarItems (%property) and in -updateBarAnimated: replaces them via KVC with back/forward and downloads/tabs/more SFBarItemIdentifiers, restored when layout changes (CapsuleNavigationBarViewController -capsuleCollectionViewLayoutStyleDidChange:). SFCapsuleNavigationBar enlarges and tints buttons and adds a long-press (0.2 s, haptic 1519) on the More button that presents _SFPageFormatMenuController anchored by -formatMenuButtonPopoverSourceInfo.",
+    "call_flow": "Safari layout -> SFCapsuleCollectionView capsuleFrame/backdrop hooks -> floating capsule; CapsuleNavigationBarRegistration updateBarAnimated: -> KVC bar items; long-press More -> _SFPageFormatMenuController presentMenuFromViewController:withSourceInfo:",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-231",
+        "role": "all hooks"
+      }
+    ],
+    "classes": [
+      "SFCapsuleCollectionView",
+      "SFCapsuleNavigationBar",
+      "SFCapsuleView",
+      "SFCapsuleCollectionViewItem",
+      "CapsuleNavigationBarRegistration",
+      "CapsuleNavigationBarViewController",
+      "BrowserToolbar",
+      "SFFeatureManager",
+      "_SFPageFormatMenuController"
+    ],
+    "methods": [
+      "-capsuleFrame",
+      "-capsuleBackgroundCornerRadius",
+      "-_toolbarBackdropAlpha",
+      "-_updateToolbarAlpha",
+      "-setShowingAlternateToolbarContent:animated:",
+      "-capsuleHeightForWidth:defaultHeight:state:index:",
+      "-initWithBar:barManager:",
+      "-updateBarAnimated:",
+      "-formatMenuButtonPopoverSourceInfo",
+      "-capsuleCollectionViewLayoutStyleDidChange:",
+      "-presentMenuFromViewController:withSourceInfo:"
+    ],
+    "frameworks": [
+      "MobileSafari (private)",
+      "SafariServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.mobilesafari"
+    ],
+    "prefs": "none (follows Safari's own Tab Bar/Single Tab setting)",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0); TARGET latest:15.0; README targets 'newer iOS' (Safari capsule UI introduced in 15).",
+      "evidence": "source_analysis"
+    },
+    "disable_method": "Switch Safari to 'Single Tab' layout in Settings (tweak inactive) or uninstall.",
+    "test_method": "Safari Settings > Tab Bar: address bar floats above bottom edge with back/forward on the left and tabs/more on the right; long-press More opens page menu.",
+    "known_issues": "KVC on private ivars (_leadingBarItems, _toolbarBackdropView) wrapped in @try only partially; SFBarItemIdentifier values may change.",
+    "alternatives": [
+      "IOS-SAFARI-SAFARIPLUS-TOOLBAR-001"
+    ],
+    "comparison": "SafariPlus reorders items via SFBarRegistration (iOS 13-14 toolbar); FloatingSafari edits CapsuleNavigationBarRegistration item arrays for the iOS 15+ capsule UI.",
+    "functions": []
+  }
+]

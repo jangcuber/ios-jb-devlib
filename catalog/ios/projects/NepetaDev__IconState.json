@@ -1,0 +1,134 @@
+{
+  "id": "NepetaDev/IconState",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "IconState",
+    "summary": "21-line MIT tweak preserving icon layout via SpringBoard defaults (SBDefaultIconModelStore load/save hooks).",
+    "summary_ko": "SBDefaultIconModelStore load/save 후킹으로 SpringBoard defaults에 아이콘 배치를 보존하는 21줄 MIT 트윅.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "archived",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "9.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "me.nepeta.iconstate"
+    ],
+    "categories": [
+      "homescreen",
+      "backup_restore"
+    ],
+    "features": [
+      "IOS-HOMESCREEN-ICONSTATE-PRESERVE-001"
+    ],
+    "keywords": [
+      "IconState"
+    ],
+    "related": [
+      "ichitaso/IconOrder"
+    ],
+    "alternatives": [
+      "ichitaso/IconOrder",
+      "kolbicz/SBTweaker"
+    ],
+    "notes": "MIT; simplest reusable form of the icon-state shadow copy."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NepetaDev/IconState",
+      "owner": "NepetaDev",
+      "description": "Preserve custom icon layouts between reboots",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 6,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-09-25T05:50:54Z",
+      "created_at": "2019-09-25T05:50:41Z",
+      "default_branch": "master",
+      "size_kb": 2,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "db48f1d50cd1d977733b5a2f84bbc0ee4ebbb878",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 22
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.nepeta.iconstate"
+      ],
+      "theos_targets": [
+        "iphone:clang:11.2:9.0"
+      ],
+      "min_ios_from_target": [
+        "9.0"
+      ],
+      "sdk_from_target": [
+        "11.2"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "SBDefaultIconModelStore"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "homescreen",
+      "system_utility"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

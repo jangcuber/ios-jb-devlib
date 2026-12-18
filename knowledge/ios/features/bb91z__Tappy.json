@@ -1,0 +1,82 @@
+[
+  {
+    "id": "IOS-STATUSBAR-TAPPY-TIMETAP-001",
+    "name_ko": "상태바 시계 탭/더블탭으로 날짜 표시 (_UIStatusBarStringView 제스처)",
+    "name_en": "Tap / double-tap the status bar clock to show the date (_UIStatusBarStringView gestures)",
+    "category": "statusbar",
+    "subcategories": [
+      "gestures",
+      "location_time"
+    ],
+    "keywords": [
+      "status bar clock tap",
+      "상태바 시계 탭",
+      "시계 누르면 날짜",
+      "_UIStatusBarStringView",
+      "originalText",
+      "_setText",
+      "requireGestureRecognizerToFail",
+      "double tap status bar time",
+      "날짜 표시"
+    ],
+    "summary": "Hooks -[_UIStatusBarStringView didMoveToWindow] in every app; if originalText contains ':' (the time item) it enables user interaction and adds single- and double-tap UITapGestureRecognizers (single requires double to fail). Handlers format the current date with a user NSDateFormatter pattern and cross-dissolve -_setText: to the date, then back to originalText after the configured duration.",
+    "call_flow": "-[_UIStatusBarStringView didMoveToWindow] -> add tap recognizers -> handleSingleTap: -> UIView transitionWithView -> _setText:(date) -> back to originalText",
+    "project": "bb91z/Tappy",
+    "commit": "2a99059f171808591589b4e4e4bb38c9fbb33f96",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "17-196",
+        "role": "hooks, handlers, prefs"
+      }
+    ],
+    "classes": [
+      "_UIStatusBarStringView"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-originalText",
+      "-_setText:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps",
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults persistentDomainForName com.b4db1r3.tappy; Darwin com.b4db1r3.tappy/reloadPrefs.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "No firmware bound in control; _UIStatusBarStringView exists iOS 11+ (modern status bar); rootless.h used."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "tweakEnabled pref; uninstall.",
+    "test_method": "Tap the clock in Settings: date fades in then back.",
+    "known_issues": "Detects the time view by ':' in text (fragile with other string items). On Face ID devices taps at the top may compete with CC/NC pull-down; adding gestures in every process.",
+    "alternatives": [
+      "IOS-STATUSBAR-FLEXING-LONGPRESS-001",
+      "IOS-STATUSBAR-FLEXALL-LONGPRESS-001",
+      "IOS-STATUSBAR-TRIGGR-RELAYTAP-001"
+    ],
+    "comparison": "Three ways to get a status bar gesture into the app process on iOS 13+: (a) FLEXing/FLEXall: SpringBoard adds a UILongPressGestureRecognizer to SBMainDisplaySceneLayoutStatusBarView's _statusBar and calls -_statusBarTapped:type: with a private magic type (0xdeadbabe / 1337), which iOS forwards to the front app as UIStatusBarTapAction; the app's -[UIStatusBarManager handleTapAction:] checks action.type - no IPC code needed and works for any custom gesture. (b) Triggr: listens to normal taps in-app via handleTapAction: and relays to SpringBoard with Darwin notifications (good when the action must run in SpringBoard). (c) Tappy: gesture recognizers on the _UIStatusBarStringView itself (works inside each process's own status bar view, simplest but needs the tweak loaded in every app and only reacts on that view). (a) is the most elegant for app-side reactions; (b) for SpringBoard-side actions.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

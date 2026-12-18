@@ -1,0 +1,159 @@
+{
+  "id": "gilshahar7/ExactTime",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-NOTIF-EXACTTIME-TIMESTAMP-001"
+    ],
+    "categories": [
+      "notifications",
+      "phone_messages",
+      "location_time"
+    ],
+    "ios_min": "10.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "10.0-?",
+        "evidence": "source_analysis",
+        "source": "Makefile TARGET 11.2:7.0; code groups iOS10/iOS11/iOS12AndAbove; no upper bound evidence (PLPlatterHeaderContentView changed in iOS 16 notification redesign)."
+      }
+    ],
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "com.gilshahar7.exacttime"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e",
+      "armv7"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "ExactTime",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "maintenance": "stale (last push 2022-12; iOS 10-13)",
+    "code_quality": "low",
+    "summary": "Exact timestamps in notifications, Messages, Phone, Mail lists. GPL-2.0.",
+    "summary_ko": "알림/메시지/통화/메일에 정확한 시각 표시. GPL-2.0.",
+    "related": [
+      "NightwindDev/CallEndTime"
+    ],
+    "alternatives": [],
+    "notes": "Reads prefs from disk per layout.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/gilshahar7/ExactTime",
+      "owner": "gilshahar7",
+      "description": "Jailbreak tweak: show the exact time of a notification.",
+      "language": "Logos",
+      "license": "GPL-2.0",
+      "stars": 29,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-12-10T21:33:20Z",
+      "created_at": "2017-04-23T14:25:16Z",
+      "default_branch": "master",
+      "size_kb": 724,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-2.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "a1143d57c765d27ab6da4c2dca5746590ef7c261",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 459,
+      "Objective-C++": 149
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.gilshahar7.exacttime"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS",
+        "com.apple.mobilemail",
+        "com.apple.mobilephone",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "CKConversationListCell",
+      "MPRecentsTableViewCell",
+      "MTPlatterHeaderContentView",
+      "MessageListCellView",
+      "NCLookHeaderContentView",
+      "PLPlatterHeaderContentView"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "phone_messages",
+      "notifications",
+      "photos",
+      "files_packages",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "notifications": 5,
+      "photos": 2,
+      "files_packages": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 6
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

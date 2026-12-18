@@ -1,0 +1,148 @@
+{
+  "id": "0xdbug/ReachInfo",
+  "platform": "ios",
+  "curated": {
+    "name": "ReachInfo",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "summary": "Reachability area replaced with info widgets (clock, weather, reminders, terminal-style view).",
+    "summary_ko": "간편 접근 영역에 정보 위젯(시계·날씨·미리알림 등) 표시.",
+    "categories": [
+      "springboard",
+      "widgets"
+    ],
+    "notes": "Out of g4 core scope; iOS 13+, Cephei + libpddokdo. MIT.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/0xdbug/ReachInfo",
+      "owner": "0xdbug",
+      "description": "Reachability modernized.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 25,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-10-16T02:51:32Z",
+      "created_at": "2020-07-30T17:10:21Z",
+      "default_branch": "master",
+      "size_kb": 3007,
+      "topics": [
+        "cydia-tweak",
+        "ios",
+        "jailbreak",
+        "logos",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "c9d1ea35b7960874d728ff82093322a36e459282",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 238,
+      "Objective-C": 1606,
+      "Header": 459
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.twickd.1di4r.reachinfo"
+      ],
+      "theos_targets": [
+        "iphone:latest::13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "com.peterdev.libpddokdo",
+        "firmware",
+        "mobilesubstrate",
+        "pddokdo",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "Cephei",
+      "CepheiPrefs",
+      "CoreText",
+      "EventKit",
+      "LocalAuthentication",
+      "MediaRemote",
+      "PeterDev",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "arpa",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SBCoverSheetPrimarySlidingViewController",
+      "SBMediaController",
+      "SBReachabilityBackgroundView",
+      "SBReachabilityManager",
+      "SBReachabilityWindow"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "audio_media",
+      "display",
+      "tweak_prefs",
+      "debugging",
+      "app_tweaks_social",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "display": 1,
+      "audio_media": 2,
+      "tweak_prefs": 1,
+      "debugging": 1,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

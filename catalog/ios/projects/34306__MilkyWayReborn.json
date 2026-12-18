@@ -1,0 +1,177 @@
+{
+  "id": "34306/MilkyWayReborn",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-FLOAT-MILKYWAY-WINDOW-001",
+      "IOS-MULTI-MILKYWAY-FOREGROUND-001",
+      "IOS-MULTI-MILKYWAY-RBSASSERT-001",
+      "IOS-MULTI-MILKYWAY-SWITCHERLP-001",
+      "IOS-HOME-MILKYWAY-SHORTCUT-001",
+      "IOS-IPADOS-MILKYWAY-MEDUSA-001",
+      "IOS-SB-MILKYWAY-PASSWINDOW-001"
+    ],
+    "categories": [
+      "floating_windows",
+      "multitasking",
+      "ipados",
+      "system_utility",
+      "gestures",
+      "homescreen"
+    ],
+    "ios_min": "15.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "15.0-?",
+        "evidence": "source_analysis",
+        "source": "Makefile TARGET iphone:clang:latest:15.0 (build min); README/control claim iOS 17-18 and 26; code has iOS 13-14/15-16/26 fallbacks via respondsToSelector, no hard gates. Treat 17-26 as developer_claim."
+      }
+    ],
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "com.milkyway.reborn"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "MilkyWay Reborn",
+    "tier": "reference-only",
+    "reuse_value": 5,
+    "maintenance": "active (last push 2026-07; README claims iOS 17-26 rootless)",
+    "code_quality": "medium",
+    "summary": "Floating windowed apps on iPhone (rootless): live scene hosting via _UISceneLayerHostContainerView, FBScene foreground forcing + RBSAssertion keep-alive, switcher long-press to open windows, Medusa capability enabling, pass-through window. No license -> reference-only.",
+    "summary_ko": "iPhone에서 앱을 떠 있는 창으로 실행(rootless). scene 레이어 호스팅, FBScene 포그라운드 강제 + RBSAssertion 유지, 앱 전환기 길게 눌러 창 열기, Medusa 기능 활성화. 라이선스 없음 → 참고 전용.",
+    "risk": "Forcing many apps foreground costs battery/memory; private FrontBoard/RunningBoard APIs.",
+    "related": [
+      "EthanArbuckle/carplay-cast",
+      "khanhduytran0/TrollPad"
+    ],
+    "alternatives": [
+      "EthanArbuckle/carplay-cast"
+    ],
+    "notes": "Highest-value modern floating-window reference but no license file: re-implement, don't copy.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/34306/MilkyWayReborn",
+      "owner": "34306",
+      "description": "A multitasking tweak allow you to use various app on screen at once. This reborn version support iOS 17-26",
+      "language": "Objective-C",
+      "license": "NONE",
+      "stars": 109,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-29T13:28:33Z",
+      "created_at": "2026-05-08T19:24:25Z",
+      "default_branch": "main",
+      "size_kb": 4258,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "aa4d85ed446fa17c07d60f107b109e6f86da2e5f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 319,
+      "Logos": 704,
+      "Objective-C": 1096
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.milkyway.reborn"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "mach",
+      "objc"
+    ],
+    "hooked_classes": [
+      "FBScene",
+      "FBSceneLayerManager",
+      "SBAppLayout",
+      "SBAppSwitcherPageView",
+      "SBApplication",
+      "SBFluidSwitcherItemContainer",
+      "SBIconView",
+      "SpringBoard",
+      "UIMutableApplicationSceneSettings",
+      "_UISceneHostingActivationStateHostComponent"
+    ],
+    "hooked_class_count": 10,
+    "hook_method_count": 16,
+    "categories_auto": [
+      "multitasking",
+      "springboard",
+      "floating_windows",
+      "homescreen"
+    ],
+    "category_scores": {
+      "springboard": 4,
+      "homescreen": 2,
+      "multitasking": 7,
+      "floating_windows": 4
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

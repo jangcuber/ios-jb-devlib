@@ -1,0 +1,140 @@
+{
+  "id": "khanhduytran0/SpringBoardTS",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/khanhduytran0/SpringBoardTS",
+      "owner": "khanhduytran0",
+      "description": "Launch SpringBoard as an app",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 62,
+      "forks": 17,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-06-10T11:16:50Z",
+      "created_at": "2024-03-16T23:17:15Z",
+      "default_branch": "ios18",
+      "size_kb": 219,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "34bc62bd41c27da2c5a8bf3bdbc2bb3c12ff2656",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 4786,
+      "Logos": 318,
+      "Objective-C": 836,
+      "C": 539
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.apple.springboardts"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application",
+        "tweak"
+      ],
+      "dependencies": [],
+      "target_bundles": [
+        "com.apple.springboardts"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "bsm",
+      "dispatch",
+      "mach",
+      "objc",
+      "os",
+      "pthread",
+      "sys",
+      "uuid",
+      "xpc"
+    ],
+    "hooked_classes": [
+      "AFSettingsConnection",
+      "BKSSystemShellService",
+      "BKSTouchDeliveryObservationService",
+      "BLSHService",
+      "BSServicesConfiguration",
+      "BiometricKitXPCClient",
+      "FBSystemShell",
+      "FBSystemShellInitializationOptions",
+      "HKSPSleepStore",
+      "LSApplicationRecord",
+      "LSApplicationWorkspace",
+      "LSDBExecutionContext",
+      "PBUIPosterViewController",
+      "SASPresentationConnectionListener",
+      "SASSignalConnectionListener",
+      "SBApplicationController",
+      "SBBacklightController",
+      "SBFUserAuthenticationController",
+      "SBInputUISceneController",
+      "SBSetupManager",
+      "SBUIBiometricResource",
+      "SWSystemSleepMonitorProvider",
+      "SpringBoard",
+      "TLAlert",
+      "UISApplicationInitializationContext",
+      "_LSXPCQueryResolver",
+      "_UIEventDeferringManager",
+      "__NSSetM"
+    ],
+    "hooked_class_count": 28,
+    "hook_method_count": 33,
+    "categories_auto": [
+      "springboard",
+      "aod",
+      "privacy_security_ux",
+      "lockscreen",
+      "theming",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 5,
+      "lockscreen": 2,
+      "aod": 4,
+      "animations": 1,
+      "theming": 2,
+      "privacy_security_ux": 4
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

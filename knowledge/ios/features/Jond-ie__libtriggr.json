@@ -1,0 +1,112 @@
+[
+  {
+    "id": "IOS-ACTIONS-LIBTRIGGR-API-001",
+    "name_ko": "libtriggr: 다른 트윅에서 Triggr 트리거/액션 등록 API (libactivator 대체)",
+    "name_en": "libtriggr: register custom triggers and actions with Triggr (libactivator successor API)",
+    "category": "actions_automation",
+    "subcategories": [
+      "tweak_prefs",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "libactivator alternative",
+      "libactivator 대체",
+      "트리거 등록",
+      "액션 등록",
+      "TGTriggr",
+      "registerTrigger",
+      "registerAction:handler:",
+      "sendTrigger",
+      "isTriggerAssigned",
+      "pickerForTrigger",
+      "Configure via Triggr",
+      "dlopen libtriggr"
+    ],
+    "summary": "Header-only public API (MIT) for the closed libtriggr.dylib shipped with Triggr 2.x. A tweak registers TGTriggerInfo (reverse-DNS id, title, group, footer, TGPlaces) and fires it with -[TGTriggr sendTrigger:], which returns YES when something is assigned (so the caller skips its default, like Activator's handled events) and is cheap when unassigned from any process. Actions are TGActionInfo + a handler block that runs on the main thread in the registering process (so register from SpringBoard), receiving TGActionContext (triggerIdentifier, frontmostApp, locked). +pickerForTrigger: returns Triggr's picker VC to push from a PreferenceLoader page. Optional dependency: dlopen /var/jb/usr/lib/libtriggr.dylib and check TGTriggrAvailable() (NSClassFromString + respondsToSelector).",
+    "call_flow": "%ctor -> [[TGTriggr shared] registerTrigger:] / registerAction:handler: ; event -> sendTrigger: -> (Triggr SpringBoard) assignment lookup -> run ; settings -> pickerForTrigger: -> pushViewController",
+    "project": "Jond-ie/libtriggr",
+    "commit": "0b4eca4ea5c6142625f35ac8ac188c34b698073f",
+    "files": [
+      {
+        "path": "Triggr.h",
+        "lines": "1-90",
+        "role": "public API"
+      },
+      {
+        "path": "Examples/HelloTriggr/Tweak.x",
+        "lines": "1-33",
+        "role": "trigger+action example"
+      },
+      {
+        "path": "Examples/HelloTriggr/Prefs/DemoPrefs.m",
+        "lines": "1-25",
+        "role": "Configure via Triggr row"
+      },
+      {
+        "path": "README.md",
+        "lines": "1-80",
+        "role": "integration guide"
+      }
+    ],
+    "classes": [
+      "TGTriggr",
+      "TGTriggerInfo",
+      "TGActionInfo",
+      "TGActionContext"
+    ],
+    "methods": [
+      "+shared",
+      "-registerTrigger:",
+      "-registerAction:handler:",
+      "-sendTrigger:",
+      "-isTriggerAssigned:",
+      "+pickerForTrigger:"
+    ],
+    "functions": [
+      "TGTriggrAvailable",
+      "dlopen",
+      "NSClassFromString"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit",
+      "Preferences"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard",
+      "any process (sendTrigger)",
+      "Preferences"
+    ],
+    "prefs": "Assignments live in Triggr's own prefs; the library hides them.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "developer_claim",
+      "notes": "README: requires Triggr 2.0+ (iOS 15-27, Rootless/RootHide). No code-level gates (header only)."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "com.johndie.triggr (>= 2.0)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "Header and examples are MIT. libtriggr.dylib itself is closed and must be copied from a device with Triggr 2.x; link with -ltriggr -rpath /var/jb/usr/lib or dlopen at runtime.",
+    "reuse_value": 5,
+    "disable_method": "Uninstall your tweak or Triggr; actions of a removed tweak show as 'Missing' and are skipped.",
+    "test_method": "Build Examples/HelloTriggr, `notifyutil -p com.example.hellotriggr/ping`, check /var/tmp/hellotriggr.log.",
+    "known_issues": "Binary not open source; requires Triggr 2.x (closed) at runtime.",
+    "alternatives": [
+      "IOS-ACTIONS-TRIGGR-API-013",
+      "IOS-ACTIONS-TRIGGR-DISPATCH-004"
+    ],
+    "comparison": "For a new tweak, integrating via libtriggr (MIT header) is preferable to copying Triggr 1.x GPL dispatcher code; but it creates a runtime dependency on closed Triggr 2.x. Triggr 1.x's Darwin API (IOS-ACTIONS-TRIGGR-API-013) only exposes built-in actions, not custom ones.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,117 @@
+{
+  "id": "uroboro/WOL-Listener",
+  "platform": "ios",
+  "curated": {
+    "name": "WOL-Listener",
+    "summary": "Activator action that sends a Wake-on-LAN packet.",
+    "summary_ko": "Wake-on-LAN 액션(GPL-2.0).",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.uroboro.activator.listener.wol"
+    ],
+    "categories": [
+      "connectivity",
+      "actions_automation"
+    ],
+    "features": [
+      "IOS-CONNECT-WOL-MAGICPACKET-001"
+    ],
+    "notes": "exit() on bad input - fix before reuse.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/uroboro/WOL-Listener",
+      "owner": "uroboro",
+      "description": "Wake-On-LAN Activator Listener",
+      "language": "Logos",
+      "license": "GPL-2.0",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2015-04-14T13:44:31Z",
+      "created_at": "2014-07-13T02:53:22Z",
+      "default_branch": "master",
+      "size_kb": 156,
+      "topics": [
+        "activator",
+        "logos",
+        "theos",
+        "wake-on-lan"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-2.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "76ee8565bfc1069668cfa812f4569b40f9401090",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 208
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.uroboro.activator.listener.wol"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "activator",
+        "libactivator",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "arpa",
+      "libactivator",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "actions_automation"
+    ],
+    "category_scores": {
+      "actions_automation": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

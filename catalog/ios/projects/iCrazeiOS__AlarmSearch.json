@@ -1,0 +1,113 @@
+{
+  "id": "iCrazeiOS/AlarmSearch",
+  "platform": "ios",
+  "curated": {
+    "name": "AlarmSearch",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Adds a search bar to the Clock app alarm list (MTAAlarmTableViewController / MTAAlarmCollectionViewController).",
+    "summary_ko": "시계 앱 알람 목록 검색창 추가.",
+    "categories": [
+      "location_time"
+    ],
+    "code_quality": "medium",
+    "verification": "static_analysis",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "No license.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "44d271736b76faabad7ac7ce09aabdc869a845aa"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iCrazeiOS/AlarmSearch",
+      "owner": "iCrazeiOS",
+      "description": "iOS jailbreak tweak that adds a search bar to the Clock app's alarm list",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-02T22:07:06Z",
+      "created_at": "2026-05-10T18:56:03Z",
+      "default_branch": "main",
+      "size_kb": 5,
+      "topics": [
+        "ios-tweak",
+        "jailbreak-tweak",
+        "objective-c",
+        "theos",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "44d271736b76faabad7ac7ce09aabdc869a845aa",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 329
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.icraze.alarmsearch"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.mobiletimer"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "MTAAlarmCollectionViewController",
+      "MTAAlarmTableViewController",
+      "UITableView"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 22,
+    "categories_auto": [
+      "location_time",
+      "lockscreen",
+      "siri_search",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "lockscreen": 1,
+      "siri_search": 1,
+      "location_time": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

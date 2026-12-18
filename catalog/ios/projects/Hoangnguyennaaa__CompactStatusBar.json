@@ -1,0 +1,138 @@
+{
+  "id": "Hoangnguyennaaa/CompactStatusBar",
+  "platform": "ios",
+  "curated": {
+    "name": "CompactStatusBar",
+    "summary": "3-in-1 circular battery/signal/Wi-Fi gauge for status bar and CC (iOS 15-18 claimed).",
+    "summary_ko": "배터리·셀룰러·와이파이를 원형 게이지 하나로(MIT). iOS 17/18 STUIStatusBar 뷰 트리 처리와 Logos 없는 스위즐 참고.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.hoangnguyen.compactstatusbartweak"
+    ],
+    "categories": [
+      "statusbar",
+      "battery_charging"
+    ],
+    "features": [
+      "IOS-STATUSBAR-COMPACTSB-GAUGE-001",
+      "IOS-DEVRUNTIME-COMPACTSB-SAFESWIZZLE-002"
+    ],
+    "notes": "Release dylib built from Tweak.m by workflow; Makefile builds only Tweak.x.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Hoangnguyennaaa/CompactStatusBar",
+      "owner": "Hoangnguyennaaa",
+      "description": "Compact 3-in-1 Status Bar Battery Gauge, Cellular & Wi-Fi indicator tweak for iOS (Rootless & Rootful)",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-04T15:05:55Z",
+      "created_at": "2026-10-28T10:03:35Z",
+      "default_branch": "main",
+      "size_kb": 684,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "04366dbfbbc764dfce9369f771a7fc01d1449537",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 46,
+      "Objective-C": 4390
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.hoangnguyen.compactstatusbartweak"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "mach",
+      "net",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "_UIStatusBarBatteryItem",
+      "_UIStatusBarStringView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "statusbar",
+      "files_packages",
+      "battery_charging",
+      "ipados",
+      "connectivity",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 6,
+      "actions_automation": 1,
+      "battery_charging": 3,
+      "display": 1,
+      "theming": 1,
+      "files_packages": 4,
+      "ipados": 3,
+      "shortcuts": 1,
+      "connectivity": 2
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "project": "gilshahar7/ExactTime",
+    "commit": "a1143d57c765d27ab6da4c2dca5746590ef7c261",
+    "license": "GPL-2.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-NOTIF-EXACTTIME-TIMESTAMP-001",
+    "name_ko": "알림/메시지/통화/메일 목록에 정확한 시각 표시",
+    "name_en": "Show exact timestamps on notifications, Messages, Phone recents and Mail lists",
+    "category": "notifications",
+    "subcategories": [
+      "phone_messages",
+      "location_time"
+    ],
+    "keywords": [
+      "exact time",
+      "정확한 시간",
+      "알림 시간",
+      "메시지 시간 표시",
+      "PLPlatterHeaderContentView",
+      "_updateTextAttributesForDateLabel",
+      "CKConversationListCell",
+      "MPRecentsTableViewCell",
+      "MessageListCellView",
+      "UIDateLabel"
+    ],
+    "summary": "Four dylibs with per-process filters. SpringBoard: per iOS group, NCLookHeaderContentView (10) / MTPlatterHeaderContentView (11) / PLPlatterHeaderContentView (12+) -_updateTextAttributesForDateLabel reads the _date and _dateFormatStyle ivars and rewrites the BSUIRelativeDateLabel text as 'Xh Ym ago' or appends the absolute time (-dateLabelDidChange: re-applies). Messages (CKConversationListCell), Phone (MPRecentsTableViewCell) and Mail (MessageListCellView) -layoutSubviews append ' • HH:mm' / ' • h:mm a' to the existing UIDateLabel when it lacks ':' (uses the label's date property).",
+    "call_flow": "notification header update -> _updateTextAttributesForDateLabel (hooked) -> rewrite date label; list cell layoutSubviews (hooked) -> append time",
+    "files": [
+      {
+        "path": "ExactTime.xm",
+        "lines": "1-319",
+        "role": "notification headers per iOS"
+      },
+      {
+        "path": "ExactTimeMessages.xm",
+        "lines": "1-41",
+        "role": "Messages"
+      },
+      {
+        "path": "ExactTimePhone.x",
+        "lines": "1-46",
+        "role": "Phone"
+      },
+      {
+        "path": "ExactTimeMail.x",
+        "lines": "1-49",
+        "role": "Mail"
+      }
+    ],
+    "classes": [
+      "NCLookHeaderContentView",
+      "MTPlatterHeaderContentView",
+      "PLPlatterHeaderContentView",
+      "BSUIRelativeDateLabel",
+      "CKConversationListCell",
+      "MPRecentsTableViewCell",
+      "MessageListCellView",
+      "UIDateLabel"
+    ],
+    "methods": [
+      "-_updateDateLabelFontForShortLook",
+      "-_updateTextAttributesForDateLabel",
+      "-dateLabelDidChange:",
+      "-layoutSubviews"
+    ],
+    "functions": [
+      "MSHookIvar"
+    ],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsUIKit",
+      "PlatterKit",
+      "ChatKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.MobileSMS",
+      "com.apple.mobilephone",
+      "com.apple.mobilemail"
+    ],
+    "prefs": "Plist read from settingsPath on each update (notifications, addMinutes, addToCurrent, affectTime, per-app toggles).",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "notes": "Makefile TARGET 11.2:7.0; code groups iOS10/iOS11/iOS12AndAbove; no upper bound evidence (PLPlatterHeaderContentView changed in iOS 16 notification redesign).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-2.0.",
+    "reuse_value": 3,
+    "disable_method": "Prefs toggles per app.",
+    "test_method": "Receive a notification: header shows '5m ago' / absolute time; Messages list shows 'Yesterday • 14:05'.",
+    "known_issues": "Reads prefs plist from disk on every layout pass (perf).",
+    "alternatives": [
+      "IOS-PHONE-CALLENDTIME-LABEL-001"
+    ]
+  }
+]

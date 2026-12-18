@@ -1,0 +1,130 @@
+{
+  "id": "NightwindDev/Tweak-Tutorial",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Tweak development tutorial projects (Respringless example + challenges).",
+    "summary_ko": "트윅 개발 튜토리얼(리스프링 없는 예제 등).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "dev_runtime"
+    ],
+    "verification": "metadata_only",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). No LICENSE -> reference-only; educational."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/Tweak-Tutorial",
+      "owner": "NightwindDev",
+      "description": "A tweak tutorial for beginners to the iOS jailbreak developer community!",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 295,
+      "forks": 35,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-03-31T18:54:31Z",
+      "created_at": "2021-10-18T23:56:32Z",
+      "default_branch": "main",
+      "size_kb": 1458,
+      "topics": [
+        "jailbreak",
+        "jailbreak-tweak",
+        "objective-c",
+        "programming"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "a8c9ba71d0a1b12f27f69974147100fdd93128b3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 83,
+      "Header": 33,
+      "Objective-C": 25
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.example.respringlesstweak"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetViewController",
+      "SBHomeScreenBackdropView",
+      "SBIconImageView"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "homescreen",
+      "dev_runtime",
+      "lockscreen",
+      "debugging",
+      "springboard",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 4,
+      "lockscreen": 2,
+      "animations": 1,
+      "tweak_prefs": 1,
+      "system_utility": 1,
+      "debugging": 2,
+      "dev_runtime": 3,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

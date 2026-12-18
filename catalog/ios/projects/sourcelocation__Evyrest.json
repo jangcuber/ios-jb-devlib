@@ -1,0 +1,87 @@
+{
+  "id": "sourcelocation/Evyrest",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/sourcelocation/Evyrest",
+      "owner": "sourcelocation",
+      "description": "Automatic wallpaper changer (2023)",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 79,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2023-01-29T16:52:56Z",
+      "created_at": "2022-11-29T22:35:01Z",
+      "default_branch": "main",
+      "size_kb": 12501,
+      "topics": [
+        "ios",
+        "ipa",
+        "jailbreak",
+        "mac",
+        "trollstore",
+        "ts",
+        "wallpaper",
+        "wallpaper-changer",
+        "wallpapers"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "c09e2298b295585b2a69f8e329aca9b3f9473512",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 2482,
+      "Header": 72
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "arpa",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "theming",
+      "location_time"
+    ],
+    "category_scores": {
+      "theming": 1,
+      "location_time": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 1,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

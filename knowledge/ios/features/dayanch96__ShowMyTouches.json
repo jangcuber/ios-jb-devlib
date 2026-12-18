@@ -1,0 +1,94 @@
+[
+  {
+    "project": "dayanch96/ShowMyTouches",
+    "commit": "aaaae9fbc6ef610a497894dabe6c0cfad9a9ba45",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-DISPLAY-SHOWMYTOUCHES-INDICATOR-001",
+    "name_ko": "터치 표시 (화면 녹화 중에만 옵션, 모프/혜성 효과)",
+    "name_en": "Touch indicators with record-only mode and morph/comet effects",
+    "category": "display",
+    "subcategories": [
+      "animations"
+    ],
+    "keywords": [
+      "show my touches",
+      "터치 표시",
+      "화면 녹화 중 터치",
+      "RPScreenRecorder isRecording",
+      "UIApplication sendEvent",
+      "objc_setAssociatedObject UITouch",
+      "coalescedTouchesForTouch",
+      "touch indicator"
+    ],
+    "summary": "-[UIApplication sendEvent:] (filter com.apple.springboard) calls SMTManager for each UITouch: began -> SMTTouchView (userInteractionEnabled = NO so input passes through) added to touch.window and stored as associated object on the UITouch; moved -> iterates event coalescedTouchesForTouch: for smooth trails; ended/cancelled -> dismiss. shouldShowTouches checks enabled and optionally [[RPScreenRecorder sharedRecorder] isRecording] so indicators appear only during screen recording. SMTTouchView implements morph (liquid drop) and comet trail effects and custom images.",
+    "call_flow": "UIApplication sendEvent: (hooked) -> SMTManager showTouch/moveTouch/removeTouch -> SMTTouchView in touch.window",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-37",
+        "role": "sendEvent hook"
+      },
+      {
+        "path": "Utils/SMTManager.m",
+        "lines": "1-42",
+        "role": "touch -> view mapping, recording check"
+      },
+      {
+        "path": "Views/SMTTouchView.m",
+        "lines": "1-787",
+        "role": "indicator view + effects"
+      }
+    ],
+    "classes": [
+      "UIApplication",
+      "UITouch",
+      "RPScreenRecorder",
+      "SMTTouchView"
+    ],
+    "methods": [
+      "-sendEvent:",
+      "-coalescedTouchesForTouch:",
+      "-isRecording",
+      "-locationInView:"
+    ],
+    "functions": [
+      "objc_setAssociatedObject",
+      "objc_getAssociatedObject"
+    ],
+    "frameworks": [
+      "UIKit",
+      "ReplayKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "SMTUserDefaults (enabled, recording, colours, effects); prefs bundle SMTPrefs.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "Makefile TARGET 16.5:14.0; README claims rootful/rootless/roothide.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "No license file: reference-only.",
+    "reuse_value": 3,
+    "disable_method": "Prefs enabled off.",
+    "test_method": "Enable 'Only for recording', start screen recording: touches drawn; stop: hidden.",
+    "known_issues": "Filter is SpringBoard only, so touches inside apps (separate processes) are not shown unless the plist filter is extended (README/sideload build differ).",
+    "alternatives": [
+      "IOS-DISPLAY-SHOWTOUCH-INDICATOR-001"
+    ]
+  }
+]

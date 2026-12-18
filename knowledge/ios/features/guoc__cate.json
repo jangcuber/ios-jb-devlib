@@ -1,0 +1,80 @@
+[
+  {
+    "id": "IOS-STATUSBAR-CATE-CARRIERDATE-001",
+    "name_ko": "통신사 이름 대신 날짜 표시 (SBStatusBarStateAggregator, 구형 상태바)",
+    "name_en": "Replace the carrier name with the date (SBStatusBarStateAggregator, legacy status bar)",
+    "category": "statusbar",
+    "subcategories": [
+      "location_time"
+    ],
+    "keywords": [
+      "carrier name date",
+      "통신사 이름 바꾸기",
+      "상태바 날짜",
+      "SBStatusBarStateAggregator",
+      "_sbCarrierNameForOperator",
+      "_updateTimeItems",
+      "_updateServiceItem",
+      "custom carrier text",
+      "커스텀 통신사 텍스트"
+    ],
+    "summary": "Hooks -[SBStatusBarStateAggregator _sbCarrierNameForOperator:] to return a locale 'Md' formatted date and -_updateTimeItems to also call _updateServiceItem so the carrier slot refreshes with the clock. Minimal example of custom text in the legacy (pre-iOS 11 notch / iOS 7-12 era) status bar.",
+    "call_flow": "SBStatusBarStateAggregator _updateTimeItems -> _updateServiceItem -> _sbCarrierNameForOperator: -> date string",
+    "project": "guoc/cate",
+    "commit": "039294e61ab4ef73ca8da7eab3deaebba6beecac",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-23",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "SBStatusBarStateAggregator"
+    ],
+    "methods": [
+      "-_sbCarrierNameForOperator:",
+      "-_updateTimeItems",
+      "-_updateServiceItem"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "No firmware constraint; SBStatusBarStateAggregator exists through iOS 13 era, method names legacy; untested on modern iOS."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall.",
+    "test_method": "Carrier text shows e.g. 12/18.",
+    "known_issues": "Creates NSDateFormatter on every call.",
+    "alternatives": [
+      "IOS-STATUSBAR-SINGLEMUTE-MUTEICON-001",
+      "IOS-STATUSBAR-SINGLEVPN-TINT-001",
+      "IOS-BATTERY-QUANTA-CASEPCT-001"
+    ],
+    "comparison": "Status bar content customization approaches: (1) data layer - rewrite the data model before views render: SingleMute (_UIStatusBarData*Entry initFromData: on iOS<=16, STUIStatusBar _updateWithAggregatedData:/_updateWithData: + STStatusBarData dataByReplacingEntry:forKey: on iOS 17+), Quanta (_UIStatusBarData setMainBatteryEntry:), cate (SBStatusBarStateAggregator _sbCarrierNameForOperator:, legacy). (2) item/view layer - hook _UIStatusBar*Item applyUpdate:toDisplayItem: or view setters (SingleVPN, Kattery, CompactStatusBar). Data-layer edits are more robust: every status bar (SpringBoard, apps, lock screen) re-renders consistently and system animations keep working; view-layer edits are simpler for colors/glows but must be redone for STUIStatusBar* classes on iOS 17+ (SystemStatusUI). SingleMute/SingleVPN are the best references for iOS 15-17+ dual paths.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

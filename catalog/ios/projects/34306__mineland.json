@@ -1,0 +1,148 @@
+{
+  "id": "34306/mineland",
+  "platform": "ios",
+  "curated": {
+    "name": "mineland",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "low",
+    "summary": "Lower/offset/fade the Dynamic Island, hide gain-map black area, and allow upside-down SpringBoard with island orientation fix (iOS 16).",
+    "summary_ko": "다이내믹 아일랜드 위치 내리기·투명도·숨기기, 홈/잠금화면 180도 회전 허용과 아일랜드 방향 보정 (iOS 16).",
+    "categories": [
+      "dynamic_island",
+      "springboard"
+    ],
+    "ios_min": "16.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.34306.mineland"
+    ],
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "buildable": "unknown",
+    "notes": "control Architecture iphoneos-arm but Makefile THEOS_PACKAGE_SCHEME=rootless (scheme rewrites arch at package time).",
+    "features": [
+      "IOS-DYNAMIC_ISLAND-MINELAND-POSITION-001",
+      "IOS-DYNAMIC_ISLAND-MINELAND-UPSIDEDOWN-002"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "48327850502f6d81d154f19776b60629434e5640"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/34306/mineland",
+      "owner": "34306",
+      "description": "Lower Dynamic Island for who using Dynamic Island on notched devices. Require enable by DynamicCowTS or something like that first to get the Dynamic Island.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 65,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-08-15T03:41:01Z",
+      "created_at": "2024-02-08T14:58:33Z",
+      "default_branch": "main",
+      "size_kb": 45,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "48327850502f6d81d154f19776b60629434e5640",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 215,
+      "Header": 6,
+      "Objective-C": 114
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.34306.mineland"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "SpringBoard"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SBApplication",
+      "SBCoverSheetPrimarySlidingViewController",
+      "SBHomeScreenViewController",
+      "SBSystemApertureCaptureVisibilityShimViewController",
+      "SBSystemApertureController",
+      "SBSystemApertureViewController",
+      "SBTraitsSceneParticipantDelegate",
+      "SpringBoard",
+      "UIDevice",
+      "_SBGainMapView"
+    ],
+    "hooked_class_count": 10,
+    "hook_method_count": 12,
+    "categories_auto": [
+      "dynamic_island",
+      "springboard",
+      "homescreen",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "springboard": 4,
+      "homescreen": 2,
+      "app_tweaks_social": 1,
+      "dynamic_island": 7
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

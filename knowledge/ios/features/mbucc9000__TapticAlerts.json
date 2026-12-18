@@ -1,0 +1,98 @@
+[
+  {
+    "id": "IOS-HAPTICS-TAPTICALERTS-VIBEPATTERN-001",
+    "name_ko": "알림 진동 패턴 교체 (mediaserverd의 FigVibratorPlayVibrationWithDictionary 훅)",
+    "name_en": "Replace alert vibration patterns in mediaserverd (FigVibratorPlayVibrationWithDictionary hook)",
+    "category": "haptics",
+    "subcategories": [
+      "audio_media",
+      "notifications"
+    ],
+    "keywords": [
+      "진동 패턴 변경",
+      "vibration pattern",
+      "haptic taps",
+      "FigVibratorPlayVibrationWithDictionary",
+      "CMSessionMgrVibrateForSystemSoundWithDurationAndPattern",
+      "VibePattern",
+      "SystemSoundVibrationPatterns.plist",
+      "mediaserverd",
+      "MSFindSymbol",
+      "AudioServicesPlaySystemSoundWithVibration"
+    ],
+    "summary": "Explains that on iOS 6 every vibration ends in mediaserverd (CoreMedia), so hooking SpringBoard cannot change them. In mediaserverd, MSGetImageByName(CoreMedia) + MSFindSymbol (dlsym fallback) locate _FigVibratorPlayVibrationWithDictionary and _CMSessionMgrVibrateForSystemSoundWithDurationAndPattern, hooked with MSHookFunction. Stock patterns (texts, default notification, reminders, ring/silent switch, charging, ringtone) are recognised by their 'VibePattern' on/off-ms signature (built from MediaToolbox's SystemSoundVibrationPatterns.plist) and replaced with short single/double/triple tap dictionaries chosen per kind in prefs; a picked per-tone vibration can be replaced too. Ring/Silent settings still apply because mediaserverd decides before the hook.",
+    "call_flow": "alert sound -> CMSessionMgrVibrateForSystemSound... (hook) -> pattern -> FigVibratorPlayVibrationWithDictionary (hook) -> TASignature(pattern) -> known kind? -> TATaps(kind) -> original(replacement)",
+    "project": "mbucc9000/TapticAlerts",
+    "commit": "f8a1254e5f46421490da78a0e3c82fb879444620",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-40",
+        "role": "design notes"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "93-130",
+        "role": "pattern signature"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "300-371",
+        "role": "hooks + ctor"
+      },
+      {
+        "path": "TapticAlerts.plist",
+        "lines": "1-1",
+        "role": "mediaserverd filter"
+      }
+    ],
+    "classes": [
+      "CoreMedia vibration dictionaries (C API, CFDictionary VibePattern)"
+    ],
+    "methods": [
+      "FigVibratorPlayVibrationWithDictionary() [C function hook]",
+      "CMSessionMgrVibrateForSystemSoundWithDurationAndPattern() [C function hook]"
+    ],
+    "functions": [
+      "FigVibratorPlayVibrationWithDictionary",
+      "CMSessionMgrVibrateForSystemSoundWithDurationAndPattern",
+      "MSGetImageByName",
+      "MSFindSymbol",
+      "MSHookFunction"
+    ],
+    "frameworks": [
+      "CoreMedia",
+      "MediaToolbox"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "mediaserverd"
+    ],
+    "prefs": "tapticalertsprefs (taps per alert kind, replace picked vibrations).",
+    "ios_versions": {
+      "min": "6.0",
+      "max": "6.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:6.1:6.0; armv7 (header comment). Modern iOS routes haptics through audiomxd/CoreHaptics."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall (mediaserverd restart).",
+    "test_method": "iOS 6: receive a text with vibrate on: short double tap instead of long buzz.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

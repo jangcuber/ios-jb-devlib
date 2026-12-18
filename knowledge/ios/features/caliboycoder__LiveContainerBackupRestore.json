@@ -1,0 +1,121 @@
+[
+  {
+    "id": "IOS-BACKUP-LCBACKUP-AEAJOURNAL-001",
+    "name_ko": "암호화 전체 백업(Apple Encrypted Archive) + 저널 기반 안전 복원(중단 시 롤백) — LiveContainer 앱/데이터",
+    "name_en": "Password-encrypted full backup (Apple Encrypted Archive, LZFSE) and journaled swap restore with rollback — LiveContainer apps/data",
+    "category": "backup_restore",
+    "subcategories": [
+      "files_packages",
+      "app_dev"
+    ],
+    "keywords": [
+      "backup restore",
+      "백업 복원",
+      "앱 데이터 백업",
+      "암호화 백업",
+      "Apple Encrypted Archive",
+      "AEA",
+      "AppleArchive",
+      "AEAEncryptionOutputStreamOpen",
+      "AAEncodeArchiveOutputStreamOpen",
+      "LZFSE",
+      "scrypt",
+      "journal rollback",
+      "저널 복원",
+      "LiveContainer"
+    ],
+    "summary": "Backup: LCBArchive writes one file through AppleArchive: AAFileStreamOpenWithPath -> AEAEncryptionOutputStreamOpen with profile HKDF_SHA256_AESCTR_HMAC__SCRYPT__NONE, LZFSE compression and the user's password -> AAEncodeArchiveOutputStreamOpen with key set TYP,PAT,LNK,DEV,DAT,MOD,MTM; each source directory is added with AAPathListCreateWithDirectoryContents + AAArchiveStreamWritePathList, with progress callbacks and cancellation. Decryption checks the profile before accepting a password. Restore: the archive is fully extracted to a staging directory first; LCBRestoreEngine plans one swap step per top-level item (Documents children, app-group LiveContainer children), writes a binary-plist journal, then for each step moves the current item to a 'previous' dir and the staged item into place, updating the journal state (0/1/2) after every move. Any failure undoes completed steps in reverse; if the process dies, rollBackInterruptedRestoreWithJournal: on next launch undoes from the journal. A test hook simulates crashes after N steps. Backups are readable on a Mac with aea/aa.",
+    "call_flow": "Backup: writeArchiveAtPath -> AEAContextCreateWithProfile(scrypt) -> AEAEncryptionOutputStreamOpen -> AAEncodeArchiveOutputStreamOpen -> AAArchiveStreamWritePathList(per source) -> close ; Restore: decrypt+extract to staging -> planWithStaging -> writeJournal -> executeSteps (target->previous, staged->target, journal each step) -> error: undoSteps ; next launch: rollBackInterruptedRestoreWithJournal",
+    "project": "caliboycoder/LiveContainerBackupRestore",
+    "commit": "b0b5a7aef0be55a1a071c0b5595ec0ae485d7ad2",
+    "files": [
+      {
+        "path": "Sources/LCBArchive.m",
+        "lines": "16-18",
+        "role": "archive key set and limits"
+      },
+      {
+        "path": "Sources/LCBArchive.m",
+        "lines": "174-240",
+        "role": "header writer, password check, decryption stream with profile check"
+      },
+      {
+        "path": "Sources/LCBArchive.m",
+        "lines": "282-380",
+        "role": "encrypted archive writer"
+      },
+      {
+        "path": "Sources/LCBRestoreEngine.m",
+        "lines": "56-210",
+        "role": "swap plan, journal, execute/undo, interrupted-restore rollback"
+      }
+    ],
+    "classes": [
+      "LCBArchive",
+      "LCBRestoreEngine",
+      "LCBSwapStep",
+      "NSPropertyListSerialization",
+      "NSFileManager"
+    ],
+    "methods": [
+      "+writeArchiveAtPath:",
+      "+planWithStaging:documentsPath:appGroupLiveContainer:previousDir:restoreSideStore:warnings:",
+      "+writeJournal:path:error:",
+      "+executeSteps:journalPath:error:",
+      "+undoSteps:journalPath:",
+      "+rollBackInterruptedRestoreWithJournal:error:"
+    ],
+    "functions": [
+      "AEAContextCreateWithProfile",
+      "AEAContextSetFieldBlob",
+      "AEAEncryptionOutputStreamOpen",
+      "AEADecryptionInputStreamOpen",
+      "AAEncodeArchiveOutputStreamOpen",
+      "AAArchiveStreamWritePathList",
+      "AAPathListCreateWithDirectoryContents",
+      "AAFileStreamOpenWithPath",
+      "AAHeaderSetFieldBlob"
+    ],
+    "frameworks": [
+      "AppleArchive",
+      "Foundation",
+      "Security"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "LiveContainer (dylib loaded by LiveContainer's tweak loader)"
+    ],
+    "prefs": "LCBSettings (in-app panel): include caches, restore SideStore data, floating button options.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile MIN_IOS ?= 15.0 (-target arm64-apple-ios15.0); AppleArchive/AEA require iOS 15+."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "Not a jailbreak package: a plain dylib built with clang (no Theos) and loaded by LiveContainer, so rootful/rootless/roothide do not apply."
+    },
+    "dependencies": [
+      "LiveContainer (tweak loading enabled)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, 2026 caliboycoder). LCBArchive and LCBRestoreEngine are independent of LiveContainer and can back up/restore any app or tweak data directory (e.g. tweak preferences) on a jailbroken device.",
+    "reuse_value": 4,
+    "disable_method": "Remove the dylib from LiveContainer's Tweaks tab. An interrupted restore is rolled back automatically on next launch (journal).",
+    "test_method": "Create a backup with a password, open it on a Mac with 'aea decrypt' + 'aa extract'; restore into a fresh LiveContainer and verify apps/data return. Use setSimulatedCrashAfterSteps: in tests to verify rollback.",
+    "known_issues": "Keychain items of guest apps are also exported (LCBKeychain) — treat backup files as sensitive. Moves require staging and target on the same volume. Large backups need free space for the full staging copy.",
+    "alternatives": [
+      "IOS-BACKUP-IAMLAZY-REBUILDDEBS-001",
+      "IOS-BACKUP-ZEBRA-SOURCES-005"
+    ],
+    "comparison": "IAmLazy backs up installed tweaks by rebuilding .debs into tar.gz and restores with dpkg; Zebra exports source lists. This is the only analysed record with authenticated encryption and crash-safe (journaled) restore — reuse it for preference/data backups.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "id": "wbsian/MorphKit-iOS",
+  "platform": "ios",
+  "curated": {
+    "name": "MorphKit-iOS",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "summary": "Per-app spoofer for device model, CPU, memory, scale, carrier, locale, IDFV and IDFA.",
+    "summary_ko": "앱별 기기 모델·IDFV·IDFA 등 식별자 위조.",
+    "categories": [
+      "privacy_security_ux"
+    ],
+    "notes": "Policy: excluded — device-identity/advertising-ID spoofing to defeat apps' device identification (fraud/anti-ban use). No feature records.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/wbsian/MorphKit-iOS",
+      "owner": "wbsian",
+      "description": "iOS自定义配置机型伪装",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-06T17:09:02Z",
+      "created_at": "2026-12-05T14:07:44Z",
+      "default_branch": "main",
+      "size_kb": 106,
+      "topics": [
+        "device-spoofer",
+        "dopamine",
+        "ellekit",
+        "ios",
+        "jailbreak",
+        "rootless",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "61c38b4302f8c29906e3acaed20e17536587d42a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 582,
+      "Header": 158,
+      "Objective-C": 2407
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.sian.morphkit"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "org.coolstar.ellekit",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "Preferences",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [
+      "ASIdentifierManager",
+      "CTCarrier",
+      "NSLocale",
+      "NSProcessInfo",
+      "NSTimeZone",
+      "UIDevice",
+      "UIScreen"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 23,
+    "categories_auto": [
+      "display",
+      "theming",
+      "connectivity",
+      "dev_runtime",
+      "homescreen",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "display": 3,
+      "theming": 2,
+      "shortcuts": 1,
+      "debugging": 1,
+      "connectivity": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "blackios666/BlackManager",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/blackios666/BlackManager",
+      "owner": "blackios666",
+      "description": "Black Manager es un explorador avanzado que funciona con TrollStore.",
+      "language": "C",
+      "license": "MIT",
+      "stars": 4,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-01-11T21:17:24Z",
+      "created_at": "2026-01-01T21:14:18Z",
+      "default_branch": "main",
+      "size_kb": 4954,
+      "topics": [
+        "black-manager-ios",
+        "blackios",
+        "blackios666",
+        "blackmanager",
+        "ios",
+        "ipa",
+        "jailbreak",
+        "tipa",
+        "trollstore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "RootHelper/LICENSE": "GPL-3.0",
+      "SSZipArchive/minizip/LICENSE": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "6d54b49b53ec738c13d2d4acd09bc81e20f01b8a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 2799,
+      "Objective-C": 7597,
+      "C": 10391
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.black.ios",
+        "com.blackHelper.ios"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application",
+        "tool"
+      ],
+      "dependencies": [
+        "iconv",
+        "sqlite3",
+        "z"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "CoreText",
+      "QuickLook",
+      "SSZipArchive",
+      "Security",
+      "SpringBoardServices",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "arpa",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "app_settings",
+      "theming",
+      "safari",
+      "settings_app",
+      "tweak_prefs",
+      "files_packages"
+    ],
+    "category_scores": {
+      "app_settings": 1,
+      "theming": 1,
+      "safari": 1,
+      "settings_app": 1,
+      "tweak_prefs": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

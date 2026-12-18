@@ -1,0 +1,126 @@
+{
+  "id": "mbucc9000/HEICFix",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/HEICFix",
+      "owner": "mbucc9000",
+      "description": "HEIC photos show up in iOS 6 Messages. Each one is turned into a JPEG on the phone, so it shows like any other photo. No server.",
+      "language": "C",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-30T17:42:00Z",
+      "created_at": "2026-10-30T17:41:43Z",
+      "default_branch": "main",
+      "size_kb": 59,
+      "topics": [
+        "cydia",
+        "ffmpeg",
+        "heic",
+        "heif",
+        "hevc",
+        "imessage",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "messages",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "ffmpeg/COPYING.LGPLv2.1": "GPL-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "a53106aaba409639d0f2f51c07804a29daa894b6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 77,
+      "Logos": 91,
+      "C": 1350,
+      "Objective-C": 307
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.heicfix"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "ImageIO",
+      "UIKit",
+      "libavcodec",
+      "libavutil",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CKIMMessage",
+      "IMFileTransfer"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "phone_messages",
+      "display",
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "theming"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "display": 3,
+      "theming": 1,
+      "camera": 1,
+      "photos": 1,
+      "files_packages": 2,
+      "debugging": 1,
+      "phone_messages": 5,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

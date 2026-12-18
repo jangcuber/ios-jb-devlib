@@ -1,0 +1,115 @@
+{
+  "id": "GeoSn0w/Yalu-Jailbreak-iOS-10.2",
+  "platform": "ios",
+  "curated": {
+    "name": "Yalu-Jailbreak-iOS-10.2",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "summary": "Yalu jailbreak for iOS 10.2 (kernel exploit).",
+    "summary_ko": "iOS 10.2 Yalu 탈옥 (커널 익스플로잇).",
+    "categories": [
+      "system_utility"
+    ],
+    "notes": "RESTRICTED reference (public jailbreak exploit (research reference)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "restricted": "public jailbreak exploit (research reference)",
+    "policy_history": "Policy: excluded — jailbreak exploit. No feature records."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/GeoSn0w/Yalu-Jailbreak-iOS-10.2",
+      "owner": "GeoSn0w",
+      "description": "My own fork of (Beta) Yalu Jailbreak for iOS 10.0 to 10.2 by @kpwn and @marcograss with custom UI and other features.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 114,
+      "forks": 41,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-07T11:05:02Z",
+      "created_at": "2017-01-29T14:08:25Z",
+      "default_branch": "master",
+      "size_kb": 54388,
+      "topics": [
+        "365",
+        "cydia",
+        "fce",
+        "fce365",
+        "geosn0w",
+        "hacking",
+        "ios",
+        "ios10",
+        "ipa",
+        "iphone",
+        "jailbreak",
+        "yalu-jailbreak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "6d18811455912ed549e597d37ad3b09c109b70e0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 734,
+      "Objective-C": 1515,
+      "C": 116
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "IOKit",
+      "UIKit",
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "controlcenter",
+      "battery_charging",
+      "display",
+      "settings_app",
+      "ipados",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "controlcenter": 1,
+      "battery_charging": 1,
+      "display": 1,
+      "settings_app": 1,
+      "ipados": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

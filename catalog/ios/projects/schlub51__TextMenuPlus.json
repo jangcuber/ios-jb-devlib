@@ -1,0 +1,104 @@
+{
+  "id": "schlub51/TextMenuPlus",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/schlub51/TextMenuPlus",
+      "owner": "schlub51",
+      "description": "Compact vertical edit menu for iOS 16 rootless jailbreaks.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 4,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-11T09:53:15Z",
+      "created_at": "2026-07-10T09:39:12Z",
+      "default_branch": "main",
+      "size_kb": 2070,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ce399c7ca26cdb1d087e6bf8dbdb080c1922b1d9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1470
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.schlub51.textmenuplus"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:16.0"
+      ],
+      "min_ios_from_target": [
+        "16.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "UIResponder",
+      "_UIContextMenuInteractionBasedTextContextInteraction",
+      "_UIEditMenuListView",
+      "_UIEditMenuListViewCell",
+      "_UIEditMenuPresentation",
+      "_UIEditMenuProvider"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 25,
+    "categories_auto": [
+      "homescreen",
+      "actions_automation",
+      "keyboard"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "keyboard": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

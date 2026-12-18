@@ -1,0 +1,130 @@
+{
+  "id": "tomaszpoliszuk/ActivatorListenerForPowercuff",
+  "platform": "ios",
+  "curated": {
+    "name": "ActivatorListenerForPowercuff",
+    "summary": "Activator actions setting Powercuff throttle modes.",
+    "summary_ko": "Powercuff 전력 모드 Activator 액션(GPL-3.0). 다른 트윅 설정+Darwin 알림으로 제어하는 패턴.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "12.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.tomaszpoliszuk.activatorlistenerforpowercuff"
+    ],
+    "categories": [
+      "actions_automation",
+      "battery_charging"
+    ],
+    "features": [
+      "IOS-ACTIONS-AL4POWERCUFF-PREFDRIVE-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tomaszpoliszuk/ActivatorListenerForPowercuff",
+      "owner": "tomaszpoliszuk",
+      "description": "Activator Listener for Powercuff allows you to automate Powercuff tweak using Activator.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 9,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-05-24T20:49:50Z",
+      "created_at": "2020-06-12T22:14:09Z",
+      "default_branch": "master",
+      "size_kb": 21,
+      "topics": [
+        "activator",
+        "activator-listeners",
+        "ios",
+        "ipad",
+        "iphone",
+        "jailbreak",
+        "libactivator",
+        "libactivator-listeners",
+        "powercuff",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "f784c73dded1c552ed8accc43088d3aa58433bf2",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 136
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tomaszpoliszuk.activatorlistenerforpowercuff"
+      ],
+      "theos_targets": [
+        "iphone:clang::12.4"
+      ],
+      "min_ios_from_target": [
+        "12.4"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "com.rpetrich.powercuff",
+        "firmware",
+        "libactivator",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit",
+      "libactivator"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "actions_automation",
+      "battery_charging",
+      "files_packages",
+      "shortcuts"
+    ],
+    "category_scores": {
+      "actions_automation": 3,
+      "battery_charging": 2,
+      "files_packages": 1,
+      "shortcuts": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

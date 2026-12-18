@@ -1,0 +1,184 @@
+[
+  {
+    "id": "IOS-HOMESCREEN-CYDELETE-UNINSTALLX-001",
+    "name_ko": "탈옥 패키지 앱 아이콘에 삭제(X) 버튼 허용 (Apple/Cydia 보호 목록)",
+    "name_en": "Allow the home-screen delete (X) box on jailbreak-installed app icons (with Apple/Cydia protection)",
+    "category": "homescreen",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "CyDelete",
+      "allowsUninstall",
+      "allowsCloseBox",
+      "홈 화면 앱 삭제",
+      "delete jailbreak app",
+      "SBApplicationIcon",
+      "uninstallClicked",
+      "탈옥 앱 삭제 X 버튼"
+    ],
+    "summary": "Hooks SBApplicationIcon -allowsUninstall/-allowsCloseBox (by iOS version) to return cydelete_allowsUninstall: NO for com.apple.* (except samplecode), protected Cydia / Pangu loader per prefs, otherwise YES. -closeBoxClicked:/-uninstallClicked: route to uninstallClickedForIcon, and alert title/body strings are replaced with localized CyDelete text.",
+    "call_flow": "jiggle mode -> SBApplicationIcon allowsUninstall (hook) -> cydelete_allowsUninstall -> X tapped -> uninstallClicked: (hook) -> SBApplicationController uninstallApplication:",
+    "project": "ryanb93/CyDelete",
+    "commit": "a91b6e2f8a333cd64022a68f76aef7c5db0492bc",
+    "files": [
+      {
+        "path": "CyDelete.xm",
+        "lines": "300-436",
+        "role": "icon hooks"
+      }
+    ],
+    "classes": [
+      "SBApplicationIcon",
+      "SBIconController"
+    ],
+    "methods": [
+      "-allowsUninstall",
+      "-allowsCloseBox",
+      "-closeBoxClicked:",
+      "-uninstallClicked:",
+      "-uninstallAlertBody"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "7.0",
+      "max": "8.x",
+      "notes": "control Depends firmware (>=7.0), description 'Supports iOS 7 and 8'; code branches on kCFCoreFoundationVersionNumber_iOS_8_0. Hardcoded rootful /var/lib/dpkg and /usr/libexec paths.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "apt",
+      "bash"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 — reference only unless the new project is GPL. Do not reuse the setuid helper (see known_issues).",
+    "reuse_value": 2,
+    "disable_method": "Settings toggle (getEnabled) or uninstall.",
+    "test_method": "On an iOS 7/8 test device: long-press a Cydia-installed app icon, tap X; package removed via apt.",
+    "known_issues": "iOS 7/8-only API; on modern iOS use SBSApplicationShortcutItem / SBIconView context menu instead.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-CYDELETE-OWNER-002",
+    "name_ko": "앱 번들의 소유 dpkg 패키지 찾기(/var/lib/dpkg/info/*.list 스캔) 후 apt로 제거",
+    "name_en": "Find the dpkg package owning an app bundle (scan /var/lib/dpkg/info/*.list) and remove it with apt",
+    "category": "files_packages",
+    "subcategories": [],
+    "keywords": [
+      "dpkg -S equivalent",
+      "/var/lib/dpkg/info list",
+      "package owner lookup",
+      "apt-get purge autoremove",
+      "앱 소유 패키지 찾기",
+      "패키지 제거",
+      "NSOperationQueue uninstall",
+      "uninstall_dpkg.sh"
+    ],
+    "summary": "owner() first checks info/<bundleID>.list or info/<displayName>.list, else scans every *.list for a line prefixed by <app path>/Info.plist (a manual `dpkg -S`). SBApplicationController -uninstallApplication: (for non-App-Store apps) looks up the package, shows an alert if none, else enqueues CDUninstallDpkgOperation (serial NSOperationQueue) which runs /usr/libexec/cydelete/setuid uninstall_dpkg.sh <pkg> → killall MobileCydia; apt-get -y --purge autoremove <pkg>; and removes the bundle from the MobileInstallation cache plist.",
+    "call_flow": "uninstallApplication: (hook) -> ownerForSBApplication -> owner(bundle,title,path) -> CDUninstallDpkgOperation main -> system(setuid uninstall_dpkg.sh pkg) -> apt-get purge autoremove",
+    "project": "ryanb93/CyDelete",
+    "commit": "a91b6e2f8a333cd64022a68f76aef7c5db0492bc",
+    "files": [
+      {
+        "path": "CyDelete.xm",
+        "lines": "119-168",
+        "role": "owner lookup"
+      },
+      {
+        "path": "CyDelete.xm",
+        "lines": "169-299",
+        "role": "uninstall operation + controller hook"
+      },
+      {
+        "path": "layout/usr/libexec/cydelete/uninstall_dpkg.sh",
+        "lines": "1-8",
+        "role": "apt removal"
+      },
+      {
+        "path": "setuid/setuid.c",
+        "lines": "1-8",
+        "role": "setuid exec helper"
+      }
+    ],
+    "classes": [
+      "SBApplicationController",
+      "CDUninstallDpkgOperation",
+      "NSOperationQueue"
+    ],
+    "methods": [
+      "-uninstallApplication:",
+      "-main"
+    ],
+    "functions": [
+      "owner",
+      "opendir",
+      "readdir",
+      "setuid",
+      "execve"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "7.0",
+      "max": "8.x",
+      "notes": "control Depends firmware (>=7.0), description 'Supports iOS 7 and 8'; code branches on kCFCoreFoundationVersionNumber_iOS_8_0. Hardcoded rootful /var/lib/dpkg and /usr/libexec paths.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "apt",
+      "bash"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 — reference only unless the new project is GPL. Do not reuse the setuid helper (see known_issues).",
+    "reuse_value": 2,
+    "disable_method": "Settings toggle (getEnabled) or uninstall.",
+    "test_method": "On an iOS 7/8 test device: long-press a Cydia-installed app icon, tap X; package removed via apt.",
+    "known_issues": "SECURITY: setuid.c runs setuid(0) then execve(argv[1]) with no caller verification — any local process can run any binary as root. Compare with the parent-checked helpers in Zebra/Sileo/IAmLazy. Also fixed 1024-byte buffers.",
+    "alternatives": [
+      "IOS-SYSUTIL-IAMLAZY-SETUIDHELPER-003",
+      "IOS-SYSUTIL-ZEBRA-ROOTCMD-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "id": "MeLlamoCarl/BatteryWidgetPlus",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/MeLlamoCarl/BatteryWidgetPlus",
+      "owner": "MeLlamoCarl",
+      "description": "Jailbreak tweak for iPhone, iPad and iPod touch that adds your Mac, AirPods, Beats, Bluetooth accessories and other iPhones/iPads with their Apple Watches to the native Batteries widget. Install it from https://mellamocarl.github.io/repo/",
+      "language": "Objective-C",
+      "license": "AGPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-05T16:29:15Z",
+      "created_at": "2026-12-04T03:18:19Z",
+      "default_branch": "main",
+      "size_kb": 5447,
+      "topics": [
+        "airpods",
+        "apple-watch",
+        "batteries-widget",
+        "dopamine",
+        "ios-tweak",
+        "jailbreak",
+        "libimobiledevice",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "layout/usr/share/doc/com.mellamocarl.batterywidgetplus/LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "63decde16eeabb42000ad50b2fe7b526a93a728a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 7375,
+      "Objective-C": 1108,
+      "Logos": 74,
+      "C": 731
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mellamocarl.batterywidgetplus"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0",
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5",
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "libimobiledevice6",
+        "mobilesubstrate",
+        "preferenceloader",
+        "usbmuxd2"
+      ],
+      "target_bundles": [
+        "com.apple.Batteries.BatteriesAvocadoWidgetExtension",
+        "com.apple.Batteries.BatteriesWidgetExtension",
+        "com.apple.chrono.WidgetRenderer-Default",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreBluetooth",
+      "MultipeerConnectivity",
+      "Preferences",
+      "UIKit",
+      "arpa",
+      "libimobiledevice",
+      "netinet",
+      "plist",
+      "sys"
+    ],
+    "hooked_classes": [
+      "BCBatteryDevice"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "files_packages",
+      "battery_charging",
+      "homescreen",
+      "widgets",
+      "lockscreen",
+      "photos"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "lockscreen": 1,
+      "battery_charging": 3,
+      "photos": 1,
+      "files_packages": 4,
+      "ipados": 1,
+      "widgets": 2,
+      "connectivity": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

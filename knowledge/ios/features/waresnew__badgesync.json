@@ -1,0 +1,104 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-BADGESYNC-COUNT-001",
+    "name_ko": "알림을 지우면 앱 아이콘 배지 숫자를 남은 알림 수로 동기화",
+    "name_en": "Sync app icon badge to the number of remaining notifications",
+    "category": "notifications",
+    "subcategories": [
+      "homescreen"
+    ],
+    "keywords": [
+      "배지 동기화",
+      "알림 지우면 배지",
+      "badge sync",
+      "SBApplication setBadgeValue:",
+      "NCNotificationStructuredListViewController removeNotificationRequest:",
+      "BBServer savedSectionInfo",
+      "allNotificationRequests",
+      "Axon Tako compatibility"
+    ],
+    "summary": "SBApplication -setBadgeValue: is overridden to always set the count of NCNotificationRequests with that sectionIdentifier (from masterList notificationSections -> allNotificationRequests, or Axon AXNManager / Tako TKOController lists if loaded via dlopen ROOT_PATH). NCNotificationStructuredListViewController -insertNotificationRequest:/-removeNotificationRequest: trigger a repaint by calling setBadgeValue:@\"BadgeSync\" (sentinel). Apps whose BBSectionInfo readableSettings don't show in NC/LS (BBServer +savedSectionInfo) or are blacklisted keep stock behaviour.",
+    "call_flow": "clear notification -> -removeNotificationRequest: -> SBApplication setBadgeValue:@\"BadgeSync\" -> hooked: badgeSync() count -> %orig(count)",
+    "project": "waresnew/badgesync",
+    "commit": "c513e9c0fa9404c1dd7ea29a3bd45ea4b33c2502",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-108",
+        "role": "badge logic + hooks"
+      },
+      {
+        "path": "Compat.xm",
+        "lines": "1-26",
+        "role": "compat"
+      },
+      {
+        "path": "Shared.h",
+        "lines": "1-49",
+        "role": "interfaces"
+      }
+    ],
+    "classes": [
+      "SBApplication",
+      "SBApplicationController",
+      "NCNotificationStructuredListViewController",
+      "NCNotificationMasterList",
+      "NCNotificationStructuredSectionList",
+      "BBServer",
+      "BBSectionInfo"
+    ],
+    "methods": [
+      "-setBadgeValue:",
+      "-removeNotificationRequest:",
+      "-insertNotificationRequest:",
+      "-masterList",
+      "-notificationSections",
+      "-allNotificationRequests",
+      "+savedSectionInfo",
+      "-readableSettings"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "UserNotificationsKit",
+      "BulletinBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.newwares.badgesyncprefs enabledApps (blacklist); Darwin com.newwares.badgesyncprefs/ReloadPrefs.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "control firmware (>= 14.0); TARGET 16.5:14.0; includes rootless.h ROOT_PATH.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0.",
+    "reuse_value": 4,
+    "disable_method": "Blacklist apps; uninstall.",
+    "test_method": "Get 3 Mail notifications (badge 3), clear one: badge 2.",
+    "known_issues": "Overrides apps' own badge values (e.g. unread counts) for all non-blacklisted apps.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-IMREAD-MARKREAD-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

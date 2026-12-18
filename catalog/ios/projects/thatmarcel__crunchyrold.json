@@ -1,0 +1,99 @@
+{
+  "id": "thatmarcel/crunchyrold",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/thatmarcel/crunchyrold",
+      "owner": "thatmarcel",
+      "description": "Jailbreak tweak that makes older versions of the Crunchyroll app work again so you can watch on iOS 14",
+      "language": "Logos",
+      "license": "AGPL-3.0",
+      "stars": 10,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-10-05T13:45:55Z",
+      "created_at": "2024-03-26T16:08:51Z",
+      "default_branch": "main",
+      "size_kb": 33,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "ff61cd1c40973fa90b3de0d5452afd6e4aa0de91",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 357,
+      "Logos": 276,
+      "Header": 21
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.thatmarcel.tweaks.crunchyrold"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.crunchyroll.iphone"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AVURLAsset",
+      "CrunchyrollForceUpgradeViewController",
+      "NSURLSession",
+      "VSSubscriptionRegistrationCenter"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "phone_messages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

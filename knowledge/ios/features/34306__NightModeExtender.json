@@ -1,0 +1,95 @@
+[
+  {
+    "id": "IOS-CAMERA-NME-LONGEXPOSURE-001",
+    "name_ko": "카메라 야간 모드 노출 시간 최대 수 분까지 연장 (천체 사진)",
+    "name_en": "Extend Camera night-mode exposure duration up to minutes (astrophotography)",
+    "category": "camera",
+    "subcategories": [
+      "photos"
+    ],
+    "keywords": [
+      "야간 모드 연장",
+      "night mode exposure",
+      "장노출",
+      "astrophotography",
+      "CAMLowLightSlider",
+      "CAMNightModeSlider",
+      "durationMapping",
+      "lowLightCaptureTime",
+      "_resolvedNightMode",
+      "backLowLightSupported",
+      "천체 사진"
+    ],
+    "summary": "Extends the night-mode duration slider by appending steps (30 s ... up to the configured max) to the durationMapping array of CAMLowLightSlider / -[CAMViewfinderViewController setLowLightDurationMapping:] (iOS 15-18) or CAMNightModeSlider (iOS 26 naming). -[CAMStillImageCaptureResolvedSettings lowLightCaptureTime] is raised to the max. Because the ISP caps a single capture, the iOS 26 path chains several night-mode captures: _resolvedNightMode is pinned to 2 (max) and -_updateResolvedNightModeAnimated: is suppressed during the extended session so re-triggered captures stay in night mode; cancelability is forced. CAMCaptureCapabilities back/frontLowLightSupported return YES.",
+    "call_flow": "slider mapping set -> ExtendedDurationMapping(original) -> longer steps ; capture -> lowLightCaptureTime (hook) -> max ; iOS 26: capture cycle -> _resolvedNightMode=2 -> re-trigger until gMaxDuration",
+    "project": "34306/NightModeExtender",
+    "commit": "eba0c82bf0be2e1fff48e2e7a7cc0fcee1455950",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "60-120",
+        "role": "duration mapping helper + interfaces"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "156-260",
+        "role": "iOS 15-18 and iOS 26 hook groups"
+      }
+    ],
+    "classes": [
+      "CAMLowLightSlider",
+      "CAMNightModeSlider",
+      "CAMViewfinderViewController",
+      "CAMStillImageCaptureResolvedSettings",
+      "CAMLowLightStatusIndicator",
+      "CAMCaptureCapabilities"
+    ],
+    "methods": [
+      "-setDurationMapping:",
+      "-durationMapping",
+      "-setLowLightDurationMapping:",
+      "-lowLightCaptureTime",
+      "-backLowLightSupported",
+      "-frontLowLightSupported",
+      "-_resolvedNightMode",
+      "-_updateResolvedNightModeAnimated:",
+      "-handleUserChangedToNightMode:",
+      "-_isExpectedNightModeDurationCancelable"
+    ],
+    "functions": [],
+    "frameworks": [
+      "CameraUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.camera"
+    ],
+    "prefs": "Darwin notification -> loadPreferences (enabled, max duration).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "26.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=15.0; code groups iOS15_18 and iOS26 (renamed NightMode classes)."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license: reference-only.",
+    "reuse_value": 2,
+    "disable_method": "Disable in prefs (gTweakEnabled) or uninstall.",
+    "test_method": "Tripod, dark scene, Camera night mode: slider offers 60 s+ steps.",
+    "known_issues": "Forcing lowLightSupported on unsupported hardware may not work; chained captures produce multiple frames rather than a true single exposure.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

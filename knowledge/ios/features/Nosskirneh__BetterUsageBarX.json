@@ -1,0 +1,83 @@
+[
+  {
+    "id": "IOS-STATUSBAR-BETTERUSAGEBAR-DOUBLEHEIGHT-001",
+    "name_ko": "2배 높이 상태바(통화/내비) 제거 + 탭/길게 누르기 구분 (UIStatusBar touchesEnded tapCount)",
+    "name_en": "Remove the double-height status bar (call/navigation) and split tap vs hold (UIStatusBar touchesEnded tapCount)",
+    "category": "statusbar",
+    "subcategories": [
+      "gestures",
+      "phone_messages"
+    ],
+    "keywords": [
+      "double height status bar",
+      "2배 높이 상태바",
+      "통화 중 상태바",
+      "UIStatusBar _setOverrideHeight",
+      "touchesEnded tapCount",
+      "_touchShouldProduceReturnEvent",
+      "MSHookIvar _tapCount",
+      "legacy status bar"
+    ],
+    "summary": "Forces UIStatusBar height to 20 (initWithFrame: -> _setOverrideHeight:20, setFrame: 40->20). In -touchesEnded:withEvent: a hold (tapCount 0) sets shouldProduceReturnEvent=YES and increments the UITouch _tapCount ivar so UIKit treats it as a tap; -_touchShouldProduceReturnEvent returns the flag, so hold = 'return to call/app' while a single tap keeps the normal scroll-to-top.",
+    "project": "Nosskirneh/BetterUsageBarX",
+    "commit": "7ab6bf96f74e584ebe664264d707aad87ef1936e",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-43",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "UIStatusBar",
+      "UITouch"
+    ],
+    "methods": [
+      "-initWithFrame:",
+      "-_setOverrideHeight:",
+      "-setFrame:",
+      "-touchesEnded:withEvent:",
+      "-_touchShouldProduceReturnEvent",
+      "-tapCount"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps",
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Legacy UIStatusBar with double-height mode (iOS <= 10/11 non-notch); no firmware constraint in control."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall.",
+    "test_method": "During a call: status bar stays 20 pt; hold returns to call.",
+    "known_issues": "Writes a UITouch ivar; legacy only.",
+    "alternatives": [
+      "IOS-STATUSBAR-TRIGGR-RELAYTAP-001",
+      "IOS-STATUSBAR-TRIGGR-TAPTIMING-002"
+    ],
+    "comparison": "Legacy in-process tap/hold split via touches (BetterUsageBarX) vs Triggr's timing-based tap/double/hold classification on the modern status bar.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

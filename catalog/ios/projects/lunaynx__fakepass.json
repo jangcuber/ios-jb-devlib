@@ -1,0 +1,146 @@
+{
+  "id": "lunaynx/fakepass",
+  "platform": "ios",
+  "curated": {
+    "name": "FakePass",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Fake (software) passcode for checkm8 A11 iOS 14+ where a real passcode is unusable; hashes PIN in prefs, hooks DevicePINController / SBLockScreenManager.",
+    "summary_ko": "checkm8 A11 iOS 14+용 소프트웨어 암호 (실제 암호 대체 아님).",
+    "categories": [
+      "lockscreen",
+      "privacy_security_ux"
+    ],
+    "code_quality": "low",
+    "verification": "static_analysis",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Adds a software lock (not a bypass). Risk: Tweak.xm doUnlock() NSLogs the entered passcode in plaintext; no real security.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "e31e7a2f2609c9e9ced7c275c0b5541b595d371f"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/lunaynx/fakepass",
+      "owner": "lunaynx",
+      "description": "Fake passcode tweak for checkm8 jailbreaks on iOS 14+ on A11",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 11,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2023-03-30T16:19:45Z",
+      "created_at": "2023-03-07T13:19:59Z",
+      "default_branch": "main",
+      "size_kb": 111,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "e31e7a2f2609c9e9ced7c275c0b5541b595d371f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 114,
+      "Logos": 635,
+      "Header": 26
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "net.cadoth.fakepass"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0 iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "14.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Sandy",
+        "com.opa334.libsandy",
+        "cy+cpu.arm64",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "FrontBoardServices",
+      "Preferences",
+      "SpringBoard",
+      "SpringBoardServices"
+    ],
+    "hooked_classes": [
+      "DevicePINController",
+      "DevicePINPane",
+      "MCPasscodeManager",
+      "MCProfileConnection",
+      "NSBundle",
+      "SBBacklightController",
+      "SBCoverSheetSystemGesturesDelegate",
+      "SBDoubleClickSleepWakeHardwareButtonInteraction",
+      "SBFDeviceBlockTimer",
+      "SBFDeviceLockOutController",
+      "SBFMobileKeyBag",
+      "SBFMobileKeyBagState",
+      "SBFUserAuthenticationController",
+      "SBLockScreenManager",
+      "SBMainWorkspace",
+      "SOSManager"
+    ],
+    "hooked_class_count": 16,
+    "hook_method_count": 25,
+    "categories_auto": [
+      "lockscreen",
+      "springboard",
+      "aod",
+      "gestures",
+      "hardware_buttons"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "lockscreen": 5,
+      "aod": 2,
+      "gestures": 2,
+      "hardware_buttons": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

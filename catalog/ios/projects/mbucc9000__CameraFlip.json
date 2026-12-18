@@ -1,0 +1,149 @@
+{
+  "id": "mbucc9000/CameraFlip",
+  "platform": "ios",
+  "curated": {
+    "name": "CameraFlip",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "iOS 6: double-tap to flip cameras, even while recording, into one continuous file via own AVAssetWriter.",
+    "summary_ko": "iOS 6: 더블탭으로 카메라 전환, 녹화 중에도 AVAssetWriter로 끊김 없는 단일 파일.",
+    "ios_min": "6.0",
+    "ios_max": "6.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "categories": [
+      "camera",
+      "gestures"
+    ],
+    "keywords": [
+      "flip camera recording",
+      "녹화 중 전환"
+    ],
+    "related": [
+      "mbucc9000/MirrorFront"
+    ],
+    "notes": "Legacy target but the AVAssetWriter takeover pattern is reusable.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CAMERA-CAMERAFLIP-FLIPREC-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/CameraFlip",
+      "owner": "mbucc9000",
+      "description": "Snapchat-style camera flip for the iOS 6 Camera app: double-tap the preview to switch cameras, for photos and videos. Even mid-recording, without stopping: one continuous video.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:52:11Z",
+      "created_at": "2026-10-23T00:52:01Z",
+      "default_branch": "main",
+      "size_kb": 41,
+      "topics": [
+        "camera",
+        "cydia",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "theos",
+        "video"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "e684bcfdb64e8a3a57512121e9f7a3d492130960",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1276
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.cameraflip"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.camera"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CoreAudio",
+      "CoreMedia",
+      "CoreVideo",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "AVCaptureMovieFileOutput",
+      "AVCaptureSession",
+      "PLCameraView"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "camera",
+      "photos",
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "audio_media"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "camera": 7,
+      "audio_media": 1,
+      "photos": 3,
+      "files_packages": 2,
+      "app_tweaks_social": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

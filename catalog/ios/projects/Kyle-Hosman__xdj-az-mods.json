@@ -1,0 +1,98 @@
+{
+  "id": "Kyle-Hosman/xdj-az-mods",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Kyle-Hosman/xdj-az-mods",
+      "owner": "Kyle-Hosman",
+      "description": "The first public root/jailbreak for the XDJ-AZ: stems, drum rolls, themes and community mods. Open source, with an SDK for building your own mods.",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 144,
+      "forks": 18,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-09T21:42:13Z",
+      "created_at": "2026-09-15T21:02:23Z",
+      "default_branch": "main",
+      "size_kb": 8270,
+      "topics": [
+        "alphatheta",
+        "dj",
+        "jailbreak",
+        "mods",
+        "pioneer-dj",
+        "rekordbox",
+        "stems",
+        "xdj-az"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "src/azmod/icons/LICENSE-FRAMEWORK7-ICONS": "MIT",
+      "src/azmod/icons/LICENSE-COREUI-ICONS": "CC0-1.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "f851c610fd2c68adcc950c1032d97bceeae1bb02",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 15681,
+      "C": 106469
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "X11",
+      "arpa",
+      "linux",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "theming",
+      "homescreen",
+      "floating_windows",
+      "battery_charging",
+      "display",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "floating_windows": 1,
+      "battery_charging": 1,
+      "display": 1,
+      "theming": 2,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

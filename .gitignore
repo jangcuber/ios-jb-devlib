@@ -1,0 +1,14 @@
+sources/repos/
+data/*.sqlite*
+state/*.lock
+build-cache/
+**/.theos/
+**/packages/
+__pycache__/
+export/
+
+# regenerable caches (rebuild: kb.py extract / sync)
+state/extract/
+state/manifests/
+state/*.log
+.DS_Store

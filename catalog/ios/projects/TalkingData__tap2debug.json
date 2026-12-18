@@ -1,0 +1,102 @@
+{
+  "id": "TalkingData/tap2debug",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/TalkingData/tap2debug",
+      "owner": "TalkingData",
+      "description": "An iOS SpringBoard tweak,double click to start the debug server.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 29,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-04-02T07:22:49Z",
+      "created_at": "2020-04-02T06:24:55Z",
+      "default_branch": "master",
+      "size_kb": 5,
+      "topics": [
+        "debugserver",
+        "ios",
+        "reverse-engineering",
+        "springboard",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ff957474fe764e505f6c45f4fe3f8a94715dca58",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 255
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.dodo.tap2debug"
+      ],
+      "theos_targets": [
+        "iPhone:latest:8.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "8.0"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "sys"
+    ],
+    "hooked_classes": [
+      "SBIconView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "homescreen",
+      "springboard",
+      "animations",
+      "debugging"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 3,
+      "animations": 1,
+      "debugging": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

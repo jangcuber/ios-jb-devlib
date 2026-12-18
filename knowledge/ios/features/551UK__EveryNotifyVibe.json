@@ -1,0 +1,98 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-EVERYNOTIFYVIBE-VIBRATE-001",
+    "name_ko": "모든 알림마다 진동 강제 (집중 모드 시 제외, 앱별 설정)",
+    "name_en": "Force a vibration for every notification (per-app, skipped while Focus/DND active)",
+    "category": "notifications",
+    "subcategories": [
+      "haptics"
+    ],
+    "keywords": [
+      "알림 진동 강제",
+      "그룹 알림 진동",
+      "집중 모드 감지",
+      "force vibrate notifications",
+      "NCBulletinNotificationSource observer:addBulletin:forFeed:playLightsAndSirens:withReply:",
+      "DNDNotificationsService stateService:didReceiveDoNotDisturbStateUpdate:",
+      "DNDState isActive",
+      "kSystemSoundID_Vibrate"
+    ],
+    "summary": "-[NCBulletinNotificationSource observer:addBulletin:forFeed:playLightsAndSirens:withReply:] (the BBObserver->NC bridge) plays AudioServicesPlaySystemSound(kSystemSoundID_Vibrate) before %orig for enabled sectionIDs (prefix matching for extension bundle IDs). Focus/DND state is mirrored from SpringBoard's own callbacks: DNDNotificationsService -stateService:didReceiveDoNotDisturbStateUpdate: (reads isActive / willSuppressInterruptions via respondsToSelector + objc_msgSend) and DNDState getters; any active Focus skips the forced vibration.",
+    "call_flow": "BBServer -> NCBulletinNotificationSource -observer:addBulletin:forFeed:playLightsAndSirens:withReply: -> [enabled && !focus] vibrate -> %orig",
+    "project": "551UK/EveryNotifyVibe",
+    "commit": "7d77066ee098aa93c3f9a26754e04f98f055780f",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "21-99",
+        "role": "prefs + per-app check"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "101-181",
+        "role": "Focus/DND tracking"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "183-219",
+        "role": "notification hook + ctor"
+      }
+    ],
+    "classes": [
+      "NCBulletinNotificationSource",
+      "DNDNotificationsService",
+      "DNDState",
+      "BBBulletin"
+    ],
+    "methods": [
+      "-observer:addBulletin:forFeed:playLightsAndSirens:withReply:",
+      "-stateService:didReceiveDoNotDisturbStateUpdate:",
+      "-isActive",
+      "-willSuppressInterruptions"
+    ],
+    "functions": [
+      "AudioServicesPlaySystemSound"
+    ],
+    "frameworks": [
+      "UserNotificationsKit",
+      "DoNotDisturb",
+      "AudioToolbox"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.local.everynotifyvibe.preferences (Enabled, DisabledApps array); Darwin com.local.everynotifyvibe.preferences/ReloadPrefs.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control firmware (>= 15.0); TARGET 16.5:15.0; description targets iOS 16 grouped-alert behaviour.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT; small, clean, rootless.",
+    "reuse_value": 5,
+    "disable_method": "Enabled switch or per-app disable; uninstall.",
+    "test_method": "Send 3 messages quickly from one chat (iOS 16 normally silences repeats): each vibrates; enable a Focus: no extra vibration.",
+    "known_issues": "Vibrates even when the system will also vibrate (double buzz possible); ignores ringer-silent haptics setting.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-SILENTNOTIFS-MEDIA-001",
+      "IOS-NOTIFICATIONS-QUIETDOWN-MUTE-001"
+    ],
+    "comparison": "NCBulletinNotificationSource is the earliest NC-side hook where sectionID is known (all feeds); SilentNotifs instead gates sound in SBNCSoundController.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

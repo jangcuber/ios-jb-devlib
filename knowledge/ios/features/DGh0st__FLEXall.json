@@ -1,0 +1,95 @@
+[
+  {
+    "id": "IOS-STATUSBAR-FLEXALL-LONGPRESS-001",
+    "name_ko": "상태바 길게 눌러 FLEX 열기 (FLEXall, 원조 iOS 13 전달 기법)",
+    "name_en": "Status bar long-press to FLEX via custom tap type (FLEXall, origin of the iOS 13 forwarding trick)",
+    "category": "statusbar",
+    "subcategories": [
+      "debugging",
+      "gestures"
+    ],
+    "keywords": [
+      "FLEXall",
+      "상태바 길게 누르기",
+      "_statusBarTapped:type:",
+      "kFLEXallLongPressType 1337",
+      "SBMainDisplaySceneLayoutStatusBarView",
+      "UIStatusBarManager handleTapAction",
+      "%property gesture",
+      "blacklist plist"
+    ],
+    "summary": "Same mechanism FLEXing credits: SBMainDisplaySceneLayoutStatusBarView -_addStatusBarIfNeeded adds a long-press that calls -_statusBarTapped:type:1337; apps hook -[UIStatusBarManager handleTapAction:] and show FLEX for that type. The iOS13plusStatusBar group is only initialised when UIStatusBarManager exists. UIWindow uses a Logos %property to hold a 3-finger long press added in -becomeKeyWindow and removed in -resignKeyWindow (cleaner than FLEXing's hash table). Per-process blacklist from com.dgh0st.flexall.blacklist.plist (default Snapchat).",
+    "call_flow": "SpringBoard long press -> _statusBarTapped:type:1337 => app -[UIStatusBarManager handleTapAction:] -> FLEXallGestureManager show",
+    "project": "DGh0st/FLEXall",
+    "commit": "1ec6d4fb48ffc7b44837808db717d6c2fc3dbf7f",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "100-192",
+        "role": "gestures and forwarding"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "404-448",
+        "role": "ctor, blacklist, group init"
+      }
+    ],
+    "classes": [
+      "SBMainDisplaySceneLayoutStatusBarView",
+      "UIStatusBarManager",
+      "UIStatusBarTapAction",
+      "UIStatusBarWindow",
+      "UIWindow"
+    ],
+    "methods": [
+      "-_addStatusBarIfNeeded",
+      "-_statusBarTapped:type:",
+      "-handleTapAction:",
+      "-becomeKeyWindow",
+      "-resignKeyWindow",
+      "-initWithFrame:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "apps"
+    ],
+    "prefs": "Blacklist plist only.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile: rootless TARGET iphone:clang:13.0:15.0, rootful builds armv7..arm64e; runtime check for UIStatusBarManager (iOS 13+) path."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libflex"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No licence file: reference-only.",
+    "reuse_value": 4,
+    "disable_method": "Uninstall; add bundle id to blacklist plist.",
+    "test_method": "Long-press status bar in an app.",
+    "known_issues": "Shares magic-type approach; numeric type 1337 arbitrary.",
+    "alternatives": [
+      "IOS-STATUSBAR-FLEXING-LONGPRESS-001",
+      "IOS-STATUSBAR-TRIGGR-RELAYTAP-001",
+      "IOS-STATUSBAR-TAPPY-TIMETAP-001"
+    ],
+    "comparison": "Three ways to get a status bar gesture into the app process on iOS 13+: (a) FLEXing/FLEXall: SpringBoard adds a UILongPressGestureRecognizer to SBMainDisplaySceneLayoutStatusBarView's _statusBar and calls -_statusBarTapped:type: with a private magic type (0xdeadbabe / 1337), which iOS forwards to the front app as UIStatusBarTapAction; the app's -[UIStatusBarManager handleTapAction:] checks action.type - no IPC code needed and works for any custom gesture. (b) Triggr: listens to normal taps in-app via handleTapAction: and relays to SpringBoard with Darwin notifications (good when the action must run in SpringBoard). (c) Tappy: gesture recognizers on the _UIStatusBarStringView itself (works inside each process's own status bar view, simplest but needs the tweak loaded in every app and only reacts on that view). (a) is the most elegant for app-side reactions; (b) for SpringBoard-side actions.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

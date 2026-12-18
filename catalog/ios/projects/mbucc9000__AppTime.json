@@ -1,0 +1,115 @@
+{
+  "id": "mbucc9000/AppTime",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/AppTime",
+      "owner": "mbucc9000",
+      "description": "Per-app screen time for iOS 6: Today, Last 7 Days and All Time in Settings, counted only while the screen is on and unlocked.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:51:46Z",
+      "created_at": "2026-10-23T00:51:37Z",
+      "default_branch": "main",
+      "size_kb": 53,
+      "topics": [
+        "cydia",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "screen-time",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "5d1a44a91dcde81af9ad8e351a2bcbc0967ee7b5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 288,
+      "Header": 56,
+      "Objective-C": 262
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.apptime"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit",
+      "mach"
+    ],
+    "hooked_classes": [
+      "SBApplication",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "springboard",
+      "settings_app",
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "lockscreen"
+    ],
+    "category_scores": {
+      "springboard": 4,
+      "homescreen": 1,
+      "lockscreen": 1,
+      "app_settings": 1,
+      "settings_app": 2,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

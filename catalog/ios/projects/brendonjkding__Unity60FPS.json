@@ -1,0 +1,119 @@
+{
+  "id": "brendonjkding/Unity60FPS",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "Unity60FPS",
+    "summary": "Force Unity games framerate (MIT)",
+    "summary_ko": "Unity 게임 프레임레이트 강제(MIT).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "display",
+      "dev_runtime"
+    ],
+    "notes": "",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/brendonjkding/Unity60FPS",
+      "owner": "brendonjkding",
+      "description": "iOS jailbreak Tweak that force Unity Games render at custom framerate.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 42,
+      "forks": 9,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-05-11T03:58:12Z",
+      "created_at": "2020-02-23T14:36:49Z",
+      "default_branch": "master",
+      "size_kb": 228,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "unity60fpspref/Resources/licenses.txt": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "bee0324ab043593657e589075661240bfd55fbf6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 390,
+      "Header": 24,
+      "Objective-C": 253
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.brend0n.fgotw60fps"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "AltList",
+        "com.opa334.altlist",
+        "dobby",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Foundation"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "mach"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "phone_messages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

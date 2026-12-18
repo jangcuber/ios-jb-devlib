@@ -1,0 +1,87 @@
+{
+  "id": "qnblackcat/FBSideloadfix",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/qnblackcat/FBSideloadfix",
+      "owner": "qnblackcat",
+      "description": "Fix Facebook sign-in when sideload it",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 37,
+      "forks": 11,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-01-18T13:55:10Z",
+      "created_at": "2022-04-10T14:13:36Z",
+      "default_branch": "main",
+      "size_kb": 60,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "9ee3116ed86a33ea6a4b58ca1d429ca023e8d67d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 104
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "FBKeychainItemController",
+      "FBSDKKeychainStore",
+      "NSFileManager",
+      "UICKeyChainStore"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "multitasking",
+      "folders",
+      "files_packages",
+      "app_tweaks_social",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "folders": 1,
+      "multitasking": 2,
+      "files_packages": 1,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "rpetrich/libactivator",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "libactivator (headers)",
+    "summary": "Public headers of Activator 1.9.0: LAActivator/LAListener/LAEvent/LAEventDataSource/LASettingsViewController API contract. Implementation is closed-source.",
+    "summary_ko": "Activator 1.9.0 공개 헤더. 리스너 등록·이벤트 송출·설정 컨트롤러 API 계약만 포함, 구현은 비공개.",
+    "tier": "reference-only",
+    "source_available": false,
+    "reuse_value": 4,
+    "maintenance": "archived (2014 header drop)",
+    "code_quality": "medium",
+    "buildable": "no",
+    "build_notes": "Headers only; link against the installed libactivator.dylib.",
+    "verification": "source_analysis",
+    "ios_min": null,
+    "ios_max": null,
+    "ios_support": [],
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "libactivator"
+    ],
+    "dependencies": [],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "actions_automation",
+      "tweak_prefs"
+    ],
+    "features": [
+      "IOS-ACTIONS-ACTIVATOR-LISTENER-001",
+      "IOS-ACTIONS-ACTIVATOR-EVENTS-002",
+      "IOS-TWEAKPREFS-ACTIVATOR-SETTINGS-003"
+    ],
+    "keywords": [
+      "Activator",
+      "libactivator",
+      "LAListener",
+      "LAEvent",
+      "액티베이터"
+    ],
+    "license_verified": "NONE (no license file; closed-source library, headers only)",
+    "risk": "Closed-source runtime dependency.",
+    "related": [
+      "tomaszpoliszuk/ActivatorHapticFeedbackListener",
+      "tomaszpoliszuk/ActivatorListenerForPowercuff"
+    ],
+    "alternatives": [],
+    "notes": "API contract useful for writing listeners; tier reference-only per license policy."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/rpetrich/libactivator",
+      "owner": "rpetrich",
+      "description": "Centralized gestures and button management for iOS",
+      "language": "Objective-C",
+      "license": "NONE",
+      "stars": 190,
+      "forks": 42,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2014-08-04T21:47:54Z",
+      "created_at": "2009-12-05T16:49:38Z",
+      "default_branch": "headers",
+      "size_kb": 2825,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "bfac8ee70e8ad6560305dc7f0fa586c1b5696ef1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 441
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CoreGraphics",
+      "UIKit",
+      "libkern"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "gestures",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "gestures": 1,
+      "actions_automation": 1
+    },
+    "reuse_value_auto": 0,
+    "relevance_auto": 0,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "guacforlife/MapsRecentre",
+  "platform": "ios",
+  "curated": {
+    "name": "MapsRecentre",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "summary": "Google Maps: auto-recentre after panning during navigation and auto-start Siri-initiated directions (AZ*/GMM* hooks).",
+    "summary_ko": "구글 지도 내비 중 자동 재중심·Siri 경로 자동 시작.",
+    "categories": [
+      "app_tweaks_social",
+      "siri_search"
+    ],
+    "code_quality": "medium",
+    "verification": "static_analysis",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Off-area app tweak; MIT.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "4c14760c4a05199e9d33e4d688bb272c712bef4e"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/guacforlife/MapsRecentre",
+      "owner": "guacforlife",
+      "description": "Auto-recentre and Siri auto-start for Google Maps on iOS (Dopamine/Roothide tweak)",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-09T08:25:48Z",
+      "created_at": "2026-08-01T11:54:37Z",
+      "default_branch": "main",
+      "size_kb": 24,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "4c14760c4a05199e9d33e4d688bb272c712bef4e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 827
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.guacforlife.mapsrecentre"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.Maps"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AZCompassButton",
+      "AZExternalURLController",
+      "AZFloatingButton",
+      "AZMotorableTripDetailsPresenter",
+      "GMMCPNavigation2Parameters"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "siri_search",
+      "animations",
+      "camera",
+      "location_time",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "animations": 1,
+      "camera": 1,
+      "siri_search": 2,
+      "location_time": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

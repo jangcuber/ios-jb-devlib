@@ -1,0 +1,135 @@
+{
+  "id": "Andrew6rant/VerticalBatteryDrain",
+  "platform": "ios",
+  "curated": {
+    "name": "VerticalBatteryDrain",
+    "tier": "valuable",
+    "reuse_value": 2,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Orion/Swift tweak making the status-bar battery drain vertically by re-framing _UIBatteryView.fillLayer.",
+    "summary_ko": "Orion/Swift로 _UIBatteryView fillLayer 프레임을 바꿔 배터리를 세로로 채우는 예제.",
+    "ios_min": "12.2",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "io.github.andrew6rant.verticalbatterydrain"
+    ],
+    "toolchain": [
+      "theos",
+      "Orion",
+      "Swift"
+    ],
+    "categories": [
+      "statusbar",
+      "battery_charging"
+    ],
+    "keywords": [
+      "Orion",
+      "Swift",
+      "_UIBatteryView"
+    ],
+    "notes": "Useful mainly as a minimal Orion ClassHook example.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-STATUSBAR-VBD-FILL-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Andrew6rant/VerticalBatteryDrain",
+      "owner": "Andrew6rant",
+      "description": "iOS 14 tweak to customize the battery icon!",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 14,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-07-17T06:40:19Z",
+      "created_at": "2022-08-31T22:11:39Z",
+      "default_branch": "main",
+      "size_kb": 9,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "1ad07967d1d851e50ab039c90831cfcd0f956728",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 108,
+      "Objective-C": 8,
+      "Header": 8
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "io.github.andrew6rant.verticalbatterydrain"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:12.2"
+      ],
+      "min_ios_from_target": [
+        "12.2"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "${ORION}",
+        "firmware"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": true,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Orion",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "_UIBatteryView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "battery_charging",
+      "homescreen",
+      "statusbar"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 1,
+      "battery_charging": 3
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

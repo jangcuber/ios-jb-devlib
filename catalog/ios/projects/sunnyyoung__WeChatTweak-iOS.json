@@ -1,0 +1,109 @@
+{
+  "id": "sunnyyoung/WeChatTweak-iOS",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/sunnyyoung/WeChatTweak-iOS",
+      "owner": "sunnyyoung",
+      "description": "A tweak for WeChat iOS.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 65,
+      "forks": 22,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2017-03-01T11:02:22Z",
+      "created_at": "2017-03-01T10:46:30Z",
+      "default_branch": "master",
+      "size_kb": 89,
+      "topics": [
+        "ios",
+        "tweak",
+        "wechat"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "678affca569a97451e5cac54c492017a7f215e8f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 101,
+      "Logos": 454,
+      "Header": 232
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "net.sunnyyoung.WeChatTweak"
+      ],
+      "theos_targets": [
+        "iphone:latest:7.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "7.0"
+      ],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.tencent.xin"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation"
+    ],
+    "hooked_classes": [
+      "CEmoticonUploadMgr",
+      "CMessageMgr",
+      "GameController",
+      "MMRegionPickerViewController",
+      "MicroMessengerAppDelegate",
+      "NewSettingViewController",
+      "SelectAttachmentViewController",
+      "WCDeviceStepObject",
+      "WCRedEnvelopesLogicMgr"
+    ],
+    "hooked_class_count": 9,
+    "hook_method_count": 24,
+    "categories_auto": [
+      "files_packages",
+      "dev_runtime",
+      "app_dev"
+    ],
+    "category_scores": {
+      "files_packages": 1,
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

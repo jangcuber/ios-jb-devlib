@@ -1,0 +1,107 @@
+[
+  {
+    "id": "IOS-STATUSBAR-FLEXING-LONGPRESS-001",
+    "name_ko": "상태바 길게 눌러 FLEX 열기 (SpringBoard→앱 커스텀 탭 타입 전달)",
+    "name_en": "Status bar long-press opens FLEX: SpringBoard forwards a custom tap type to the app (iOS 13+)",
+    "category": "statusbar",
+    "subcategories": [
+      "debugging",
+      "gestures"
+    ],
+    "keywords": [
+      "status bar long press",
+      "상태바 길게 누르기",
+      "FLEX 열기",
+      "FLEXing",
+      "_statusBarTapped:type:",
+      "SBMainDisplaySceneLayoutStatusBarView",
+      "_addStatusBarIfNeeded",
+      "UIStatusBarTapAction type",
+      "handleTapAction",
+      "three finger long press",
+      "세 손가락 길게 누르기",
+      "libFLEX dlopen"
+    ],
+    "summary": "iOS 13+ status bars over apps are drawn by SpringBoard, so in SpringBoard -[SBMainDisplaySceneLayoutStatusBarView _addStatusBarIfNeeded] adds a UILongPressGestureRecognizer to its _statusBar (KVC) whose handler calls the view's own -_statusBarTapped:type: with magic type 0xdeadbabe. iOS delivers that to the foreground app as a UIStatusBarTapAction; the app-side %hook of -[UIStatusBarManager handleTapAction:] opens FLEX when action.type matches, else %orig. Pre-13 / in-process: UIStatusBarWindow -initWithFrame: gets a long-press, and every key UIWindow (tracked in a weak NSHashTable) gets a 3-finger 0.5 s long-press. libFLEX is dlopen()ed at runtime (rootless ROOT_PATH or app Frameworks/) and its manager/selector/window class come from exported getter functions, so the tweak never hard-links FLEX.",
+    "call_flow": "SpringBoard: -[SBMainDisplaySceneLayoutStatusBarView _addStatusBarIfNeeded] -> add long press -> flexGestureHandler: -> [self _statusBarTapped:r type:0xdeadbabe] => app: -[UIStatusBarManager handleTapAction:] action.type==0xdeadbabe -> [FLEXManager show]",
+    "project": "NSExceptional/FLEXing",
+    "commit": "04433a9fecfa015adc8c8a9f5afa4780323bf21e",
+    "files": [
+      {
+        "path": "SpringBoard.xm",
+        "lines": "1-52",
+        "role": "iOS 13 status bar forwarding"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1-141",
+        "role": "dlopen libFLEX, window gestures, UIStatusBarWindow"
+      },
+      {
+        "path": "Interfaces.h",
+        "lines": "15-70",
+        "role": "magic type, private interfaces"
+      }
+    ],
+    "classes": [
+      "SBMainDisplaySceneLayoutStatusBarView",
+      "UIStatusBarManager",
+      "UIStatusBarTapAction",
+      "UIStatusBarWindow",
+      "UIWindow"
+    ],
+    "methods": [
+      "-_addStatusBarIfNeeded",
+      "-_statusBarTapped:type:",
+      "-handleTapAction:",
+      "-type",
+      "-initWithFrame:",
+      "-becomeKeyWindow",
+      "-_shouldCreateContextAsSecure"
+    ],
+    "functions": [
+      "dlopen",
+      "dlsym"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "all UI apps"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "9.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:latest:9.0 (control Pre-Depends firmware >= 8.0); iOS13StatusBar group only when @available(iOS 13). Uses rootless.h ROOT_PATH so builds for rootless too."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "libflex"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No licence file in the repo: reference-only; re-implement the mechanism (it's ~20 lines).",
+    "reuse_value": 5,
+    "disable_method": "Uninstall FLEXing (or libflex).",
+    "test_method": "Long-press the status bar in any app on iOS 13+: FLEX toolbar appears.",
+    "known_issues": "Skips Snapchat. Magic type must not collide with system tap types.",
+    "alternatives": [
+      "IOS-STATUSBAR-FLEXALL-LONGPRESS-001",
+      "IOS-STATUSBAR-TRIGGR-RELAYTAP-001",
+      "IOS-STATUSBAR-TAPPY-TIMETAP-001"
+    ],
+    "comparison": "Three ways to get a status bar gesture into the app process on iOS 13+: (a) FLEXing/FLEXall: SpringBoard adds a UILongPressGestureRecognizer to SBMainDisplaySceneLayoutStatusBarView's _statusBar and calls -_statusBarTapped:type: with a private magic type (0xdeadbabe / 1337), which iOS forwards to the front app as UIStatusBarTapAction; the app's -[UIStatusBarManager handleTapAction:] checks action.type - no IPC code needed and works for any custom gesture. (b) Triggr: listens to normal taps in-app via handleTapAction: and relays to SpringBoard with Darwin notifications (good when the action must run in SpringBoard). (c) Tappy: gesture recognizers on the _UIStatusBarStringView itself (works inside each process's own status bar view, simplest but needs the tweak loaded in every app and only reacts on that view). (a) is the most elegant for app-side reactions; (b) for SpringBoard-side actions.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

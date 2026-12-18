@@ -1,0 +1,144 @@
+{
+  "id": "NightwindDev/SileoRespringFix",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "SileoRespringFix",
+    "summary": "Tiny tweak replacing Sileo's sbreload respring with killall SpringBoard (Dopamine black-screen fix); example of hooking Swift classes in Logos.",
+    "summary_ko": "Sileo의 리스프링을 killall SpringBoard로 바꾸는 소형 트윅(Dopamine 검은 화면 수정). Logos로 Swift 클래스 후킹 예제.",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "maintenance": "stale (2023-10)",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "14.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "com.nightwind.sileorespringfix"
+    ],
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "system_utility",
+      "app_tweaks_social"
+    ],
+    "features": [
+      "IOS-SYSUTIL-SILEORESPRINGFIX-KILLALL-001"
+    ],
+    "keywords": [
+      "Sileo",
+      "respring",
+      "리스프링",
+      "Swift hook"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "risk": "low",
+    "related": [
+      "Sileo/Sileo"
+    ],
+    "alternatives": [],
+    "notes": ""
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/SileoRespringFix",
+      "owner": "NightwindDev",
+      "description": "Changes \"sbreload\" in Sileo to \"killall SpringBoard\" to avoid a bug in Dopamine where a black screen happens on respringing.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 5,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-10-29T19:59:48Z",
+      "created_at": "2023-10-29T19:47:02Z",
+      "default_branch": "main",
+      "size_kb": 3,
+      "topics": [
+        "apple",
+        "ios",
+        "jailbreak",
+        "sileo"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "df8f5411e0ec7b5e7154affeef0ffc0aa5809e2b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 44,
+      "Header": 20
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.sileorespringfix"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "org.coolstar.SileoStore"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "DownloadsTableViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "springboard",
+      "animations",
+      "files_packages",
+      "system_utility"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "animations": 1,
+      "files_packages": 1,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

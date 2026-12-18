@@ -1,0 +1,78 @@
+{
+  "id": "theos/headers",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/theos/headers",
+      "owner": "theos",
+      "description": "Headers. Not for documents. Not the opposite of footers.",
+      "language": "C",
+      "license": "NOASSERTION",
+      "stars": 391,
+      "forks": 101,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-17T08:14:56Z",
+      "created_at": "2013-03-31T03:50:09Z",
+      "default_branch": "master",
+      "size_kb": 1102,
+      "topics": [
+        "objective-c"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Unlicense",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE.md": "Unlicense"
+    },
+    "source_available": true,
+    "analyzed_commit": "f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0",
+    "remote_status": "ok",
+    "languages_loc": {},
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "springboard",
+      "animations",
+      "system_utility",
+      "debugging",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "animations": 1,
+      "system_utility": 1,
+      "debugging": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

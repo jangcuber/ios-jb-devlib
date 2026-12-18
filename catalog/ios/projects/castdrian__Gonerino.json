@@ -1,0 +1,159 @@
+{
+  "id": "castdrian/Gonerino",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "Gonerino",
+    "summary": "Hide videos from chosen YouTube channels (GPL-3.0)",
+    "summary_ko": "특정 채널 영상 숨기기(GPL-3.0, ElleKit).",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "Content filtering by user choice; YouTube private classes.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "GPL-3.0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/castdrian/Gonerino",
+      "owner": "castdrian",
+      "description": "YouTube tweak that allows you to block and automatically remove items from your feeds.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 90,
+      "forks": 15,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-16T06:30:38Z",
+      "created_at": "2024-10-22T17:33:54Z",
+      "default_branch": "main",
+      "size_kb": 4951,
+      "topics": [
+        "ios",
+        "theos",
+        "tweak",
+        "youtube"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "91a15251f2a956a1cb1d99fe42fe1a2791e79fa3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 7142,
+      "Header": 507,
+      "Logos": 3155
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.adrian.gonerino"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "UserNotifications",
+      "YouTubeHeader",
+      "objc"
+    ],
+    "hooked_classes": [
+      "ASCollectionNode",
+      "ASCollectionView",
+      "ELMCellNode",
+      "ELMImageNode",
+      "MDCActionSheetController",
+      "NSFileManager",
+      "NSURL",
+      "UIDocumentBrowserViewController",
+      "UIDocumentPickerViewController",
+      "UINavigationController",
+      "YTActionSheetController",
+      "YTAppSettingsGroupPresentationData",
+      "YTAppSettingsSectionItemActionController",
+      "YTAsyncCollectionView",
+      "YTDefaultSheetController",
+      "YTIIcon",
+      "YTImageView",
+      "YTMenuController",
+      "YTNavigationController",
+      "YTReelPlayerViewController",
+      "YTRightNavigationButtons",
+      "YTSettingsGroupData",
+      "YTSettingsSectionItemManager",
+      "YTSettingsViewController",
+      "YTShortsPlayerViewController",
+      "YTThumbnailController",
+      "YTWrapperSplitViewController"
+    ],
+    "hooked_class_count": 27,
+    "hook_method_count": 119,
+    "categories_auto": [
+      "app_tweaks_social",
+      "files_packages",
+      "homescreen",
+      "actions_automation",
+      "display",
+      "theming"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "display": 1,
+      "theming": 1,
+      "settings_app": 1,
+      "files_packages": 2,
+      "shortcuts": 1,
+      "app_tweaks_social": 35,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

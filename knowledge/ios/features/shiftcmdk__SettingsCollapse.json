@@ -1,0 +1,97 @@
+[
+  {
+    "project": "shiftcmdk/SettingsCollapse",
+    "commit": "7a5827a9b1c43c74de37868f70e1a2c4ee21e3a1",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-SETTINGS-SETCOLLAPSE-SECTIONS-001",
+    "name_ko": "설정 앱 섹션 접기/펼치기 (접힌 섹션은 아이콘 가로 스크롤)",
+    "name_en": "Collapse/expand Settings root sections into a horizontal icon strip",
+    "category": "settings_app",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "settings collapse",
+      "설정 섹션 접기",
+      "설정 앱 정리",
+      "PSUIPrefsListController",
+      "viewForHeaderInSection",
+      "PSTableCell",
+      "UICollectionView paging",
+      "_showControllerFromSpecifier:",
+      "rangeOfSpecifiersInGroupID:"
+    ],
+    "summary": "PSUIPrefsListController gets custom section headers (CustomHeaderFooterView with Show More/Less text from Widgets.framework localisation or chevron) via -tableView:viewForHeaderInSection: / heightForHeaderInSection:. Collapsed group identifiers are kept in a set persisted to NSUserDefaults suite com.shiftcmdk.settingscollapsepreferences; for collapsed groups -tableView:numberOfRowsInSection: returns 1 and -cellForRowAtIndexPath: returns a PSTableCell containing AppsPagingView (horizontal UICollectionView of the group's specifier icons, lazy icons resolved). Tapping an icon calls %new cell:didSelectItemAtIndex: which maps to the specifier via rangeOfSpecifiersInGroupID: and pushes it with -_showControllerFromSpecifier: (DevicePINController routed through didSelectRow). All specifier insert/update methods are wrapped in resetInsert: to avoid UITableView inconsistency crashes.",
+    "call_flow": "Settings root -> viewForHeaderInSection (hooked) -> tap header -> didTapButtonAtIndex: -> toggle set -> reloadSections; collapsed -> AppsPagingView -> tap icon -> _showControllerFromSpecifier:",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-639",
+        "role": "all hooks"
+      },
+      {
+        "path": "AppsPagingView.m",
+        "lines": "1-151",
+        "role": "icon strip"
+      },
+      {
+        "path": "CustomHeaderFooterView.m",
+        "lines": "1-106",
+        "role": "header"
+      }
+    ],
+    "classes": [
+      "PSUIPrefsListController",
+      "PSTableCell",
+      "PSSpecifier",
+      "AppsPagingView",
+      "CustomHeaderFooterView"
+    ],
+    "methods": [
+      "-tableView:viewForHeaderInSection:",
+      "-tableView:heightForHeaderInSection:",
+      "-tableView:cellForRowAtIndexPath:",
+      "-tableView:numberOfRowsInSection:",
+      "-_showControllerFromSpecifier:",
+      "-rangeOfSpecifiersInGroupID:",
+      "-insertContiguousSpecifiers:atIndex:animated:",
+      "-beginUpdates",
+      "-endUpdates"
+    ],
+    "frameworks": [
+      "UIKit",
+      "Preferences"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": "NSUserDefaults suite com.shiftcmdk.settingscollapsepreferences (enabledSections, usechevron, colours via libcolorpicker).",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "No TARGET/firmware constraint; PSUIPrefsListController implies iOS 11+ (inference). Manual retain/release (MRC).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libcolorpicker"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall; or expand all sections.",
+    "test_method": "Tap 'Show Less' on a Settings section: rows collapse into a horizontal icon strip; tapping an icon opens that pane.",
+    "known_issues": "Hard-coded /Library bundle path (rootful); airplane/VPN toggles unsupported (commented TODO).",
+    "functions": [],
+    "alternatives": []
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "id": "custom-actions",
+  "platform": "ios",
+  "name": "Custom action registry",
+  "name_ko": "사용자 정의 액션 (액션 레지스트리 + 기본 SpringBoard 액션)",
+  "summary": "String id -> block registry with built-ins: app.open (SpringBoard launchApplicationWithIdentifier:suspended:, fallback LSApplicationWorkspace openApplicationWithBundleID: off the main thread), url.open (public openURL), torch.toggle (SBUIFlashlightController level, fallback AVCaptureDevice torch), device.lock (_simulateLockButtonPress), screenshot (takeScreenshot), respring (FBSystemService exitAndRelaunch:, asks for confirmation unless params.confirmed). All private calls are respondsToSelector-guarded.",
+  "keywords": [
+    "action",
+    "액션",
+    "activator alternative",
+    "open app",
+    "앱 열기",
+    "flashlight",
+    "손전등",
+    "torch",
+    "lock device",
+    "화면 잠금",
+    "screenshot",
+    "스크린샷",
+    "respring",
+    "LSApplicationWorkspace",
+    "SBUIFlashlightController",
+    "FBSystemService",
+    "_simulateLockButtonPress",
+    "takeScreenshot"
+  ],
+  "language": "Objective-C",
+  "files": [
+    "src/DLActions.h",
+    "src/DLActions.m"
+  ],
+  "depends_on": [
+    "UIKit",
+    "AVFoundation"
+  ],
+  "license": "MIT",
+  "provenance": [
+    {
+      "project": "Jond-ie/triggr",
+      "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+      "path": "Tweak/Tweak.x:330-342,393-418,612-662,798-818,944-970",
+      "relation": "inspired-by",
+      "license": "GPL-3.0",
+      "notes": "selectors/classes and the 'never block SpringBoard main thread on LaunchServices' advice; re-implemented independently"
+    }
+  ],
+  "provenance_note": "original code written for devlib (MIT). GPL/AGPL projects listed are studied for mechanism/facts only; nothing copied.",
+  "private_api": [
+    {
+      "symbol": "-[SpringBoard launchApplicationWithIdentifier:suspended:]",
+      "evidence": "source_analysis",
+      "source": "Jond-ie/triggr Tweak/Tweak.x:956",
+      "ios": "triggr targets iOS 15-18 (developer_claim)"
+    },
+    {
+      "symbol": "-[LSApplicationWorkspace openApplicationWithBundleID:]",
+      "evidence": "source_analysis",
+      "source": "Jond-ie/triggr Tweak/Tweak.x:961-968",
+      "ios": "triggr iOS 15-18 (developer_claim)"
+    },
+    {
+      "symbol": "+[SBUIFlashlightController sharedInstance] level/setLevel:/warmUp/coolDown",
+      "evidence": "source_analysis",
+      "source": "Jond-ie/triggr Tweak/Tweak.x:393-405 (comment: iOS 17 no longer lets SpringBoard drive the torch via AVCaptureDevice)",
+      "ios": "17 needs it per triggr comment; class also in nst/iOS-Runtime-Headers SpringBoardUI"
+    },
+    {
+      "symbol": "-[SpringBoard _simulateLockButtonPress]",
+      "evidence": "source_analysis",
+      "source": "Jond-ie/triggr Tweak/Tweak.x:647,662 (comment: verified on iOS 16.7)",
+      "ios": "16.7 (developer_claim in comment)"
+    },
+    {
+      "symbol": "-[SpringBoard takeScreenshot]",
+      "evidence": "source_analysis",
+      "source": "Jond-ie/triggr Tweak/Tweak.x:812",
+      "ios": null
+    },
+    {
+      "symbol": "+[FBSystemService sharedInstance] -exitAndRelaunch:",
+      "evidence": "source_analysis",
+      "source": "Jond-ie/triggr Tweak/Tweak.x:798-818",
+      "ios": null
+    },
+    {
+      "symbol": "-[SpringBoard _openURL:]",
+      "evidence": "unverified",
+      "source": "not found in cloned repos; not used - public -[UIApplication openURL:options:completionHandler:] is used (triggr Tweak.x:244-249 does the same from SpringBoard)",
+      "ios": null
+    }
+  ],
+  "build_status": "build_verified",
+  "build_check": "compiled (-Werror, arm64+arm64e, rootless, TARGET iphone:clang:16.5:15.0) inside templates common-library; .deb produced on 2026-12-18; not run on a device",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "archs": "arm64 arm64e",
+    "scheme": "rootless"
+  },
+  "date": "2026-12-18",
+  "usage": "DLActionsRegisterBuiltins(); DLActionPerform(DLActionOpenApp, @{@\"bundleID\":@\"com.apple.mobilesafari\"});"
+}

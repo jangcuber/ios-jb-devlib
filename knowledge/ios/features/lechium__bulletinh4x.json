@@ -1,0 +1,97 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-BULLETINH4X-CRAFT-001",
+    "name_ko": "다른 프로세스에서 분산 알림으로 시스템 배너 띄우기 (tvOS PineBoard)",
+    "name_en": "Show system bulletins from any process via NSDistributedNotificationCenter (tvOS PineBoard)",
+    "category": "notifications",
+    "subcategories": [
+      "system_utility"
+    ],
+    "keywords": [
+      "시스템 배너 띄우기",
+      "다른 앱에서 알림",
+      "tvOS 알림",
+      "NSDistributedNotificationCenter",
+      "PBBulletinService presentBulletin:withCompletion:",
+      "PBSBulletin",
+      "PineBoard",
+      "TVSystemBulletinService"
+    ],
+    "summary": "PineBoard / PBApplication -finishSystemAppLaunch registers NSDistributedNotificationCenter observers (com.nito.bulletinh4x/displayBulletin, com.matchstic.ReProvision/displayBulletin). The %new handler maps userInfo title/message/timeout/imageData|imageURL|imageID to PBSSystemBulletin*Key dict, builds a PBSBulletin with serviceIdentifier com.apple.TVSystemBulletinService and a viewControllerClassName (tvOS 14+: first UIViewServicePermittedViewControllerClasses entry of TVSystemBulletinService Info.plist, else TVSBBulletinViewController), and calls [[self bulletinService] presentBulletin:withCompletion:].",
+    "call_flow": "client posts distributed notification -> PineBoard h4xDisplayBulletin: -> PBSBulletin -> PBBulletinService -presentBulletin:withCompletion:",
+    "project": "lechium/bulletinh4x",
+    "commit": "03ea75de559cb2ebf11314c27de871ae73944242",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-92",
+        "role": "private interfaces"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "135-204",
+        "role": "PineBoard hook + handler"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "206-283",
+        "role": "PBApplication variant"
+      }
+    ],
+    "classes": [
+      "PineBoard",
+      "PBApplication",
+      "PBBulletinService",
+      "PBSBulletin",
+      "NSDistributedNotificationCenter",
+      "PBSoftwareUpdateService"
+    ],
+    "methods": [
+      "-finishSystemAppLaunch",
+      "-bulletinService",
+      "-presentBulletin:withCompletion:",
+      "-addObserver:selector:name:object:",
+      "-_showOSUpdateUpToDateDialog:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "PineBoardServices",
+      "Foundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "tvOS tweak (TARGET appletv, Architecture appletvos-arm64); control says fixed on tvOS 14; branches at kCFCoreFoundationVersionNumber >= 1751.107 (14.0).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT. tvOS (PineBoard) only — not directly usable on iOS; pattern (IPC -> system bulletin service) is portable.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "On a jailbroken Apple TV: post com.nito.bulletinh4x/displayBulletin with title/message userInfo.",
+    "known_issues": "Any process can post the distributed notification (no sender check); duplicate handler code in two hooks.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-JIKAN-DATAPROVIDER-002",
+      "IOS-NOTIFICATIONS-CUCU-TESTBULLETIN-003"
+    ],
+    "comparison": "tvOS system bulletin service; on iOS the equivalent is a BBDataProvider (Jikan) or crafting a BBBulletin (cucu).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

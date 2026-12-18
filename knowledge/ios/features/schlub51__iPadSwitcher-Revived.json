@@ -1,0 +1,95 @@
+[
+  {
+    "project": "schlub51/iPadSwitcher-Revived",
+    "commit": "7bbbc73277706dea76a2d7e711b02c03cd922cde",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-MULTI-IPADSWITCHER-STYLE-001",
+    "name_ko": "아이폰에 iPad 그리드 앱 전환기 적용 (카드 크기/간격/모서리)",
+    "name_en": "iPad grid app switcher on iPhone with card scale, spacing and corner radius",
+    "category": "multitasking",
+    "subcategories": [
+      "ipados",
+      "animations"
+    ],
+    "keywords": [
+      "ipad app switcher",
+      "아이패드 앱 전환기",
+      "그리드 스위처",
+      "switcherStyle",
+      "SBAppSwitcherSettings",
+      "appExposeNonFloatingSingleRowScale",
+      "SBMixedGridSwitcherModifier",
+      "_cardCornerRadiusInSwitcher",
+      "isDevicePad",
+      "카드 크기"
+    ],
+    "summary": "-[SBAppSwitcherSettings switcherStyle] returns 2 (grid). SpringBoard only builds the grid content VC on iPad, so -[SBMainSwitcherControllerCoordinator _loadContentViewControllerIfNecessaryForWindowScene:] sets a flag that makes -[UIDevice userInterfaceIdiom] return Pad only during %orig; SBFluidSwitcherViewController -isDevicePad returns YES. Card size is the native 0.30 scale multiplied by a factor (0.30-0.42) in appExpose*RowScale getters; grid spacing getters are multiplied by slider/50; SBMixedGridSwitcherModifier -_cardCornerRadiusInSwitcher returns the user radius. A kill-switch file /var/mobile/ipadswitcher.disable skips %init entirely (recovery from respring loops).",
+    "call_flow": "switcher build -> SBMainSwitcherControllerCoordinator _loadContentViewController... (idiom=Pad during %orig) -> switcherStyle=2 -> grid -> scale/spacing/corner getters scaled",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-219",
+        "role": "all hooks + prefs + kill switch"
+      },
+      {
+        "path": "ipadswitcher/ipsRootListController.m",
+        "lines": "17-35",
+        "role": "respring via sbreload (NSTask)"
+      }
+    ],
+    "classes": [
+      "SBAppSwitcherSettings",
+      "SBMixedGridSwitcherModifier",
+      "UIDevice",
+      "SBFluidSwitcherViewController",
+      "SBMainSwitcherControllerCoordinator"
+    ],
+    "methods": [
+      "-switcherStyle",
+      "-appExposeNonFloatingSingleRowScale",
+      "-appExposeNonFloatingDoubleRowScale",
+      "-gridSwitcherVerticalNaturalSpacingPortrait",
+      "-_cardCornerRadiusInSwitcher",
+      "-userInterfaceIdiom",
+      "-isDevicePad",
+      "-_loadContentViewControllerIfNecessaryForWindowScene:"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.schlub51.ipadswitcherrevived (isEnabled, cardStyle, cornerRadius, spacing sliders); Darwin com.schlub51.ipadswitcherrevived.changed; kill switch file.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 16.0); description 'for iOS 16'; TARGET build min 15.0.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy with notice.",
+    "reuse_value": 4,
+    "disable_method": "Toggle isEnabled; or `touch /var/mobile/ipadswitcher.disable` and respring (skips all hooks); uninstall.",
+    "test_method": "Open the app switcher on iPhone (iOS 16): grid of cards with chosen size and rounded corners.",
+    "known_issues": "Global idiom flag not thread-safe but scoped to switcher construction.",
+    "alternatives": [
+      "IOS-MULTI-TROLLPAD-GRIDSWITCHER-001"
+    ],
+    "comparison": "iPadSwitcher scales Apple's own getters relative to native values and has a kill switch — safer than TrollPad's hard-coded setter values; TrollPad's version is part of a larger iPad-mode package.",
+    "functions": []
+  }
+]

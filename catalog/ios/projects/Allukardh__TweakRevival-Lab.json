@@ -1,0 +1,116 @@
+{
+  "id": "Allukardh/TweakRevival-Lab",
+  "platform": "ios",
+  "curated": {
+    "name": "TweakRevival-Lab",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "summary": "Clean-room lab for modernizing tweaks; SnapVela: Photos diagnostics for delete confirmation/zoom (no behaviour change).",
+    "summary_ko": "트윅 현대화 실험실; Photos 삭제 확인/줌 진단(동작 변경 없음).",
+    "categories": [
+      "photos",
+      "debugging"
+    ],
+    "notes": "Diagnostics only. MIT.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Allukardh/TweakRevival-Lab",
+      "owner": "Allukardh",
+      "description": "Reviving, fixing and modernizing iOS jailbreak tweaks for Rootless and RootHide environments.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-03T14:26:42Z",
+      "created_at": "2026-10-20T05:19:14Z",
+      "default_branch": "main",
+      "size_kb": 60,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "24858026d9d0e2e99ac986ed9a811181627249bc",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 330
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.allukardh.snapvela"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.mobileslideshow"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "dispatch",
+      "objc"
+    ],
+    "hooked_classes": [
+      "PUUserTransformView",
+      "PXPhotoKitDeletePhotosActionController",
+      "UIAlertController",
+      "UIScrollView",
+      "UIViewController"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "photos"
+    ],
+    "category_scores": {
+      "photos": 5
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

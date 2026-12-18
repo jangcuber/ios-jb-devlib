@@ -1,0 +1,92 @@
+{
+  "id": "timschneeb/RootlessJamesDSP",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/timschneeb/RootlessJamesDSP",
+      "owner": "timschneeb",
+      "description": "An implementation of the system-wide JamesDSP audio processing engine for non-rooted Android devices",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 1780,
+      "forks": 121,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-04T21:07:51Z",
+      "created_at": "2022-06-30T13:05:35Z",
+      "default_branch": "master",
+      "size_kb": 8070,
+      "topics": [
+        "android",
+        "audio",
+        "audio-processing",
+        "convolution",
+        "dsp",
+        "effects",
+        "equalizer",
+        "non-root",
+        "rootless"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "adf8180cbb62b7dc9c84387f425b07c98ec1d3a0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 2631,
+      "Header": 24231,
+      "C++": 883
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "android"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "actions_automation",
+      "audio_media",
+      "shortcuts",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "actions_automation": 1,
+      "audio_media": 1,
+      "shortcuts": 1,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

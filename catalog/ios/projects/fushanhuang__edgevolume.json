@@ -1,0 +1,96 @@
+{
+  "id": "fushanhuang/edgevolume",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/fushanhuang/edgevolume",
+      "owner": "fushanhuang",
+      "description": "iPad 边缘音量悬浮条（TrollStore 巨魔专用）：常驻屏幕最上层的透明音量滑条，上滑增大、下滑减小。秒空键盘无音量键的救星。",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T15:51:17Z",
+      "created_at": "2026-10-23T02:16:09Z",
+      "default_branch": "main",
+      "size_kb": 276,
+      "topics": [
+        "frontboard",
+        "ios",
+        "ios-private-api",
+        "ipad",
+        "ipados",
+        "objective-c",
+        "overlay",
+        "trollstore",
+        "tweak",
+        "volume-control"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "7a1101f86df37caa8abdab01024d06d0df2cb97c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 1798,
+      "Header": 585
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "MediaPlayer",
+      "MobileCoreServices",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "ipados",
+      "audio_media",
+      "floating_windows",
+      "connectivity",
+      "app_dev"
+    ],
+    "category_scores": {
+      "floating_windows": 1,
+      "audio_media": 2,
+      "ipados": 3,
+      "connectivity": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 1,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "Selandros/TikTokClean",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Selandros/TikTokClean",
+      "owner": "Selandros",
+      "description": "Minimal TikTok cleanup tweak for rootless jailbreaks. Tested on TikTok 45.7.0.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-04T00:50:26Z",
+      "created_at": "2026-06-28T21:51:39Z",
+      "default_branch": "main",
+      "size_kb": 34,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "0f898e0cf2215f22d01017477aeec7422ec0d006",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1115
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.selandros.tiktokclean"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:16.0"
+      ],
+      "min_ios_from_target": [
+        "16.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "firmware"
+      ],
+      "target_bundles": [
+        "com.ss.iphone.ugc.Ame",
+        "com.zhiliaoapp.musically"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Photos",
+      "UIKit",
+      "objc",
+      "os"
+    ],
+    "hooked_classes": [
+      "AWEAwemeModel",
+      "AWEFeedCellViewController",
+      "AWEFeedPlayerBottomProgressBar",
+      "AWENewFeedTableViewController",
+      "AWEPlayVideoPlayerController"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 15,
+    "categories_auto": [
+      "files_packages",
+      "music",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "music": 1,
+      "files_packages": 3,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

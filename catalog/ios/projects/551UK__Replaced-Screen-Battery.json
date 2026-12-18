@@ -1,0 +1,156 @@
+{
+  "id": "551UK/Replaced-Screen-Battery",
+  "platform": "ios",
+  "curated": {
+    "name": "Replaced Screen & Battery",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Hides replaced-part warnings in Settings and shows BMS-reported max capacity for unverified batteries; good example of defensive IOKit access and lazy hooking of Settings private frameworks (iOS 15-18).",
+    "summary_ko": "설정 앱의 교체 부품 경고를 숨기고, 비정품 배터리의 최대 용량을 IOKit BMS 값으로 표시. 방어적인 IOKit 접근과 설정 앱 비공개 프레임워크 지연 훅의 좋은 예 (iOS 15~18).",
+    "ios_min": "15.0",
+    "ios_max": "18.x",
+    "rootful": false,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.551.replacedscreenbattery"
+    ],
+    "toolchain": [
+      "theos",
+      "macOS Xcode (arm64e)",
+      "iOS 16.5 SDK"
+    ],
+    "categories": [
+      "battery_charging",
+      "settings_app"
+    ],
+    "keywords": [
+      "battery health",
+      "배터리 성능",
+      "SystemHealthUI",
+      "IOKit"
+    ],
+    "notes": "No license → reference-only. Hides UI only; does not alter part pairing.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-BATTERY-RSB-HEALTH-001",
+      "IOS-SETTINGS-RSB-HIDEWARN-002"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/551UK/Replaced-Screen-Battery",
+      "owner": "551UK",
+      "description": "If you have a replacement screen or battery on your device without soldering a new IC chip (screen) or transferring the OEM battery BMS, you will get an annoying message. This tweak gets rid of ALL the BS associated with that so you would never know. Made for iOS 15-18.5.",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 8,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-03T04:02:49Z",
+      "created_at": "2026-09-03T11:54:09Z",
+      "default_branch": "main",
+      "size_kb": 131,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "40b665e8348f399e48409758f36c7f0dbd3b9d93",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 713,
+      "Header": 5,
+      "Objective-C": 288
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.551.replacedscreenbattery"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "mach",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "BatteryHealthUIController",
+      "FLFollowUpItem",
+      "FLPreferencesController",
+      "SBApplication",
+      "SystemHealthUI",
+      "UITableViewCell"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 13,
+    "categories_auto": [
+      "battery_charging",
+      "springboard",
+      "display",
+      "settings_app",
+      "files_packages"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "battery_charging": 4,
+      "display": 1,
+      "settings_app": 1,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

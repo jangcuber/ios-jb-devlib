@@ -1,0 +1,116 @@
+{
+  "id": "Skittyblock/FilzaPlus",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Skittyblock/FilzaPlus",
+      "owner": "Skittyblock",
+      "description": "Turn Filza into a code editor",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 52,
+      "forks": 11,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-03-21T05:06:21Z",
+      "created_at": "2019-06-30T23:48:55Z",
+      "default_branch": "master",
+      "size_kb": 224,
+      "topics": [
+        "cydia",
+        "ios",
+        "ios-tweak",
+        "logos",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "679f663157dcbf9e6ba3ddead7b6e9e751a5a6f0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 296,
+      "Header": 114,
+      "Objective-C": 223
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.skitty.filzaplus"
+      ],
+      "theos_targets": [
+        "iphone:clang::7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "com.tigisoftware.filza",
+        "com.tigisoftware.filza64bit",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.tigisoftware.Filza"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "SyntaxSelectorViewController",
+      "TGFastTextEditViewController",
+      "TGPreferencesTableViewController",
+      "ThemeManager",
+      "UIKBRenderConfig",
+      "UISearchBar"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 20,
+    "categories_auto": [
+      "keyboard",
+      "theming",
+      "folders",
+      "display",
+      "tweak_prefs",
+      "files_packages"
+    ],
+    "category_scores": {
+      "folders": 1,
+      "keyboard": 2,
+      "display": 1,
+      "theming": 2,
+      "tweak_prefs": 1,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

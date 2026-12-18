@@ -1,0 +1,101 @@
+{
+  "id": "Ragekill3377/Titanox",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Ragekill3377/Titanox",
+      "owner": "Ragekill3377",
+      "description": "A hooking framework, symbol rebinder and memory-manager for jailed IOS, All-In-One.",
+      "language": "Objective-C++",
+      "license": "MIT",
+      "stars": 133,
+      "forks": 16,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-29T08:10:58Z",
+      "created_at": "2024-09-05T15:14:17Z",
+      "default_branch": "main",
+      "size_kb": 5182,
+      "topics": [
+        "fishhook",
+        "framework",
+        "hooking",
+        "ios",
+        "jailed",
+        "memory-allocator",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "82532dbbfc5ec4e8ea83195069b92b73285fb962",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C++": 1656,
+      "Header": 646,
+      "C": 997
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.rage.titanox"
+      ],
+      "theos_targets": [
+        "iphone:clang:13.7"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "13.7"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "library"
+      ],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "mach",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "dev_runtime",
+      "app_tweaks_social",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "app_tweaks_social": 1,
+      "phone_messages": 1,
+      "dev_runtime": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

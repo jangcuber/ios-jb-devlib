@@ -1,0 +1,152 @@
+{
+  "id": "itsnebulalol/ding",
+  "platform": "ios",
+  "curated": {
+    "name": "ding",
+    "summary": "Ringer switch actions and forced ringer modes.",
+    "summary_ko": "무음 스위치에 손전등/와이파이/다크모드 등 동작 지정, 무음 강제(GPL-3.0). 토글 private API 모음으로 유용.",
+    "tier": "core",
+    "reuse_value": 5,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "me.nebula.ding"
+    ],
+    "categories": [
+      "hardware_buttons",
+      "audio_media",
+      "actions_automation"
+    ],
+    "features": [
+      "IOS-HWBTN-DING-SWITCHACTION-001",
+      "IOS-HWBTN-DING-RINGERMODE-002"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/itsnebulalol/ding",
+      "owner": "itsnebulalol",
+      "description": "",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 25,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-02-25T02:38:12Z",
+      "created_at": "2023-06-01T00:51:09Z",
+      "default_branch": "main",
+      "size_kb": 43,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "398dd8653d8f2a67f921e9a11d3cd88bbddcdb1c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 242,
+      "Header": 90,
+      "Objective-C": 37
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.nebula.ding"
+      ],
+      "theos_targets": [
+        "iphone:clang:13.7:13.0 iphone:clang:15.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "13.0 iphone"
+      ],
+      "sdk_from_target": [
+        "13.7"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBInCallBannerPresentableViewController",
+      "SBInCallTransientOverlayViewController",
+      "SBRemoteTransientOverlayHostViewController",
+      "SBRingerControl",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 12,
+    "categories_auto": [
+      "hardware_buttons",
+      "springboard",
+      "dev_runtime",
+      "homescreen",
+      "notifications",
+      "display"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "notifications": 1,
+      "hardware_buttons": 3,
+      "display": 1,
+      "theming": 1,
+      "audio_media": 1,
+      "tweak_prefs": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 1,
+      "dev_runtime": 2,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

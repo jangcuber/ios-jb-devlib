@@ -1,0 +1,289 @@
+[
+  {
+    "id": "IOS-AUDIO-SVC3-HUDREPLACE-001",
+    "name_ko": "시스템 볼륨 HUD 숨기고 커스텀 볼륨 HUD 창 표시 (iOS 13~15)",
+    "name_en": "Hide stock volume HUD and present a custom volume HUD window (iOS 13-15)",
+    "category": "audio_media",
+    "subcategories": [
+      "hardware_buttons",
+      "springboard"
+    ],
+    "keywords": [
+      "볼륨 HUD 교체",
+      "volume HUD replacement",
+      "SBElasticVolumeViewController",
+      "updateVolumeLevel:",
+      "SBRingerHUDViewController",
+      "SBHUDWindow",
+      "initWithDebugName:",
+      "AVSystemController getActiveCategoryVolume",
+      "커스텀 볼륨 바",
+      "setActiveCategoryVolume:"
+    ],
+    "summary": "The stock HUD window is neutralised by hooking -[SBHUDWindow initWithDebugName:] and setting alpha 0 when name == HUDWindow, while Apple's controllers still run and are used as event sources: -[SBElasticVolumeViewController updateVolumeLevel:] reads the real level with -[AVSystemController getActiveCategoryVolume:andName:] and presents SVCController's UI; -[SBRingerHUDViewController setVolume:animated:forKeyPress:] (ringer, getVolume:forCategory:@\"Ringtone\"), -setRingerSilent:, -presentForMuteSwitch: drive ringer mode. SVCController owns an SVCWindow (%subclass of SBHUDWindow with custom hitTest) at UIWindowLevelAlert+1; dragging sets volume through -[SBVolumeControl setActiveCategoryVolume:]. _SBHUDHostViewController -viewWillTransitionToSize: reorients the UI; SBSystemGestureManager blocks a system gesture (type 21) while the panel is shown.",
+    "call_flow": "volume button -> SBVolumeControl -> SBElasticVolumeViewController -updateVolumeLevel: (hook) -> AVSystemController getActiveCategoryVolume -> SVCController updateVolumeLevel:/presentUI -> SVCWindow ; stock SBHUDWindow alpha 0",
+    "project": "midkin/SmartVolumeControl3",
+    "commit": "9b7a6535cee500c56d471c9a5e0f19e4561b35bc",
+    "files": [
+      {
+        "path": "SmartVolumeControl3.x",
+        "lines": "99-109",
+        "role": "SVCWindow subclass"
+      },
+      {
+        "path": "SmartVolumeControl3.x",
+        "lines": "270-360",
+        "role": "elastic/ringer HUD hooks + orientation"
+      },
+      {
+        "path": "SmartVolumeControl3.x",
+        "lines": "440-455",
+        "role": "SBHUDWindow alpha 0"
+      },
+      {
+        "path": "SVCController.m",
+        "lines": "800-820",
+        "role": "pan -> setActiveCategoryVolume:"
+      },
+      {
+        "path": "SVCController.m",
+        "lines": "1265-1275",
+        "role": "window creation"
+      }
+    ],
+    "classes": [
+      "SBElasticVolumeViewController",
+      "SBRingerHUDViewController",
+      "SBHUDWindow",
+      "_SBHUDHostViewController",
+      "AVSystemController",
+      "SBVolumeControl",
+      "SBSystemGestureManager"
+    ],
+    "methods": [
+      "-updateVolumeLevel:",
+      "-_canShowWhileLocked",
+      "-setVolume:animated:forKeyPress:",
+      "-setRingerSilent:",
+      "-presentForMuteSwitch:",
+      "-initWithDebugName:",
+      "-viewWillTransitionToSize:withTransitionCoordinator:",
+      "-getActiveCategoryVolume:andName:",
+      "-getVolume:forCategory:",
+      "-setActiveCategoryVolume:",
+      "-isGestureWithTypeAllowed:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "Celestial/MediaExperience (AVSystemController)"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite eu.midkin.smartvolumecontrol3; Darwin notifications eu.midkin.smartvolumecontrol3.{settingschanged,livesettingschanged,stepschanged,fastmutechanged,lockscreenvolumechanged,firstpressvolumestepchanged}.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "15.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware(>=13.0), firmware(<=15.9); Architecture iphoneos-arm and iphoneos-arm64 (rootful+rootless). Code comments mark iOS 13 vs 14 step-fix paths (AXCustomContent presence check)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2025). Code is MRC (explicit release).",
+    "reuse_value": 4,
+    "disable_method": "Uninstall eu.midkin.smartvolumecontrol3 (no master switch seen in tweak file).",
+    "test_method": "Press volume buttons: custom HUD appears, stock elastic HUD invisible; drag the custom slider.",
+    "known_issues": "Hiding by window debug name is brittle; stock HUD logic still runs (haptics engine creation skipped on unsupported devices).",
+    "alternatives": [
+      "IOS-AUDIO-VOLUMEBAR9-BANNER-001",
+      "IOS-AUDIO-CRESCENDO-HUDSUPPRESS-002"
+    ],
+    "comparison": "SVC3 (iOS 13-15) keeps Apple's controllers as data sources and hides only the window — robust to logic changes. VolumeBar9 (iOS 9) intercepts SBHUDController presentHUDView: before it shows. Crescendo (iOS 16-26) suppresses -[SBVolumeControl _presentVolumeHUDWithVolume:] entirely when its own slider is visible.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-SVC3-STEPS-002",
+    "name_ko": "볼륨 단계 수 변경·빠른 음소거 (볼륨 버튼 단계 조절)",
+    "name_en": "Custom volume step count and fast-mute on volume buttons",
+    "category": "audio_media",
+    "subcategories": [
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "볼륨 단계",
+      "volume steps",
+      "volumeStepUp",
+      "volumeStepDown",
+      "changeActiveCategoryVolumeBy:",
+      "handleVolumeButtonWithType:down:",
+      "빠른 음소거",
+      "fast mute",
+      "볼륨 버튼 길게"
+    ],
+    "summary": "-[SBVolumeControl volumeStepUp/volumeStepDown] return 1/steps from prefs (default 16). -handleVolumeButtonWithType:down: tracks key state (102 up, 103 down). -[AVSystemController changeActiveCategoryVolume:] (iOS 14) is rerouted to -changeActiveCategoryVolumeBy:±step while a key is held; -changeActiveCategoryVolumeBy: multiplies the first press by firstPressVolumeStep and, with fastMute, forces -1.0 after >5 repeated decreases while holding volume down. Counter logic compensates for iOS 13/14 double-dispatch.",
+    "call_flow": "button -> SBVolumeControl -handleVolumeButtonWithType:down: (track) -> -decreaseVolume -> AVSystemController -changeActiveCategoryVolumeBy: (hook: step/fast mute) -> %orig",
+    "project": "midkin/SmartVolumeControl3",
+    "commit": "9b7a6535cee500c56d471c9a5e0f19e4561b35bc",
+    "files": [
+      {
+        "path": "SmartVolumeControl3.x",
+        "lines": "160-245",
+        "role": "SBVolumeControl hooks"
+      },
+      {
+        "path": "SmartVolumeControl3.x",
+        "lines": "361-430",
+        "role": "AVSystemController hooks"
+      },
+      {
+        "path": "SmartVolumeControl3.x",
+        "lines": "63-94",
+        "role": "pref loaders"
+      }
+    ],
+    "classes": [
+      "SBVolumeControl",
+      "AVSystemController"
+    ],
+    "methods": [
+      "-volumeStepUp",
+      "-volumeStepDown",
+      "-handleVolumeButtonWithType:down:",
+      "-increaseVolume",
+      "-decreaseVolume",
+      "-changeActiveCategoryVolume:",
+      "-changeActiveCategoryVolumeBy:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "MediaExperience"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite eu.midkin.smartvolumecontrol3; Darwin notifications eu.midkin.smartvolumecontrol3.{settingschanged,livesettingschanged,stepschanged,fastmutechanged,lockscreenvolumechanged,firstpressvolumestepchanged}.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "15.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware(>=13.0), firmware(<=15.9); Architecture iphoneos-arm and iphoneos-arm64 (rootful+rootless). Code comments mark iOS 13 vs 14 step-fix paths (AXCustomContent presence check)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2025). Code is MRC (explicit release).",
+    "reuse_value": 4,
+    "disable_method": "Uninstall eu.midkin.smartvolumecontrol3 (no master switch seen in tweak file).",
+    "test_method": "Set 32 steps, press volume up from 0 and count presses to max; hold volume down for fast mute.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-SVC3-LOCKVOLUME-003",
+    "name_ko": "잠금 화면에서 볼륨 버튼으로 볼륨 변경 허용 + HUD 표시",
+    "name_en": "Allow volume changes and HUD on the lock screen",
+    "category": "audio_media",
+    "subcategories": [
+      "lockscreen",
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "잠금화면 볼륨",
+      "lock screen volume",
+      "_isVolumeChangeAllowedForState:error:",
+      "_canShowWhileLocked",
+      "SBLockScreenManager isLockScreenActive",
+      "MPVolumeController",
+      "volumeControllerDataSource:didChangeVolume:"
+    ],
+    "summary": "+[SBVolumeControl _isVolumeChangeAllowedForState:error:] returns YES when lockscreenVolume is enabled and SBLockScreenManager reports the lock screen active; SBElasticVolumeViewController/SBRingerHUDViewController -_canShowWhileLocked return YES; -[MPVolumeController volumeControllerDataSource:didChangeVolume:] presents the custom HUD for key-driven changes on the lock screen.",
+    "call_flow": "volume key while locked -> +[SBVolumeControl _isVolumeChangeAllowedForState:error:] YES -> volume changes -> MPVolumeController -volumeControllerDataSource:didChangeVolume: -> SVCController presentUI",
+    "project": "midkin/SmartVolumeControl3",
+    "commit": "9b7a6535cee500c56d471c9a5e0f19e4561b35bc",
+    "files": [
+      {
+        "path": "SmartVolumeControl3.x",
+        "lines": "236-268",
+        "role": "allow + MPVolumeController"
+      },
+      {
+        "path": "SmartVolumeControl3.x",
+        "lines": "273-315",
+        "role": "_canShowWhileLocked"
+      }
+    ],
+    "classes": [
+      "SBVolumeControl",
+      "SBLockScreenManager",
+      "MPVolumeController",
+      "SBElasticVolumeViewController",
+      "SBRingerHUDViewController"
+    ],
+    "methods": [
+      "+_isVolumeChangeAllowedForState:error:",
+      "-isLockScreenActive",
+      "-volumeControllerDataSource:didChangeVolume:",
+      "-_canShowWhileLocked"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "MediaPlayer"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite eu.midkin.smartvolumecontrol3; Darwin notifications eu.midkin.smartvolumecontrol3.{settingschanged,livesettingschanged,stepschanged,fastmutechanged,lockscreenvolumechanged,firstpressvolumestepchanged}.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "15.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware(>=13.0), firmware(<=15.9); Architecture iphoneos-arm and iphoneos-arm64 (rootful+rootless). Code comments mark iOS 13 vs 14 step-fix paths (AXCustomContent presence check)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2025). Code is MRC (explicit release).",
+    "reuse_value": 3,
+    "disable_method": "Uninstall eu.midkin.smartvolumecontrol3 (no master switch seen in tweak file).",
+    "test_method": "Lock device with no media playing, press volume: level changes and HUD shows.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

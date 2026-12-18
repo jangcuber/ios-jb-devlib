@@ -1,0 +1,140 @@
+{
+  "id": "qcom-toolbox/Whiz-Wireless-iOS",
+  "platform": "ios",
+  "curated": {
+    "name": "Whiz Wireless",
+    "summary": "Custom carrier name and fixed signal bars.",
+    "summary_ko": "통신사 이름/신호 막대 커스텀(BSD-2). 상태바 데이터 엔트리 훅 최소 예.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "qcom-toolbox.whiz-wireless"
+    ],
+    "categories": [
+      "statusbar"
+    ],
+    "features": [
+      "IOS-STATUSBAR-WHIZ-CARRIER-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/qcom-toolbox/Whiz-Wireless-iOS",
+      "owner": "qcom-toolbox",
+      "description": "Whiz Wireless - iOS 15 rootless jailbreak tweak",
+      "language": "Logos",
+      "license": "BSD-2-Clause",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-03T16:20:20Z",
+      "created_at": "2026-08-27T20:16:49Z",
+      "default_branch": "main",
+      "size_kb": 2087,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "BSD-2-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "BSD-2-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "3b0014b6427a880ac6c059b716841946c934a891",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 70,
+      "Objective-C": 30,
+      "Header": 7
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "qcom-toolbox.whiz-wireless"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "_UIStatusBarDataCellularEntry",
+      "_UIStatusBarSignalView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "statusbar",
+      "springboard",
+      "system_utility",
+      "connectivity",
+      "dev_runtime",
+      "homescreen"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "statusbar": 8,
+      "animations": 1,
+      "settings_app": 1,
+      "system_utility": 2,
+      "connectivity": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

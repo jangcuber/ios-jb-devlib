@@ -1,0 +1,274 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-FLEXCLOCK-DIGITS-001",
+    "name_ko": "이미지(GIF/APNG) 숫자 팩으로 잠금화면 시계 그리기",
+    "name_en": "Image/GIF digit-pack lock screen clock overlay (iOS 18)",
+    "category": "lockscreen",
+    "subcategories": [
+      "theming",
+      "animations"
+    ],
+    "keywords": [
+      "이미지 시계",
+      "애니메이션 시계",
+      "잠금화면 시계 테마",
+      "image clock",
+      "digit pack",
+      "CSProminentDisplayView",
+      "timeView",
+      "displayDate",
+      "CAKeyframeAnimation",
+      "GIF clock"
+    ],
+    "summary": "In CSProminentDisplayView -layoutSubviews an overlay UIView (associated object) is added as a sibling of the vibrancy container (BSUIVibrancyEffectView would desaturate it), framed to timeView bounds via convertRect:fromView:. FCRender lays out pooled UIImageViews for each digit/colon from the selected .flexpack folder, only when the minute, size or settings generation changes; -setDisplayDate: also re-renders. GIF/APNG frames are decoded with ImageIO into an NSCache with byte cost and played via a discrete CAKeyframeAnimation on 'contents' anchored to a shared epoch so digits stay in phase. Low Power Mode switches to static glyphs (polled, rate limited).",
+    "call_flow": "CSProminentDisplayView -layoutSubviews -> FCEnsureLoaded (prefs + Darwin observers) -> overlay frame = convert(timeView.bounds) -> FCRender(displayDate) -> FCGlyph(cache/decode) -> FCSetGlyph (CAKeyframeAnimation)",
+    "project": "tr3tol/FlexClock",
+    "commit": "d83bab703d5ea2b99c4cbbc574a1ad53b43e4d55",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-60",
+        "role": "design notes + settings"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "100-300",
+        "role": "pack resolution, ImageIO decode, tint, cache"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "390-618",
+        "role": "overlay, glyph animation, render, CSProminentDisplayView hooks"
+      }
+    ],
+    "classes": [
+      "CSProminentDisplayView",
+      "BSUIVibrancyEffectView"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-setDisplayDate:",
+      "-timeView",
+      "-displayDate"
+    ],
+    "functions": [
+      "CGImageSourceCreateWithURL",
+      "CGImageSourceCopyPropertiesAtIndex"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "ImageIO",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.tr3tol.flexclock read lazily (never in %ctor); Darwin com.tr3tol.flexclock/preferenceschanged reloads and bumps a generation counter; com.tr3tol.flexclock/respring calls exit(0).",
+    "ios_versions": {
+      "min": "18.0",
+      "max": "18.9",
+      "notes": "control Depends firmware (>= 18.0), (<< 19.0); Tag compatible_max::ios18.9. Source header says written for iOS 18 (CoverSheetKit of iOS 16+).",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL. Use 'adapt' only for GPL projects; otherwise re-implement from the mechanism.",
+    "reuse_value": 4,
+    "disable_method": "Toggle 'enabled' off (system clock returns since _timeString hook passes through); uninstall the deb.",
+    "test_method": "Install a digit pack, lock: image digits replace the clock and advance at minute rollover; toggle Low Power Mode and wait a redraw for static frames.",
+    "known_issues": "Overlay re-renders only on layout/displayDate; heavy packs cost memory (bounded by NSCache cost).",
+    "alternatives": [
+      "IOS-LOCKSCREEN-LSTIMESEC-SECONDS-001",
+      "IOS-LOCKSCREEN-SIMPLELOCKCLOCK-STYLE-001",
+      "IOS-LOCKSCREEN-LSRESTORE-CLOCK-001"
+    ],
+    "comparison": "Overlay as sibling of the vibrancy container + blanking text is cleaner than hiding the whole date view (SimpleLockClock) and keeps system layout/animations; only option here verified for iOS 18.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-FLEXCLOCK-BLANK-002",
+    "name_ko": "시스템 시계/날짜 텍스트를 빈 문자열로 숨기기",
+    "name_en": "Blank system clock/date by returning empty _timeString/_dateString",
+    "category": "lockscreen",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "시계 숨기기",
+      "날짜 숨기기",
+      "hide lock screen clock",
+      "hide date",
+      "_timeString",
+      "_dateString",
+      "CSProminentTimeView",
+      "CSProminentSubtitleDateView"
+    ],
+    "summary": "Instead of alpha/hidden (which retriggers layout forever on CoverSheetKit), -[CSProminentTimeView _timeString] returns an empty string while the image clock is active, and -[CSProminentSubtitleDateView _dateString] returns empty when hideDate is on. Layout and the view hierarchy stay intact.",
+    "call_flow": "CSProminentTimeView -_timeString -> @\"\" (enabled && pack ok) else %orig",
+    "project": "tr3tol/FlexClock",
+    "commit": "d83bab703d5ea2b99c4cbbc574a1ad53b43e4d55",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "13-21",
+        "role": "rationale comment"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "620-636",
+        "role": "hooks"
+      }
+    ],
+    "classes": [
+      "CSProminentTimeView",
+      "CSProminentSubtitleDateView"
+    ],
+    "methods": [
+      "-_timeString",
+      "-_dateString"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "ImageIO",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.tr3tol.flexclock read lazily (never in %ctor); Darwin com.tr3tol.flexclock/preferenceschanged reloads and bumps a generation counter; com.tr3tol.flexclock/respring calls exit(0).",
+    "ios_versions": {
+      "min": "18.0",
+      "max": "18.9",
+      "notes": "control Depends firmware (>= 18.0), (<< 19.0); Tag compatible_max::ios18.9. Source header says written for iOS 18 (CoverSheetKit of iOS 16+).",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL. Use 'adapt' only for GPL projects; otherwise re-implement from the mechanism.",
+    "reuse_value": 4,
+    "disable_method": "Toggle 'enabled' off (system clock returns since _timeString hook passes through); uninstall the deb.",
+    "test_method": "Enable hideDate: date line disappears without layout jumps.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-LOCKSCREEN-HOUDINI-HIDE-001",
+      "IOS-LOCKSCREEN-SIMPLELOCKCLOCK-STYLE-001"
+    ],
+    "comparison": "Data-level blanking is the most layout-safe way to hide clock text on iOS 16+; hidden/alpha approaches risk layout loops or being reset.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-TWEAK_PREFS-FLEXCLOCK-RUNTIMEPREFS-003",
+    "name_ko": "런타임으로 생성한 PSListController 설정 번들 (arm64e 툴체인 우회)",
+    "name_en": "Preference bundle built with the ObjC runtime in C (arm64e toolchain workaround)",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "keywords": [
+      "설정 번들",
+      "환경설정 크래시",
+      "preference bundle",
+      "PSListController",
+      "objc_allocateClassPair",
+      "arm64e PAC",
+      "Procursus clang",
+      "CFSTR crash"
+    ],
+    "summary": "The author's Procursus clang-16 arm64e build produced class metadata/string literals/blocks rejected by the iOS 18 runtime. Tweak.xm therefore avoids @\"\" literals (S() macro builds strings at runtime), compile-time classes and blocks, and does no work in %ctor. The prefs bundle is plain C that assembles PSListController subclasses with objc_allocateClassPair/class_addMethod and builds specifiers manually (PSCellType constants).",
+    "call_flow": "Preferences loads FlexClockPreferences.bundle -> C constructor registers runtime classes -> -specifiers builds PSSpecifier list from Root.plist / pack folders",
+    "project": "tr3tol/FlexClock",
+    "commit": "d83bab703d5ea2b99c4cbbc574a1ad53b43e4d55",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-30",
+        "role": "toolchain constraint notes, S() macro"
+      },
+      {
+        "path": "FlexClockPreferences/PrefsBundle.c",
+        "lines": "1-30",
+        "role": "runtime-built controller rationale"
+      }
+    ],
+    "classes": [
+      "PSListController",
+      "PSSpecifier"
+    ],
+    "methods": [
+      "-specifiers"
+    ],
+    "functions": [
+      "objc_allocateClassPair",
+      "class_addMethod",
+      "objc_msgSend",
+      "CFStringCreateWithCString"
+    ],
+    "frameworks": [
+      "Preferences",
+      "CoreFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences",
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.tr3tol.flexclock read lazily (never in %ctor); Darwin com.tr3tol.flexclock/preferenceschanged reloads and bumps a generation counter; com.tr3tol.flexclock/respring calls exit(0).",
+    "ios_versions": {
+      "min": "18.0",
+      "max": "18.9",
+      "notes": "control Depends firmware (>= 18.0), (<< 19.0); Tag compatible_max::ios18.9. Source header says written for iOS 18 (CoverSheetKit of iOS 16+).",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL. Use 'adapt' only for GPL projects; otherwise re-implement from the mechanism.",
+    "reuse_value": 2,
+    "disable_method": "Toggle 'enabled' off (system clock returns since _timeString hook passes through); uninstall the deb.",
+    "test_method": "Open Settings > FlexClock: should load without SIGBUS on arm64e.",
+    "known_issues": "Workaround for a specific toolchain; a correct toolchain (Xcode clang / Theos with proper arm64e PAC) does not need it. LSTimeSeconds-iOS17 README documents the same PAC class-metadata crash.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

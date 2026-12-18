@@ -1,0 +1,102 @@
+{
+  "id": "lavochkaa/SystemExplorer",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/lavochkaa/SystemExplorer",
+      "owner": "lavochkaa",
+      "description": "Read-only iOS system monitor for TrollStore. Processes, entitlements, Mach-O layout, XPC daemons, IOKit registry. Low-level C/C++ + Swift/UIKit.",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-01T15:53:42Z",
+      "created_at": "2026-06-23T18:08:50Z",
+      "default_branch": "main",
+      "size_kb": 3363,
+      "topics": [
+        "entitlements",
+        "iokit",
+        "ios",
+        "ios-internals",
+        "objective-c",
+        "objective-cpp",
+        "process-monitor-jailbreak",
+        "reverse-engineering",
+        "swift",
+        "system-monitor",
+        "trollstore",
+        "uikit",
+        "xpc"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "c94cbe52dc275371d9e52d227eac8b64829e8fec",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 533,
+      "Header": 44,
+      "Objective-C": 383,
+      "Objective-C++": 245
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "IOKit",
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "system_utility",
+      "homescreen",
+      "battery_charging",
+      "debugging",
+      "phone_messages",
+      "siri_search"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "battery_charging": 1,
+      "system_utility": 2,
+      "debugging": 1,
+      "phone_messages": 1,
+      "siri_search": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 1,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

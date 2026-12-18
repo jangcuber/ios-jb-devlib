@@ -1,0 +1,118 @@
+{
+  "id": "itsAllexB/DefaultApps-iOS12",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/itsAllexB/DefaultApps-iOS12",
+      "owner": "itsAllexB",
+      "description": "iOS 12 jailbreak tweak: choose your default browser, mail app and maps app. Successor of DefaultBrowser.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-07T03:24:45Z",
+      "created_at": "2026-10-27T10:24:03Z",
+      "default_branch": "main",
+      "size_kb": 749,
+      "topics": [
+        "ios12",
+        "ipad",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "08d3a4f5d3433567d4eec2dce7baed1f7975603b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 355,
+      "Objective-C": 727,
+      "Header": 239
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.itsallexb.defaultapps"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "DDSendMailAction",
+      "SBMainWorkspace"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "springboard",
+      "actions_automation",
+      "safari",
+      "homescreen",
+      "settings_app",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "actions_automation": 2,
+      "safari": 2,
+      "settings_app": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "id": "kolbicz/SBTweaker",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "SBTweaker",
+    "summary": "Opt-in multi-feature SpringBoard tweak (iOS 15+ rootless/roothide): Home Screen grid incl. iOS 17/18 model grid and free placement, dock count, spacing, icon scale, hide App Library, page-dot offset, double-tap-to-lock, UIAnimationDragCoefficient, wake/sleep animation removal, in-app fast transitions/keyboard/copy menu, parallax off, lock-screen timeout, Spotlight dismissal, icon layout backup.",
+    "summary_ko": "iOS 15 이상 rootless/roothide용 다기능 SpringBoard 트윅. 홈 화면 행/열(iOS 17/18 모델 격자·자유 배치 포함), 독 아이콘 수, 여백, 아이콘 크기, 앱 보관함 숨김, 페이지 점 위치, 두 번 탭 잠금, 애니메이션 속도(UIAnimationDragCoefficient), 화면 켜짐/꺼짐 애니메이션 제거, 앱 내 전환/키보드/복사 메뉴 가속, 패럴랙스 끄기, 잠금 화면 시간, Spotlight 닫기, 아이콘 배치 백업.",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "active",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "build_notes": "Theos rootless default TARGET iphone:clang:15.6:15.0; roothide via roothide Theos fork + TARGET 16.5:15.0. Not built here.",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "15.0+",
+        "evidence": "developer_claim",
+        "source": "README"
+      },
+      {
+        "range": "17.x/18.x specific paths",
+        "evidence": "source_analysis",
+        "source": "Tweak.x version gates"
+      }
+    ],
+    "rootful": null,
+    "rootless": true,
+    "roothide": true,
+    "devices": "iPhone, iPad",
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "cz.kolbi.sbtweaker",
+      "cz.kolbi.sbtweakerlite"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 15.6 SDK"
+    ],
+    "categories": [
+      "homescreen",
+      "dock",
+      "animations",
+      "widgets",
+      "gestures",
+      "lockscreen",
+      "keyboard",
+      "tweak_prefs"
+    ],
+    "features": [
+      "IOS-HOMESCREEN-SBTWEAKER-GRID-001",
+      "IOS-HOMESCREEN-SBTWEAKER-GRIDMODEL-002",
+      "IOS-HOMESCREEN-SBTWEAKER-LANDSCAPE-003",
+      "IOS-WIDGETS-SBTWEAKER-ANYROW-004",
+      "IOS-HOMESCREEN-SBTWEAKER-FREEPLACE17-005",
+      "IOS-HOMESCREEN-SBTWEAKER-SPACING-006",
+      "IOS-HOMESCREEN-SBTWEAKER-ICONSCALE-007",
+      "IOS-DOCK-SBTWEAKER-DOCKCOUNT-008",
+      "IOS-HOMESCREEN-SBTWEAKER-NATIVERESTORE-009",
+      "IOS-HOMESCREEN-SBTWEAKER-HIDEAPPLIB-010",
+      "IOS-HOMESCREEN-SBTWEAKER-PAGEDOTS-011",
+      "IOS-GESTURES-SBTWEAKER-DT2LOCK-012",
+      "IOS-ANIMATIONS-SBTWEAKER-DRAGCOEF-013",
+      "IOS-ANIMATIONS-SBTWEAKER-WAKE-014",
+      "IOS-ANIMATIONS-SBTWEAKER-FASTTRANS-015",
+      "IOS-KEYBOARD-SBTWEAKER-FASTKB-016",
+      "IOS-ANIMATIONS-SBTWEAKER-FASTCOPY-017",
+      "IOS-THEMING-SBTWEAKER-PARALLAX-018",
+      "IOS-TWEAKPREFS-SBTWEAKER-APPSTATE-019",
+      "IOS-LOCKSCREEN-SBTWEAKER-IDLE-020",
+      "IOS-SIRISEARCH-SBTWEAKER-SPOTDISMISS-021",
+      "IOS-HOMESCREEN-SBTWEAKER-ICONBACKUP-022",
+      "IOS-TWEAKPREFS-SBTWEAKER-RESPRING-023"
+    ],
+    "keywords": [
+      "SBTweaker",
+      "home screen grid",
+      "dock icons",
+      "홈 화면 격자",
+      "독 아이콘",
+      "애니메이션 속도",
+      "앱 보관함 숨기기"
+    ],
+    "risk": "Writes a UIKitCore global found by instruction scanning (drag coefficient); CALayer hook runs in all apps (Excluded Apps list available).",
+    "known_conflicts": "Conflicts/Replaces com.christoph.sbcustomizer, doubletaplock, noapplibrary, cz.kolbi.noslide (control). Likely conflicts with other grid/dock tweaks (e.g. HomePlus/Boxy-style).",
+    "related": [
+      "Hoangdus/Speedster",
+      "ichitaso/IconOrder",
+      "NepetaDev/IconState"
+    ],
+    "alternatives": [
+      "zachary7829/Springlicious",
+      "tomaszpoliszuk/DockController",
+      "Hoangdus/Speedster",
+      "tomaszpoliszuk/AppLibraryController",
+      "NightwindDev/BoldersReborn",
+      "NepetaDev/IconState",
+      "ichitaso/IconOrder",
+      "elevenY123/Infinidock16-test"
+    ],
+    "notes": "Best-documented modern reference in this group for iOS 17/18 Home Screen grid internals (list model grid, layout behavior bits, snap-to-grid). sideload/ contains an app-injectable lite variant (no settings)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/kolbicz/SBTweaker",
+      "owner": "kolbicz",
+      "description": "SpringBoard tweaks in one package for rootless and roothide jailbreaks on iOS and iPadOS 15+: dock icons, home grid, spacing, icon scale, hide App Library, double-tap to lock, faster animations, Fast Copy. Reimplementation of DarkSword Tweaks as a substrate tweak.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 26,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-07T19:20:03Z",
+      "created_at": "2026-07-29T20:07:49Z",
+      "default_branch": "main",
+      "size_kb": 1431,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 4409,
+      "Header": 69,
+      "Objective-C": 510
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "cz.kolbi.sbtweaker",
+        "cz.kolbi.sbtweakerlite"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader",
+        "roothide"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.UIKitCore",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CALayer",
+      "CSCoverSheetTransitionSettings",
+      "CSCoverSheetViewController",
+      "SBDockIconListModel",
+      "SBDockIconListView",
+      "SBFWakeAnimationSettings",
+      "SBFloatingDockDefaults",
+      "SBHIconManager",
+      "SBHomeScreenReturnToSpotlightPolicy",
+      "SBIconController",
+      "SBIconListGridLayoutConfiguration",
+      "SBIconListView",
+      "SBIconModelPropertyListFileStore",
+      "SBIdleTimerGlobalStateMonitor",
+      "SBMainWorkspace",
+      "SBRootFolderController",
+      "SBRootFolderView",
+      "SBScreenWakeAnimationController",
+      "SPUISearchViewController",
+      "SpringBoard",
+      "UIInputViewAnimationStyle",
+      "UINavigationController",
+      "UITextSelectionView",
+      "UIViewController",
+      "_UINavigationParallaxTransition"
+    ],
+    "hooked_class_count": 25,
+    "hook_method_count": 75,
+    "categories_auto": [
+      "homescreen",
+      "animations",
+      "dock",
+      "springboard",
+      "ipados",
+      "lockscreen"
+    ],
+    "category_scores": {
+      "springboard": 6,
+      "homescreen": 19,
+      "dock": 7,
+      "lockscreen": 4,
+      "floating_windows": 2,
+      "animations": 12,
+      "theming": 1,
+      "files_packages": 3,
+      "ipados": 5,
+      "system_utility": 1,
+      "phone_messages": 1,
+      "siri_search": 3,
+      "widgets": 1,
+      "privacy_security_ux": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

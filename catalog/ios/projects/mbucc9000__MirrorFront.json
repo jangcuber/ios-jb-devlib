@@ -1,0 +1,147 @@
+{
+  "id": "mbucc9000/MirrorFront",
+  "platform": "ios",
+  "curated": {
+    "name": "MirrorFront",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "iOS 6: saves front-camera photos/videos mirrored (connection mirroring + JPEG re-encode).",
+    "summary_ko": "iOS 6: 전면 카메라 사진/동영상을 좌우반전 저장 (연결 미러링 + JPEG 재인코딩).",
+    "ios_min": "6.0",
+    "ios_max": "6.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "categories": [
+      "camera",
+      "photos"
+    ],
+    "keywords": [
+      "mirror selfie",
+      "셀카 반전"
+    ],
+    "related": [
+      "mbucc9000/CameraFlip",
+      "mbucc9000/CameraLevel"
+    ],
+    "notes": "Legacy iOS 6 target; technique (AVCaptureConnection mirroring, sample buffer rewrite) still relevant.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CAMERA-MIRRORFRONT-SAVE-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/MirrorFront",
+      "owner": "mbucc9000",
+      "description": "Saves iOS 6 front-camera photos and videos mirrored, exactly as the preview showed them. Works in the lock screen camera too.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-24T20:37:29Z",
+      "created_at": "2026-10-23T00:53:57Z",
+      "default_branch": "main",
+      "size_kb": 32,
+      "topics": [
+        "camera",
+        "cydia",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "selfie",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "3f5a4e000cbfc1a31ba33a707b73662f558b2358",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 282
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.mirrorfront"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.camera",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CoreMedia",
+      "ImageIO"
+    ],
+    "hooked_classes": [
+      "AVCaptureConnection",
+      "AVCaptureMovieFileOutput",
+      "AVCaptureSession",
+      "AVCaptureStillImageOutput"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "camera",
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "lockscreen",
+      "photos"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "lockscreen": 1,
+      "camera": 9,
+      "photos": 1,
+      "files_packages": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

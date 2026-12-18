@@ -1,0 +1,196 @@
+[
+  {
+    "id": "IOS-BATTERY-RSB-HEALTH-001",
+    "name_ko": "배터리 성능 상태(최대 용량)를 IOKit BMS 값으로 표시",
+    "name_en": "Show battery maximum capacity from IOKit BMS values in Battery Health",
+    "category": "battery_charging",
+    "subcategories": [
+      "settings_app"
+    ],
+    "keywords": [
+      "배터리 성능 상태",
+      "battery health percentage",
+      "최대 용량",
+      "AppleRawMaxCapacity",
+      "DesignCapacity",
+      "AppleSmartBattery",
+      "IOPMPowerSource",
+      "BatteryHealthUIController",
+      "getChargeCapacityRemaining",
+      "dlsym IOKit"
+    ],
+    "summary": "IOKit is resolved lazily with dlopen/dlsym (IOServiceMatching, IOServiceGetMatchingService, IORegistryEntryCreateCFProperties, IOObjectRelease); RSBCopyBatteryPowerProperties tries IOPMPowerSource then AppleSmartBattery, releases the service and returns the property dictionary. Health = 100*AppleRawMaxCapacity/DesignCapacity with type/finite/range checks and optional cap at 100%. In Settings, -[BatteryHealthUIController getChargeCapacityRemaining] returns that string when BatteryUIResourceClass reports the battery as unverified (isBatteryUnverified or genuineBatteryStatus != 1). Hooks are installed lazily when BatteryUsageUI loads (NSBundleDidLoadNotification).",
+    "call_flow": "Settings > Battery Health -> BatteryHealthUIController -getChargeCapacityRemaining (hook) -> RSBInstalledBatteryIsUnverified() -> RSBReplacementBatteryHealthString() -> RSBCopyBatteryPowerProperties() (dlsym IOKit)",
+    "project": "551UK/Replaced-Screen-Battery",
+    "commit": "40b665e8348f399e48409758f36c7f0dbd3b9d93",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "45-160",
+        "role": "dlsym IOKit + health calc + unverified check"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "564-580",
+        "role": "BatteryHealthUIController hook"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "660-712",
+        "role": "lazy hook install + ctor"
+      }
+    ],
+    "classes": [
+      "BatteryHealthUIController",
+      "BatteryUIResourceClass"
+    ],
+    "methods": [
+      "-getChargeCapacityRemaining",
+      "+isBatteryUnverified",
+      "+genuineBatteryStatus"
+    ],
+    "functions": [
+      "dlopen",
+      "dlsym",
+      "IOServiceMatching",
+      "IOServiceGetMatchingService",
+      "IORegistryEntryCreateCFProperties",
+      "IOObjectRelease"
+    ],
+    "frameworks": [
+      "IOKit",
+      "BatteryUsageUI",
+      "Preferences"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences",
+      "com.apple.springboard"
+    ],
+    "prefs": "Darwin notification com.551.replacedscreenbattery/preferences.changed reloads prefs (master switch RSBEnabled, cap-health option).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "18.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=15.0, Makefile TARGET 15.0 rootless; code has explicit majorVersion==18 branch (SystemHealthIOS18Hooks) and iOS 16 comments."
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file: reference-only; re-implement from the mechanism.",
+    "reuse_value": 3,
+    "disable_method": "Master switch in prefs; uninstall com.551.replacedscreenbattery.",
+    "test_method": "On a device with a third-party battery, Settings > Battery > Battery Health shows a percentage instead of 'Unknown'.",
+    "known_issues": "Shows raw BMS value which may be inaccurate for third-party gas gauges (author notes it mirrors Battman's calculation).",
+    "alternatives": [
+      "IOS-BATTERY-AMPERE-IOKITSTATS-001"
+    ],
+    "comparison": "More robust IOKit access than Ampere (releases objects, fallbacks, validation).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SETTINGS-RSB-HIDEWARN-002",
+    "name_ko": "설정 앱의 '정품 부품 확인 불가' 경고/부품 이력 섹션 숨기기 (표시만)",
+    "name_en": "Hide 'unknown part' warnings and Parts & Service History rows in Settings (display only)",
+    "category": "settings_app",
+    "subcategories": [
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "부품 경고 숨기기",
+      "unknown part warning",
+      "SystemHealthUI",
+      "getCurrentSystemHealthInfoSpecifiers",
+      "FLFollowUpItem",
+      "FLPreferencesController",
+      "Parts and Service History",
+      "설정 배지 제거",
+      "badgeNumberOrStringForIcon:"
+    ],
+    "summary": "Display-only cleanup in Preferences/SpringBoard: SystemHealthUI -getCurrentSystemHealthInfoSpecifiers returns nil (iOS 18: -reloadCurrentSystemHealthInfoSpecifiers -> @[] and -_updateSpecifiers:specifierToInsertAfter:withUpdates: with empty array, installed only if both selectors exist); CoreFollowUp items whose text matches warning markers are hidden (-showInSettings NO, -_specifiersForItem:group: @[]); a UITableViewCell -layoutSubviews pass hides matching cells; SpringBoard -[SBApplication badgeNumberOrStringForIcon:] strips the Settings badge. Frameworks (CoreRepairUI, CoreFollowUpUI) are dlopen'ed early so hooks exist before the first table snapshot. Nothing is written to hardware; it only hides UI.",
+    "call_flow": "Preferences %ctor -> dlopen CoreRepairUI/CoreFollowUpUI -> %init(SystemHealthHooks/FollowUpHooks[/SystemHealthIOS18Hooks]) ; SpringBoard -> SBApplication -badgeNumberOrStringForIcon: -> remove badge",
+    "project": "551UK/Replaced-Screen-Battery",
+    "commit": "40b665e8348f399e48409758f36c7f0dbd3b9d93",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "480-560",
+        "role": "SystemHealthUI + FollowUp hooks"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "596-660",
+        "role": "SpringBoard badge hook + lazy init helpers"
+      }
+    ],
+    "classes": [
+      "SystemHealthUI",
+      "FLFollowUpItem",
+      "FLPreferencesController",
+      "UITableViewCell",
+      "SBApplication"
+    ],
+    "methods": [
+      "-getCurrentSystemHealthInfoSpecifiers",
+      "-reloadCurrentSystemHealthInfoSpecifiers",
+      "-_updateSpecifiers:specifierToInsertAfter:withUpdates:",
+      "-showInSettings",
+      "-_specifiersForItem:group:",
+      "-topLevelSpecifiers",
+      "-layoutSubviews",
+      "-badgeNumberOrStringForIcon:"
+    ],
+    "functions": [
+      "dlopen",
+      "class_getInstanceMethod"
+    ],
+    "frameworks": [
+      "CoreRepairUI",
+      "CoreFollowUpUI",
+      "Preferences",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences",
+      "com.apple.springboard"
+    ],
+    "prefs": "Darwin notification com.551.replacedscreenbattery/preferences.changed reloads prefs (master switch RSBEnabled, cap-health option).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "18.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=15.0, Makefile TARGET 15.0 rootless; code has explicit majorVersion==18 branch (SystemHealthIOS18Hooks) and iOS 16 comments."
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file: reference-only; re-implement from the mechanism.",
+    "reuse_value": 2,
+    "disable_method": "Master switch in prefs; uninstall com.551.replacedscreenbattery.",
+    "test_method": "Settings > General > About no longer shows Parts & Service History; Settings icon has no badge.",
+    "known_issues": "String-marker matching (English lowercase) may miss localized texts.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

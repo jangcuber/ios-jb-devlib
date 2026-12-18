@@ -1,0 +1,165 @@
+{
+  "id": "burc334/AlwaysShowEmojiKey",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-KEYBOARD-ALWAYSEMOJI-KEY-001"
+    ],
+    "categories": [
+      "keyboard"
+    ],
+    "ios_min": "18.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "18.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 18.0); TARGET latest:18.0; rootless arm64."
+      }
+    ],
+    "rootful": false,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "com.burc334.alwaysshowemojikey"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "AlwaysShowEmojiKey",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "active (last push 2026-11; iOS 18)",
+    "code_quality": "high",
+    "summary": "Always shows the emoji key on iOS 18 iPhone keyboards via UIKBTree/TUIKeyplane manipulation. MIT.",
+    "summary_ko": "iOS 18 키보드에 이모지 키 항상 표시(UIKBTree/TUIKeyplane). MIT.",
+    "related": [
+      "tomaszpoliszuk/KeyboardController"
+    ],
+    "alternatives": [],
+    "notes": "Only iOS 18 keyboard-renderer reference in group.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/burc334/AlwaysShowEmojiKey",
+      "owner": "burc334",
+      "description": "Keep the native emoji key always visible beside the spacebar.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-08T19:11:15Z",
+      "created_at": "2026-11-07T16:09:17Z",
+      "default_branch": "main",
+      "size_kb": 56,
+      "topics": [
+        "emoji",
+        "ios",
+        "ios18",
+        "jailbreak",
+        "keyboard",
+        "roothide",
+        "rootless",
+        "sileo",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "0c7c0584d0fcd1a2e127deca9e9187ee4a258c7c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 301
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.burc334.alwaysshowemojikey"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:18.0"
+      ],
+      "min_ios_from_target": [
+        "18.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "layoutClass",
+      "treeClass"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "keyboard",
+      "homescreen",
+      "actions_automation",
+      "files_packages"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "keyboard": 2,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

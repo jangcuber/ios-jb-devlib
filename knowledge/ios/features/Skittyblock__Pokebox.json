@@ -1,0 +1,106 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-POKEBOX-TEXTBOX-001",
+    "name_ko": "게임 대화상자 스타일 배너: 타자기 텍스트 애니메이션·하단 배너",
+    "name_en": "Game dialogue-box banners: typewriter text animation and bottom-of-screen banners",
+    "category": "notifications",
+    "subcategories": [
+      "theming",
+      "animations"
+    ],
+    "keywords": [
+      "알림 타자기 효과",
+      "하단 배너",
+      "게임 스타일 알림",
+      "typewriter notification",
+      "NCNotificationShortLookViewController viewDidAppear:",
+      "SBNotificationBannerDestination",
+      "CGAffineTransformMakeRotation banner bottom",
+      "NCBannerPresentationTransitionDelegate"
+    ],
+    "summary": "NCNotificationShortLookViewController (banner when delegate is SBNotificationBannerDestination): -viewWillAppear: saves secondaryText and pads it with invisible U+2800 characters to keep label size, hides the default view; -viewDidAppear: starts an NSTimer (%new -animateText:) that reveals the text character by character. Bottom banners are made by rotating the controller view and its preview superview by π (CGAffineTransformMakeRotation) and sliding in; long looks are flipped back in -_presentLongLookForScrollAnimated:completion:, and -scrollViewDidScroll: is reimplemented to fix rotation. NCBannerPresentationTransitionDelegate -animationControllerForDismissedController: customises dismissal. PLPlatterHeaderContentView/NCNotificationContentView fonts and colours are replaced; UILabel -setTextColor: forced for dark mode.",
+    "call_flow": "banner presented -> viewWillAppear: (pad text) -> viewDidAppear: (rotate, NSTimer animateText:) -> per tick secondaryText grows",
+    "project": "Skittyblock/Pokebox",
+    "commit": "9e77ceda4ca435b85b72576036724bd7bc4fec90",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "228-472",
+        "role": "banner controller hooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "473-775",
+        "role": "platter/header/content styling"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "776-780",
+        "role": "%ctor"
+      }
+    ],
+    "classes": [
+      "NCNotificationShortLookViewController",
+      "SBNotificationBannerDestination",
+      "NCBannerPresentationTransitionDelegate",
+      "NCNotificationShortLookView",
+      "PLPlatterView",
+      "PLPlatterHeaderContentView",
+      "NCNotificationContentView",
+      "BSUIEmojiLabelView"
+    ],
+    "methods": [
+      "-viewWillAppear:",
+      "-viewDidAppear:",
+      "-viewWillDisappear:",
+      "-_presentLongLookForScrollAnimated:completion:",
+      "-scrollViewDidScroll:",
+      "-animationControllerForDismissedController:",
+      "-setSecondaryText:",
+      "-_titleLabelFont",
+      "-_dateLabelFont"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsKit",
+      "PlatterKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Settings (enabled, location banners/LS/both, bannerAnimation 0-3, animateText, animationSpeed, dark mode).",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "notes": "TARGET iphone:clang::11.0; NCNotificationShortLookViewController / PLPlatterView era (iOS 12-14).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; bundled Pokémon-style artwork/fonts are third-party IP.",
+    "reuse_value": 3,
+    "disable_method": "enabled switch; uninstall.",
+    "test_method": "Receive a banner: text types out; with bottom mode the banner slides up from the bottom.",
+    "known_issues": "Author notes dismissal animation and long-look flip are 'a little buggy'.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-CUCU-BANNER-001",
+      "IOS-NOTIFICATIONS-PERFECTNOTIF-COLORIZE-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

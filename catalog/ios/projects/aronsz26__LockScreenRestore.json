@@ -1,0 +1,253 @@
+{
+  "id": "aronsz26/LockScreenRestore",
+  "platform": "ios",
+  "curated": {
+    "name": "LockScreenRestore",
+    "tier": "core",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "summary": "iOS 15 lock screen on iOS 16: clock/date fonts & positions, padlock, Focus pill, top-down notifications, MediaRemoteUI player, unlock transition, live wallpapers; each a separately %init'ed group.",
+    "summary_ko": "iOS 16에서 iOS 15 잠금화면 재현: 시계/날짜 글꼴·위치, 자물쇠, 집중모드, 위에서부터 알림, MediaRemoteUI 플레이어, 잠금해제 애니메이션, 라이브 배경화면. 매우 상세한 주석과 레이아웃 루프 방지 코드.",
+    "categories": [
+      "lockscreen",
+      "notifications",
+      "audio_media",
+      "animations",
+      "theming"
+    ],
+    "ios_min": "16.0",
+    "ios_max": "16.7",
+    "ios_support": [
+      {
+        "range": "16.0-16.x",
+        "evidence": "source_analysis",
+        "source": "control Depends + iOS 16-only classes"
+      }
+    ],
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "buildable": "unknown",
+    "package_ids": [
+      "com.aronsz26.lockscreenrestore"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 16.5 SDK"
+    ],
+    "keywords": [
+      "iOS 15 lock screen",
+      "잠금화면 복원",
+      "CSProminentTimeView",
+      "NCNotificationListView",
+      "MediaRemoteUI"
+    ],
+    "notes": "Best reference in the set for iOS 16 CoverSheet internals (CSProminent*, poster depth layer, transitions settings). Archived upstream.",
+    "features": [
+      "IOS-LOCKSCREEN-LSRESTORE-CLOCK-001",
+      "IOS-LOCKSCREEN-LSRESTORE-DATE-002",
+      "IOS-LOCKSCREEN-LSRESTORE-VIBRANCY-003",
+      "IOS-LOCKSCREEN-LSRESTORE-PADLOCK-004",
+      "IOS-LOCKSCREEN-LSRESTORE-FOCUS-005",
+      "IOS-NOTIFICATIONS-LSRESTORE-TOPDOWN-006",
+      "IOS-AUDIO_MEDIA-LSRESTORE-NOWPLAYING-007",
+      "IOS-ANIMATIONS-LSRESTORE-UNLOCKANIM-008",
+      "IOS-LOCKSCREEN-LSRESTORE-LIVEWALL-009"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "1a2ae21d47f17a70b879c0345b490241aa994427"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/aronsz26/LockScreenRestore",
+      "owner": "aronsz26",
+      "description": "iOS 15 lock screen on iOS 16 (rootless jailbreak tweak)",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 17,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2026-12-13T19:47:18Z",
+      "created_at": "2026-09-27T11:12:02Z",
+      "default_branch": "main",
+      "size_kb": 4377,
+      "topics": [
+        "dopamine",
+        "ios15",
+        "ios16",
+        "jailbreak",
+        "jailbreak-tweak",
+        "lockscreen",
+        "rootless",
+        "sileo",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "1a2ae21d47f17a70b879c0345b490241aa994427",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 242,
+      "Objective-C": 578,
+      "Logos": 4677
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.aronsz26.lockscreenrestore"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "MediaRemoteUI",
+        "Preferences",
+        "SpringBoard"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CoreMotion",
+      "CoreText",
+      "ImageIO",
+      "Preferences",
+      "UIKit",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CSAdjunctItemView",
+      "CSBatteryChargingView",
+      "CSCombinedListViewController",
+      "CSCoverSheetTransitionsSettings",
+      "CSCoverSheetView",
+      "CSCoverSheetViewController",
+      "CSFocusActivityManager",
+      "CSFocusActivityView",
+      "CSProminentDisplayView",
+      "CSProminentDisplayViewController",
+      "CSProminentSubtitleDateView",
+      "CSProminentTimeView",
+      "CSProudLockViewController",
+      "MRUArtworkView",
+      "MRUNowPlayingHeaderView",
+      "MRUNowPlayingLabelView",
+      "MRUNowPlayingTimeControlsView",
+      "MRUNowPlayingTransportControlsView",
+      "MRUNowPlayingView",
+      "MRUNowPlayingViewController",
+      "MRUNowPlayingVolumeControlsView",
+      "MRUSlider",
+      "MTMaterialView",
+      "NCNotificationListCountIndicatorView",
+      "NCNotificationListSectionHeaderView",
+      "NCNotificationListSupplementaryHostingView",
+      "NCNotificationListView",
+      "NCNotificationMasterList",
+      "NCNotificationSeamlessContentView",
+      "NCNotificationShortLookView",
+      "PBUIBokehWallpaperCircle",
+      "PBUIBokehWallpaperView",
+      "PBUIPosterFloatingLayerReplica",
+      "PBUIWallpaperView",
+      "PSURLManager",
+      "SBDashBoardWallpaperEffectView",
+      "SBFLockScreenDateView",
+      "SBSUIWallpaperPreviewView",
+      "SBSUIWallpaperPreviewViewController",
+      "SBUILegibilityShadowView",
+      "SBUIProudLockIconView",
+      "SBWallpaperEffectView",
+      "SpringBoard",
+      "WSWallpaperSettingsCoordinator",
+      "WallpaperAlbumListController",
+      "_CSDoubleBatteryChargingView",
+      "_CSSingleBatteryChargingView",
+      "_SBWallpaperSecureWindow",
+      "_UIAnimatingLabel"
+    ],
+    "hooked_class_count": 49,
+    "hook_method_count": 99,
+    "categories_auto": [
+      "lockscreen",
+      "theming",
+      "audio_media",
+      "notifications",
+      "music",
+      "controlcenter"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "lockscreen": 26,
+      "controlcenter": 14,
+      "notifications": 15,
+      "multitasking": 1,
+      "battery_charging": 6,
+      "animations": 5,
+      "theming": 25,
+      "audio_media": 19,
+      "music": 15,
+      "settings_app": 3,
+      "files_packages": 3,
+      "backup_restore": 1,
+      "system_utility": 1,
+      "debugging": 1,
+      "dynamic_island": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

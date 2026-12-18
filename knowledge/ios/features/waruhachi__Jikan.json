@@ -1,0 +1,301 @@
+[
+  {
+    "id": "IOS-BATTERY_CHARGING-JIKAN-LSESTIMATE-001",
+    "name_ko": "잠금화면 날짜 줄/인라인 위젯에 충전 완료 예상 시간 표시",
+    "name_en": "Show time-to-full-charge in the lock screen date line / inline widget",
+    "category": "battery_charging",
+    "subcategories": [
+      "lockscreen",
+      "widgets"
+    ],
+    "keywords": [
+      "충전 완료 시간",
+      "충전 남은 시간",
+      "time to full charge",
+      "lock screen charging estimate",
+      "CSProminentSubtitleDateView _dateString",
+      "SBFLockScreenDateSubtitleDateView",
+      "CHUISWidgetHostViewController setInlineTextParameters:",
+      "CSComplicationWrapperViewController",
+      "잠금화면 배터리"
+    ],
+    "summary": "iOS 16+: -[CSProminentSubtitleDateView _dateString] returns the date string with the estimate appended by JikanInlineEstimateAdapter; a separate -_updateLabel hook handles LiquidAss compatibility. Pre-16: SBFLockScreenDateSubtitleDateView -layoutSubviews/-_updateDateLabelForCompact. Alternatively the estimate is placed next to an inline lock screen widget (CSComplicationWrapperViewController -viewDidLayoutSubviews, CHUISWidgetHostViewController -setInlineTextParameters:/-sceneContentStateDidChange:). Battery refresh triggered by _UIBatteryView -setChargingState: and CSCoverSheetViewController -viewDidAppear:; CSQuickActionsView -refreshSupportedButtons can hide flashlight/camera buttons while showing a platter.",
+    "call_flow": "charging state change -> TT100 _refreshBatteryInfo -> estimator -> presentation store -> CSProminentSubtitleDateView -_dateString (+ estimate) / platter view",
+    "project": "waruhachi/Jikan",
+    "commit": "b6ca064583a89c978726d9de409faf52e07073b3",
+    "files": [
+      {
+        "path": "Tweak/Jikan.x",
+        "lines": "150-206",
+        "role": "inline estimate hooks"
+      },
+      {
+        "path": "Tweak/Jikan.x",
+        "lines": "224-331",
+        "role": "battery refresh, quick actions, cover sheet lifecycle, %ctor version gating"
+      },
+      {
+        "path": "Tweak/JikanInlineEstimateAdapter/JikanInlineEstimateAdapter.m",
+        "lines": "1-60",
+        "role": "string composition"
+      }
+    ],
+    "classes": [
+      "CSProminentSubtitleDateView",
+      "SBFLockScreenDateSubtitleDateView",
+      "CSComplicationWrapperViewController",
+      "CHUISWidgetHostViewController",
+      "_UIBatteryView",
+      "CSQuickActionsView",
+      "CSCoverSheetView",
+      "CSCoverSheetViewController"
+    ],
+    "methods": [
+      "-_dateString",
+      "-_updateLabel",
+      "-_updateDateLabelForCompact",
+      "-setInlineTextParameters:",
+      "-sceneContentStateDidChange:",
+      "-setChargingState:",
+      "-refreshSupportedButtons",
+      "-viewDidAppear:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "BulletinBoard",
+      "IOKit",
+      "CoreML",
+      "ChronoUIServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Presentation store (JikanPresentationStore) with settings from the prefs bundle; uses jbroot() for model paths. Makefiles branch on THEOS_PACKAGE_SCHEME (rootful vs rootless).",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 14.0); TARGET 16.5:14.0. Runtime selects modern (CSProminentSubtitleDateView, iOS 16+) vs legacy (SBFLockScreenDateSubtitleDateView) groups in %ctor.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0. Ships CoreML models described as reconstructed from Apple's iOS 26 charge estimator (layout/Library/Tweak Support/Jikan/Models) — provenance of those model files is a separate concern; do not redistribute them blindly.",
+    "reuse_value": 4,
+    "disable_method": "Disable in Settings > Jikan; uninstall deb (also removes PowerHelper tool).",
+    "test_method": "Plug in a charger while locked: date line shows e.g. '• 45 min to 80%'.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-LOCKSCREEN-FLEXCLOCK-BLANK-002"
+    ],
+    "comparison": "Appending via the _dateString data hook (same choke point FlexClock blanks) is layout-safe on 16+.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-JIKAN-DATAPROVIDER-002",
+    "name_ko": "트윅 전용 알림 섹션(BBDataProvider) 등록 후 알림 발행",
+    "name_en": "Register a tweak-owned BBDataProvider section and post bulletins from SpringBoard",
+    "category": "notifications",
+    "subcategories": [
+      "springboard"
+    ],
+    "keywords": [
+      "트윅에서 알림 보내기",
+      "커스텀 알림 섹션",
+      "post notification from tweak",
+      "BBDataProvider",
+      "BBDataProviderConnection addDataProvider:",
+      "BBDataProviderAddBulletin",
+      "BBBulletinRequest",
+      "BBSectionInfo",
+      "BBServer initWithQueue"
+    ],
+    "summary": "BBServer -initWithQueue: hook captures the server queue; BBDataProviderConnection -initWithServiceName:onQueue: captures the connection. To notify, on that queue a JikanNotificationProvider (BBDataProvider subclass with BBDataProviderIdentity sectionIdentifier moe.waru.jikan, defaultSectionInfo, sectionIcon) is added once via -addDataProvider:, then a BBBulletinRequest (unique bulletin/record/publisher IDs, dates, clearable, turnsOnDisplay, icon) is posted with BBDataProviderAddBulletin(provider, bulletin). The tweak shows up as its own section in Settings > Notifications.",
+    "call_flow": "BBServer -initWithQueue: -> queue; BBDataProviderConnection -initWithServiceName:onQueue: -> connection; publishTargetReached: -> dispatch_async(queue) -> addDataProvider (once) -> BBDataProviderAddBulletin",
+    "project": "waruhachi/Jikan",
+    "commit": "b6ca064583a89c978726d9de409faf52e07073b3",
+    "files": [
+      {
+        "path": "Tweak/Jikan.x",
+        "lines": "208-222",
+        "role": "capture hooks"
+      },
+      {
+        "path": "Tweak/JikanTargetNotification/JikanNotificationPublisher.m",
+        "lines": "1-129",
+        "role": "provider + publish"
+      }
+    ],
+    "classes": [
+      "BBServer",
+      "BBDataProviderConnection",
+      "BBDataProvider",
+      "BBDataProviderIdentity",
+      "BBBulletinRequest",
+      "BBSectionInfo",
+      "BBSectionIcon"
+    ],
+    "methods": [
+      "-initWithQueue:",
+      "-initWithServiceName:onQueue:",
+      "-addDataProvider:",
+      "+identityForDataProvider:",
+      "-defaultSectionInfo",
+      "-sectionIcon",
+      "-bulletinsFilteredBy:count:lastCleared:"
+    ],
+    "functions": [
+      "BBDataProviderAddBulletin"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "BulletinBoard",
+      "IOKit",
+      "CoreML",
+      "ChronoUIServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Presentation store (JikanPresentationStore) with settings from the prefs bundle; uses jbroot() for model paths. Makefiles branch on THEOS_PACKAGE_SCHEME (rootful vs rootless).",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 14.0); TARGET 16.5:14.0. Runtime selects modern (CSProminentSubtitleDateView, iOS 16+) vs legacy (SBFLockScreenDateSubtitleDateView) groups in %ctor.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0. Ships CoreML models described as reconstructed from Apple's iOS 26 charge estimator (layout/Library/Tweak Support/Jikan/Models) — provenance of those model files is a separate concern; do not redistribute them blindly.",
+    "reuse_value": 5,
+    "disable_method": "Disable in Settings > Jikan; uninstall deb (also removes PowerHelper tool).",
+    "test_method": "Set an 80% target and charge past it: a 'Jikan' notification appears with its own section in Settings > Notifications.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-NOTIFICATIONS-CUCU-TESTBULLETIN-003",
+      "IOS-NOTIFICATIONS-BULLETINH4X-CRAFT-001"
+    ],
+    "comparison": "A real data provider gets a proper Settings section and survives iOS checks, versus publishing a fake BBBulletin under another app's sectionID (cucu) which borrows that app's identity.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-BATTERY_CHARGING-JIKAN-IOKIT-003",
+    "name_ko": "IOPMPowerSource에서 배터리·충전기 정보 읽기",
+    "name_en": "Read battery/charger data from IOPMPowerSource (IOKit)",
+    "category": "battery_charging",
+    "subcategories": [
+      "system_utility"
+    ],
+    "keywords": [
+      "배터리 정보 읽기",
+      "충전기 와트",
+      "battery info IOKit",
+      "IOPMPowerSource",
+      "IORegistryEntryCreateCFProperties",
+      "AppleRawCurrentCapacity",
+      "charger wattage",
+      "CoreML charge estimate"
+    ],
+    "summary": "TT100BatteryProvider +fetchBatteryInfo: IOServiceMatching(\"IOPMPowerSource\") -> IOServiceGetMatchingService -> IORegistryEntryCreateCFProperties, then derives display SOC from AppleRawCurrentCapacity/AppleRawMaxCapacity, charger class/identity, wireless flag and effective wattage. TT100AppleEstimator loads bundled CoreML models (checksum-verified manifest, CPU-only MLModelConfiguration) to predict time to 80%/100%, with a history-based fallback estimator.",
+    "call_flow": "TT100 _refreshBatteryInfo -> TT100BatteryProvider fetchBatteryInfo (IOKit) -> TT100AppleEstimator resultsForBatteryInfo:targets: (MLModel) / TT100HistoryEstimator",
+    "project": "waruhachi/Jikan",
+    "commit": "b6ca064583a89c978726d9de409faf52e07073b3",
+    "files": [
+      {
+        "path": "Tweak/TT100/TT100BatteryProvider.m",
+        "lines": "1-205",
+        "role": "IOKit battery data"
+      },
+      {
+        "path": "Tweak/TT100/TT100AppleEstimator.m",
+        "lines": "105-160",
+        "role": "model loading + checks"
+      }
+    ],
+    "classes": [
+      "TT100BatteryProvider",
+      "TT100AppleEstimator",
+      "MLModel"
+    ],
+    "methods": [
+      "+fetchBatteryInfo",
+      "+displaySOCWithBatteryInfo:",
+      "+effectiveChargingWattageWithBatteryInfo:",
+      "+modelWithContentsOfURL:configuration:error:"
+    ],
+    "functions": [
+      "IOServiceMatching",
+      "IOServiceGetMatchingService",
+      "IORegistryEntryCreateCFProperties"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "BulletinBoard",
+      "IOKit",
+      "CoreML",
+      "ChronoUIServices"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Presentation store (JikanPresentationStore) with settings from the prefs bundle; uses jbroot() for model paths. Makefiles branch on THEOS_PACKAGE_SCHEME (rootful vs rootless).",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 14.0); TARGET 16.5:14.0. Runtime selects modern (CSProminentSubtitleDateView, iOS 16+) vs legacy (SBFLockScreenDateSubtitleDateView) groups in %ctor.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0. Ships CoreML models described as reconstructed from Apple's iOS 26 charge estimator (layout/Library/Tweak Support/Jikan/Models) — provenance of those model files is a separate concern; do not redistribute them blindly.",
+    "reuse_value": 4,
+    "disable_method": "Disable in Settings > Jikan; uninstall deb (also removes PowerHelper tool).",
+    "test_method": "Log fetchBatteryInfo in DEBUG build while charging.",
+    "known_issues": null,
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

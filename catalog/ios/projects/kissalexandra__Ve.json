@@ -1,0 +1,125 @@
+{
+  "id": "kissalexandra/Ve",
+  "platform": "ios",
+  "curated": {
+    "name": "Vē",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "summary": "Natively integrated notification logger (history of received notifications in Settings-like UI) for iOS 14+.",
+    "summary_ko": "알림 기록 로거 (iOS 14+).",
+    "categories": [
+      "notifications"
+    ],
+    "code_quality": "medium",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Candidate for deep analysis alongside NotiFilter history.",
+    "ios_min": "14.0",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "4523b24e9184c62f2aa75964ae4ce3ec0ce6e5a5"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/kissalexandra/Ve",
+      "owner": "kissalexandra",
+      "description": "Natively integrated notification logger.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 100,
+      "forks": 27,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2025-04-08T11:41:40Z",
+      "created_at": "2021-09-18T16:51:51Z",
+      "default_branch": "main",
+      "size_kb": 3382,
+      "topics": [
+        "ios",
+        "jailbreak-tweak",
+        "logger",
+        "notifications",
+        "objective-c"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "COPYING": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "4523b24e9184c62f2aa75964ae4ce3ec0ce6e5a5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 565,
+      "Objective-C": 2280
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "codes.aurora.ve"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "LocalAuthentication",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "BBServer",
+      "BulletinBoardController",
+      "PSUIPrefsListController"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "notifications",
+      "ipados",
+      "settings_app",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "notifications": 3,
+      "settings_app": 2,
+      "ipados": 3,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

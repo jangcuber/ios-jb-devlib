@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>__NAME__</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Master switch. Off: running apps get their normal tint and speed back immediately; apps launched while it is off load no hooks at all.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>default</key>
+			<true/>
+			<key>label</key>
+			<string>Enabled</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Apps</string>
+			<key>footerText</key>
+			<string>The tweak only acts in the apps switched on here. Requires AltList (com.opa334.altlist).</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>detail</key>
+			<string>ATLApplicationListMultiSelectionController</string>
+			<key>requiresAltList</key>
+			<true/>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>selectedApps</string>
+			<key>label</key>
+			<string>Enabled apps</string>
+			<key>defaultApplicationSwitchValue</key>
+			<false/>
+			<key>sections</key>
+			<array>
+				<dict>
+					<key>sectionType</key>
+					<string>User</string>
+				</dict>
+				<dict>
+					<key>sectionType</key>
+					<string>System</string>
+				</dict>
+			</array>
+			<key>useSearchBar</key>
+			<true/>
+			<key>showIdentifiersAsSubtitle</key>
+			<true/>
+			<key>includeIdentifiersInSearch</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Global profile</string>
+			<key>footerText</key>
+			<string>Used by every selected app that has no custom profile.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>tint</string>
+			<key>default</key>
+			<integer>0</integer>
+			<key>label</key>
+			<string>Tint colour</string>
+			<key>validTitles</key>
+			<array>
+				<string>System</string>
+				<string>Red</string>
+				<string>Green</string>
+				<string>Blue</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>slowAnimations</string>
+			<key>default</key>
+			<false/>
+			<key>label</key>
+			<string>Slow animations (0.5x)</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Per-app profiles</string>
+			<key>footerText</key>
+			<string>Open an app and turn on 'Custom profile' to override the global values for it.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>detail</key>
+			<string>DLAppProfileAppListController</string>
+			<key>subcontrollerClass</key>
+			<string>__NAME__AppProfileController</string>
+			<key>requiresAltList</key>
+			<true/>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>label</key>
+			<string>App profiles</string>
+			<key>sections</key>
+			<array>
+				<dict>
+					<key>sectionType</key>
+					<string>User</string>
+				</dict>
+				<dict>
+					<key>sectionType</key>
+					<string>System</string>
+				</dict>
+			</array>
+			<key>useSearchBar</key>
+			<true/>
+			<key>alphabeticIndexingEnabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Apps pick up changes immediately; an app that was not running reads them at launch.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Reset to defaults</string>
+			<key>action</key>
+			<string>resetToDefaults:</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+		</dict>
+	</array>
+</dict>
+</plist>

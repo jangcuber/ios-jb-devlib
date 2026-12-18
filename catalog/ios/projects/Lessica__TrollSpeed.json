@@ -1,0 +1,129 @@
+{
+  "id": "Lessica/TrollSpeed",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Lessica/TrollSpeed",
+      "owner": "Lessica",
+      "description": "Shows upload & download speed below the status bar. Supports opa334’s TrollStore.",
+      "language": "Objective-C++",
+      "license": "MIT",
+      "stars": 857,
+      "forks": 80,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-04-16T05:39:35Z",
+      "created_at": "2023-01-18T18:20:30Z",
+      "default_branch": "main",
+      "size_kb": 904,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "trollstore",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a609be260c8261ead36509c3bc4ded8479da9c40",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 418,
+      "Header": 1624,
+      "C": 206,
+      "Objective-C++": 3194,
+      "Swift": 1633
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "ch.xxtou.hudapp.jb"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "#",
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "bundle"
+      ],
+      "dependencies": [
+        "firmware",
+        "roothide"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "dispatch",
+      "mach",
+      "mach_debug",
+      "net",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "app_dev",
+      "homescreen",
+      "statusbar",
+      "actions_automation",
+      "floating_windows",
+      "display"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 1,
+      "actions_automation": 1,
+      "floating_windows": 1,
+      "display": 1,
+      "shortcuts": 1,
+      "system_utility": 1,
+      "phone_messages": 1,
+      "dev_runtime": 1,
+      "app_dev": 3
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "arichornlover/YTAppVersionSpoofer",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "YTAppVersionSpoofer",
+    "summary": "Spoof YouTube app version (MIT)",
+    "summary_ko": "YouTube 앱 버전 스푸핑으로 구 UI 유지(MIT).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "Spoofs reported app version via %hook YTVersionUtils (version mapping table) to keep older YouTube UI.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/arichornlover/YTAppVersionSpoofer",
+      "owner": "arichornlover",
+      "description": "an iOS YouTube Tweak that can spoof the latest version of the YouTube App to an old version. It may be buggy or might have issues when tricking the app into being in that specific version. (Tweak can spoof YouTube v17.33.2-v19.49.7)",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 9,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-01-21T23:19:26Z",
+      "created_at": "2023-06-13T06:34:39Z",
+      "default_branch": "main",
+      "size_kb": 86,
+      "topics": [
+        "ios",
+        "spoofer",
+        "tweak",
+        "youtube"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "e56e5e13cbca79898b80dc07f4fb800697a3f6b4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 621,
+      "Header": 26
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "YTSettingsViewController",
+      "YTVersionUtils"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "app_tweaks_social": 5
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

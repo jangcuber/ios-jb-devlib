@@ -1,0 +1,106 @@
+{
+  "id": "utmapp/UTM",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/utmapp/UTM",
+      "owner": "utmapp",
+      "description": "Virtual machines for iOS and macOS",
+      "language": "Swift",
+      "license": "Apache-2.0",
+      "stars": 37375,
+      "forks": 1950,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-18T09:02:56Z",
+      "created_at": "2019-04-12T16:09:24Z",
+      "default_branch": "main",
+      "size_kb": 51868,
+      "topics": [
+        "apple",
+        "emulation",
+        "ios",
+        "jailbreak",
+        "macos",
+        "qemu",
+        "utm",
+        "virtual-machines",
+        "vm"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0",
+      "Renderer/LICENSE.txt": "MIT",
+      "Platform/iOS/Settings.bundle/License.plist": "GPL-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "3d4b8d8cb1ce93a8b1a9610695c12487685f0c15",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 489,
+      "Swift": 70383,
+      "Header": 1697,
+      "Objective-C": 6947
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AppKit",
+      "CoreFoundation",
+      "CoreGraphics",
+      "IOKit",
+      "UIKit",
+      "mach",
+      "openssl",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "actions_automation",
+      "homescreen",
+      "floating_windows",
+      "display",
+      "theming",
+      "ipados"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 2,
+      "floating_windows": 1,
+      "display": 1,
+      "theming": 1,
+      "ipados": 1,
+      "shortcuts": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 1,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

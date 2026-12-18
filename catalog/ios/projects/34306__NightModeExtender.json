@@ -1,0 +1,137 @@
+{
+  "id": "34306/NightModeExtender",
+  "platform": "ios",
+  "curated": {
+    "name": "NightModeExtender",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Extends Camera night-mode exposure up to minutes by patching duration mappings and chaining captures (iOS 15-26).",
+    "summary_ko": "카메라 야간 모드 노출을 수 분까지 연장 (duration mapping 패치 + 연속 캡처, iOS 15~26).",
+    "ios_min": "15.0",
+    "ios_max": "26.x",
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "categories": [
+      "camera",
+      "photos"
+    ],
+    "keywords": [
+      "night mode",
+      "야간 모드",
+      "long exposure"
+    ],
+    "notes": "No license → reference-only.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CAMERA-NME-LONGEXPOSURE-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/34306/NightModeExtender",
+      "owner": "34306",
+      "description": "Allow you have a longer NightMode instead of 10 seconds on stock Apple Camera. Support iOS 15-26",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 55,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-02-19T16:37:50Z",
+      "created_at": "2026-02-19T16:13:22Z",
+      "default_branch": "main",
+      "size_kb": 217,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "eba0c82bf0be2e1fff48e2e7a7cc0fcee1455950",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 382,
+      "Logos": 461,
+      "Header": 25
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.34306.nightmodeextender"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.camera"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CAMCaptureCapabilities",
+      "CAMLowLightSlider",
+      "CAMLowLightStatusIndicator",
+      "CAMNightModeInstructionLabel",
+      "CAMNightModeSlider",
+      "CAMNightModeStatusIndicator",
+      "CAMStillImageCaptureResolvedSettings",
+      "CAMViewfinderViewController"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 27,
+    "categories_auto": [
+      "camera"
+    ],
+    "category_scores": {
+      "camera": 17
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

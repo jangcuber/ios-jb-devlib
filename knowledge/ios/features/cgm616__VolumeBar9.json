@@ -1,0 +1,106 @@
+[
+  {
+    "id": "IOS-AUDIO-VOLUMEBAR9-BANNER-001",
+    "name_ko": "볼륨 HUD를 상단 배너 슬라이더로 교체 (iOS 9, SBHUDController)",
+    "name_en": "Replace volume HUD with a top banner slider (iOS 9, SBHUDController)",
+    "category": "audio_media",
+    "subcategories": [
+      "statusbar",
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "볼륨 바",
+      "volume bar",
+      "SBHUDController",
+      "presentHUDView:autoDismissWithDelay:",
+      "SBVolumeHUDView",
+      "MPVolumeView",
+      "volume banner",
+      "OBJCIPC",
+      "상태바 숨기기"
+    ],
+    "summary": "-[SBHUDController presentHUDView:autoDismissWithDelay:] / -presentHUDView: are hooked: when the view is an SBVolumeHUDView the stock HUD is skipped and a VolumeBar banner (MPVolumeView-based GMPVolumeView slider, category Ringtone or Audio/Video) is shown at the top. To blend with the front app's status bar it asks the frontmost app (SpringBoard -_accessibilityFrontMostApplication) over libobjcipc for its orientation and status-bar foreground color and tells it to hide/show its UIStatusBarForegroundView. VolumeControl -_changeVolumeBy: and MPVolumeController -setVolumeValue: reset the auto-dismiss timer.",
+    "call_flow": "volume button -> SBHUDController -presentHUDView: (hook) -> presentVolumeBarWithView: -> OBJCIPC sendMessageToApp(showing) -> app hides status bar -> VolumeBar loadHUDView:orientation: -> completion -> OBJCIPC hiding",
+    "project": "cgm616/VolumeBar9",
+    "commit": "065cacb317aa3b13b44f583d01cee9810eb657fc",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "115-262",
+        "role": "SpringBoard hooks + ctor"
+      },
+      {
+        "path": "vb9appkit/Tweak.xm",
+        "lines": "1-67",
+        "role": "in-app status bar helper via OBJCIPC"
+      },
+      {
+        "path": "VolumeBar.xm",
+        "lines": "180-220",
+        "role": "MPVolumeView slider creation"
+      }
+    ],
+    "classes": [
+      "SBHUDController",
+      "SBVolumeHUDView",
+      "VolumeControl",
+      "MPVolumeController",
+      "UIStatusBar",
+      "UIStatusBarForegroundView",
+      "MPVolumeView"
+    ],
+    "methods": [
+      "-presentHUDView:autoDismissWithDelay:",
+      "-presentHUDView:",
+      "-_changeVolumeBy:",
+      "-setVolumeValue:",
+      "-_accessibilityFrontMostApplication",
+      "-setStatusBarOrientation:animationParameters:notifySpringBoardAndFence:updateBlock:"
+    ],
+    "functions": [
+      "MSHookIvar"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "MediaPlayer",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "all UIKit apps (vb9appkit)"
+    ],
+    "prefs": "Darwin notification me.cgm616.volumebar9/preferencechanged (preferenceUpdate).",
+    "ios_versions": {
+      "min": "9.0",
+      "max": "9.x",
+      "evidence": "developer_claim",
+      "notes": "README: confirmed on iOS 9.3.3; SBHUDController/SBVolumeHUDView APIs are iOS <=12."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "org.thebigboss.libcolorpicker",
+      "cc.tweak.libobjcipc"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT. MRC code, iOS 9 era.",
+    "reuse_value": 2,
+    "disable_method": "Toggle 'enabled' in prefs; uninstall.",
+    "test_method": "iOS 9 device: press volume buttons, banner appears at top.",
+    "known_issues": "Obsolete HUD API (iOS 13 introduced SBElasticVolumeViewController). Synchronous IPC to the frontmost app.",
+    "alternatives": [
+      "IOS-AUDIO-SVC3-HUDREPLACE-001",
+      "IOS-AUDIO-CRESCENDO-HUDSUPPRESS-002"
+    ],
+    "comparison": "Historical approach; use SVC3 (13-15) or Crescendo's suppression hook (16+).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

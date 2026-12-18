@@ -1,0 +1,152 @@
+{
+  "id": "eswick/appcenter",
+  "platform": "ios",
+  "curated": {
+    "name": "App Center",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "iOS 10: adds live app pages to Control Center by un-backgrounding app scenes and hosting their context via FBSceneHostManager.",
+    "summary_ko": "iOS 10: 앱 씬을 백그라운드 해제 후 FBSceneHostManager로 호스팅해 제어 센터 페이지에 라이브 앱 표시.",
+    "ios_min": "10.0",
+    "ios_max": "10.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "package_ids": [
+      "com.eswick.appcenter"
+    ],
+    "categories": [
+      "controlcenter",
+      "floating_windows"
+    ],
+    "keywords": [
+      "app in CC",
+      "FBSceneHostManager"
+    ],
+    "related": [
+      "Skittyblock/CCPage"
+    ],
+    "notes": "Custom restrictive license → reference-only.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CONTROLCENTER-APPCENTER-APPPAGE-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/eswick/appcenter",
+      "owner": "eswick",
+      "description": "Add apps as pages in Control Center",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 36,
+      "forks": 9,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-03-28T12:21:44Z",
+      "created_at": "2016-12-08T16:58:58Z",
+      "default_branch": "master",
+      "size_kb": 444,
+      "topics": [
+        "cydia",
+        "ios",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NOASSERTION",
+    "license_class": "unknown",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "8a696e3a9a38806a41a3fe254571f0478130f35e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 523,
+      "Logos": 1634,
+      "Objective-C": 70
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.eswick.appcenter"
+      ],
+      "theos_targets": [
+        "simulator:clang iphone:latest"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "x86_64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CCUIControlCenterContainerView",
+      "CCUIControlCenterPagePlatterView",
+      "CCUIControlCenterViewController",
+      "CCUIFirstUsePanelViewController",
+      "SBAppSwitcherModel",
+      "SBApplication"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 30,
+    "categories_auto": [
+      "controlcenter",
+      "springboard",
+      "actions_automation",
+      "multitasking",
+      "gestures",
+      "battery_charging"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "controlcenter": 9,
+      "gestures": 1,
+      "actions_automation": 2,
+      "multitasking": 2,
+      "battery_charging": 1,
+      "audio_media": 1,
+      "files_packages": 1,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

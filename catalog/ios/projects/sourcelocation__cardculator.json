@@ -1,0 +1,132 @@
+{
+  "id": "sourcelocation/cardculator",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/sourcelocation/cardculator",
+      "owner": "sourcelocation",
+      "description": "PiP/Mini calculator for jailbroken iOS devices (2024)",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 73,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2024-02-23T21:17:16Z",
+      "created_at": "2022-05-09T13:55:41Z",
+      "default_branch": "main",
+      "size_kb": 22521,
+      "topics": [
+        "hack",
+        "hacking",
+        "ios",
+        "jailbreak",
+        "jb",
+        "objc",
+        "orion",
+        "swift",
+        "theos",
+        "tweak",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "aecde3265711d4d18c6d61d24c658e7f3f625034",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 1192,
+      "Objective-C": 12,
+      "Header": 13
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "ovh.exerhythm.cardculator"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:13.0",
+        "iphone:clang:16.4:13.0",
+        "iphone:clang:16.4:14.5"
+      ],
+      "min_ios_from_target": [
+        "13.0",
+        "14.5"
+      ],
+      "sdk_from_target": [
+        "14.5",
+        "16.4"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Comet",
+        "com.ginsu.comet",
+        "com.opa334.ccsupport",
+        "dev.theos.orion14",
+        "firmware"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": true,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "ControlCenterUIKit",
+      "Orion",
+      "SpringBoard",
+      "UIKit",
+      "libactivator"
+    ],
+    "hooked_classes": [
+      "CCUIModularControlCenterOverlayViewController",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "springboard",
+      "controlcenter",
+      "notifications",
+      "multitasking",
+      "app_tweaks_social",
+      "location_time"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "controlcenter": 2,
+      "notifications": 1,
+      "multitasking": 1,
+      "app_tweaks_social": 1,
+      "location_time": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

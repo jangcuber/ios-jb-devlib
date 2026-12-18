@@ -1,0 +1,150 @@
+{
+  "id": "mbucc9000/TapticAlerts",
+  "platform": "ios",
+  "curated": {
+    "name": "TapticAlerts",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "iOS 6: swaps long alert buzzes for short taps by hooking CoreMedia vibration functions in mediaserverd.",
+    "summary_ko": "iOS 6: mediaserverd의 CoreMedia 진동 함수를 훅해 긴 알림 진동을 짧은 탭으로 교체.",
+    "ios_min": "6.0",
+    "ios_max": "6.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "categories": [
+      "haptics",
+      "audio_media"
+    ],
+    "keywords": [
+      "vibration",
+      "진동"
+    ],
+    "related": [
+      "mbucc9000/CameraLevel"
+    ],
+    "notes": "Legacy, but documents where vibrations are produced.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-HAPTICS-TAPTICALERTS-VIBEPATTERN-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/TapticAlerts",
+      "owner": "mbucc9000",
+      "description": "Taptic Engine-style alert vibrations for iOS 6: short single, double or triple taps instead of the long buzz, set per alert type.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:55:35Z",
+      "created_at": "2026-10-23T00:55:25Z",
+      "default_branch": "main",
+      "size_kb": 51,
+      "topics": [
+        "cydia",
+        "haptics",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "notifications",
+        "theos",
+        "vibration"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "f8a1254e5f46421490da78a0e3c82fb879444620",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 372,
+      "Header": 97,
+      "Objective-C": 106
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.tapticalerts"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader",
+        "substrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "mediaserverd"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "audio_media",
+      "settings_app",
+      "files_packages",
+      "haptics",
+      "dev_runtime",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "notifications": 1,
+      "battery_charging": 1,
+      "audio_media": 2,
+      "settings_app": 2,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "system_utility": 1,
+      "phone_messages": 1,
+      "haptics": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "IOS-MUSIC-CLEANERDLMUSIC-SONGCELL-001",
+    "name_ko": "음악 앱 다운로드된 곡 셀에서 다운로드 아이콘·… 버튼 숨기고 제목 영역 넓히기 — Swift 트윅에서 MusicApplication.SongCell layoutSubviews 훅",
+    "name_en": "Hide the download badge and '…' button on downloaded songs in Music and widen the title — hook MusicApplication.SongCell -layoutSubviews from a Swift tweak",
+    "category": "music",
+    "subcategories": [
+      "theming",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "music app downloaded songs",
+      "음악 앱 다운로드 아이콘 숨기기",
+      "곡 목록 정리",
+      "song cell",
+      "MusicApplication.SongCell",
+      "libraryStatusControl",
+      "contextMenuButton",
+      "arrow.down.circle.fill",
+      "Swift tweak",
+      "MSHookMessageEx Swift",
+      "ivar_getOffset",
+      "@objc protocol private API"
+    ],
+    "summary": "A pure-Swift Theos tweak (Sources/Tweak.S puts swift_init in __mod_init_func). It looks up the Swift class MusicApplication.SongCell with objc_getClass and replaces -layoutSubviews with MSHookMessageEx using imp_implementationWithBlock, keeping the original IMP for the call. After %orig it treats the cell through @objc private protocols (SongCell, SymbolButton, UIImageAssetPrivate) via unsafeBitCast: if libraryStatusControl's image asset name is \"arrow.down.circle.fill\" (the downloaded badge), it hides that control and the contextMenuButton and widens the textStackView ivar (read with class_getInstanceVariable + ivar_getOffset pointer arithmetic) to the cell width minus 20 pt.",
+    "call_flow": "dylib load -> __mod_init_func swift_init -> Hooks.hook() -> MSHookMessageEx(MusicApplication.SongCell, layoutSubviews, block) -> layout -> orig -> libraryStatusControl.accessibilityImageView.image.imageAsset.assetName == arrow.down.circle.fill -> hide buttons -> textStackView.frame widen",
+    "project": "NightwindDev/CleanerDownloadedMusic",
+    "commit": "385e6423f256927c928633ca1f05b230c385137d",
+    "files": [
+      {
+        "path": "Sources/Tweak.swift",
+        "lines": "1-76",
+        "role": "private @objc protocols, hook, init"
+      },
+      {
+        "path": "Sources/Ivars.swift",
+        "lines": "1-19",
+        "role": "generic ivar reader via ivar_getOffset"
+      },
+      {
+        "path": "Sources/Tweak.S",
+        "lines": "1-3",
+        "role": "__mod_init_func entry for swift_init"
+      }
+    ],
+    "classes": [
+      "MusicApplication.SongCell",
+      "UIImageAsset"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-libraryStatusControl",
+      "-contextMenuButton",
+      "-accessibilityImageView",
+      "-assetName"
+    ],
+    "functions": [
+      "MSHookMessageEx",
+      "imp_implementationWithBlock",
+      "objc_getClass",
+      "class_getInstanceVariable",
+      "ivar_getOffset"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CydiaSubstrate"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Music"
+    ],
+    "prefs": "None.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:14.0; no runtime gate (class lookup returns early if missing)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "control Architecture iphoneos-arm; no THEOS_PACKAGE_SCHEME in Makefile.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README: releases provide '.deb for your device' (rootless/rootful builds not specified in source)."
+        }
+      ]
+    },
+    "dependencies": [
+      "mobilesubstrate (>= 0.9.5000)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, 2025 Nightwind). Small, clean template for Swift-only Theos tweaks hooking Swift app classes.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall (no prefs).",
+    "test_method": "Music > Library > Downloaded: downloaded song rows show no ↓ badge or '…' button and titles use the freed width; non-downloaded rows unchanged.",
+    "known_issues": "Detection depends on the SF Symbol asset name and private property names; a Music update that renames them makes the hook a no-op (guards return early). Frame is re-set on every layout.",
+    "alternatives": [
+      "IOS-MUSIC-BETTERMUSIC-SWIFTSTYLE-001"
+    ],
+    "comparison": "better-music binds Swift classes through Logos %init aliases; this record shows the Swift-native route (MSHookMessageEx + @objc protocols), with less tooling but no Logos conveniences.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

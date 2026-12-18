@@ -1,0 +1,122 @@
+{
+  "id": "tomaszpoliszuk/CameraZoomSlider",
+  "platform": "ios",
+  "curated": {
+    "name": "CameraZoomSlider",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Forces the dial-style zoom control in the Camera app via two CameraUI overrides.",
+    "summary_ko": "카메라 앱에서 다이얼형 줌 컨트롤을 강제하는 두 줄짜리 훅.",
+    "ios_min": "13.4",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "categories": [
+      "camera"
+    ],
+    "keywords": [
+      "zoom dial",
+      "카메라 줌"
+    ],
+    "notes": "GPL-3.0.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CAMERA-ZOOMSLIDER-DIAL-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tomaszpoliszuk/CameraZoomSlider",
+      "owner": "tomaszpoliszuk",
+      "description": "Enable new type of Camera Zoom Slider on iOS greater or equal to 13.4",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 10,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-04-18T10:35:32Z",
+      "created_at": "2020-06-01T12:04:49Z",
+      "default_branch": "master",
+      "size_kb": 266,
+      "topics": [
+        "ios",
+        "iphone",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "e9a969204cfe12110f54fd1d4331cbb8734b1a04",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 29
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tomaszpoliszuk.camerazoomslider"
+      ],
+      "theos_targets": [
+        "iphone:clang::13.4"
+      ],
+      "min_ios_from_target": [
+        "13.4"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.camera"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "CAMCaptureCapabilities",
+      "CAMViewfinderViewController"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "camera"
+    ],
+    "category_scores": {
+      "camera": 5
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "iCrazeiOS/MS-2FA-Export",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Reads Microsoft Authenticator keychain items and exports TOTP secret keys as otpauth URIs (authentication-secret extraction from a third-party app).",
+    "summary_ko": "Microsoft Authenticator 키체인에서 TOTP 비밀키 추출·내보내기.",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules (no jailbreak exploits, detection/auth bypass, piracy/paid unlock, data/secret extraction).",
+    "notes": "RESTRICTED reference (exports the user's own TOTP secrets (own data; handle secrets carefully)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "restricted": "exports the user's own TOTP secrets (own data; handle secrets carefully)",
+    "policy_history": "Policy-flagged at triage; no feature records written; code not reused."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iCrazeiOS/MS-2FA-Export",
+      "owner": "iCrazeiOS",
+      "description": "Jailbreak tweak that adds 2FA seed export functionality to Microsoft Authenticator",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 8,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-12-28T19:43:57Z",
+      "created_at": "2025-12-28T19:41:42Z",
+      "default_branch": "main",
+      "size_kb": 3,
+      "topics": [
+        "2-factor-authentication",
+        "2fa",
+        "2factor-authentication",
+        "authenticator-app",
+        "ios-tweak",
+        "jailbreak-tweak",
+        "microsoft-auth",
+        "microsoft-authentication",
+        "microsoft-authenticator",
+        "objective-c",
+        "otpauth",
+        "otpauth-migration",
+        "theos",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "008e9eb085f110e6413ce4b4e1d63eb12fcb5c9e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 151
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.icraze.ms2faexport"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.microsoft.azureauthenticator"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Security",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AccountTableViewController",
+      "UINavigationItem"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "homescreen",
+      "files_packages",
+      "system_utility",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

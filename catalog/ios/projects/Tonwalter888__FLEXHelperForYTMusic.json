@@ -1,0 +1,123 @@
+{
+  "id": "Tonwalter888/FLEXHelperForYTMusic",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Activates FLEX explorer in YouTube Music.",
+    "summary_ko": "YouTube Music 앱에서 FLEX 창 열기",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "debugging"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Tonwalter888/FLEXHelperForYTMusic",
+      "owner": "Tonwalter888",
+      "description": "A simple tweak to activate a FLEX explorer window in YouTube Music app.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-29T11:35:59Z",
+      "created_at": "2026-07-29T11:26:52Z",
+      "default_branch": "main",
+      "size_kb": 5,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "c827d16cd39548b15041523e41cef2b4102d9a7f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 26
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.water888.flexhelperforytmusic"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "roothide"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtubemusic"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UIWindow",
+      "YTMAppDelegate"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "files_packages",
+      "app_tweaks_social",
+      "debugging",
+      "floating_windows",
+      "audio_media",
+      "music"
+    ],
+    "category_scores": {
+      "floating_windows": 1,
+      "audio_media": 1,
+      "music": 1,
+      "files_packages": 3,
+      "debugging": 2,
+      "app_tweaks_social": 3,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

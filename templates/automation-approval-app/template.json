@@ -1,0 +1,66 @@
+{
+  "id": "automation-approval-app",
+  "platform": "ios",
+  "name_ko": "사용자 승인 기반 자동화 앱 (SwiftUI)",
+  "summary": "SwiftUI app (iOS 16+) where automations are rules of shell-free steps (open URL/scheme, run Apple Shortcut via shortcuts://run-shortcut, set an in-app flag, copy text). EVERY run needs an explicit tap in an approval sheet that lists exactly what will happen; append-only JSONL audit log; global kill switch; URL scheme (<lower>://run?rule=) and App Intent requests only queue. No background execution, no private data access.",
+  "keywords": [
+    "automation",
+    "approval",
+    "confirmation",
+    "consent",
+    "audit log",
+    "kill switch",
+    "Shortcuts",
+    "shortcuts://run-shortcut",
+    "URL scheme",
+    "App Intents",
+    "AppIntent",
+    "onOpenURL",
+    "SwiftUI",
+    "자동화",
+    "사용자 승인",
+    "확인 대화상자",
+    "감사 로그",
+    "킬 스위치",
+    "단축어"
+  ],
+  "based_on": "theos NIC iphone/application_swiftui (CC0)",
+  "components": [
+    "error-handling"
+  ],
+  "language": "Swift",
+  "license": "MIT",
+  "provenance": [
+    {
+      "project": "theos/theos",
+      "path": "vendor/templates/ios/application_swiftui",
+      "relation": "inspired-by",
+      "license": "CC0-1.0",
+      "notes": "Makefile/Info.plist layout only"
+    }
+  ],
+  "build_status": "build_verified",
+  "build_log": "ld: warning: -multiply_defined is obsolete\n==> Generating debug symbols for ProbeAuto…\n==> Stripping ProbeAuto (arm64)…\n==> Signing ProbeAuto…\n> Making stage for application ProbeAuto…\ndm.pl: building package `com.devlib.probeauto:iphoneos-arm64' in `./packages/com.devlib.probeauto_0.0.1_iphoneos-arm64.deb'",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "Xcode iPhoneOS27.3.sdk via TARGET iphone:clang:latest:16.0, arm64, rootless",
+    "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)",
+    "xcode": "27.3",
+    "host": "macOS 27.3 arm64"
+  },
+  "instantiate": "python3 -I tools/new_project.py automation-approval-app <dest> --name MyAutomations [--bundle-id com.me.myautomations] [--author Me]",
+  "next_steps": "cd <dest> && THEOS=~/theos make package FINALPACKAGE=1",
+  "build_date": "2026-12-18",
+  "build_artifact": "com.devlib.probeauto_0.0.1_iphoneos-arm64.deb",
+  "build_attempts": [
+    {
+      "target": "iphone:clang:16.5:*",
+      "result": "not attempted",
+      "notes": "same Swift SDK/compiler mismatch as swiftui-app"
+    },
+    {
+      "target": "Xcode iPhoneOS27.3.sdk via TARGET iphone:clang:latest:16.0, arm64, rootless",
+      "result": "build_verified"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "MilMit/Shamsara",
+  "platform": "ios",
+  "curated": {
+    "summary": "Adds Solar Hijri (Persian) calendar to several iOS 12 surfaces.",
+    "summary_ko": "iOS 12에 이란력(태양 히즈라력) 표시 추가(MIT).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "location_time",
+      "app_tweaks_social"
+    ],
+    "notes": "iOS 12 only (firmware < 13).",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/MilMit/Shamsara",
+      "owner": "MilMit",
+      "description": "Persian Solar Hijri calendar tweak for rootful iOS 12",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-14T17:32:03Z",
+      "created_at": "2026-12-14T17:14:27Z",
+      "default_branch": "main",
+      "size_kb": 512,
+      "topics": [
+        "ios-tweak",
+        "ios12",
+        "jailbreak",
+        "persian-calendar",
+        "shamsara",
+        "sileo"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ec76ba1ebc28b2f5e51aed38a36a4e53db0d2f11",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2783,
+      "Header": 122,
+      "Logos": 1195
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "org.shamsara.calendar"
+      ],
+      "theos_targets": [
+        "iphone:clang:$(IOS_SDK_VERSION):12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "$(IOS_SDK_VERSION)"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "org.coolstar.libhooker",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.DocumentsApp",
+        "com.apple.MobileSMS",
+        "com.apple.Preferences",
+        "com.apple.mobilecal",
+        "com.apple.mobilephone",
+        "com.apple.mobilesafari",
+        "com.apple.mobileslideshow",
+        "com.apple.reminders",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "EventKit",
+      "EventKitUI",
+      "Photos",
+      "Preferences",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CCUIModularControlCenterOverlayViewController",
+      "CKConversationListCell",
+      "DOCItemInfoViewController",
+      "HistoryTableViewController",
+      "ISInternationalCalendarController",
+      "MPRecentsTableViewCell",
+      "NCNotificationShortLookView",
+      "PUPhotoBrowserTitleViewController",
+      "PUPhotosSectionHeaderView",
+      "PhotosApplication",
+      "RootNavigationController",
+      "SBFLockScreenDateView",
+      "SBHomeScreenTodayViewController",
+      "UIActivityViewController",
+      "UIDateLabel",
+      "UIStatusBarTimeItemView",
+      "UITextView",
+      "_RemindersDatePickerCell",
+      "_UIStatusBarStringView",
+      "_UIStatusBarTimeItem"
+    ],
+    "hooked_class_count": 20,
+    "hook_method_count": 40,
+    "categories_auto": [
+      "statusbar",
+      "photos",
+      "phone_messages",
+      "notifications",
+      "homescreen",
+      "lockscreen"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "lockscreen": 2,
+      "statusbar": 6,
+      "controlcenter": 2,
+      "notifications": 3,
+      "actions_automation": 1,
+      "photos": 5,
+      "phone_messages": 4,
+      "location_time": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

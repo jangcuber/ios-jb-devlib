@@ -1,0 +1,102 @@
+[
+  {
+    "id": "IOS-CAMERA-RECORDPAUSE-PAUSE-001",
+    "name_ko": "카메라 앱 동영상 녹화 일시정지/재개 버튼 추가",
+    "name_en": "Add pause/resume during video recording in the Camera app",
+    "category": "camera",
+    "subcategories": [
+      "app_tweaks_social"
+    ],
+    "keywords": [
+      "녹화 일시정지",
+      "pause video recording",
+      "CAMViewfinderViewController",
+      "CAMCaptureMovieFileOutput",
+      "pauseRecording",
+      "resumeRecording",
+      "CUShutterButton",
+      "CAMElapsedTimeView",
+      "CAMDynamicShutterControl",
+      "동영상 녹화 재개"
+    ],
+    "summary": "Reuses Apple's own (normally unused) 'pause/resume during video' button path in CameraUI: hooks -[CAMViewfinderViewController _createPauseResumeDuringVideoButtonIfNecessary], -_embedPauseResumeDuringVideoButtonWithLayoutStyle:, CAMBottomBar layout methods and control visibility. The button handler gets CUCaptureController -_captureEngine -movieFileOutput (CAMCaptureMovieFileOutput, an AVCaptureMovieFileOutput subclass) and calls -pauseRecording / -resumeRecording based on -isRecordingPaused, pauses the CAMElapsedTimeView timer and recolors the shutter (CUShutterButton inner view or the iOS 17 CAMDynamicShutterControl liquid renderer, yellow when paused). Hidden for CTM/spatial video and encoding behaviours > 1.",
+    "call_flow": "recording -> CAMViewfinderViewController -_createPauseResumeDuringVideoButtonIfNecessary (hook) -> button -> -handlePauseResumeDuringVideoButtonPressed: -> movieFileOutput pauseRecording|resumeRecording -> elapsed timer + shutter color",
+    "project": "PoomSmart/RecordPause",
+    "commit": "54e618d885f40f85bb398c374072116810d1dae4",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-40",
+        "role": "layout + visibility helpers"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "41-156",
+        "role": "shutter, timer, bottom bar hooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "157-319",
+        "role": "viewfinder hooks + handler"
+      }
+    ],
+    "classes": [
+      "CAMViewfinderViewController",
+      "CUCaptureController",
+      "CAMCaptureEngine",
+      "CAMCaptureMovieFileOutput",
+      "CAMElapsedTimeView",
+      "CAMBottomBar",
+      "CUShutterButton",
+      "CAMDynamicShutterControl"
+    ],
+    "methods": [
+      "-_createPauseResumeDuringVideoButtonIfNecessary",
+      "-_embedPauseResumeDuringVideoButtonWithLayoutStyle:",
+      "-handlePauseResumeDuringVideoButtonPressed:",
+      "-movieFileOutput",
+      "-isRecordingPaused",
+      "-pauseRecording",
+      "-resumeRecording",
+      "-pauseTimer",
+      "-resumeTimer",
+      "-_layoutPauseResumeDuringVideoButtonForLayoutStyle:",
+      "-_innerShapeColor"
+    ],
+    "functions": [],
+    "frameworks": [
+      "CameraUI",
+      "AVFoundation"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.camera"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "9.0",
+      "max": "17.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=9.0, <<18.0; code handles iOS 17 CAMDynamicShutterControl and spatial video checks."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file in repo: reference-only. AVCaptureMovieFileOutput pauseRecording/resumeRecording is public API you can use directly.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Record a video in Camera, tap the pause button: timer stops, shutter turns yellow; resume and check the file is one continuous clip.",
+    "known_issues": "Not supported for Cinematic (CTM) or spatial video.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

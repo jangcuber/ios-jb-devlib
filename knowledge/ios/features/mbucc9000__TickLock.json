@@ -1,0 +1,90 @@
+[
+  {
+    "id": "IOS-HAPTICS-TICKLOCK-LOCKSTATE-001",
+    "name_ko": "잠금/잠금해제 시 짧은 진동 틱 (lockstate Darwin 알림 감지)",
+    "name_en": "Haptic tick on unlock/lock via com.apple.springboard.lockstate",
+    "category": "haptics",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "잠금해제 진동",
+      "잠금 상태 감지",
+      "unlock haptic",
+      "com.apple.springboard.lockstate",
+      "notify_register_dispatch",
+      "notify_get_state",
+      "AudioServicesPlaySystemSoundWithVibration",
+      "SBAwayController isLocked"
+    ],
+    "summary": "notify_register_dispatch on com.apple.springboard.lockstate; notify_get_state gives 1 locked / 0 unlocked. Tracks transitions (unlock always, lock only after an unlock was seen so boot/respring lock is ignored), debounces 0.5 s, and falls back to SBAwayController -isLocked until the notify state is observed to move. Plays a short pulse via dlsym'd AudioServicesPlaySystemSoundWithVibration with a VibePattern dict (intensity/duration).",
+    "call_flow": "lockstate notify -> UTLockStateChanged -> notify_get_state -> transition -> UTTick (AudioServicesPlaySystemSoundWithVibration)",
+    "project": "mbucc9000/TickLock",
+    "commit": "18556c84f41dd0d37e5736659cb363c8f3ef69e3",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-121",
+        "role": "observer + transitions"
+      },
+      {
+        "path": "UTShared.h",
+        "lines": "60-95",
+        "role": "vibration call"
+      }
+    ],
+    "classes": [
+      "SBAwayController"
+    ],
+    "methods": [
+      "+sharedAwayController",
+      "-isLocked"
+    ],
+    "functions": [
+      "notify_register_dispatch",
+      "notify_get_state",
+      "AudioServicesPlaySystemSoundWithVibration",
+      "dlsym"
+    ],
+    "frameworks": [
+      "AudioToolbox",
+      "libnotify"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Own strength/length or KeyTick's values (UTCurrentFeel in UTShared.h).",
+    "ios_versions": {
+      "min": "6.0",
+      "max": "6.1",
+      "notes": "TARGET iphone:clang:6.1:6.0 armv7. com.apple.springboard.lockstate exists on later iOS too; AudioServicesPlaySystemSoundWithVibration is private and was later superseded.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT; lock-state observer is portable to modern iOS.",
+    "reuse_value": 4,
+    "disable_method": "Settings > TickLock switches; uninstall.",
+    "test_method": "Unlock with passcode: one short tick; press sleep: tick if On Lock enabled.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-LOCKSCREEN-AFTERLOCK-LOCKSTATE-001",
+      "IOS-AOD-LSTIMESEC-BACKLIGHT-003"
+    ],
+    "comparison": "Process-independent Darwin lockstate observer with transition logic and boot-lock suppression — more robust than hooking a lock manager selector (AfterLock).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

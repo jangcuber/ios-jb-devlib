@@ -1,0 +1,726 @@
+[
+  {
+    "id": "IOS-FILESPKG-SILEO-APTINSTALL-001",
+    "name_ko": "apt-get 설치 트랜잭션 실행과 진행률(Status-Fd)·finish 프로토콜 파싱",
+    "name_en": "Run an apt-get install/remove transaction with Status-Fd progress and CYDIA/SILEO finish-fd protocol",
+    "category": "files_packages",
+    "subcategories": [
+      "system_utility"
+    ],
+    "keywords": [
+      "apt-get install",
+      "APT::Status-Fd",
+      "pmstatus",
+      "finish:restart",
+      "CYDIA env",
+      "SILEO=6 1",
+      "패키지 설치 진행률",
+      "dpkg 설치",
+      "posix_spawn pipes",
+      "APTWrapper performOperations"
+    ],
+    "summary": "performOperations builds `apt-get install --reinstall --allow-unauthenticated --allow-downgrades --no-download -y -f -oAPT::Status-Fd=5 -oAPT::Keep-Fds::=6 -oDir::State::lists=sileolists/ -oDpkg::Options::=--force-confdef/--force-confnew pkg=ver ... pkg-` (local debs by path). It creates four non-blocking pipes (stdout, stderr, status fd 5, finish fd 6), dup2s them in posix_spawn file actions, sets env SILEO='6 1', CYDIA='6 1' and a jb-prefixed PATH, and spawns as root (iOS 13+: posix_spawnattr_set_persona_np uid/gid 0; older: giveMeRoot). DispatchSource readers stream output; status lines 'pmstatus:pkg:percent:text' drive progress; maintainer scripts writing 'finish:return|reopen|restart|reload|reboot|usreboot' to fd 6 raise the post-install action (highest wins). Afterwards it diffs /Applications Info.plist inode numbers and runs `uicache -p` for changed apps, `apt-get clean`, and deletes cached debs.",
+    "call_flow": "Queue confirm -> APTWrapper.performOperations -> posix_spawn(apt-get, persona root, fds 1/2/5/6, env CYDIA=6 1) -> statusFd 'pmstatus' -> progressCallback ; fd6 'finish:restart' -> FINISH.restart -> waitpid -> uicache -p changed apps -> completion(status, finish)",
+    "project": "Sileo/Sileo",
+    "commit": "c9f70158a037dc76b91c450e72af2de0514dd3ee",
+    "files": [
+      {
+        "path": "Sileo/Backend/APT Wrapper/APTWrapper.swift",
+        "lines": "66-102",
+        "role": "app scan + status parsing"
+      },
+      {
+        "path": "Sileo/Backend/APT Wrapper/APTWrapper.swift",
+        "lines": "157-300",
+        "role": "argument build + pipes + persona spawn"
+      },
+      {
+        "path": "Sileo/Backend/APT Wrapper/APTWrapper.swift",
+        "lines": "380-506",
+        "role": "readers, finish protocol, uicache, cleanup"
+      }
+    ],
+    "classes": [
+      "APTWrapper"
+    ],
+    "methods": [
+      "performOperations(installs:removals:installDeps:progressCallback:outputCallback:completionCallback:)",
+      "installProgress(aptStatus:)",
+      "dictionaryOfScannedApps()"
+    ],
+    "functions": [
+      "posix_spawn",
+      "posix_spawnattr_set_persona_np",
+      "posix_spawnattr_set_persona_uid_np",
+      "posix_spawn_file_actions_adddup2",
+      "waitpid"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "Sileo.app",
+      "apt-get / dpkg child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Xcode IPHONEOS_DEPLOYMENT_TARGET 11.0/12.x across targets; Makefile builds iphoneos-arm (rootful) and iphoneos-arm64 with PREFIX=/var/jb (rootless) and macOS. Code paths: iOS 13+ persona spawn, <13 giveMeRoot setuid helper. Jailbreak enum lists unc0ver..Dopamine/palera1n.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "dpkg",
+      "uikittools (uicache)"
+    ],
+    "license": "BSD-4-Clause",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-4-Clause: permissive but with an advertising clause (materials mentioning features must acknowledge 'This product includes software developed by the Sileo Team') — keep notices; compatible with personal tweaks. Not GPL-compatible because of clause 3.",
+    "reuse_value": 4,
+    "disable_method": "n/a (app feature).",
+    "test_method": "Install a small package; observe progress and that a postinst echoing 'finish:restart' >&$CYDIA fd makes Sileo offer respring.",
+    "known_issues": "Uses --allow-unauthenticated (signature checked at repo refresh instead). Persona spawn requires the app's platform/persona entitlements on a jailbreak.",
+    "alternatives": [
+      "IOS-FILESPKG-ZEBRA-QUEUE-002"
+    ],
+    "comparison": "Zebra builds similar apt/dpkg command lists per stage (ZBQueue) and uses only the finish fd (no Status-Fd progress); Sileo's single transaction + Status-Fd gives real per-package progress.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-SILEO-APTSIMULATE-002",
+    "name_ko": "apt-get -s JSON 출력으로 의존성/충돌 사전 계산",
+    "name_en": "Dependency/conflict preflight with apt-get simulation JSON output",
+    "category": "files_packages",
+    "subcategories": [],
+    "keywords": [
+      "apt-get -s",
+      "APT::Format::JSON",
+      "for-sileo",
+      "dependency resolution",
+      "의존성 계산",
+      "충돌 패키지",
+      "APTJsonParser",
+      "operationList",
+      "simulate install"
+    ],
+    "summary": "operationList(installList:removeList:) runs apt-get as the user (not root) with `-sqf --allow-remove-essential --allow-change-held-packages --allow-downgrades -oAPT::Format::for-sileo=true -oAPT::Format::JSON=true -oDir::State::lists=sileolists/ install --reinstall` plus `id=version` / `id-` operations, then normalizes the (possibly multi-object) JSON into APTOutput (operations, broken packages, conflicts) used to populate the queue before download.",
+    "call_flow": "add to queue -> APTJsonParser.operationList -> spawn(apt-get -sqf ... JSON) -> normalizeAptOutput -> APTOutput{operations, conflicts} -> DownloadManager queue",
+    "project": "Sileo/Sileo",
+    "commit": "c9f70158a037dc76b91c450e72af2de0514dd3ee",
+    "files": [
+      {
+        "path": "Sileo/Backend/APT Wrapper/APTJsonParser.swift",
+        "lines": "1-271",
+        "role": "simulation + parsing"
+      },
+      {
+        "path": "Sileo/Backend/Dependency Resolver/DependencyResolverAccelerator.swift",
+        "lines": "1-180",
+        "role": "pre-filtered Packages lists for apt"
+      }
+    ],
+    "classes": [
+      "APTJsonParser",
+      "DependencyResolverAccelerator"
+    ],
+    "methods": [
+      "operationList(installList:removeList:)",
+      "normalizeAptOutput(rawOutput:error:)",
+      "getDependencies(packages:)"
+    ],
+    "functions": [
+      "posix_spawn"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "Sileo.app",
+      "apt-get / dpkg child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Xcode IPHONEOS_DEPLOYMENT_TARGET 11.0/12.x across targets; Makefile builds iphoneos-arm (rootful) and iphoneos-arm64 with PREFIX=/var/jb (rootless) and macOS. Code paths: iOS 13+ persona spawn, <13 giveMeRoot setuid helper. Jailbreak enum lists unc0ver..Dopamine/palera1n.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "dpkg",
+      "uikittools (uicache)"
+    ],
+    "license": "BSD-4-Clause",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-4-Clause: permissive but with an advertising clause (materials mentioning features must acknowledge 'This product includes software developed by the Sileo Team') — keep notices; compatible with personal tweaks. Not GPL-compatible because of clause 3.",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Queue a package with dependencies; verify the queue lists them.",
+    "known_issues": "Requires Procursus apt with the for-sileo JSON format patch.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-SILEO-REPOREFRESH-003",
+    "name_ko": "저장소 새로고침: Release/Packages 압축 포맷 순차 시도와 GPG 서명·해시 검증",
+    "name_en": "Repo refresh: Release/Packages fetch with compression fallback, GPG signature and hash verification",
+    "category": "files_packages",
+    "subcategories": [],
+    "keywords": [
+      "Release.gpg",
+      "Packages.zst",
+      "Packages.xz",
+      "apt-key verify",
+      "GOODSIG VALIDSIG",
+      "저장소 새로고침",
+      "repo refresh",
+      "RepoManager",
+      "SHA256 Packages hash"
+    ],
+    "summary": "RepoManager._update downloads Release, then tries Packages with extensions [zst, xz, lzma, bz2, gz, ''] until one succeeds, and Release.gpg. APTWrapper.verifySignature runs `sh apt-key verify -q --status-fd 1 key data` and requires GOODSIG plus a VALIDSIG whose digest algorithm index maps to a trusted digest (SHA256/384/512/224); BADSIG/ERRSIG/EXPSIG/REVKEYSIG/NO_PUBKEY/NODATA fail. Packages files are hashed and compared with the Release hash list; unchanged hashes skip reparsing (ignorePackages). Decompression is done in-process (C contrib + zstd/xz/bz2/gz wrappers).",
+    "call_flow": "RepoManager.update(repos) -> fetch Release -> fetch Packages{.zst,.xz,...} -> fetch Release.gpg -> APTWrapper.verifySignature -> hash check vs Release -> PackageListManager.readPackages",
+    "project": "Sileo/Sileo",
+    "commit": "c9f70158a037dc76b91c450e72af2de0514dd3ee",
+    "files": [
+      {
+        "path": "Sileo/Backend/Repo Manager/RepoManager.swift",
+        "lines": "536-1030",
+        "role": "refresh pipeline"
+      },
+      {
+        "path": "Sileo/Backend/APT Wrapper/APTWrapper.swift",
+        "lines": "104-155",
+        "role": "GPG verification"
+      },
+      {
+        "path": "Sileo/Backend/C Contrib/decompression.c",
+        "lines": "1-253",
+        "role": "decompression"
+      }
+    ],
+    "classes": [
+      "RepoManager",
+      "APTWrapper",
+      "PackageListManager"
+    ],
+    "methods": [
+      "update(_:)",
+      "_update(...)",
+      "verifySignature(key:data:error:)",
+      "fetch(from:withExtensionsUntilSuccess:progress:success:failure:)"
+    ],
+    "functions": [
+      "posix_spawn"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "Sileo.app",
+      "apt-get / dpkg child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Xcode IPHONEOS_DEPLOYMENT_TARGET 11.0/12.x across targets; Makefile builds iphoneos-arm (rootful) and iphoneos-arm64 with PREFIX=/var/jb (rootless) and macOS. Code paths: iOS 13+ persona spawn, <13 giveMeRoot setuid helper. Jailbreak enum lists unc0ver..Dopamine/palera1n.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "dpkg",
+      "uikittools (uicache)"
+    ],
+    "license": "BSD-4-Clause",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-4-Clause: permissive but with an advertising clause (materials mentioning features must acknowledge 'This product includes software developed by the Sileo Team') — keep notices; compatible with personal tweaks. Not GPL-compatible because of clause 3.",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Add a signed repo and an unsigned one; watch refresh logs.",
+    "known_issues": "GPG not available in sandbox/simulator builds (returns error).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-SILEO-CONTROLPARSE-004",
+    "name_ko": "C로 구현한 고속 deb control 파서와 dpkg 버전 비교",
+    "name_en": "Fast C control-file parser and dpkg version comparison",
+    "category": "files_packages",
+    "subcategories": [],
+    "keywords": [
+      "control file parser",
+      "Packages 파싱",
+      "dpkg version compare",
+      "verrevcmp",
+      "compareVersion",
+      "deb822",
+      "ControlFileParserFast",
+      "패키지 버전 비교"
+    ],
+    "summary": "parseControlFile walks a byte buffer, handling multiline values (continuation lines) and Release-file specifics, and calls a Swift block per key/value plus a tag callback (commercial/sileo tags from the Tag field). dpkgversion.c reimplements dpkg's epoch:upstream-revision parsing and verrevcmp ordering (~ sorts before everything, letters before non-letters) for compareVersion().",
+    "call_flow": "ControlFileParser.dictionary(controlData:) -> parseControlFile(bytes, len, isRelease, kvBlock, tagBlock) ; Package version compare -> compareVersion(v1, len, v2, len) -> parseVersion + verrevcmp",
+    "project": "Sileo/Sileo",
+    "commit": "c9f70158a037dc76b91c450e72af2de0514dd3ee",
+    "files": [
+      {
+        "path": "Sileo/Backend/Control File Parser/ControlFileParserFast.c",
+        "lines": "1-223",
+        "role": "parser"
+      },
+      {
+        "path": "Sileo/Backend/Control File Parser/ControlFileParser.swift",
+        "lines": "1-50",
+        "role": "Swift wrapper"
+      },
+      {
+        "path": "Sileo/Backend/C Contrib/dpkgversion.c",
+        "lines": "1-222",
+        "role": "version compare"
+      }
+    ],
+    "classes": [
+      "ControlFileParser"
+    ],
+    "methods": [
+      "dictionary(controlData:isReleaseFile:)"
+    ],
+    "functions": [
+      "parseControlFile",
+      "compareVersion",
+      "verrevcmp",
+      "parseVersion"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "Sileo.app",
+      "apt-get / dpkg child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Xcode IPHONEOS_DEPLOYMENT_TARGET 11.0/12.x across targets; Makefile builds iphoneos-arm (rootful) and iphoneos-arm64 with PREFIX=/var/jb (rootless) and macOS. Code paths: iOS 13+ persona spawn, <13 giveMeRoot setuid helper. Jailbreak enum lists unc0ver..Dopamine/palera1n.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "dpkg",
+      "uikittools (uicache)"
+    ],
+    "license": "BSD-4-Clause",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-4-Clause: permissive but with an advertising clause (materials mentioning features must acknowledge 'This product includes software developed by the Sileo Team') — keep notices; compatible with personal tweaks. Not GPL-compatible because of clause 3.",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Compare 1.0~beta < 1.0 < 1.0-1 < 1:0.9.",
+    "known_issues": "Fixed-size assumptions in C; validate inputs.",
+    "alternatives": [
+      "IOS-FILESPKG-ZEBRA-PARSEL-003"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SYSUTIL-SILEO-ROOTSPAWN-005",
+    "name_ko": "앱에서 root로 명령 실행: persona posix_spawn / setuid 헬퍼(부모 경로 검증)",
+    "name_en": "Run commands as root from an app: persona posix_spawn (iOS 13+) / giveMeRoot setuid helper with parent check",
+    "category": "system_utility",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "posix_spawnattr_set_persona_np",
+      "persona uid 0",
+      "giveMeRoot",
+      "setuid helper",
+      "root 권한 실행",
+      "spawnAsRoot",
+      "proc_pidpath parent check",
+      "jb_oneshot_fix_setuid_now"
+    ],
+    "summary": "spawn(command:args:root:) sets up non-blocking stdout/stderr pipes and, for root on iOS 13+, posix_spawnattr_set_persona_np(99, OVERRIDE) + set_persona_uid/gid 0 (requires the jailbreak-granted persona entitlement); output is collected by DispatchSources. spawnAsRoot falls back to the bundled giveMeRoot (setuid root) on older iOS, which verifies via proc_pidpath that its parent is the Sileo binary at its build-time path (realpath + lstat), calls libjailbreak jb_oneshot_fix_setuid_now when present, and then execs the requested command. Helpers deleteFileAsRoot/moveFileAsRoot/hardLinkAsRoot wrap rm/mv/ln with CommandPath prefixes.",
+    "call_flow": "spawnAsRoot(args) -> iOS13+: spawn(command, root:true) -> posix_spawn with persona attr ; <13: spawn(giveMeRoot, [giveMeRoot]+args) -> giveMeRoot: proc_pidpath(getppid()) == Sileo path -> setuid(0) -> execv",
+    "project": "Sileo/Sileo",
+    "commit": "c9f70158a037dc76b91c450e72af2de0514dd3ee",
+    "files": [
+      {
+        "path": "Sileo/Backend/Root Wrapper/RootWrapper.swift",
+        "lines": "119-309",
+        "role": "spawn helpers"
+      },
+      {
+        "path": "giveMeRoot/giveMeRoot.c",
+        "lines": "1-161",
+        "role": "setuid helper with parent check"
+      },
+      {
+        "path": "giveMeRoot/Entitlements.plist",
+        "lines": "1-12",
+        "role": "helper entitlements"
+      }
+    ],
+    "classes": [
+      "CommandPath",
+      "FileManager"
+    ],
+    "methods": [
+      "spawn(command:args:root:)",
+      "spawnAsRoot(args:platformatise:outputCallback:)",
+      "deleteFileAsRoot(_:)"
+    ],
+    "functions": [
+      "posix_spawnattr_set_persona_np",
+      "posix_spawnattr_set_persona_uid_np",
+      "proc_pidpath",
+      "setuid",
+      "realpath"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "Sileo.app",
+      "apt-get / dpkg child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Xcode IPHONEOS_DEPLOYMENT_TARGET 11.0/12.x across targets; Makefile builds iphoneos-arm (rootful) and iphoneos-arm64 with PREFIX=/var/jb (rootless) and macOS. Code paths: iOS 13+ persona spawn, <13 giveMeRoot setuid helper. Jailbreak enum lists unc0ver..Dopamine/palera1n.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "dpkg",
+      "uikittools (uicache)"
+    ],
+    "license": "BSD-4-Clause",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-4-Clause: permissive but with an advertising clause (materials mentioning features must acknowledge 'This product includes software developed by the Sileo Team') — keep notices; compatible with personal tweaks. Not GPL-compatible because of clause 3.",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "spawnAsRoot([\"/var/jb/usr/bin/id\"]) prints uid=0 on device.",
+    "known_issues": "Persona spawn only works when the app has the entitlement on a jailbroken device; the parent-path check is the only guard for the setuid helper.",
+    "alternatives": [
+      "IOS-SYSUTIL-ZEBRA-ROOTCMD-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SYSUTIL-SILEO-BOOTSTRAP-006",
+    "name_ko": "rootless/rootful 부트스트랩 감지와 /var/jb 경로 접두사 결정",
+    "name_en": "Detect bootstrap (Procursus rootless/rootful, Elucubratus) and resolve /var/jb command paths",
+    "category": "system_utility",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "/var/jb/.procursus_strapped",
+      "rootless prefix",
+      "CommandPath.prefix",
+      "Procursus",
+      "Elucubratus",
+      "부트스트랩 감지",
+      "rootless 경로",
+      "Jailbreak enum",
+      "palera1n dopamine"
+    ],
+    "summary": "Bootstrap.procursus_rootless checks /var/jb/.procursus_strapped, procursus_rootful checks /.procursus_strapped; Bootstrap(jailbreak:) maps the detected Jailbreak (file-marker checks per jailbreak in Jailbreak.swift, arm64e-aware) to Procursus/Elucubratus/Electra/Xina straps. CommandPath.prefix is /var/jb for rootless, '' for rootful, /opt/procursus on Mac Catalyst; mv/chmod/ln/rm/mkdir/cp resolve to $(prefix)/usr/bin on Procursus or /bin otherwise; sources.list.d, apt-key, apt-get paths derive from the prefix.",
+    "call_flow": "CommandPath.prefix (lazy) -> Bootstrap.procursus_rootless -> \"/var/jb\" -> CommandPath.aptget = prefix + /usr/bin/apt-get",
+    "project": "Sileo/Sileo",
+    "commit": "c9f70158a037dc76b91c450e72af2de0514dd3ee",
+    "files": [
+      {
+        "path": "Sileo/Backend/Root Wrapper/Bootstrap.swift",
+        "lines": "9-57",
+        "role": "bootstrap detection"
+      },
+      {
+        "path": "Sileo/Backend/Root Wrapper/CommandPaths.swift",
+        "lines": "1-189",
+        "role": "prefixed command paths"
+      },
+      {
+        "path": "Sileo/Backend/Root Wrapper/Jailbreak.swift",
+        "lines": "1-204",
+        "role": "jailbreak markers"
+      }
+    ],
+    "classes": [
+      "Bootstrap",
+      "CommandPath",
+      "Jailbreak"
+    ],
+    "methods": [
+      "procursus_rootless",
+      "prefix",
+      "init(jailbreak:)"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "Sileo.app",
+      "apt-get / dpkg child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Xcode IPHONEOS_DEPLOYMENT_TARGET 11.0/12.x across targets; Makefile builds iphoneos-arm (rootful) and iphoneos-arm64 with PREFIX=/var/jb (rootless) and macOS. Code paths: iOS 13+ persona spawn, <13 giveMeRoot setuid helper. Jailbreak enum lists unc0ver..Dopamine/palera1n.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "dpkg",
+      "uikittools (uicache)"
+    ],
+    "license": "BSD-4-Clause",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-4-Clause: permissive but with an advertising clause (materials mentioning features must acknowledge 'This product includes software developed by the Sileo Team') — keep notices; compatible with personal tweaks. Not GPL-compatible because of clause 3.",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Print CommandPath.prefix on rootless vs rootful.",
+    "known_issues": "Hardcoded marker files; roothide (randomized jbroot) is not handled here — use libroot/jbroot() in tweaks.",
+    "alternatives": [
+      "IOS-SYSUTIL-ZEBRA-RESPRING-004"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SYSUTIL-SILEO-UICACHE-007",
+    "name_ko": "패키지 설치 후 변경된 .app만 골라 uicache -p 실행",
+    "name_en": "Refresh icon cache only for .app bundles changed by a transaction (inode diff + uicache -p)",
+    "category": "system_utility",
+    "subcategories": [
+      "homescreen",
+      "files_packages"
+    ],
+    "keywords": [
+      "uicache -p",
+      "아이콘 캐시 갱신",
+      "icon cache refresh",
+      "Info.plist inode",
+      "systemFileNumber",
+      "앱 아이콘 안 보임",
+      "dictionaryOfScannedApps"
+    ],
+    "summary": "Before spawning apt, dictionaryOfScannedApps() records FileAttributeKey.systemFileNumber of every $(prefix)/Applications/*.app/Info.plist; afterwards the same scan is diffed (added, removed or inode-changed apps) and `uicache -p <path>` is spawned per changed app — skipping Sileo itself (flagged to refresh after exit) — instead of a full `uicache -a`.",
+    "call_flow": "oldApps = dictionaryOfScannedApps() -> apt transaction -> newApps -> diff -> spawn(uicache -p appPath) per changed app",
+    "project": "Sileo/Sileo",
+    "commit": "c9f70158a037dc76b91c450e72af2de0514dd3ee",
+    "files": [
+      {
+        "path": "Sileo/Backend/APT Wrapper/APTWrapper.swift",
+        "lines": "66-85",
+        "role": "scan"
+      },
+      {
+        "path": "Sileo/Backend/APT Wrapper/APTWrapper.swift",
+        "lines": "460-500",
+        "role": "diff + uicache"
+      }
+    ],
+    "classes": [
+      "APTWrapper",
+      "FileManager"
+    ],
+    "methods": [
+      "dictionaryOfScannedApps()",
+      "attributesOfItem(atPath:)"
+    ],
+    "functions": [
+      "posix_spawn"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "Sileo.app",
+      "apt-get / dpkg child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Xcode IPHONEOS_DEPLOYMENT_TARGET 11.0/12.x across targets; Makefile builds iphoneos-arm (rootful) and iphoneos-arm64 with PREFIX=/var/jb (rootless) and macOS. Code paths: iOS 13+ persona spawn, <13 giveMeRoot setuid helper. Jailbreak enum lists unc0ver..Dopamine/palera1n.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "dpkg",
+      "uikittools (uicache)"
+    ],
+    "license": "BSD-4-Clause",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-4-Clause: permissive but with an advertising clause (materials mentioning features must acknowledge 'This product includes software developed by the Sileo Team') — keep notices; compatible with personal tweaks. Not GPL-compatible because of clause 3.",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Install a package shipping an .app; icon appears without full uicache.",
+    "known_issues": "Only checks the jb-prefixed /Applications, not /Applications on rootless for system apps.",
+    "alternatives": [
+      "IOS-SYSUTIL-ZEBRA-RESPRING-004"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-SILEO-URLSCHEME-008",
+    "name_ko": "sileo:// URL 스킴으로 패키지 페이지 열기와 저장소 요청 헤더",
+    "name_en": "sileo:// URL scheme routing (package/url) and repo request device headers",
+    "category": "files_packages",
+    "subcategories": [],
+    "keywords": [
+      "sileo://package/",
+      "sileo://url/",
+      "URL scheme",
+      "패키지 페이지 열기",
+      "X-Machine",
+      "X-Firmware",
+      "X-Unique-ID",
+      "User-Agent CoreFoundation",
+      "URLManager"
+    ],
+    "summary": "URLManager.viewController(url:isExternalOpen:presentModally:) routes http(s) to SFSafariViewController, sileo://package/<id> to NativePackageViewController for the newest matching package (alert if missing), and sileo://url/<https-url> to an in-app Safari view. urlRequest() sets User-Agent '<App>/<ver> CoreFoundation/<cfver> <kernOSType>/<release>' and optionally X-Machine, X-Unique-ID, X-Firmware headers that repos (paid/payment providers) expect.",
+    "call_flow": "openURL sileo://package/com.x.y -> URLManager.viewController -> PackageListManager.newestPackage(identifier:) -> NativePackageViewController",
+    "project": "Sileo/Sileo",
+    "commit": "c9f70158a037dc76b91c450e72af2de0514dd3ee",
+    "files": [
+      {
+        "path": "Sileo/Backend/URL Manager/URLManager.swift",
+        "lines": "1-89",
+        "role": "routing + headers"
+      }
+    ],
+    "classes": [
+      "URLManager",
+      "SFSafariViewController",
+      "NativePackageViewController"
+    ],
+    "methods": [
+      "url(package:)",
+      "urlRequest(_:includingDeviceInfo:)",
+      "viewController(url:isExternalOpen:presentModally:)"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "Sileo.app",
+      "apt-get / dpkg child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Xcode IPHONEOS_DEPLOYMENT_TARGET 11.0/12.x across targets; Makefile builds iphoneos-arm (rootful) and iphoneos-arm64 with PREFIX=/var/jb (rootless) and macOS. Code paths: iOS 13+ persona spawn, <13 giveMeRoot setuid helper. Jailbreak enum lists unc0ver..Dopamine/palera1n.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "dpkg",
+      "uikittools (uicache)"
+    ],
+    "license": "BSD-4-Clause",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-4-Clause: permissive but with an advertising clause (materials mentioning features must acknowledge 'This product includes software developed by the Sileo Team') — keep notices; compatible with personal tweaks. Not GPL-compatible because of clause 3.",
+    "reuse_value": 3,
+    "disable_method": "n/a",
+    "test_method": "`uiopen sileo://package/ws.hbang.common`.",
+    "known_issues": "Device headers include a unique identifier — only send to repos you trust.",
+    "alternatives": [
+      "IOS-FILESPKG-CEPHEI-PKGCELL-007"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

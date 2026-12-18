@@ -1,0 +1,96 @@
+{
+  "id": "mogeko/docker-vlmcsd",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mogeko/docker-vlmcsd",
+      "owner": "mogeko",
+      "description": "A rootless container running vlmcsd",
+      "language": "C",
+      "license": "MIT",
+      "stars": 43,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-11-10T20:02:08Z",
+      "created_at": "2019-05-08T10:22:25Z",
+      "default_branch": "master",
+      "size_kb": 1491,
+      "topics": [
+        "buildah",
+        "containers",
+        "distroless",
+        "docker",
+        "rootless"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "824613fb75381cf4b81a6c55f1d47ec8e64033fe",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 4915,
+      "C": 17268
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "android",
+      "arpa",
+      "libkern",
+      "linux",
+      "machine",
+      "net",
+      "netinet",
+      "openssl",
+      "polarssl",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "dock",
+      "actions_automation",
+      "shortcuts",
+      "system_utility"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "dock": 1,
+      "actions_automation": 1,
+      "shortcuts": 1,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

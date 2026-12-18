@@ -1,0 +1,88 @@
+{
+  "id": "dlevi309/ipatool-ios",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/dlevi309/ipatool-ios",
+      "owner": "dlevi309",
+      "description": "iOS command-line tool that allows searching and downloading ipa files from the iOS App Store",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 127,
+      "forks": 17,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-10-06T11:01:02Z",
+      "created_at": "2021-06-11T17:52:32Z",
+      "default_branch": "main",
+      "size_kb": 33,
+      "topics": [
+        "apple",
+        "appstore",
+        "ios",
+        "ipa",
+        "itunes",
+        "jailbreak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a8db45da07d759acc9c458ecda925fa91c261c1c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 4,
+      "Swift": 1484
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "debugging",
+      "audio_media",
+      "files_packages",
+      "system_utility",
+      "siri_search",
+      "app_dev"
+    ],
+    "category_scores": {
+      "audio_media": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "debugging": 2,
+      "siri_search": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 1,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

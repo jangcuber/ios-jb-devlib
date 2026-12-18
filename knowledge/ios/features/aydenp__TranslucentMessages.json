@@ -1,0 +1,194 @@
+[
+  {
+    "project": "aydenp/TranslucentMessages",
+    "commit": "aaee9fe67acb84728a6bf2e00b75b963d1d63fdd",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 10.0); Makefile TARGET iphone:clang (no version). 2017 project; ChatKit class names changed heavily after iOS 13-14 (untested beyond).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Dynastic Development 2017): copy with notice; ChatKit hooks need updating for modern iOS.",
+    "prefs": "CFPreferences applebetas.ios.tweaks.translucentmessages; Darwin applebetas.ios.tweaks.translucentmessages.changed -> terminates Messages to apply.",
+    "disable_method": "Settings > TranslucentMessages > Enabled off (Messages restarts).",
+    "test_method": "Open Messages: wallpaper visible blurred behind conversation list; push/pop chat uses custom slide.",
+    "known_issues": "Reduce Transparency disables effect; iOS 10-12 era.",
+    "id": "IOS-PHONE-TRANSMSG-TRANSLUCENT-001",
+    "name_ko": "메시지 앱 배경을 반투명(홈 배경화면 블러)으로",
+    "name_en": "Translucent Messages app showing blurred wallpaper behind the UI",
+    "category": "phone_messages",
+    "subcategories": [
+      "theming",
+      "keyboard"
+    ],
+    "keywords": [
+      "translucent messages",
+      "반투명 메시지",
+      "메시지 앱 배경",
+      "배경화면 블러",
+      "_setBackgroundStyle:",
+      "UIBackgroundStyleBlur",
+      "CKUIThemeLight",
+      "CKUIThemeDark",
+      "UIKBRenderConfig backdropStyle",
+      "app wallpaper background"
+    ],
+    "summary": "Makes an app see-through to the home-screen wallpaper: in -[SMSApplication application:didFinishLaunchingWithOptions:] the private -[UIApplication _setBackgroundStyle:] is set and the _window ivar made clear/non-opaque; _setBackgroundStyle: is forced to UIBackgroundStyleBlur / ExtraDarkBlur (dark theme via +[CKUIBehavior hasDarkTheme]) or Transparent. All opaque layers are then cleared: CKUIThemeLight/CKUIThemeDark colour getters (messagesControllerBackgroundColor, conversationListBackgroundColor, conversationListCellColor, sender/summary colours ...) return DDTMColours values, CKConversationListCell/UISearchBar/_UIBackdropView/CKMessageEntryView/CKBalloonView adjusted, nav bar blur forced Light via _UIBarBackground -_blurWithStyle:tint: (with a %property flag set in CKAvatarNavigationBar -_commonNavBarInit). Keyboard matches via UIKBRenderConfig -backdropStyle / +backdropStyleForStyle:quality: (2030 dark / 3900 light) and a 25% darkening view in UIKeyboardPredictionView. Prompts once if Reduce Transparency is on.",
+    "call_flow": "Messages launch -> SMSApplication didFinishLaunching -> _setBackgroundStyle(blur) + clear window -> CKUITheme colours clear -> wallpaper visible behind conversation list/chat",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "65-160,505-560,579-731,255-270,341-360,410-425",
+        "role": "app background, theme colours, keyboard backdrop"
+      },
+      {
+        "path": "Common/DDTMColours.m",
+        "lines": "1-134",
+        "role": "colour/style constants"
+      }
+    ],
+    "classes": [
+      "SMSApplication",
+      "UIApplication",
+      "CKAvatarNavigationBar",
+      "_UIBarBackground",
+      "CKUIBehavior",
+      "CKUIThemeLight",
+      "CKUIThemeDark",
+      "UIKBRenderConfig",
+      "UIKBRenderFactory",
+      "UIKeyboardPredictionView",
+      "CKConversationListCell",
+      "CKBalloonView"
+    ],
+    "methods": [
+      "-application:didFinishLaunchingWithOptions:",
+      "-_setBackgroundStyle:",
+      "-_commonNavBarInit",
+      "-_blurWithStyle:tint:",
+      "-messagesControllerBackgroundColor",
+      "-conversationListBackgroundColor",
+      "-conversationListCellColor",
+      "-backdropStyle",
+      "+backdropStyleForStyle:quality:",
+      "+_graphicsQuality",
+      "+hasDarkTheme"
+    ],
+    "frameworks": [
+      "UIKit",
+      "ChatKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.MobileSMS"
+    ],
+    "reuse_value": 4,
+    "alternatives": [],
+    "functions": []
+  },
+  {
+    "project": "aydenp/TranslucentMessages",
+    "commit": "aaee9fe67acb84728a6bf2e00b75b963d1d63fdd",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 10.0); Makefile TARGET iphone:clang (no version). 2017 project; ChatKit class names changed heavily after iOS 13-14 (untested beyond).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Dynastic Development 2017): copy with notice; ChatKit hooks need updating for modern iOS.",
+    "prefs": "CFPreferences applebetas.ios.tweaks.translucentmessages; Darwin applebetas.ios.tweaks.translucentmessages.changed -> terminates Messages to apply.",
+    "disable_method": "Settings > TranslucentMessages > Enabled off (Messages restarts).",
+    "test_method": "Open Messages: wallpaper visible blurred behind conversation list; push/pop chat uses custom slide.",
+    "known_issues": "Reduce Transparency disables effect; iOS 10-12 era.",
+    "id": "IOS-ANIM-TRANSMSG-NAVTRANSITION-001",
+    "name_ko": "메시지 앱 대화 화면 진입/복귀에 커스텀 인터랙티브 전환 애니메이션",
+    "name_en": "Custom interactive push/pop transition injected into a stock app's navigation controller",
+    "category": "animations",
+    "subcategories": [
+      "phone_messages",
+      "gestures"
+    ],
+    "keywords": [
+      "custom transition",
+      "전환 애니메이션",
+      "인터랙티브 뒤로가기",
+      "UINavigationControllerDelegate",
+      "animationControllerForOperation",
+      "UIPercentDrivenInteractiveTransition",
+      "CKMessagesController",
+      "%property"
+    ],
+    "summary": "Because the translucent background breaks the default parallax push (both views visible), CKMessagesController -viewDidLoad makes itself the delegate of conversationListNavigationController and stores DDCustomInteraction (edge-pan percent-driven interaction wired to the nav controller) and four DDCustomAnimator instances (linear/curved, push/pop) as Logos %property. %new navigationController:animationControllerForOperation:fromViewController:toViewController: returns the animator only for CKConversationListController <-> CKCoreChatController transitions; interactionControllerForAnimationController: returns the interaction while a gesture is in progress. Reusable pattern for overriding transitions inside any stock app.",
+    "call_flow": "CKMessagesController viewDidLoad -> nav delegate = self -> push chat -> animationControllerForOperation (%new) -> DDCustomAnimator; edge pan -> DDCustomInteraction updates -> pop",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "405-474",
+        "role": "delegate injection"
+      },
+      {
+        "path": "Common/DDCustomAnimator.m",
+        "lines": "1-72",
+        "role": "animator"
+      },
+      {
+        "path": "Common/DDCustomInteraction.m",
+        "lines": "1-90",
+        "role": "interactive pan"
+      }
+    ],
+    "classes": [
+      "CKMessagesController",
+      "CKNavigationController",
+      "CKConversationListController",
+      "CKCoreChatController",
+      "UINavigationController"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-navigationController:animationControllerForOperation:fromViewController:toViewController:",
+      "-navigationController:interactionControllerForAnimationController:",
+      "-conversationListNavigationController",
+      "-wireToViewController:"
+    ],
+    "frameworks": [
+      "UIKit",
+      "ChatKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.MobileSMS"
+    ],
+    "reuse_value": 4,
+    "functions": [],
+    "alternatives": []
+  }
+]

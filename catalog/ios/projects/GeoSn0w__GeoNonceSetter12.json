@@ -1,0 +1,108 @@
+{
+  "id": "GeoSn0w/GeoNonceSetter12",
+  "platform": "ios",
+  "curated": {
+    "summary": "Nonce setter app for iOS 12.0-12.4 bundling the sock_port kernel exploit.",
+    "summary_ko": "sock_port 커널 익스플로잇 포함 nonce 설정 앱 → 정책상 제외.",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "system_utility"
+    ],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules / g3 task policy. No feature records written.",
+    "notes": "RESTRICTED reference (nonce setter with kernel exploit (research reference)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "95be87ad2c5939f3d43c333fb7ccfc71534115dd",
+    "restricted": "nonce setter with kernel exploit (research reference)",
+    "policy_history": "POLICY: contains a kernel exploit (sock_port / tfp0)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/GeoSn0w/GeoNonceSetter12",
+      "owner": "GeoSn0w",
+      "description": "Nonce Setter for iOS 12.0 -> 12.2 and 12.4 pre-A12",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 46,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-07T11:03:16Z",
+      "created_at": "2019-07-14T20:13:46Z",
+      "default_branch": "master",
+      "size_kb": 1063,
+      "topics": [
+        "downgrade",
+        "ios",
+        "jailbreak",
+        "kernel"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "95be87ad2c5939f3d43c333fb7ccfc71534115dd",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 2849,
+      "C": 1605,
+      "Objective-C": 604
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "IOKit",
+      "UIKit",
+      "XCTest",
+      "device",
+      "libkern",
+      "mach",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "lockscreen",
+      "system_utility",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "lockscreen": 1,
+      "system_utility": 1,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

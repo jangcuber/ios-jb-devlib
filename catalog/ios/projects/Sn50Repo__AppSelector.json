@@ -1,0 +1,113 @@
+{
+  "id": "Sn50Repo/AppSelector",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Sn50Repo/AppSelector",
+      "owner": "Sn50Repo",
+      "description": "Tweak that brings the old Photo button in iMessage to iOS 12",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-07-17T01:21:10Z",
+      "created_at": "2019-03-01T22:13:53Z",
+      "default_branch": "master",
+      "size_kb": 51,
+      "topics": [
+        "imessage",
+        "ios",
+        "ios12",
+        "jailbreak",
+        "jailbreak-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "d076717d99da8006ef83e477185c409026e8b7d7",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 94,
+      "Objective-C": 39,
+      "Logos": 287
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.kayfam.appselector"
+      ],
+      "theos_targets": [
+        "iphone:clang:12.1"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "12.1"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "mobilesubstrate",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "CepheiPrefs"
+    ],
+    "hooked_classes": [
+      "CKBrowserSwitcherFooterView",
+      "CKEntryViewButton",
+      "CKMessageEntryView"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 10,
+    "categories_auto": [
+      "phone_messages",
+      "photos",
+      "files_packages",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "photos": 1,
+      "files_packages": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 7
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

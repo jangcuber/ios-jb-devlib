@@ -1,0 +1,29 @@
+{
+  "id": "version-compat",
+  "platform": "ios",
+  "name": "iOS version compatibility helpers",
+  "name_ko": "iOS 버전 호환 헬퍼",
+  "summary": "DL_IOS_AT_LEAST / DL_IOS_BELOW via NSProcessInfo, objc_getClass / respondsToSelector guards, %group-per-iOS + %init(Group, Cls = ...) pattern, kCFCoreFoundationVersionNumber notes",
+  "keywords": [
+    "version",
+    "iOS version",
+    "%group",
+    "%init",
+    "isOperatingSystemAtLeastVersion",
+    "kCFCoreFoundationVersionNumber",
+    "objc_getClass",
+    "respondsToSelector",
+    "compatibility"
+  ],
+  "language": "Objective-C",
+  "files": [
+    "src/DLVersion.h"
+  ],
+  "depends_on": [],
+  "license": "MIT",
+  "provenance": [],
+  "provenance_note": "original code written for devlib; no third-party code copied",
+  "build_status": "build_verified",
+  "build_check": "compiled + linked into templates/tweak-logos-rootless (Theos 13c2237, iPhoneOS16.5 SDK, arm64+arm64e, rootless) and tweak-logos-rootful (iPhoneOS14.5 SDK) on 2026-12-18; not run on a device",
+  "usage": "if (DL_IOS_AT_LEAST(16, 0)) %init(iOS16Up); else %init(iOS15);"
+}

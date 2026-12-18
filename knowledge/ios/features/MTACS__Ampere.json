@@ -1,0 +1,392 @@
+[
+  {
+    "id": "IOS-BATTERY-AMPERE-IOKITSTATS-001",
+    "name_ko": "IOKit(IOPMPowerSource)로 배터리 온도·사이클·용량·전류·전압 읽기",
+    "name_en": "Read battery temperature/cycles/capacity/amperage/voltage via IOKit IOPMPowerSource",
+    "category": "battery_charging",
+    "subcategories": [
+      "system_utility"
+    ],
+    "keywords": [
+      "배터리 온도",
+      "배터리 사이클",
+      "배터리 성능 최대 용량",
+      "battery health",
+      "IOPMPowerSource",
+      "IORegistryEntryCreateCFProperty",
+      "AppleRawMaxCapacity",
+      "DesignCapacity",
+      "InstantAmperage",
+      "CycleCount",
+      "Temperature",
+      "배터리 정보"
+    ],
+    "summary": "Plain C helpers call IOServiceGetMatchingService(kIOMasterPortDefault, IOServiceMatching(\"IOPMPowerSource\")) and IORegistryEntryCreateCFProperty for Temperature (/100 = °C), CycleCount, AppleRawMaxCapacity, DesignCapacity, InstantAmperage (mA) and Voltage (/1000 = V); health = AppleRawMaxCapacity / DesignCapacity. Charging state comes from public UIDevice batteryState with batteryMonitoringEnabled. Runs inside SpringBoard (no extra entitlement needed there).",
+    "call_flow": "AMPStatsController -detailForRow: -> celsiusTemperature()/cycles()/maxCapacity()/designCapacity()/amperage()/voltage() -> IOServiceMatching(IOPMPowerSource) -> IORegistryEntryCreateCFProperty(key) -> CFNumberGetValue",
+    "project": "MTACS/Ampere",
+    "commit": "059f2f6dcbf4c55b5fd343b96303603b5ee466ff",
+    "files": [
+      {
+        "path": "Ampere.xm",
+        "lines": "1-113",
+        "role": "IOKit battery helpers"
+      },
+      {
+        "path": "Ampere.xm",
+        "lines": "115-235",
+        "role": "AMPStatsController table using helpers"
+      }
+    ],
+    "classes": [
+      "UIDevice"
+    ],
+    "methods": [
+      "-batteryState",
+      "-setBatteryMonitoringEnabled:"
+    ],
+    "functions": [
+      "IOServiceGetMatchingService",
+      "IOServiceMatching",
+      "IORegistryEntryCreateCFProperties",
+      "IORegistryEntryCreateCFProperty",
+      "CFNumberGetValue"
+    ],
+    "frameworks": [
+      "IOKit",
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.CarPlayApp",
+      "DashBoard"
+    ],
+    "prefs": "NSUserDefaults domain com.mtac.amp (keys enabled, showBolt, textStyle, fontSize, overrideColor*, useGesture, useStatsModule); Darwin notifications com.mtac.amp/preferences.changed (reload prefs) and com.mtac.amp/statusbar.changed (re-posted locally as AmpereUpdate).",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "16.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=14.0, Makefile TARGET 14.0; README claims iOS 14-16; code branches on kCFCoreFoundationVersionNumber_iOS_16_0 (XV vs XVI groups). rootless/roothide availability per README + Makefile roothide LDFLAGS; control Architecture iphoneos-arm (rootful)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy with notice. IOKit helpers leak the property dictionary and io_service_t (no IOObjectRelease) and would crash if a key is missing (CFNumberGetValue on NULL) — fix before reuse.",
+    "reuse_value": 4,
+    "disable_method": "Settings > Ampere > disable 'enabled' (hooks are only %init'ed when enabled at %ctor, so respring needed); or uninstall com.mtac.ampere.",
+    "test_method": "In SpringBoard, open the expanded Low Power CC module (Ampere stats) and compare values with Settings > Battery > Battery Health / coconutBattery.",
+    "known_issues": "Leaks: batteryDictionaryRef from IORegistryEntryCreateCFProperties never released and powerSource never IOObjectRelease'd; CFNumberGetValue on NULL if a key is absent (e.g. AppleRawMaxCapacity on some models). Health can exceed 100%.",
+    "alternatives": [
+      "IOS-BATTERY-RSB-HEALTH-001"
+    ],
+    "comparison": "551UK/Replaced-Screen-Battery (IOS-BATTERY-RSB-HEALTH-001) reads the same keys more robustly: dlsym'd IOKit, IOObjectRelease, AppleSmartBattery fallback, NSNumber type and range checks. Ampere's helpers are simpler but leak and can crash on missing keys.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-BATTERY-AMPERE-LPMTOGGLE-002",
+    "name_ko": "상태바 배터리 아이콘 탭으로 저전력 모드 토글",
+    "name_en": "Toggle Low Power Mode by tapping the status-bar battery",
+    "category": "battery_charging",
+    "subcategories": [
+      "statusbar",
+      "gestures"
+    ],
+    "keywords": [
+      "저전력 모드",
+      "low power mode toggle",
+      "_PMLowPowerMode",
+      "setPowerMode:fromSource:",
+      "_CDBatterySaver",
+      "배터리 탭",
+      "_UIStatusBarBatteryItem",
+      "battery saver",
+      "저전력 켜기"
+    ],
+    "summary": "-[_UIStatusBarBatteryItem batteryView] is hooked to enable user interaction on the returned _UIBatteryView and attach a UITapGestureRecognizer (only if none attached). The %new action toggles Low Power Mode: if _PMLowPowerMode (LowPowerMode.framework, iOS 15+) exists it reads -getPowerMode and calls -setPowerMode:fromSource:@\"SpringBoard\"; otherwise falls back to +[_CDBatterySaver batterySaver] -getPowerMode / -setPowerMode:error: (CoreDuet, iOS 14).",
+    "call_flow": "status bar layout -> _UIStatusBarBatteryItem -batteryView -> add UITapGestureRecognizer -> tap -> -toggleLowPower: -> _PMLowPowerMode sharedInstance setPowerMode:!active fromSource: | _CDBatterySaver setPowerMode:error:",
+    "project": "MTACS/Ampere",
+    "commit": "059f2f6dcbf4c55b5fd343b96303603b5ee466ff",
+    "files": [
+      {
+        "path": "Ampere.xm",
+        "lines": "237-268",
+        "role": "gesture + toggle"
+      },
+      {
+        "path": "Ampere.h",
+        "lines": "1-60",
+        "role": "_PMLowPowerMode/_CDBatterySaver declarations"
+      }
+    ],
+    "classes": [
+      "_UIStatusBarBatteryItem",
+      "_UIBatteryView",
+      "_PMLowPowerMode",
+      "_CDBatterySaver"
+    ],
+    "methods": [
+      "-batteryView",
+      "-toggleLowPower:",
+      "-getPowerMode",
+      "-setPowerMode:fromSource:",
+      "+batterySaver",
+      "-setPowerMode:error:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "LowPowerMode",
+      "CoreDuet"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.CarPlayApp",
+      "DashBoard"
+    ],
+    "prefs": "NSUserDefaults domain com.mtac.amp (keys enabled, showBolt, textStyle, fontSize, overrideColor*, useGesture, useStatsModule); Darwin notifications com.mtac.amp/preferences.changed (reload prefs) and com.mtac.amp/statusbar.changed (re-posted locally as AmpereUpdate).",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "16.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=14.0, Makefile TARGET 14.0; README claims iOS 14-16; code branches on kCFCoreFoundationVersionNumber_iOS_16_0 (XV vs XVI groups). rootless/roothide availability per README + Makefile roothide LDFLAGS; control Architecture iphoneos-arm (rootful)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy with notice. IOKit helpers leak the property dictionary and io_service_t (no IOObjectRelease) and would crash if a key is missing (CFNumberGetValue on NULL) — fix before reuse.",
+    "reuse_value": 4,
+    "disable_method": "Settings > Ampere > disable 'enabled' (hooks are only %init'ed when enabled at %ctor, so respring needed); or uninstall com.mtac.ampere.",
+    "test_method": "Enable 'useGesture', respring, tap the battery icon: the icon turns yellow and Settings > Battery shows Low Power Mode on.",
+    "known_issues": "Gesture added inside a getter (runs on every batteryView call; guarded by gestureRecognizers.count==0). Works only in processes that host the status bar and are allowed to change power mode (SpringBoard).",
+    "alternatives": [],
+    "comparison": "",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-STATUSBAR-AMPERE-IOS16STYLE-003",
+    "name_ko": "iOS 16 스타일 배터리 아이콘 (퍼센트 내부 표시, 색상 사용자화)",
+    "name_en": "iOS 16-style battery icon with percentage inside and custom fill colors",
+    "category": "statusbar",
+    "subcategories": [
+      "battery_charging",
+      "theming"
+    ],
+    "keywords": [
+      "배터리 퍼센트 아이콘 안",
+      "battery percentage inside icon",
+      "_UIBatteryView",
+      "_batteryFillColor",
+      "_currentlyShowsPercentage",
+      "percentageLabel",
+      "kCAFilterDestOut",
+      "배터리 색상",
+      "_UIStaticBatteryView",
+      "BCUIRowView"
+    ],
+    "summary": "On iOS 14/15 (group XV) _UIBatteryView is reshaped: line interspace 0, body fill at 40% label color, fill layer corner radius/masked corners, -_currentlyShowsPercentage YES, -_shouldShowBolt NO, -_updatePercentage sets font/size, appends an SF Symbol bolt via NSTextAttachment while charging and applies kCAFilterDestOut on the label layer for the cut-out text effect. -_batteryFillColor returns per-state colors (charging/low power/critical/standard) read from prefs dicts. +[_UIStatusBarBatteryItem staticIconDisplayIdentifier] is redirected so CC/iPad use the same style. On iOS 16 (group XVI) only _UIStaticBatteryView -setShowsPercentage: is forced and -_batteryTextIsCutout toggled. The BatteryCenter widget row (BCUIRowView) gets an extra _UIBatteryView overlay; a CarPlay variant restyles DashBoard.",
+    "call_flow": "%ctor (enabled) -> %init(Ampere) + XV|XVI (+AmpereCarPlay) -> _UIBatteryView -_updatePercentage/-fillLayer/-_batteryFillColor overrides; Darwin statusbar.changed -> NSNotification AmpereUpdate -> -_updateBatteryFillColor/-_updatePercentage",
+    "project": "MTACS/Ampere",
+    "commit": "059f2f6dcbf4c55b5fd343b96303603b5ee466ff",
+    "files": [
+      {
+        "path": "Ampere.xm",
+        "lines": "270-351",
+        "role": "fill colors, text color, BCUIRowView"
+      },
+      {
+        "path": "Ampere.xm",
+        "lines": "353-456",
+        "role": "iOS16 (XVI) and iOS14/15 (XV) groups"
+      },
+      {
+        "path": "Ampere.xm",
+        "lines": "458-546",
+        "role": "CarPlay variant"
+      },
+      {
+        "path": "Ampere.xm",
+        "lines": "650-695",
+        "role": "prefs + %ctor"
+      }
+    ],
+    "classes": [
+      "_UIBatteryView",
+      "_UIStaticBatteryView",
+      "_UIStatusBarBatteryItem",
+      "_UIStatusBarDataBatteryEntry",
+      "BCUIRowView"
+    ],
+    "methods": [
+      "-_batteryFillColor",
+      "-_batteryTextColor",
+      "-_updatePercentage",
+      "-fillLayer",
+      "-bodyShapeLayer",
+      "-_currentlyShowsPercentage",
+      "-_shouldShowBolt",
+      "+_lineWidthAndInterspaceForIconSize:",
+      "+staticIconDisplayIdentifier",
+      "-_configureBatteryViewIfNecessary",
+      "-setShowsPercentage:",
+      "-_batteryTextIsCutout"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "BatteryCenter",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.CarPlayApp",
+      "DashBoard"
+    ],
+    "prefs": "NSUserDefaults domain com.mtac.amp (keys enabled, showBolt, textStyle, fontSize, overrideColor*, useGesture, useStatsModule); Darwin notifications com.mtac.amp/preferences.changed (reload prefs) and com.mtac.amp/statusbar.changed (re-posted locally as AmpereUpdate).",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "16.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=14.0, Makefile TARGET 14.0; README claims iOS 14-16; code branches on kCFCoreFoundationVersionNumber_iOS_16_0 (XV vs XVI groups). rootless/roothide availability per README + Makefile roothide LDFLAGS; control Architecture iphoneos-arm (rootful)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy with notice. IOKit helpers leak the property dictionary and io_service_t (no IOObjectRelease) and would crash if a key is missing (CFNumberGetValue on NULL) — fix before reuse.",
+    "reuse_value": 4,
+    "disable_method": "Settings > Ampere > disable 'enabled' (hooks are only %init'ed when enabled at %ctor, so respring needed); or uninstall com.mtac.ampere.",
+    "test_method": "Enable Ampere, respring; status bar battery shows numeric percentage inside the glyph; plug in charger to see bolt + charging color.",
+    "known_issues": "Many hard-coded pixel offsets (iPad vs iPhone). iOS 16 path relies on stock percentage support only.",
+    "alternatives": [
+      "IOS-STATUSBAR-VBD-FILL-001",
+      "IOS-STATUSBAR-BBUDDY-ICON-001"
+    ],
+    "comparison": "All three hook _UIBatteryView. Ampere overrides drawing primitives (fillLayer, body, label) and is the most complete; VerticalBatteryDrain only re-frames fillLayer in Swift/Orion; BatteryBuddy hides the glyph and overlays images via associated objects with MSHookMessageEx (GPL).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-AMPERE-LPMSTATS-004",
+    "name_ko": "저전력 모드 CC 토글 길게 눌러 배터리 통계 확장 화면 표시",
+    "name_en": "Expanded battery stats view on long-press of Low Power CC toggle",
+    "category": "controlcenter",
+    "subcategories": [
+      "battery_charging"
+    ],
+    "keywords": [
+      "제어센터 저전력 모듈",
+      "LowPowerModule",
+      "CCUILowPowerModule",
+      "CCUIToggleViewController",
+      "CCUIContentModuleContainerViewController",
+      "expanded module",
+      "clickPresentationInteractionShouldPresent:",
+      "배터리 통계",
+      "길게 눌러 확장"
+    ],
+    "summary": "Adds an expanded (force-touch/long-press) state to Apple's stock Low Power toggle. iOS 14: hooks CCUIToggleViewController for CCUILowPowerModule — -viewDidLoad adds a hidden AMPStatsController child view, -shouldFinishTransitionToExpandedContentModule YES, preferredExpandedContentHeight/Width, -willTransitionToExpandedContentMode: swaps buttonView and stats view. iOS 15+: hooks CCUIContentModuleContainerViewController by moduleIdentifier com.apple.control-center.LowPowerModule — -clickPresentationInteractionShouldPresent: YES enables expansion, -transitionToExpandedMode: hides contentViewController.view and the _moduleMaterialView and shows the stats table.",
+    "call_flow": "long-press LowPower module -> CCUIContentModuleContainerViewController -clickPresentationInteractionShouldPresent: YES -> -transitionToExpandedMode:YES -> show tag 9999 AMPStatsController -> post AMPReloadStatsController",
+    "project": "MTACS/Ampere",
+    "commit": "059f2f6dcbf4c55b5fd343b96303603b5ee466ff",
+    "files": [
+      {
+        "path": "Ampere.xm",
+        "lines": "548-648",
+        "role": "BatteryInfo group"
+      },
+      {
+        "path": "Ampere.xm",
+        "lines": "115-235",
+        "role": "stats table VC"
+      }
+    ],
+    "classes": [
+      "CCUIToggleViewController",
+      "CCUILowPowerModule",
+      "CCUIContentModuleContainerViewController",
+      "CCUIContentModuleContentContainerView",
+      "MTMaterialView"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-shouldFinishTransitionToExpandedContentModule",
+      "-preferredExpandedContentHeight",
+      "-preferredExpandedContentWidth",
+      "-willTransitionToExpandedContentMode:",
+      "-clickPresentationInteractionShouldPresent:",
+      "-transitionToExpandedMode:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterUI",
+      "ControlCenterUIKit",
+      "MaterialKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.CarPlayApp",
+      "DashBoard"
+    ],
+    "prefs": "NSUserDefaults domain com.mtac.amp (keys enabled, showBolt, textStyle, fontSize, overrideColor*, useGesture, useStatsModule); Darwin notifications com.mtac.amp/preferences.changed (reload prefs) and com.mtac.amp/statusbar.changed (re-posted locally as AmpereUpdate).",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "16.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware>=14.0, Makefile TARGET 14.0; README claims iOS 14-16; code branches on kCFCoreFoundationVersionNumber_iOS_16_0 (XV vs XVI groups). rootless/roothide availability per README + Makefile roothide LDFLAGS; control Architecture iphoneos-arm (rootful)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy with notice. IOKit helpers leak the property dictionary and io_service_t (no IOObjectRelease) and would crash if a key is missing (CFNumberGetValue on NULL) — fix before reuse.",
+    "reuse_value": 4,
+    "disable_method": "Settings > Ampere > disable 'enabled' (hooks are only %init'ed when enabled at %ctor, so respring needed); or uninstall com.mtac.ampere.",
+    "test_method": "Enable 'useStatsModule', respring, long-press Low Power Mode in Control Center.",
+    "known_issues": "Version check uses string compare SYSTEM_VERSION_GREATER_THAN(@\"15.0\") (15.0 exactly falls to the iOS 14 path).",
+    "alternatives": [
+      "IOS-CONTROLCENTER-CCSUPPORT-PROVIDER-003"
+    ],
+    "comparison": "Ampere augments an existing Apple module (no CCSupport dependency) instead of shipping a new CC bundle; simpler to install but tied to private container VC internals.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,210 @@
+{
+  "id": "duraidabdul/Neptune",
+  "platform": "ios",
+  "curated": {
+    "name": "Neptune",
+    "summary": "iOS 12-13 fluid gesture interface for all devices: button remap, X-style status bar, safe-area insets, iOS 12.2 UI backports.",
+    "summary_ko": "iOS 12-13에서 모든 기기에 iPhone X 플루이드 제스처를 적용(버튼 리맵, X 상태바, 안전영역, PiP). LGPL. %group/%ctor 구성이 깔끔한 참고 코드.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "12.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "archs": [
+      "armv7",
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "com.duraidabdul.neptune"
+    ],
+    "categories": [
+      "gestures",
+      "statusbar",
+      "hardware_buttons"
+    ],
+    "features": [
+      "IOS-GESTURES-NEPTUNE-FLUID-001",
+      "IOS-STATUSBAR-NEPTUNE-MODERNSB-002",
+      "IOS-GESTURES-NEPTUNE-INSETS-003"
+    ],
+    "alternatives": [
+      "midnightchip/HomeGesture-Full",
+      "VitaTaf/HomeGesture",
+      "brian9206/HomeDockX"
+    ],
+    "notes": "Also contains many app-specific UI refinements (Wallet, Calendar, Maps, Castro) not recorded.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/duraidabdul/Neptune",
+      "owner": "duraidabdul",
+      "description": "Fluid SpringBoard for iOS 12",
+      "language": "Logos",
+      "license": "LGPL-3.0",
+      "stars": 104,
+      "forks": 41,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-01-18T22:39:39Z",
+      "created_at": "2019-02-06T04:12:23Z",
+      "default_branch": "master",
+      "size_kb": 3024,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "LGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "LGPL"
+    },
+    "source_available": true,
+    "analyzed_commit": "70e97127d49fdd2260a3c1e36dbbad53755963e9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1358,
+      "Header": 224,
+      "Objective-C": 70
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.duraidabdul.neptune"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "MobileGestalt",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "BSPlatform",
+      "CCUIHeaderPocketView",
+      "CompactMonthDividedListSwitchButton",
+      "MTLumaDodgePillView",
+      "MapsProgressButton",
+      "MediaControlsMasterVolumeSlider",
+      "MediaControlsRoutingButtonView",
+      "NCToggleControl",
+      "PKPaymentTransactionTableCell",
+      "SBAppSwitcherPageView",
+      "SBApplicationIcon",
+      "SBClickGestureRecognizer",
+      "SBDashBoardQuickActionsView",
+      "SBDashBoardTeachableMomentsContainerView",
+      "SBDockView",
+      "SBEditingDoneButton",
+      "SBFolderIconBackgroundView",
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions",
+      "SBIconView",
+      "SBLockHardwareButton",
+      "SBLockHardwareButtonActions",
+      "SBPressGestureRecognizer",
+      "SBReachabilityBackgroundView",
+      "SBReachabilitySettings",
+      "SBVolumeHardwareButton",
+      "SUPDimExternalImageViewButton",
+      "SUPTabsCardViewController",
+      "SpringBoard",
+      "TFNCustomTabBar",
+      "UAPopoverView",
+      "UIApplicationSceneSettings",
+      "UIInputWindowController",
+      "UIKeyboardDockView",
+      "UIKeyboardImpl",
+      "UISegmentedControl",
+      "UIStatusBarWindow",
+      "UIStatusBar_Base",
+      "UITabBar",
+      "UITableViewCell",
+      "UITableViewHeaderFooterView",
+      "UITextView",
+      "UITraitCollection",
+      "UIViewController",
+      "WFFloatingLayer",
+      "WGShortLookStyleButton",
+      "_UIRootWindow",
+      "_UIStatusBar",
+      "_UIStatusBarData",
+      "_UIStatusBarVisualProvider_iOS",
+      "_UITableViewCellSeparatorView"
+    ],
+    "hooked_class_count": 51,
+    "hook_method_count": 70,
+    "categories_auto": [
+      "hardware_buttons",
+      "statusbar",
+      "lockscreen",
+      "gestures",
+      "dock",
+      "multitasking"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "homescreen": 3,
+      "dock": 4,
+      "folders": 2,
+      "lockscreen": 5,
+      "statusbar": 11,
+      "controlcenter": 3,
+      "notifications": 2,
+      "gestures": 5,
+      "hardware_buttons": 14,
+      "multitasking": 4,
+      "floating_windows": 1,
+      "keyboard": 4,
+      "animations": 2,
+      "theming": 1,
+      "audio_media": 4,
+      "shortcuts": 2,
+      "app_tweaks_social": 1,
+      "widgets": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

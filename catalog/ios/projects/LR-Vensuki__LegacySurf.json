@@ -1,0 +1,117 @@
+{
+  "id": "LR-Vensuki/LegacySurf",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/LR-Vensuki/LegacySurf",
+      "owner": "LR-Vensuki",
+      "description": "Браузер Surf в стиле iOS 6: современный веб на старых iPhone, iPod и iPad через Chromium на компьютере. Форк seg6/surf",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-07T18:00:27Z",
+      "created_at": "2026-10-02T21:06:46Z",
+      "default_branch": "main",
+      "size_kb": 3460,
+      "topics": [
+        "browser",
+        "cydia",
+        "ios6",
+        "jailbreak",
+        "surf",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "Classes/quirc/LICENSE": "ISC"
+    },
+    "source_available": true,
+    "analyzed_commit": "582a4dba2f33fa56729e31dc04fa1dee76a00bdb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 2779,
+      "C": 6674,
+      "Objective-C": 16928
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [
+        "iphone:clang:8.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "8.0"
+      ],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application"
+      ],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "CFNetwork",
+      "CommonCrypto",
+      "CoreFoundation",
+      "CoreGraphics",
+      "CoreMedia",
+      "CoreVideo",
+      "ImageIO",
+      "MessageUI",
+      "OpenGLES",
+      "QuartzCore",
+      "Security",
+      "UIKit",
+      "arpa",
+      "libkern",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "theming",
+      "safari",
+      "ipados",
+      "system_utility"
+    ],
+    "category_scores": {
+      "theming": 1,
+      "safari": 1,
+      "files_packages": 2,
+      "ipados": 1,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

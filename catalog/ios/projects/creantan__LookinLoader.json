@@ -1,0 +1,166 @@
+{
+  "id": "creantan/LookinLoader",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "LookinLoader",
+    "summary": "Loads LookinServer (UI hierarchy inspector) into user-selected apps; shake menu for 2D/3D inspection and export.",
+    "summary_ko": "선택한 앱에 LookinServer(UI 계층 검사기)를 로드. 흔들기 메뉴로 2D/3D 검사·내보내기.",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "maintenance": "stale (2022-10)",
+    "code_quality": "low",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "8.0",
+    "ios_max": "13.x",
+    "ios_support": [
+      {
+        "range": "8-13",
+        "evidence": "developer_claim",
+        "source": "control Description"
+      }
+    ],
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "com.chinapyg.lookinloader"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "applist"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "debugging",
+      "dev_runtime"
+    ],
+    "features": [
+      "IOS-DEBUG-LOOKINLOADER-INJECT-001"
+    ],
+    "keywords": [
+      "Lookin",
+      "UI inspector",
+      "뷰 계층",
+      "debug"
+    ],
+    "license_verified": "GPL-3.0 (LICENSE); bundles third-party LookinServer binary",
+    "risk": "Bundled prebuilt binary (do not execute from sources/).",
+    "related": [
+      "FLEXTool/FLEX",
+      "ipadkid358/FLEXit"
+    ],
+    "alternatives": [
+      "FLEXTool/FLEX"
+    ],
+    "notes": "Rootless forks exist elsewhere; this repo is rootful."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/creantan/LookinLoader",
+      "owner": "creantan",
+      "description": "Lookin - iOS UI Debugging Tweak LookinLoader,Compatible with iOS 8~15",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 561,
+      "forks": 91,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-10-21T07:07:05Z",
+      "created_at": "2019-07-26T02:11:37Z",
+      "default_branch": "master",
+      "size_kb": 6260,
+      "topics": [
+        "ios12",
+        "jailbreak",
+        "lookin",
+        "lookinloader",
+        "tweak",
+        "ui"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "8b5c2e9cf3ec154d44dadaf1fdd4cbb4f6193c1a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 65
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.chinapyg.lookinloader"
+      ],
+      "theos_targets": [
+        "iphone:latest:9.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "9.0"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "applist",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UIResponder"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "debugging",
+      "settings_app",
+      "ipados",
+      "phone_messages",
+      "app_dev"
+    ],
+    "category_scores": {
+      "settings_app": 1,
+      "ipados": 1,
+      "debugging": 2,
+      "phone_messages": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

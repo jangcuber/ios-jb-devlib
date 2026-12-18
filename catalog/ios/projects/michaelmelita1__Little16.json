@@ -1,0 +1,143 @@
+{
+  "id": "michaelmelita1/Little16",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Enables iPhone X-style home gestures on home-button iPhones (README: iOS 15-26?, tested 6S/7/8).",
+    "summary_ko": "홈 버튼 아이폰에서 iPhone X 제스처 활성화(README: iOS 15~26?).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "gestures",
+      "multitasking"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). No LICENSE -> reference-only. Off-group (gestures); Tweak.xm 195 lines."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/michaelmelita1/Little16",
+      "owner": "michaelmelita1",
+      "description": "A iPhone X Gestures tweak built for  iPhone 8 for iOS 16",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 6,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-23T15:01:35Z",
+      "created_at": "2026-08-08T22:07:53Z",
+      "default_branch": "main",
+      "size_kb": 83,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "4c7ad7cacb6804fa25ef63c797966769f6f4d41d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 196
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.michaelmelita1.little16"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CCSControlCenterDefaults",
+      "CSFullscreenNotificationView",
+      "CSQuickActionsView",
+      "CSQuickActionsViewController",
+      "NCNotificationListView",
+      "SBControlCenterController",
+      "SBFHomeGrabberSettings",
+      "SBFloatingDockController",
+      "SBFloatingDockDefaults",
+      "SBFloatingDockSuggestionsModel",
+      "SBFloatingDockSuggestionsViewController",
+      "SBHomeGestureSettings",
+      "SBIconListGridLayoutConfiguration",
+      "SBIconListView",
+      "UIWindow",
+      "_UIStatusBarVisualProvider_iOS"
+    ],
+    "hooked_class_count": 16,
+    "hook_method_count": 27,
+    "categories_auto": [
+      "dock",
+      "ipados",
+      "floating_windows",
+      "lockscreen",
+      "homescreen",
+      "controlcenter"
+    ],
+    "category_scores": {
+      "homescreen": 4,
+      "dock": 9,
+      "lockscreen": 5,
+      "statusbar": 3,
+      "controlcenter": 4,
+      "notifications": 3,
+      "gestures": 3,
+      "actions_automation": 1,
+      "floating_windows": 8,
+      "ipados": 9,
+      "location_time": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

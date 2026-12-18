@@ -1,0 +1,207 @@
+{
+  "id": "LiveContainer/LiveExec32",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/LiveContainer/LiveExec32",
+      "owner": "LiveContainer",
+      "description": "Run 32-bit binaries on 64-bit iOS by passing through syscalls",
+      "language": "Objective-C",
+      "license": "Apache-2.0",
+      "stars": 359,
+      "forks": 36,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-20T14:36:06Z",
+      "created_at": "2025-01-26T09:48:11Z",
+      "default_branch": "dev",
+      "size_kb": 5384,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "d38512922fee7f32e8b98327ac9f971f557b780d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C++": 37667,
+      "Header": 7868,
+      "Objective-C": 66647,
+      "C++": 26107,
+      "C": 19546,
+      "Logos": 444
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.kdt.liveexec32"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:10.3",
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "10.3",
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5",
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7s"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "framework",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "gdbstub",
+        "mobilesubstrate",
+        "objc.A"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "installd",
+        "trollstorehelper"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFAudio",
+      "AVFoundation",
+      "AVKit",
+      "Accelerate",
+      "Accounts",
+      "AdSupport",
+      "AddressBook",
+      "AddressBookUI",
+      "AssetsLibrary",
+      "AudioToolbox",
+      "CFNetwork",
+      "CallKit",
+      "CloudKit",
+      "CommonCrypto",
+      "Contacts",
+      "CoreBluetooth",
+      "CoreData",
+      "CoreFoundation",
+      "CoreGraphics",
+      "CoreImage",
+      "CoreLocation",
+      "CoreMIDI",
+      "CoreMedia",
+      "CoreMotion",
+      "CoreSpotlight",
+      "CoreTelephony",
+      "CoreText",
+      "CoreVideo",
+      "EventKit",
+      "ExternalAccessory",
+      "GLKit",
+      "GameController",
+      "GameKit",
+      "HealthKit",
+      "HomeKit",
+      "ImageIO",
+      "Intents",
+      "JavaScriptCore",
+      "LC32",
+      "LocalAuthentication",
+      "MapKit",
+      "MediaPlayer",
+      "MessageUI",
+      "Messages",
+      "Metal",
+      "MetalKit",
+      "MetalPerformanceShaders",
+      "MobileCoreServices",
+      "ModelIO",
+      "MultipeerConnectivity",
+      "NetworkExtension",
+      "NewsstandKit",
+      "OpenAL",
+      "OpenGLES",
+      "PassKit",
+      "Photos",
+      "PushKit",
+      "QuartzCore",
+      "ReplayKit",
+      "SafariServices",
+      "SceneKit",
+      "Security",
+      "Social",
+      "StoreKit",
+      "SystemConfiguration",
+      "UIKit",
+      "UserNotifications",
+      "UserNotificationsUI",
+      "VideoSubscriberAccount",
+      "WatchConnectivity",
+      "WatchKit",
+      "WebKit",
+      "arpa",
+      "dispatch",
+      "dynarmic",
+      "iAd",
+      "installd",
+      "libkern",
+      "mach",
+      "malloc",
+      "net",
+      "netinet",
+      "objc",
+      "os",
+      "sys",
+      "uuid",
+      "xpc"
+    ],
+    "hooked_classes": [
+      "MIExecutableBundle",
+      "MIInstallableBundle",
+      "SBHIconViewApplicationShortcutsContextMenuProvider",
+      "SBIconView"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "homescreen",
+      "phone_messages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 4,
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

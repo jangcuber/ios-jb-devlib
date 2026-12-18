@@ -1,0 +1,102 @@
+{
+  "id": "MeloDreek/Music-Tag-Editor",
+  "platform": "ios",
+  "curated": {
+    "name": "Music-Tag-Editor",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "summary": "Swift music tag editor controller (single file).",
+    "summary_ko": "Swift 음악 태그 편집 컨트롤러 (단일 파일).",
+    "categories": [
+      "music",
+      "files_packages"
+    ],
+    "notes": "Single Swift file; no build files. MIT.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/MeloDreek/Music-Tag-Editor",
+      "owner": "MeloDreek",
+      "description": "The Ultimate Music Tag Editor for Every Music Enthusiast!  Seamlessly supporting a wide range of formats, including FLAC, WAV, MP3, M4A, DSD, OGG, AIFF, and more, this powerful app makes managing music tags as effortless as sipping water. From editing album covers to tweaking lyrics, experience blazing-fast performance down to the millisecond!",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 8,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-04-30T06:09:59Z",
+      "created_at": "2024-12-11T07:40:35Z",
+      "default_branch": "main",
+      "size_kb": 39,
+      "topics": [
+        "ios",
+        "macos",
+        "mp3-tag-editor",
+        "mp3tag",
+        "music-tag-editor",
+        "music-tagger",
+        "musictag",
+        "offline-music",
+        "offline-music-player",
+        "swift",
+        "taglib"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "3bdae54f1bd3a7fc66b4031cac641b2cb661ed24",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 850
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "audio_media",
+      "battery_charging",
+      "music",
+      "siri_search"
+    ],
+    "category_scores": {
+      "battery_charging": 1,
+      "audio_media": 2,
+      "music": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

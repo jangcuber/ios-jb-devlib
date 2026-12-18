@@ -1,0 +1,133 @@
+{
+  "id": "NightwindDev/LockButtonX",
+  "platform": "ios",
+  "curated": {
+    "name": "LockButtonX",
+    "summary": "Side button long-press shows power menu (Orion/Swift).",
+    "summary_ko": "측면 버튼 길게 누르면 Siri 대신 전원 메뉴(MIT, Orion Swift 최소 예제).",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "12.2",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.nightwind.lockbuttonx"
+    ],
+    "categories": [
+      "hardware_buttons"
+    ],
+    "features": [
+      "IOS-HWBTN-LOCKBUTTONX-LONGPRESS-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/LockButtonX",
+      "owner": "NightwindDev",
+      "description": "Simple tweak to remap the long press of the power button on notched devices to the power menu instead of Siri.",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 11,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-08-26T21:46:18Z",
+      "created_at": "2024-08-26T21:38:39Z",
+      "default_branch": "main",
+      "size_kb": 172,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "swift",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "245ad3658311941bb3753170f80c5ccde1faa189",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 106,
+      "Objective-C": 9,
+      "Header": 22
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.lockbuttonx"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:12.2"
+      ],
+      "min_ios_from_target": [
+        "12.2"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "${ORION}",
+        "firmware"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": true,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Orion",
+      "SpringBoard"
+    ],
+    "hooked_classes": [
+      "SBLockHardwareButtonActions"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "hardware_buttons",
+      "homescreen",
+      "gestures",
+      "battery_charging",
+      "siri_search"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "gestures": 1,
+      "hardware_buttons": 3,
+      "battery_charging": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

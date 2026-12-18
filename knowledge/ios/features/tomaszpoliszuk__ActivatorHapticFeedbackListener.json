@@ -1,0 +1,87 @@
+[
+  {
+    "id": "IOS-HAPTICS-AHFL-LISTENERS-001",
+    "name_ko": "Activator 리스너로 햅틱 9종 제공 (Impact 5종 + Notification 3종 + Selection)",
+    "name_en": "Activator listeners for 9 haptic types (5 impact, 3 notification, selection)",
+    "category": "haptics",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "Activator listener",
+      "액티베이터 리스너",
+      "햅틱 액션",
+      "LAListener activator:receiveEvent:",
+      "registerListener:forName:",
+      "UINotificationFeedbackGenerator",
+      "UISelectionFeedbackGenerator",
+      "UIImpactFeedbackStyleRigid"
+    ],
+    "summary": "Nine NSObject<LAListener> classes, each registering itself in +load via [[LAActivator sharedInstance] registerListener:[self new] forName:@\"com.tomaszpoliszuk.activatorhapticfeedbacklistener.<type>\"] and in -activator:receiveEvent: firing UIImpactFeedbackGenerator (light/medium/heavy/soft/rigid), UINotificationFeedbackGenerator (success/warning/error) or UISelectionFeedbackGenerator. Template for exposing actions to Activator.",
+    "project": "tomaszpoliszuk/ActivatorHapticFeedbackListener",
+    "commit": "70ae26a481f567967d436600b0af98e32cfd3882",
+    "files": [
+      {
+        "path": "ActivatorHapticFeedbackListener.xm",
+        "lines": "19-191",
+        "role": "listeners"
+      }
+    ],
+    "classes": [
+      "LAActivator",
+      "LAEvent",
+      "UIImpactFeedbackGenerator",
+      "UINotificationFeedbackGenerator",
+      "UISelectionFeedbackGenerator"
+    ],
+    "methods": [
+      "-registerListener:forName:",
+      "-activator:receiveEvent:",
+      "-impactOccurred",
+      "-notificationOccurred:",
+      "-selectionChanged"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "libactivator"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 13.0 (soft/rigid styles need iOS 13)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libactivator"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: code reused must be released under GPL-3.0 with source; re-implement the idea if you want another licence.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Assign listener to an Activator event.",
+    "known_issues": "Manual retain/release (MRC) code; generator created per event.",
+    "alternatives": [
+      "IOS-HAPTICS-HAPTIX-ENGINE-001",
+      "IOS-HWBTN-DVIRTUALHOME-TOUCHID-001",
+      "IOS-MULTITASK-WITCHER-KILLAPPS-002",
+      "IOS-ACTIONS-LIBTRIGGR-API-001"
+    ],
+    "comparison": "Haptic implementations: UIImpactFeedbackGenerator / UINotificationFeedbackGenerator / UISelectionFeedbackGenerator (public; HaptiX with 50 ms debounce and per-trigger style, Activator listener, Witcher, ding) vs. private AudioServicesPlaySystemSoundWithVibration(kSystemSoundID_Vibrate, nil, {VibePattern, Intensity}) (DVirtualHome: custom duration/intensity, also works on non-Taptic devices, but private and deprecated behaviour). Prefer UIFeedbackGenerator on the main queue; create once and call prepare ahead for latency-sensitive triggers; add a debounce like HaptiX when hooking high-frequency events. For exposing actions: Activator LAListener (rootful legacy) vs. libtriggr/Triggr API (rootless/roothide, iOS 15+).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

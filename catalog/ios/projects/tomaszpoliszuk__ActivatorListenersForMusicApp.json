@@ -1,0 +1,131 @@
+{
+  "id": "tomaszpoliszuk/ActivatorListenersForMusicApp",
+  "platform": "ios",
+  "curated": {
+    "name": "ActivatorListenersForMusicApp",
+    "summary": "Activator actions for music commands.",
+    "summary_ko": "Activator용 음악 제어 액션(GPL-3.0). 미디어 명령 번호 참고.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "12.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.tomaszpoliszuk.activatorlistenersformusicapp"
+    ],
+    "categories": [
+      "audio_media",
+      "actions_automation"
+    ],
+    "features": [
+      "IOS-AUDIO-AL4MUSIC-MEDIACMDS-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tomaszpoliszuk/ActivatorListenersForMusicApp",
+      "owner": "tomaszpoliszuk",
+      "description": "Activator Listeners for Music app",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 5,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-12-10T23:28:29Z",
+      "created_at": "2020-10-01T22:52:37Z",
+      "default_branch": "master",
+      "size_kb": 57,
+      "topics": [
+        "activator",
+        "activator-listeners",
+        "ios",
+        "ipad",
+        "iphone",
+        "jailbreak",
+        "libactivator",
+        "libactivator-listeners",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "dcfdc6ed097ac22b920a343af9ab24cfa0ba0dd1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 302
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tomaszpoliszuk.activatorlistenersformusicapp"
+      ],
+      "theos_targets": [
+        "iphone:clang::9.0"
+      ],
+      "min_ios_from_target": [
+        "9.0"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "libactivator",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "libactivator"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "actions_automation",
+      "audio_media",
+      "music",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "audio_media": 1,
+      "music": 1,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

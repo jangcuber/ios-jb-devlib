@@ -1,0 +1,95 @@
+{
+  "id": "tjkr0wn/xnu_gym",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "pongoOS module re-introducing patched XNU vulnerabilities.",
+    "summary_ko": "XNU에 패치된 취약점을 다시 넣는 pongoOS 모듈",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "debugging"
+    ],
+    "license_verified": "MIT (GitHub)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "exploit",
+    "notes": "RESTRICTED reference (XNU exploitation training material (research reference)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "features": [],
+    "restricted": "XNU exploitation training material (research reference)",
+    "policy_history": "Policy: excluded from the library (no feature records). Vulnerability/exploit research tooling."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tjkr0wn/xnu_gym",
+      "owner": "tjkr0wn",
+      "description": "xnu_gym is a pongoOS module that patches XNU to reintroduce previously known and patched vulnerabilities. This is an easy way to practice kernel exploitation and jailbreak development!",
+      "language": "C",
+      "license": "MIT",
+      "stars": 59,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-06-17T03:07:10Z",
+      "created_at": "2020-09-08T02:13:16Z",
+      "default_branch": "master",
+      "size_kb": 125,
+      "topics": [
+        "exploitation",
+        "ios-kernel",
+        "jailbreak",
+        "userspace",
+        "xnu-gym"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "13cdc256b6ec9332a534939e042579dae498e1a3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 418,
+      "Header": 357
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "system_utility"
+    ],
+    "category_scores": {
+      "system_utility": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

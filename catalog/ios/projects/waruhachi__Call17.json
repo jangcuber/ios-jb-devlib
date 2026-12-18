@@ -1,0 +1,94 @@
+{
+  "id": "waruhachi/Call17",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/waruhachi/Call17",
+      "owner": "waruhachi",
+      "description": "Backport of the iOS 17 call screen for iOS 14-16",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-07-10T15:52:33Z",
+      "created_at": "2025-07-09T15:34:20Z",
+      "default_branch": "main",
+      "size_kb": 13,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "5ee08048a73941221bc3b337ae6019c900a54325",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 79,
+      "Header": 41
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "moe.waru.call17"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootful",
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.InCallService"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "PHAudioCallViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "phone_messages",
+      "photos"
+    ],
+    "category_scores": {
+      "photos": 2,
+      "phone_messages": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,557 @@
+[
+  {
+    "id": "IOS-SYSUTIL-ZEBRA-ROOTCMD-001",
+    "name_ko": "ZBCommand: posix_spawn 래퍼 (persona root / supersling, CYDIA finish fd)",
+    "name_en": "ZBCommand posix_spawn wrapper with persona root (iOS 13+) or supersling, and CYDIA finish fd",
+    "category": "system_utility",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "ZBCommand",
+      "supersling",
+      "posix_spawnattr_set_persona_np",
+      "CYDIA=fd 1",
+      "finish fd",
+      "root 명령 실행",
+      "APT::Keep-Fds",
+      "proc_pidpath",
+      "st_ino parent check"
+    ],
+    "summary": "ZBCommand resolves the command to an absolute path, builds argv/envp (PATH from ZBDevice.path with jb prefix first; when useFinishFd, env CYDIA='<fd> 1' and `-oAPT::Keep-Fds::=<fd>` inserted after the apt binary), creates stdout/stderr(/finish) pipes via posix_spawn_file_actions, and on iOS 13+ runs as root with posix_spawnattr_set_persona_np(99)/uid 0/gid 0. Pre-13 it prepends the bundled `supersling` setuid helper, which refuses iOS 13+, calls libjailbreak jb_oneshot_fix_setuid_now/entitle_now when present, and only proceeds if the parent process binary (proc_pidpath) has the same st_dev/st_ino as Zebra.app/Zebra. Output is read by serial dispatch sources and forwarded to a delegate.",
+    "call_flow": "ZBCommand -initWithCommand:arguments:root:delegate: -> setAsRoot (pre-13: command=supersling) -> setUseFinishFd -> -execute -> posix_spawn(attr persona) -> dispatch_source reads -> delegate receivedData/finishData -> waitpid",
+    "project": "zbrateam/Zebra",
+    "commit": "e2f3c2725db8f98989ffd892c5913a58fb34fa70",
+    "files": [
+      {
+        "path": "Zebra/Console/ZBCommand.m",
+        "lines": "126-320",
+        "role": "command setup + spawn"
+      },
+      {
+        "path": "utils/supersling.c",
+        "lines": "1-89",
+        "role": "setuid helper with parent inode check"
+      }
+    ],
+    "classes": [
+      "ZBCommand"
+    ],
+    "methods": [
+      "+execute:withArguments:asRoot:",
+      "-initWithCommand:arguments:root:delegate:",
+      "-setAsRoot:",
+      "-setUseFinishFd:",
+      "-execute"
+    ],
+    "functions": [
+      "posix_spawn",
+      "posix_spawnattr_set_persona_np",
+      "posix_spawnattr_set_persona_uid_np",
+      "proc_pidpath",
+      "setuid",
+      "dlsym"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "Zebra.app",
+      "apt/dpkg/uicache child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "9.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 9.0), Tag compatible::9.0-26.0 (developer claim in control). Makefile builds rootless (THEOS_PACKAGE_SCHEME=rootless, iphoneos-arm64) and rootful (armv7 arm64, iphoneos-arm); INSTALL_PREFIX compiled in. Code gates: iOS 13+ persona spawn vs supersling, iOS 11+ sbreload/ldrestart, iOS 14+ userspace reboot.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dpkg",
+      "apt",
+      "uikittools"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes the derived tweak GPL-3.0. Use 'adapt' only for a GPL project; otherwise re-implement from the described mechanism (or use the BSD-licensed Sileo equivalents).",
+    "reuse_value": 3,
+    "disable_method": "n/a",
+    "test_method": "[ZBCommand execute:@\"id\" withArguments:@[] asRoot:YES] on device.",
+    "known_issues": "Persona spawn requires jailbreak-granted entitlements.",
+    "alternatives": [
+      "IOS-SYSUTIL-SILEO-ROOTSPAWN-005"
+    ],
+    "comparison": "Same design as Sileo (persona on 13+, setuid helper before); Zebra's helper compares inode/device of the parent binary (robust against path tricks), Sileo compares realpath strings.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-ZEBRA-QUEUE-002",
+    "name_ko": "설치 대기열을 단계별 apt/dpkg 명령으로 변환 (필수 패키지 제거는 dpkg)",
+    "name_en": "Turn the install queue into staged apt/dpkg commands (dpkg for essential removals)",
+    "category": "files_packages",
+    "subcategories": [],
+    "keywords": [
+      "ZBQueue tasksToPerform",
+      "dpkg --force-remove-essential",
+      "apt -yqf",
+      "패키지 설치 대기열",
+      "install queue",
+      "ZBStage",
+      "dpkg -i",
+      "--force-confdef"
+    ],
+    "summary": "tasksToPerform emits an array alternating stage markers (@[@(ZBStageRemove)]) and argv arrays. Base command is `apt -yqf --allow-downgrades --allow-change-held-packages -oApt::Get::HideAutoRemove=true -oquiet::NoProgress=true -oDir::State::lists=/var/empty -oDpkg::Options::=--force-confdef/--force-confnew`, or `dpkg --force-confdef --force-confnew` when apt is missing or a package ignores dependencies. Removals of Essential/Required packages use `dpkg -r --force-remove-essential [--force-depends] --`; removing Zebra itself is deferred. ZBConsoleViewController executes each command with the finish fd, tracks stage, collects app bundle paths for uicache, and maps finish options (close/respring/reboot) after completion.",
+    "call_flow": "Queue -> ZBConsoleViewController -performTasks -> [queue tasksToPerform] -> per stage: ZBCommand(apt|dpkg args, root, finishFd) -> finishTasks -> updateIconCaches / restartSpringBoard / restartDevice",
+    "project": "zbrateam/Zebra",
+    "commit": "e2f3c2725db8f98989ffd892c5913a58fb34fa70",
+    "files": [
+      {
+        "path": "Zebra/Queue/ZBQueue.m",
+        "lines": "229-390",
+        "role": "command list generation"
+      },
+      {
+        "path": "Zebra/Console/ZBConsoleViewController.m",
+        "lines": "223-345",
+        "role": "task execution"
+      },
+      {
+        "path": "Zebra/Console/ZBConsoleViewController.m",
+        "lines": "426-505",
+        "role": "finish actions + stages"
+      }
+    ],
+    "classes": [
+      "ZBQueue",
+      "ZBConsoleViewController",
+      "ZBCommand"
+    ],
+    "methods": [
+      "-tasksToPerform",
+      "-performTasks",
+      "-finishTasks",
+      "-updateStage:",
+      "-updateIconCaches"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "Zebra.app",
+      "apt/dpkg/uicache child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "9.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 9.0), Tag compatible::9.0-26.0 (developer claim in control). Makefile builds rootless (THEOS_PACKAGE_SCHEME=rootless, iphoneos-arm64) and rootful (armv7 arm64, iphoneos-arm); INSTALL_PREFIX compiled in. Code gates: iOS 13+ persona spawn vs supersling, iOS 11+ sbreload/ldrestart, iOS 14+ userspace reboot.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dpkg",
+      "apt",
+      "uikittools"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes the derived tweak GPL-3.0. Use 'adapt' only for a GPL project; otherwise re-implement from the described mechanism (or use the BSD-licensed Sileo equivalents).",
+    "reuse_value": 3,
+    "disable_method": "n/a",
+    "test_method": "Queue install + removal; console shows separate stages.",
+    "known_issues": "Stage markers are encoded as single-element arrays (fragile format).",
+    "alternatives": [
+      "IOS-FILESPKG-SILEO-APTINSTALL-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-ZEBRA-PARSEL-003",
+    "name_ko": "Packages/Release 파일을 C로 파싱해 SQLite에 적재 (Parsel)",
+    "name_en": "Parse Packages/Release files in C and import into SQLite (Parsel)",
+    "category": "files_packages",
+    "subcategories": [],
+    "keywords": [
+      "parsel",
+      "importPackagesToDatabase",
+      "sqlite3_prepare_v2",
+      "Packages 파싱 sqlite",
+      "패키지 DB",
+      "BEGIN TRANSACTION",
+      "vercmp",
+      "parseControlLine",
+      "REPOS PACKAGES tables"
+    ],
+    "summary": "parsel.c defines REPOS/PACKAGES/UPDATES schemas (needsMigration compares the stored CREATE TABLE text), parses control stanzas line by line (parseControlLine handles multiline Description and Depends buffers, splitNameAndEmail for Author/Maintainer, package id validation) into a small dict, and binds each package to a prepared INSERT inside a single transaction. update mode keeps LASTSEEN timestamps to detect new packages; isSourceSecure checks https. vercmp.c implements dpkg version ordering.",
+    "call_flow": "ZBDatabaseManager refresh -> importSourceToDatabase(Release) -> importPackagesToDatabase(Packages path, db, sourceID) -> fgets loop -> parseControlLine -> bindPackage -> sqlite3_step -> COMMIT",
+    "project": "zbrateam/Zebra",
+    "commit": "e2f3c2725db8f98989ffd892c5913a58fb34fa70",
+    "files": [
+      {
+        "path": "Zebra/Parsel/parsel.c",
+        "lines": "104-200",
+        "role": "schemas + migration"
+      },
+      {
+        "path": "Zebra/Parsel/parsel.c",
+        "lines": "391-677",
+        "role": "package binding + import/update"
+      },
+      {
+        "path": "Zebra/Parsel/vercmp.c",
+        "lines": "1-154",
+        "role": "version compare"
+      }
+    ],
+    "classes": [
+      "ZBDatabaseManager"
+    ],
+    "methods": [
+      "-parseSources:",
+      "-importLocalPackages"
+    ],
+    "functions": [
+      "importPackagesToDatabase",
+      "updatePackagesInDatabase",
+      "importSourceToDatabase",
+      "parseControlLine",
+      "sqlite3_prepare_v2",
+      "compare"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "Zebra.app",
+      "apt/dpkg/uicache child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "9.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 9.0), Tag compatible::9.0-26.0 (developer claim in control). Makefile builds rootless (THEOS_PACKAGE_SCHEME=rootless, iphoneos-arm64) and rootful (armv7 arm64, iphoneos-arm); INSTALL_PREFIX compiled in. Code gates: iOS 13+ persona spawn vs supersling, iOS 11+ sbreload/ldrestart, iOS 14+ userspace reboot.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dpkg",
+      "apt",
+      "uikittools"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes the derived tweak GPL-3.0. Use 'adapt' only for a GPL project; otherwise re-implement from the described mechanism (or use the BSD-licensed Sileo equivalents).",
+    "reuse_value": 3,
+    "disable_method": "n/a",
+    "test_method": "Run parser on a sample Packages file into a temp sqlite db.",
+    "known_issues": "Fixed 2048-byte line buffer and fixed long-description/depends buffers truncate oversize fields.",
+    "alternatives": [
+      "IOS-FILESPKG-SILEO-CONTROLPARSE-004"
+    ],
+    "comparison": "Sileo keeps parsed packages in memory (Swift dictionaries from a C parser); Zebra persists to SQLite for fast search/browse at the cost of migrations.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SYSUTIL-ZEBRA-RESPRING-004",
+    "name_ko": "리스프링/재부팅/uicache 단계적 폴백 (sbreload→launchctl→killall, userspace reboot→ldrestart→reboot)",
+    "name_en": "Respring / reboot / uicache helpers with fallback chains (sbreload, launchctl, killall; userspace reboot, ldrestart)",
+    "category": "system_utility",
+    "subcategories": [
+      "springboard"
+    ],
+    "keywords": [
+      "sbreload",
+      "launchctl stop com.apple.backboardd",
+      "killall backboardd",
+      "launchctl reboot userspace",
+      "ldrestart",
+      "uicache -p",
+      "리스프링",
+      "재부팅",
+      "respring helper",
+      "userspace reboot"
+    ],
+    "summary": "restartSpringBoard tries `sbreload` (iOS 11+, non-root), then `launchctl stop com.apple.backboardd` as root, then `killall -9 backboardd`, else shows an error. restartDevice tries `launchctl reboot userspace` when supportsUserspaceReboot (any detected iOS 14+ jailbreak, or checkra1n/Chimera/Odyssey/Amethyst), else `sync`+`ldrestart` (iOS 11+), then `reboot`. uicache: runs `uicache` with given args or `-a`. All via ZBCommand; skipped in simulation mode (simulator or broken su/sling).",
+    "call_flow": "finish option restart -> ZBDevice +restartSpringBoard -> ZBCommand execute sbreload || launchctl stop backboardd (root) || killall -9 backboardd",
+    "project": "zbrateam/Zebra",
+    "commit": "e2f3c2725db8f98989ffd892c5913a58fb34fa70",
+    "files": [
+      {
+        "path": "Zebra/ZBDevice.m",
+        "lines": "66-97",
+        "role": "simulation + userspace reboot support"
+      },
+      {
+        "path": "Zebra/ZBDevice.m",
+        "lines": "249-311",
+        "role": "respring/reboot/uicache chains"
+      }
+    ],
+    "classes": [
+      "ZBDevice",
+      "ZBCommand"
+    ],
+    "methods": [
+      "+restartSpringBoard",
+      "+restartDevice",
+      "+uicache:observer:",
+      "+supportsUserspaceReboot",
+      "+needsSimulation"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "Zebra.app",
+      "apt/dpkg/uicache child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "9.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 9.0), Tag compatible::9.0-26.0 (developer claim in control). Makefile builds rootless (THEOS_PACKAGE_SCHEME=rootless, iphoneos-arm64) and rootful (armv7 arm64, iphoneos-arm); INSTALL_PREFIX compiled in. Code gates: iOS 13+ persona spawn vs supersling, iOS 11+ sbreload/ldrestart, iOS 14+ userspace reboot.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dpkg",
+      "apt",
+      "uikittools"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes the derived tweak GPL-3.0. Use 'adapt' only for a GPL project; otherwise re-implement from the described mechanism (or use the BSD-licensed Sileo equivalents).",
+    "reuse_value": 4,
+    "disable_method": "n/a (user-triggered).",
+    "test_method": "Call from a test build on device (requires approval to respring).",
+    "known_issues": "Killing backboardd is harsher than sbreload; ldrestart unloads all daemons.",
+    "alternatives": [
+      "IOS-SYSUTIL-CEPHEI-RESPRING-005",
+      "IOS-SYSUTIL-SILEO-UICACHE-007"
+    ],
+    "comparison": "Cephei's FBSSystemService relaunch needs no root/binaries but only resprings; Zebra's chain covers reboot/userspace reboot and survives API changes by trying several tools.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-BACKUP-ZEBRA-SOURCES-005",
+    "name_ko": "저장소 목록 내보내기/가져오기 (.list deb 형식, .sources deb822 형식)",
+    "name_en": "Export/import repository lists (.list one-line and .sources deb822 formats)",
+    "category": "backup_restore",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "sources.list",
+      "deb822 .sources",
+      "저장소 백업",
+      "repo list export",
+      "import sources",
+      "UIActivityViewController",
+      "ZBBaseSource baseSourcesFromList",
+      "저장소 목록 복원"
+    ],
+    "summary": "baseSourcesFromList:error: reads a file: `.list` → one `deb <uri> <dist> [components]` line per source (comments skipped, initFromSourceLine:), `.sources` → blank-line separated deb822 stanzas (Types/URIs/Suites/Components via initFromSourceGroup:). exportSources shares the app's sources.list file through UIActivityViewController; opening a .list file URL at launch during migration replaces the sources.list and triggers a refresh (ZBRefreshViewController initWithDropTables:).",
+    "call_flow": "Sources tab share button -> exportSources -> UIActivityViewController(sourcesListURL) ; import: open *.list -> configureWindow:withLaunchURL: -> move to sourcesListPath -> refresh",
+    "project": "zbrateam/Zebra",
+    "commit": "e2f3c2725db8f98989ffd892c5913a58fb34fa70",
+    "files": [
+      {
+        "path": "Zebra/Tabs/Sources/Helpers/ZBBaseSource.m",
+        "lines": "40-180",
+        "role": "list parsing (.list/.sources)"
+      },
+      {
+        "path": "Zebra/Tabs/Sources/Controllers/ZBSourceListTableViewController.m",
+        "lines": "290-295",
+        "role": "export share sheet"
+      },
+      {
+        "path": "Zebra/ZBAppDelegate.m",
+        "lines": "214-236",
+        "role": "import on launch"
+      }
+    ],
+    "classes": [
+      "ZBBaseSource",
+      "ZBSourceListTableViewController",
+      "UIActivityViewController",
+      "ZBAppDelegate"
+    ],
+    "methods": [
+      "+baseSourcesFromList:error:",
+      "-initFromSourceLine:",
+      "-initFromSourceGroup:",
+      "-exportSources",
+      "+configureWindow:withLaunchURL:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "Zebra.app",
+      "apt/dpkg/uicache child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "9.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 9.0), Tag compatible::9.0-26.0 (developer claim in control). Makefile builds rootless (THEOS_PACKAGE_SCHEME=rootless, iphoneos-arm64) and rootful (armv7 arm64, iphoneos-arm); INSTALL_PREFIX compiled in. Code gates: iOS 13+ persona spawn vs supersling, iOS 11+ sbreload/ldrestart, iOS 14+ userspace reboot.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dpkg",
+      "apt",
+      "uikittools"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes the derived tweak GPL-3.0. Use 'adapt' only for a GPL project; otherwise re-implement from the described mechanism (or use the BSD-licensed Sileo equivalents).",
+    "reuse_value": 3,
+    "disable_method": "n/a",
+    "test_method": "Export the list, edit, re-import via Files 'Open in Zebra'.",
+    "known_issues": "Import path only runs when DB needs migration at launch.",
+    "alternatives": [],
+    "comparison": "Covers repo lists only; tweak-list/package backups are in other projects (e.g. L1ghtmann/IAmLazy).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SYSUTIL-ZEBRA-ENV-006",
+    "name_ko": "부트스트랩·prefix 감지와 안전한 PATH 구성, apt/dpkg 선택",
+    "name_en": "Bootstrap/prefix detection, safe PATH construction and apt vs dpkg selection",
+    "category": "system_utility",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "INSTALL_PREFIX",
+      "isPrefixed",
+      "procursus_strapped",
+      "ZBBootstrap",
+      "PATH 구성",
+      "/var/jb/usr/bin/apt",
+      "packageManagementBinary",
+      "Telesphoreo stash",
+      "rootless 감지"
+    ],
+    "summary": "+load sets isPrefixed from the compile-time INSTALL_PREFIX, detects Procursus via $(prefix)/.procursus_strapped (iOS 11+, else Elucubratus), Telesphoreo on older iOS (with /var/stash detection). path builds [prefix/usr/sbin, prefix/usr/bin, prefix/sbin, prefix/bin] + system dirs; packageManagementBinary picks $(prefix)/usr/bin/apt if present else dpkg. needsSimulation is true in the simulator or when su/sling is broken (isSlingshotBroken).",
+    "call_flow": "ZBDevice +load -> bootstrap/jailbreak detection ; ZBCommand env PATH = ZBDevice.path ; ZBQueue base command = ZBDevice.packageManagementBinary",
+    "project": "zbrateam/Zebra",
+    "commit": "e2f3c2725db8f98989ffd892c5913a58fb34fa70",
+    "files": [
+      {
+        "path": "Zebra/ZBDevice.m",
+        "lines": "325-345",
+        "role": "+load detection"
+      },
+      {
+        "path": "Zebra/ZBDevice.m",
+        "lines": "483-517",
+        "role": "binaries + PATH"
+      }
+    ],
+    "classes": [
+      "ZBDevice"
+    ],
+    "methods": [
+      "+load",
+      "+bootstrap",
+      "+isPrefixed",
+      "+packageManagementBinary",
+      "+path",
+      "+needsSimulation"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "Zebra.app",
+      "apt/dpkg/uicache child processes"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "9.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 9.0), Tag compatible::9.0-26.0 (developer claim in control). Makefile builds rootless (THEOS_PACKAGE_SCHEME=rootless, iphoneos-arm64) and rootful (armv7 arm64, iphoneos-arm); INSTALL_PREFIX compiled in. Code gates: iOS 13+ persona spawn vs supersling, iOS 11+ sbreload/ldrestart, iOS 14+ userspace reboot.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dpkg",
+      "apt",
+      "uikittools"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes the derived tweak GPL-3.0. Use 'adapt' only for a GPL project; otherwise re-implement from the described mechanism (or use the BSD-licensed Sileo equivalents).",
+    "reuse_value": 3,
+    "disable_method": "n/a",
+    "test_method": "Log ZBDevice.path on rootless.",
+    "known_issues": "Prefix is compile-time; a build for the wrong scheme fails at runtime.",
+    "alternatives": [
+      "IOS-SYSUTIL-SILEO-BOOTSTRAP-006"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

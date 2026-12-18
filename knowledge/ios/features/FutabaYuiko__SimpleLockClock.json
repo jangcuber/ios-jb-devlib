@@ -1,0 +1,87 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-SIMPLELOCKCLOCK-STYLE-001",
+    "name_ko": "기본 잠금화면 시계 숨기고 커스텀 시계 라벨 추가",
+    "name_en": "Hide stock lock screen clock and add a custom clock overlay",
+    "category": "lockscreen",
+    "subcategories": [
+      "theming",
+      "location_time"
+    ],
+    "keywords": [
+      "커스텀 잠금화면 시계",
+      "시계 숨기기",
+      "custom lock screen clock",
+      "SBFLockScreenDateView hidden",
+      "CSCoverSheetViewController viewWillAppear",
+      "setScreenOff",
+      "lock screen overlay",
+      "잠금화면 뷰 추가"
+    ],
+    "summary": "SBFLockScreenDateView -didMoveToWindow sets hidden=YES. CSCoverSheetViewController -viewWillAppear: lazily builds a container with two UILabels (date '%B %e, %Y', time '%H:%M' via strftime), stores them as associated objects on the controller and pins it with Auto Layout to the top-right of the cover sheet view; -viewWillDisappear: removes it. -[SBFLockScreenDateViewController setScreenOff:] removes the overlay on screen-off and reinstalls + refreshes on wake (dispatch_async).",
+    "call_flow": "CSCoverSheetViewController -viewWillAppear: -> YKInstallClockIfNeeded (addSubview + constraints) -> YKRefreshClock; SBFLockScreenDateViewController -setScreenOff:NO -> reinstall + refresh",
+    "project": "FutabaYuiko/SimpleLockClock",
+    "commit": "3264339ced2f3e67e48f8c3e16cdb9e63d614e4b",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "17-221",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "SBFLockScreenDateView",
+      "CSCoverSheetViewController",
+      "SBFLockScreenDateViewController"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-viewDidLoad",
+      "-viewWillAppear:",
+      "-viewWillDisappear:",
+      "-setScreenOff:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None (no preferences).",
+    "ios_versions": {
+      "min": "16.1.1",
+      "max": "16.1.1",
+      "notes": "control Description: 'for iOS 16.1.1'; TARGET latest:14.0. No version gates in code.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT, tiny self-contained file; good starter template for a custom lock screen clock overlay.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall the deb (no toggle).",
+    "test_method": "Lock device: stock clock hidden, custom right-aligned clock shown; turn screen off and on to refresh.",
+    "known_issues": "No timer: the time only refreshes on appear / screen wake, so it goes stale while the lock screen stays on. Fixed sizes (320x108).",
+    "alternatives": [
+      "IOS-LOCKSCREEN-LSRESTORE-CLOCK-001",
+      "IOS-LOCKSCREEN-FLEXCLOCK-DIGITS-001",
+      "IOS-LOCKSCREEN-HOUDINI-HIDE-001"
+    ],
+    "comparison": "Simplest overlay approach; lacks minute ticks. FlexClock and LSTimeSeconds keep the system view and update every tick, which is more robust for time accuracy.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

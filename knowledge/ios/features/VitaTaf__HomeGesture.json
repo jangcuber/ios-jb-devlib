@@ -1,0 +1,102 @@
+[
+  {
+    "id": "IOS-GESTURES-HOMEGESTURE-ENABLE-001",
+    "name_ko": "홈 버튼 기기에서 iPhone X 홈 제스처 활성화 (BSPlatform homeButtonType=2)",
+    "name_en": "Enable iPhone X home gestures on Home-button devices (BSPlatform -homeButtonType = 2)",
+    "category": "gestures",
+    "subcategories": [
+      "hardware_buttons",
+      "multitasking"
+    ],
+    "keywords": [
+      "iPhone X gesture",
+      "아이폰 X 제스처",
+      "홈바 제스처",
+      "home bar swipe",
+      "BSPlatform homeButtonType",
+      "MTLumaDodgePillView",
+      "SBPressGestureRecognizer setAllowedPressTypes",
+      "screenshot lock+home",
+      "홈 인디케이터 숨기기",
+      "fluid gestures"
+    ],
+    "summary": "Hooks -[BSPlatform homeButtonType] to return 2 (no Home button) so SpringBoard builds the fluid switcher/home-bar gestures. The real value is captured and fed back into -[SBLockHardwareButtonActions initWithHomeButtonType:proximitySensorManager:], -[SBHomeHardwareButtonActions initWitHomeButtonType:] and SBHomeHardwareButton -initWithScreenshotGestureRecognizer:homeButtonType:... so Siri and the physical button keep working. originalButton flag (set in SBDashBoardViewController -viewDidLoad) makes one call return the real type to restore Lock Screen footer indicators. Screenshot: on first launch SBPressGestureRecognizer -setAllowedPressTypes: @[104,102,103] (lock+volume) is replaced by @[104,101] (lock+home) and the next SBClickGestureRecognizer -addShortcutWithPressTypes: is dropped. Also hides the home bar (MTLumaDodgePillView init returns NULL), fixes CC status-bar transitions, enables swipe-up kill (SBAppSwitcherSettings effectiveKillAffordanceStyle=2) and wraps SBSceneHandle -scene in @try.",
+    "call_flow": "SpringBoard launch -> [BSPlatform homeButtonType] -> 2 (gesture UI) ; button init hooks -> %orig(_homeButtonType real) ; SBPressGestureRecognizer setAllowedPressTypes:[104,102,103] -> [104,101]",
+    "project": "VitaTaf/HomeGesture",
+    "commit": "f29b8e654aeb4c9a7f3e265de8b4c57bd2804c9f",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-192",
+        "role": "all hooks"
+      }
+    ],
+    "classes": [
+      "BSPlatform",
+      "MTLumaDodgePillView",
+      "SBCoverSheetSlidingViewController",
+      "SBLockHardwareButtonActions",
+      "SBHomeHardwareButtonActions",
+      "SBHomeHardwareButton",
+      "SBPressGestureRecognizer",
+      "SBClickGestureRecognizer",
+      "SBAppSwitcherSettings",
+      "SBFluidSwitcherViewController",
+      "CCUIOverlayStatusBarPresentationProvider",
+      "SBSceneHandle"
+    ],
+    "methods": [
+      "-homeButtonType",
+      "-initWithFrame:",
+      "-initWithHomeButtonType:proximitySensorManager:",
+      "-initWitHomeButtonType:",
+      "-initWithScreenshotGestureRecognizer:homeButtonType:",
+      "-setAllowedPressTypes:",
+      "-addShortcutWithPressTypes:",
+      "-effectiveKillAffordanceStyle",
+      "-_killGestureHysteresis",
+      "-scene"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "BaseBoard",
+      "MaterialKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none (always on)",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "developer_claim",
+      "notes": "README/era: iOS 11-12 (iPhone X gesture on non-X devices). control has no firmware bound; selectors (SBDashBoard*, initWitHomeButtonType:) are iOS 11-12 names."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: copying makes your tweak GPL; re-implement for MIT.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall the package (no prefs).",
+    "test_method": "iPhone 8 on iOS 12: swipe up from bottom goes home; Lock+Home takes screenshot; Siri on home long-press.",
+    "known_issues": "Press-type numbers 101 (home) 102/103 (volume) 104 (lock) undocumented. Old selectors; needs porting for iOS 13+.",
+    "alternatives": [
+      "IOS-GESTURES-HGFULL-ENABLE-001",
+      "IOS-GESTURES-NEPTUNE-FLUID-001",
+      "IOS-GESTURES-HOMEDOCKX-REGION-001"
+    ],
+    "comparison": "All four repos share the same core trick (BSPlatform -homeButtonType -> 2 plus feeding the real type back into the SBHome/Lock/VolumeHardwareButton initialisers and remapping the screenshot chord to Lock+Home via SBPressGestureRecognizer). Neptune (LGPL-3.0) is the most complete (also patches SBLockHardwareButton 6/8-arg initialisers, guards everything behind prefs, per-app safe-area insets); HomeGesture-Full adds per-feature prefs and colour options but depends on several prefs libs; VitaTaf/HomeGesture is the minimal reference; HomeDockX (MIT) is the only permissive one and adds touch-region filtering. All are iOS 11-13 era and rootful (iphoneos-arm); on iOS 15+ the selectors differ and these need porting.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

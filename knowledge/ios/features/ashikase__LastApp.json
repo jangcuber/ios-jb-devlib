@@ -1,0 +1,114 @@
+[
+  {
+    "id": "IOS-MULTITASKING-LASTAPP-SWITCH-001",
+    "name_ko": "이전 앱으로 빠르게 전환 (Activator 액션, 버전별 SpringBoard 워크스페이스 API)",
+    "name_en": "Switch to the previous app via an Activator action using per-iOS SpringBoard workspace APIs",
+    "category": "multitasking",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "LastApp",
+      "이전 앱 전환",
+      "switch to last app",
+      "SBMainWorkspace",
+      "createRequestForApplicationActivation",
+      "executeTransitionRequest",
+      "SBAppToAppWorkspaceTransaction",
+      "frontDisplayDidChange",
+      "LAListener",
+      "앱 전환 제스처"
+    ],
+    "summary": "Tracks the front app: SpringBoard -frontDisplayDidChange(:) calls saveTopApplication(), which ignores lock screen and power-down UI and shifts current→previous bundle id (topApplicationIdentifier uses _accessibilityFrontMostApplication on iOS 8+). A LAListener registered in +load calls -[SpringBoard lastApp_switchToLastApp] (added with %new-style hook method), which activates the previous app: iOS 9+ SBMainWorkspace createRequestForApplicationActivation:options: + executeTransitionRequest:, iOS 8 FBWorkspaceEvent + SBAppToAppWorkspaceTransaction, iOS 6-7 SBWorkspaceEvent, older SBDisplayStack activation settings. Hook groups are %init'ed per firmware (GFirmware_LT_60, GTE_60_LT_90, LT_70, GTE_70) and gated by a prefs flag.",
+    "call_flow": "Activator event -> LastAppActivator activator:receiveEvent: -> [SpringBoard lastApp_switchToLastApp] -> canInvoke -> SBApplicationController applicationWithBundleIdentifier: -> SBMainWorkspace createRequestForApplicationActivation:options: -> executeTransitionRequest:",
+    "project": "ashikase/LastApp",
+    "commit": "4f5366ca9e85d808f6ab6884bb0bc7413b974a1f",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "18-46",
+        "role": "Activator listener"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "125-215",
+        "role": "front app tracking"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "217-330",
+        "role": "switch implementation per iOS"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "332-378",
+        "role": "prefs + versioned %init"
+      },
+      {
+        "path": "layout/DEBIAN/control",
+        "lines": "1-15",
+        "role": "package deps"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBMainWorkspace",
+      "SBWorkspaceApplication",
+      "SBApplicationController",
+      "SBAppToAppWorkspaceTransaction",
+      "LAActivator"
+    ],
+    "methods": [
+      "-lastApp_switchToLastApp",
+      "-frontDisplayDidChange:",
+      "-createRequestForApplicationActivation:options:",
+      "-executeTransitionRequest:",
+      "-activator:receiveEvent:"
+    ],
+    "functions": [
+      "CFNotificationCenterAddObserver"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "FrontBoard",
+      "libactivator"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "3.0",
+      "max": "9.x",
+      "notes": "control firmware (>=3.0); code paths up to IOS_GTE(9_0) only; last update 2019 but no iOS 10+ branches. Rootful (iphoneos-arm).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libactivator (>=1.1.0)",
+      "preferenceloader"
+    ],
+    "license": "BSD-2-Clause",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-2-Clause (Lance Fetters); author asks forks to rename package id/name (README).",
+    "reuse_value": 3,
+    "disable_method": "Preference toggle (reloadPreferences) or uninstall.",
+    "test_method": "Assign an Activator gesture, open app A then B, trigger: returns to A.",
+    "known_issues": "Workspace API changed after iOS 9 (SBMainWorkspace request API differs on iOS 11+/13+); needs porting.",
+    "alternatives": [
+      "IOS-ACTIONS-ACTIVATOR-LISTENER-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

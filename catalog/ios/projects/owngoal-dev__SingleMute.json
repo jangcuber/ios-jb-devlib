@@ -1,0 +1,138 @@
+{
+  "id": "owngoal-dev/SingleMute",
+  "platform": "ios",
+  "curated": {
+    "name": "SingleMute",
+    "summary": "Shows a mute bell in the status bar using the Focus slot (iOS 14-17+).",
+    "summary_ko": "무음 상태를 상태바에 표시(MIT). iOS 17 STUIStatusBar 데이터 엔트리 교체의 좋은 예.",
+    "tier": "core",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "14.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.82flex.singlemute"
+    ],
+    "categories": [
+      "statusbar",
+      "hardware_buttons"
+    ],
+    "features": [
+      "IOS-STATUSBAR-SINGLEMUTE-MUTEICON-001"
+    ],
+    "alternatives": [
+      "owngoal-dev/SingleVPN"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/owngoal-dev/SingleMute",
+      "owner": "owngoal-dev",
+      "description": "Just a single mute icon on the status bar of iOS.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 27,
+      "forks": 9,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-04T13:44:51Z",
+      "created_at": "2024-10-04T18:50:53Z",
+      "default_branch": "main",
+      "size_kb": 246,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "526d9e3cce578c1d9c395147b86f8bae089c9a5e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 311,
+      "Objective-C": 131,
+      "Header": 6,
+      "Swift": 120
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.82flex.singlemute"
+      ],
+      "theos_targets": [
+        "simulator:clang:latest:14.0 iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "x86_64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SBRingerControl",
+      "STUIStatusBar",
+      "UIStatusBar_Base",
+      "_UIStatusBarDataLocationEntry",
+      "_UIStatusBarDataQuietModeEntry",
+      "_UIStatusBarIndicatorQuietModeItem"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 12,
+    "categories_auto": [
+      "statusbar",
+      "hardware_buttons",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 11,
+      "hardware_buttons": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "elevenY123/Infinidock16-test",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "Infinidock 16 Revival",
+    "summary": "iOS 15-16 rootless revival of chpwn's Infinidock: horizontally scrolling dock with up to 100 icons (scroll view inside SBDockIconListView, capacity + layout provider hooks).",
+    "summary_ko": "chpwn Infinidock의 iOS 15~16 rootless 부활판: 최대 100개 아이콘 가로 스크롤 독.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "active",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": "16.x",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "dev.infinidock16.revival"
+    ],
+    "categories": [
+      "dock"
+    ],
+    "features": [
+      "IOS-DOCK-INFINIDOCK16-SCROLL-001",
+      "IOS-DOCK-INFINIDOCK16-CAPACITY-002"
+    ],
+    "keywords": [
+      "Infinidock",
+      "스크롤 독"
+    ],
+    "related": [
+      "551UK/SlideyDock16"
+    ],
+    "alternatives": [
+      "551UK/SlideyDock16",
+      "kolbicz/SBTweaker",
+      "tomaszpoliszuk/DockController"
+    ],
+    "notes": "Repo named '-test'. Same IF16 code base as 551UK/SlideyDock16 (which has an empty LICENSE). BSD-2 notice from original Infinidock."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/elevenY123/Infinidock16-test",
+      "owner": "elevenY123",
+      "description": "Unofficial iOS 15/16 rootless revival of chpwn's classic Infinidock",
+      "language": "Logos",
+      "license": "BSD-2-Clause",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-31T04:22:09Z",
+      "created_at": "2026-07-30T05:32:29Z",
+      "default_branch": "main",
+      "size_kb": 2153,
+      "topics": [
+        "dopamine",
+        "ios-jailbreak",
+        "rootless",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "BSD-2-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "BSD-2-Clause",
+      "layout/usr/share/doc/dev.infinidock16.revival/LICENSE": "BSD-2-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "ea8dd05cd119b8a57ca35cd87c4161dad45db7a9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 806,
+      "Header": 57,
+      "Objective-C": 83
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.infinidock16.revival"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "SBDockIconListView",
+      "SBHDefaultIconListLayoutProvider",
+      "SBIconListModel",
+      "SBIconView"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "homescreen",
+      "dock",
+      "system_utility",
+      "springboard",
+      "notifications",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 5,
+      "dock": 3,
+      "notifications": 1,
+      "animations": 1,
+      "settings_app": 1,
+      "system_utility": 2,
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

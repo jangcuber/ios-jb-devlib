@@ -1,0 +1,70 @@
+[
+  {
+    "id": "IOS-CAMERA-ZOOMSLIDER-DIAL-001",
+    "name_ko": "카메라 줌을 다이얼형(신형) 컨트롤로 강제",
+    "name_en": "Force the new dial-style zoom control in Camera",
+    "category": "camera",
+    "keywords": [
+      "카메라 줌 다이얼",
+      "zoom dial",
+      "CAMCaptureCapabilities zoomDialStyle",
+      "_shouldUseZoomControlInsteadOfSlider",
+      "CAMViewfinderViewController",
+      "줌 슬라이더",
+      "camera zoom control"
+    ],
+    "summary": "Two one-line overrides in the Camera app: -[CAMCaptureCapabilities zoomDialStyle] returns 1 and -[CAMViewfinderViewController _shouldUseZoomControlInsteadOfSlider] returns YES, switching older devices from the linear zoom slider to the iPhone 11-style zoom control/dial.",
+    "call_flow": "Camera viewfinder setup -> -_shouldUseZoomControlInsteadOfSlider YES + zoomDialStyle 1 -> CAMZoomControl",
+    "project": "tomaszpoliszuk/CameraZoomSlider",
+    "commit": "e9a969204cfe12110f54fd1d4331cbb8734b1a04",
+    "files": [
+      {
+        "path": "CameraZoomSlider.xm",
+        "lines": "1-28",
+        "role": "entire tweak"
+      }
+    ],
+    "classes": [
+      "CAMCaptureCapabilities",
+      "CAMViewfinderViewController"
+    ],
+    "methods": [
+      "-zoomDialStyle",
+      "-_shouldUseZoomControlInsteadOfSlider"
+    ],
+    "functions": [],
+    "frameworks": [
+      "CameraUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.camera"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "13.4",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware>=13.4."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (trivial two-method override — re-implementing is trivial).",
+    "reuse_value": 2,
+    "disable_method": "Uninstall.",
+    "test_method": "Open Camera on a pre-iPhone 11 device: zoom shows the dial.",
+    "known_issues": "Multi-camera zoom stops depend on hardware.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

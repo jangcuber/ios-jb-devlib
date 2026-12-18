@@ -1,0 +1,85 @@
+[
+  {
+    "id": "IOS-ACTIONS-AL4POWERCUFF-PREFDRIVE-001",
+    "name_ko": "다른 트윅을 액션으로 제어: 대상 트윅 설정 키 변경 + Darwin 알림 (Powercuff 전력 모드)",
+    "name_en": "Drive another tweak from an action: write its preference keys and post its Darwin notification (Powercuff power modes)",
+    "category": "actions_automation",
+    "subcategories": [
+      "battery_charging",
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "control other tweak",
+      "다른 트윅 제어",
+      "Powercuff",
+      "CPU 스로틀",
+      "NSUserDefaults setObject:forKey:inDomain:",
+      "CFNotificationCenterPostNotification Darwin",
+      "settingschanged",
+      "Activator listener",
+      "requiresNeedsPoweredDisplayForListenerName"
+    ],
+    "summary": "Five LAListeners (none/nominal/light/moderate/heavy). Each writes PowerMode (0-4) and RequireLowPowerMode=NO into Powercuff's preference domain using -[NSUserDefaults setObject:forKey:inDomain:] and posts com.rpetrich.powercuff.settingschanged on the Darwin center so Powercuff reloads; requiresNeedsPoweredDisplayForListenerName: returns NO so it works with the screen off. Generic pattern for exposing any prefs-driven tweak as trigger actions.",
+    "project": "tomaszpoliszuk/ActivatorListenerForPowercuff",
+    "commit": "f784c73dded1c552ed8accc43088d3aa58433bf2",
+    "files": [
+      {
+        "path": "ActivatorListenerForPowercuff.xm",
+        "lines": "17-135",
+        "role": "listeners"
+      }
+    ],
+    "classes": [
+      "LAActivator",
+      "NSUserDefaults"
+    ],
+    "methods": [
+      "-setObject:forKey:inDomain:",
+      "-activator:receiveEvent:",
+      "-activator:requiresNeedsPoweredDisplayForListenerName:"
+    ],
+    "functions": [
+      "CFNotificationCenterPostNotification"
+    ],
+    "frameworks": [
+      "Foundation",
+      "libactivator"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none (writes Powercuff prefs).",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 12.0."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libactivator",
+      "com.rpetrich.powercuff"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: derived code GPL-3.0 with source.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Trigger 'heavy': Powercuff mode changes.",
+    "known_issues": "Rootful prefs path hard-coded (/var/mobile/Library/Preferences).",
+    "alternatives": [
+      "IOS-ACTIONS-TRIGGR-API-013",
+      "IOS-ACTIONS-LIBTRIGGR-API-001"
+    ],
+    "comparison": "Prefs-write + Darwin notify works for any tweak without an API; a real action API (libtriggr) is cleaner when the target tweak cooperates.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

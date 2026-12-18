@@ -1,0 +1,142 @@
+{
+  "id": "AnAgTeam/VPNShare",
+  "platform": "ios",
+  "curated": {
+    "name": "VPNShare",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "low",
+    "buildable": "unknown",
+    "summary": "Routes Personal Hotspot traffic through the active VPN by stubbing misd's pf rule installation.",
+    "summary_ko": "misd의 pf 규칙 설치를 막아 개인용 핫스팟 트래픽을 활성 VPN으로 라우팅.",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "categories": [
+      "connectivity"
+    ],
+    "keywords": [
+      "hotspot VPN",
+      "핫스팟"
+    ],
+    "related": [
+      "scog3/iOS-WiFi-tether"
+    ],
+    "notes": "Minimal %hookf example on a C function in a daemon.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CONNECTIVITY-VPNSHARE-PFRULES-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/AnAgTeam/VPNShare",
+      "owner": "AnAgTeam",
+      "description": "Rootless iOS tweak that suppresses misd's Internet Sharing PF rules so you can share a VPN tunnel over hotspot",
+      "language": "C",
+      "license": "MIT",
+      "stars": 6,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-05-24T13:55:24Z",
+      "created_at": "2026-05-22T20:16:17Z",
+      "default_branch": "main",
+      "size_kb": 45,
+      "topics": [
+        "hotspot",
+        "ios",
+        "jailbreak",
+        "jailbreak-tweak",
+        "roothide",
+        "rootless"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "f6ab5eaa9f6d010eeb98be285d2c070e33e3617c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 25,
+      "Header": 4768
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "org.toilettrauma.vpnshare"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "substrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "misd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "bsm",
+      "dispatch",
+      "os",
+      "sys",
+      "uuid",
+      "xpc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "connectivity",
+      "statusbar",
+      "controlcenter",
+      "app_settings",
+      "system_utility"
+    ],
+    "category_scores": {
+      "statusbar": 1,
+      "controlcenter": 1,
+      "app_settings": 1,
+      "system_utility": 1,
+      "connectivity": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

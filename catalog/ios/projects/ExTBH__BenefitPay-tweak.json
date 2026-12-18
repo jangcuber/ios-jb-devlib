@@ -1,0 +1,123 @@
+{
+  "id": "ExTBH/BenefitPay-tweak",
+  "platform": "ios",
+  "curated": {
+    "summary": "Banking app tweak that defeats the app's jailbreak detection / DexProtector.",
+    "summary_ko": "은행 앱 탈옥 탐지 우회 → 정책상 제외.",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "POLICY: jailbreak-detection bypass for a banking app. No analysis, no feature records.",
+    "verification": null,
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ExTBH/BenefitPay-tweak",
+      "owner": "ExTBH",
+      "description": "Bypassing Benefit's jailbreak detection",
+      "language": "Objective-C",
+      "license": "WTFPL",
+      "stars": 13,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-01-15T12:59:31Z",
+      "created_at": "2022-10-07T21:05:08Z",
+      "default_branch": "master",
+      "size_kb": 64,
+      "topics": [
+        "jailbreak",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "WTFPL",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "WTFPL"
+    },
+    "source_available": true,
+    "analyzed_commit": "ea4d6c7816c250d9514fd264f5e110c945537faf",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 275,
+      "Header": 29
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.extbh.benefitpay++"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "mobilesubstrate",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "bh.benefit.bpuser"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AppDelegate",
+      "BPInboxDetailViewController",
+      "BPTransactionHistoryDetailCell",
+      "clz"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "actions_automation",
+      "tweak_prefs",
+      "debugging",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "tweak_prefs": 1,
+      "debugging": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

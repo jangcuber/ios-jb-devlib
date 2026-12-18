@@ -1,0 +1,91 @@
+{
+  "id": "iCrazeiOS/safari-startpage",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/iCrazeiOS/safari-startpage",
+      "owner": "iCrazeiOS",
+      "description": "iOS jailbreak tweak to replace Google with Startpage",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 4,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-03-26T22:14:45Z",
+      "created_at": "2025-10-04T17:49:01Z",
+      "default_branch": "main",
+      "size_kb": 3,
+      "topics": [
+        "ios-tweak",
+        "jailbreak-tweak",
+        "objective-c",
+        "search-engine",
+        "startpage",
+        "theos",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "147dbd18267783c6b041726645e0210d6252fe45",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 66
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.icraze.startpage"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "WBSSearchProvider",
+      "WKWebView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "safari",
+      "settings_app",
+      "siri_search"
+    ],
+    "category_scores": {
+      "safari": 3,
+      "settings_app": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

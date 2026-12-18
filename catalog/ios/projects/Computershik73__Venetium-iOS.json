@@ -1,0 +1,122 @@
+{
+  "id": "Computershik73/Venetium-iOS",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Computershik73/Venetium-iOS",
+      "owner": "Computershik73",
+      "description": "Chromium 150 (Blink, V8 with JIT) for jailbroken iOS 5–10: Venetium with Chrome for Android's interface for iPhone, iPad and iPod touch",
+      "language": "Objective-C++",
+      "license": "GPL-3.0",
+      "stars": 17,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-01T22:14:13Z",
+      "created_at": "2026-11-01T22:10:00Z",
+      "default_branch": "main",
+      "size_kb": 510,
+      "topics": [
+        "armv7",
+        "blink",
+        "browser",
+        "chromium",
+        "cydia",
+        "ios",
+        "ios5",
+        "jailbreak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "app/filters/LICENSE.txt": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "20d7340140aaeb59b00e392f6bca6dd6568b4c9a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 1706,
+      "Objective-C": 450,
+      "Header": 685,
+      "Objective-C++": 7065
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "ru.computershik.venetium"
+      ],
+      "theos_targets": [
+        "iphone:9.3:5.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "5.0"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "null"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "CoreGraphics",
+      "CoreText",
+      "QuartzCore",
+      "UIKit",
+      "dispatch",
+      "libkern",
+      "mach",
+      "objc",
+      "pthread",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "safari",
+      "floating_windows",
+      "theming",
+      "settings_app",
+      "ipados",
+      "system_utility"
+    ],
+    "category_scores": {
+      "floating_windows": 1,
+      "theming": 1,
+      "safari": 3,
+      "settings_app": 1,
+      "ipados": 1,
+      "system_utility": 1,
+      "debugging": 1,
+      "app_tweaks_social": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

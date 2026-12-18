@@ -1,0 +1,124 @@
+{
+  "id": "viggou/Kage",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/viggou/Kage",
+      "owner": "viggou",
+      "description": "https://gitra1n.com/yaypixxo/Kage",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 9,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-05-20T14:55:12Z",
+      "created_at": "2020-01-03T17:09:55Z",
+      "default_branch": "master",
+      "size_kb": 140,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "d46de42fda7bd4ba48367d04034e1b42d51f528a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 431,
+      "Header": 6,
+      "Objective-C": 44
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.yaypixxo.kage"
+      ],
+      "theos_targets": [
+        "iphone:clang:11.2:11.2"
+      ],
+      "min_ios_from_target": [
+        "11.2"
+      ],
+      "sdk_from_target": [
+        "11.2"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.CarPlayApp",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetViewController",
+      "CSTeachableMomentsContainerView",
+      "NCNotificationListSectionRevealHintView",
+      "SBAppSwitcherSettings",
+      "SBDashBoardTeachableMomentsContainerView",
+      "SBDeveloperBuildExpirationTrigger",
+      "SBFloatyFolderView",
+      "SBFolderIconImageView",
+      "SBIcon",
+      "SBIconController",
+      "SBIconListPageControl",
+      "SBIconView",
+      "SBLockScreenViewControllerBase",
+      "UICoverSheetButton"
+    ],
+    "hooked_class_count": 14,
+    "hook_method_count": 22,
+    "categories_auto": [
+      "homescreen",
+      "lockscreen",
+      "folders",
+      "notifications",
+      "actions_automation",
+      "multitasking"
+    ],
+    "category_scores": {
+      "homescreen": 10,
+      "folders": 2,
+      "lockscreen": 6,
+      "notifications": 2,
+      "actions_automation": 2,
+      "multitasking": 2,
+      "settings_app": 1,
+      "files_packages": 2,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

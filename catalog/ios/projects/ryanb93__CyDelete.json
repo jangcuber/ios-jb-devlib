@@ -1,0 +1,161 @@
+{
+  "id": "ryanb93/CyDelete",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "CyDelete8",
+    "summary": "Uninstall jailbreak-installed apps from the home screen X button by mapping the app to its dpkg package and running apt.",
+    "summary_ko": "홈 화면 X 버튼으로 탈옥 패키지 앱을 삭제 (앱→dpkg 패키지 매핑 후 apt 제거).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "maintenance": "dead (2017, iOS 7-8)",
+    "code_quality": "low",
+    "buildable": "no",
+    "verification": "source_analysis",
+    "ios_min": "7.0",
+    "ios_max": "8.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "com.ryanburke.cydelete"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "apt",
+      "bash"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "homescreen",
+      "files_packages"
+    ],
+    "features": [
+      "IOS-HOMESCREEN-CYDELETE-UNINSTALLX-001",
+      "IOS-FILESPKG-CYDELETE-OWNER-002"
+    ],
+    "keywords": [
+      "CyDelete",
+      "앱 삭제",
+      "uninstall",
+      "dpkg"
+    ],
+    "license_verified": "GPL-3.0 (LICENSE)",
+    "risk": "Unrestricted setuid-root exec helper (local privilege escalation).",
+    "related": [
+      "L1ghtmann/IAmLazy"
+    ],
+    "alternatives": [],
+    "notes": "Fork of DHowett's CyDelete."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ryanb93/CyDelete",
+      "owner": "ryanb93",
+      "description": "Uninstall Cydia applications via the SpringBoard.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 33,
+      "forks": 16,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-01-28T10:01:59Z",
+      "created_at": "2014-01-05T21:39:07Z",
+      "default_branch": "master",
+      "size_kb": 301,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "a91b6e2f8a333cd64022a68f76aef7c5db0492bc",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 445,
+      "Objective-C++": 67,
+      "C": 9
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ryanburke.cydelete"
+      ],
+      "theos_targets": [
+        "iphone:8.1"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "apt",
+        "bash",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "SpringBoard",
+      "UIKit",
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SBApplicationController",
+      "SBApplicationIcon",
+      "SBIconController"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "springboard",
+      "homescreen",
+      "animations",
+      "files_packages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "homescreen": 2,
+      "animations": 1,
+      "files_packages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

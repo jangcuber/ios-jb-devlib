@@ -1,0 +1,133 @@
+{
+  "id": "Bemly/mowanbox-mc",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Bemly/mowanbox-mc",
+      "owner": "Bemly",
+      "description": "MowanBox Minecraft PE Cydia Substrate Tweak - 魔玩我的世界盒子",
+      "language": "C",
+      "license": "OFL-1.1",
+      "stars": 4,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-04T07:28:23Z",
+      "created_at": "2026-08-27T12:41:44Z",
+      "default_branch": "main",
+      "size_kb": 5128,
+      "topics": [
+        "cydia",
+        "cydia-tweak",
+        "ios",
+        "ios-tweak",
+        "ios-tweaks",
+        "mcbe",
+        "mcbe-plugin",
+        "mcpe",
+        "mcpe-plugin",
+        "mcpe-script",
+        "mcpelauncher",
+        "minecraft",
+        "substrate",
+        "theos",
+        "theos-tweak",
+        "tweak",
+        "tweaks",
+        "ysm",
+        "ysm-model",
+        "ysm-models"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "OFL-1.1",
+    "license_class": "unknown",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "df9c073d3163f42db42a1e124ae8b7ae1cf93cb1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 1711,
+      "Objective-C++": 11512,
+      "Logos": 74
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "moe.bemly.mowanbox"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "moe.bemly.mcpe.0.10",
+        "moe.bemly.mcpe.1.1",
+        "moe.bemly.mcpe.1.13",
+        "moe.bemly.mcpe.1.2",
+        "moe.bemly.mcpe.1.20",
+        "moe.bemly.mcpe.1.4"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CoreText",
+      "ImageIO",
+      "OpenGLES",
+      "QuartzCore",
+      "UIKit",
+      "mach",
+      "malloc",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "dev_runtime",
+      "camera",
+      "files_packages",
+      "system_utility"
+    ],
+    "category_scores": {
+      "camera": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

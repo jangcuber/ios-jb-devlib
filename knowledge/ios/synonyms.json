@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "scope": "ios",
+ "groups": [
+  [
+   "상태 표시줄",
+   "상태바",
+   "스테이터스바",
+   "status bar",
+   "statusbar",
+   "_UIStatusBar",
+   "STUIStatusBar",
+   "UIStatusBar"
+  ],
+  [
+   "홈 화면",
+   "홈화면",
+   "스프링보드",
+   "home screen",
+   "homescreen",
+   "springboard",
+   "SBIconController",
+   "SBHomeScreenViewController"
+  ],
+  [
+   "아이콘",
+   "icon",
+   "SBIconView",
+   "SBIconImageView",
+   "SBIconListView"
+  ],
+  [
+   "아이콘 배열",
+   "아이콘 그리드",
+   "아이콘 레이아웃",
+   "행",
+   "열",
+   "icon layout",
+   "grid",
+   "rows",
+   "columns",
+   "SBIconListGridLayoutConfiguration",
+   "numberOfPortraitRows",
+   "numberOfPortraitColumns"
+  ],
+  [
+   "독",
+   "도크",
+   "dock",
+   "SBDockView",
+   "SBFloatingDockView",
+   "SBDockIconListView"
+  ],
+  [
+   "폴더",
+   "folder",
+   "SBFolderView",
+   "SBFolderController",
+   "SBIconFolder"
+  ],
+  [
+   "잠금 화면",
+   "잠금화면",
+   "락스크린",
+   "커버시트",
+   "lock screen",
+   "lockscreen",
+   "coversheet",
+   "CSCoverSheetViewController",
+   "SBDashBoard"
+  ],
+  [
+   "상시 표시",
+   "AOD",
+   "always on display",
+   "always-on",
+   "backlight",
+   "SBBacklightController"
+  ],
+  [
+   "제어 센터",
+   "제어센터",
+   "컨트롤센터",
+   "control center",
+   "controlcenter",
+   "CCUIModularControlCenterViewController",
+   "CCUIToggleModule",
+   "CCSupport"
+  ],
+  [
+   "모듈",
+   "토글",
+   "module",
+   "toggle",
+   "CCUIToggleModule",
+   "CCUIContentModule"
+  ],
+  [
+   "알림 센터",
+   "notification center",
+   "NCNotificationListViewController",
+   "NCNotificationShortLookView",
+   "BBServer"
+  ],
+  [
+   "앱 전환기",
+   "멀티태스킹",
+   "app switcher",
+   "switcher",
+   "multitasking",
+   "SBFluidSwitcherViewController",
+   "SBAppSwitcherModel",
+   "SBMainSwitcherViewController"
+  ],
+  [
+   "플로팅 앱",
+   "floating app",
+   "PiP",
+   "picture in picture",
+   "SBPIPController",
+   "SBFloatingApp"
+  ],
+  [
+   "볼륨 버튼",
+   "volume button",
+   "volume buttons",
+   "SBVolumeControl",
+   "SBVolumeHardwareButton",
+   "increaseVolume",
+   "decreaseVolume",
+   "handleVolumeButtonWithType"
+  ],
+  [
+   "전원 버튼",
+   "측면 버튼",
+   "잠금 버튼",
+   "power button",
+   "side button",
+   "lock button",
+   "SBLockHardwareButton",
+   "_handlePhysicalButtonEvent"
+  ],
+  [
+   "홈 버튼",
+   "home button",
+   "SBHomeHardwareButton"
+  ],
+  [
+   "액션 버튼",
+   "action button",
+   "SBRingerControl",
+   "ringer switch"
+  ],
+  [
+   "액티베이터",
+   "activator",
+   "libactivator",
+   "LAActivator",
+   "LAEvent",
+   "LAListener"
+  ],
+  [
+   "앱 선택",
+   "앱 목록",
+   "app picker",
+   "app list",
+   "applist",
+   "altlist",
+   "ATLApplicationListSelectionController",
+   "ALApplicationList"
+  ],
+  [
+   "앱별",
+   "앱 별",
+   "per-app",
+   "per app",
+   "application specific",
+   "bundleIdentifier"
+  ],
+  [
+   "설정 화면",
+   "설정 번들",
+   "preference bundle",
+   "prefs bundle",
+   "PSListController",
+   "PSSpecifier",
+   "Root.plist",
+   "preferenceloader",
+   "HBRootListController"
+  ],
+  [
+   "설정 저장",
+   "설정 읽기",
+   "preferences storage",
+   "NSUserDefaults",
+   "HBPreferences",
+   "CFPreferencesCopyAppValue",
+   "initWithSuiteName"
+  ],
+  [
+   "설정 변경 감지",
+   "설정 반영",
+   "preference change",
+   "reload prefs",
+   "CFNotificationCenterAddObserver",
+   "notify_register",
+   "PostNotification",
+   "HBPreferencesDidChange"
+  ],
+  [
+   "키보드",
+   "keyboard",
+   "UIKeyboardImpl",
+   "UIKeyboardLayoutStar",
+   "UIKBTree",
+   "TUIKeyboard"
+  ],
+  [
+   "배터리 정보",
+   "battery info",
+   "battery level",
+   "batteryLevel",
+   "BCBatteryDevice",
+   "_UIBatteryView",
+   "IOPSCopyPowerSourcesInfo",
+   "IOKit"
+  ],
+  [
+   "충전 제한",
+   "charge limit",
+   "IOPMSetChargeLimit",
+   "smart battery",
+   "IOPS",
+   "charging"
+  ],
+  [
+   "자동 회전",
+   "auto rotation",
+   "autorotation",
+   "SBOrientationLockManager",
+   "supportedInterfaceOrientations",
+   "_setRotationDisabled"
+  ],
+  [
+   "회전 잠금",
+   "orientation lock",
+   "SBOrientationLockManager"
+  ],
+  [
+   "밝기",
+   "brightness",
+   "SBBrightnessController",
+   "BrightnessSystemClient",
+   "setBrightness"
+  ],
+  [
+   "테마",
+   "theme",
+   "snowboard",
+   "anemone",
+   "icon theme",
+   "IconBundles",
+   "ISIcon"
+  ],
+  [
+   "카메라",
+   "camera",
+   "CAMViewfinderViewController",
+   "CAMCaptureEngine"
+  ],
+  [
+   "미디어",
+   "재생 중",
+   "now playing",
+   "media",
+   "MRMediaRemote",
+   "SBMediaController",
+   "MPRemoteCommandCenter"
+  ],
+  [
+   "사파리",
+   "safari",
+   "MobileSafari",
+   "BrowserController",
+   "TabController"
+  ],
+  [
+   "사진 앱",
+   "photos",
+   "MobileSlideShow",
+   "PUPhotoBrowserController"
+  ],
+  [
+   "음악 앱",
+   "music app",
+   "Music",
+   "MusicApplication",
+   "MPMusicPlayerController"
+  ],
+  [
+   "설정 앱",
+   "settings app",
+   "Preferences.app",
+   "PSUIPrefsListController",
+   "PreferencesAppController"
+  ],
+  [
+   "패키지 관리자",
+   "package manager",
+   "sileo",
+   "zebra",
+   "cydia",
+   "apt",
+   "dpkg"
+  ],
+  [
+   "아이패드",
+   "iPadOS",
+   "ipad",
+   "SBMedusa",
+   "SBChamois",
+   "stage manager",
+   "split view",
+   "slide over"
+  ],
+  [
+   "외부 키보드",
+   "하드웨어 키보드",
+   "external keyboard",
+   "hardware keyboard",
+   "UIPhysicalKeyboardEvent",
+   "GCKeyboard",
+   "UIKeyCommand"
+  ],
+  [
+   "마우스",
+   "트랙패드",
+   "포인터",
+   "mouse",
+   "trackpad",
+   "pointer",
+   "UIPointerInteraction",
+   "PSPointerClientController"
+  ],
+  [
+   "단축어",
+   "shortcuts",
+   "intents",
+   "WFWorkflow",
+   "INIntent",
+   "AppIntent",
+   "shortcuts url scheme"
+  ],
+  [
+   "다이내믹 아일랜드",
+   "dynamic island",
+   "SBSystemApertureController",
+   "SAUI",
+   "live activity"
+  ],
+  [
+   "리스프링",
+   "respring",
+   "SBRestartManager",
+   "FBSystemService",
+   "_relaunchSpringBoardNow",
+   "killall SpringBoard"
+  ],
+  [
+   "루트리스",
+   "rootless",
+   "jbroot",
+   "/var/jb",
+   "rootless.h",
+   "ROOT_PATH_NS",
+   "THEOS_PACKAGE_SCHEME",
+   "iphoneos-arm64"
+  ],
+  [
+   "루트풀",
+   "rootful",
+   "iphoneos-arm"
+  ],
+  [
+   "루트하이드",
+   "roothide",
+   "jbroot",
+   "rootfs"
+  ],
+  [
+   "후킹",
+   "훅",
+   "hook",
+   "%hook",
+   "MSHookMessageEx",
+   "swizzle",
+   "ClassHook"
+  ],
+  [
+   "로고스",
+   "logos",
+   "%hook",
+   "%orig",
+   "%ctor"
+  ],
+  [
+   "오리온",
+   "orion",
+   "ClassHook",
+   "swift tweak"
+  ],
+  [
+   "세피",
+   "cephei",
+   "libcephei",
+   "HBPreferences"
+  ],
+  [
+   "플렉스",
+   "flex",
+   "FLEXManager",
+   "runtime browser"
+  ],
+  [
+   "상태 표시줄 탭",
+   "status bar tap",
+   "statusbar tap",
+   "_UIStatusBar touchesEnded",
+   "statusBarTapped",
+   "UIStatusBarManager handleTapAction",
+   "handleScrollToTopTap"
+  ],
+  [
+   "앱 실행",
+   "앱 열기",
+   "launch app",
+   "open app",
+   "openApplication",
+   "SBUIController activateApplication",
+   "launchApplicationWithIdentifier",
+   "FBSOpenApplicationService",
+   "LSApplicationWorkspace openApplicationWithBundleID"
+  ],
+  [
+   "손전등 켜기",
+   "toggle flashlight",
+   "SBUIFlashlightController",
+   "AVFlashlight",
+   "setFlashlightLevel"
+  ],
+  [
+   "스크린샷",
+   "screenshot",
+   "SBScreenshotManager",
+   "saveScreenshots"
+  ],
+  [
+   "진동 피드백",
+   "haptic feedback",
+   "UIImpactFeedbackGenerator",
+   "AudioServicesPlaySystemSound"
+  ],
+  [
+   "배지",
+   "badge",
+   "SBIconBadgeView",
+   "badgeValue"
+  ],
+  [
+   "아이콘 레이블",
+   "icon label",
+   "SBIconLegibilityLabelView",
+   "labelHidden"
+  ],
+  [
+   "페이지 점",
+   "page dots",
+   "SBIconListPageControl"
+  ],
+  [
+   "앱 보관함",
+   "app library",
+   "SBHLibraryViewController"
+  ],
+  [
+   "배경화면",
+   "wallpaper",
+   "SBWallpaperController",
+   "PBUIWallpaper"
+  ],
+  [
+   "알림 배너",
+   "banner",
+   "SBBannerController",
+   "SBNotificationBannerDestination"
+  ],
+  [
+   "알림 그룹",
+   "notification grouping",
+   "NCNotificationGroupList"
+  ],
+  [
+   "시계",
+   "clock",
+   "SBFLockScreenDateView",
+   "CSProminentTimeView"
+  ],
+  [
+   "위젯",
+   "widget",
+   "SBHWidget",
+   "WidgetKit"
+  ],
+  [
+   "와이파이",
+   "wi-fi",
+   "wifi",
+   "무선랜",
+   "SBWiFiManager",
+   "WiFiManager",
+   "setWiFiEnabled"
+  ],
+  [
+   "블루투스",
+   "bluetooth",
+   "BluetoothManager",
+   "setPowered",
+   "BTServer"
+  ],
+  [
+   "가사",
+   "lyrics",
+   "lyric",
+   "가사 표시",
+   "synced lyrics"
+  ],
+  [
+   "크래시",
+   "충돌",
+   "crash",
+   "crash loop",
+   "크래시 루프",
+   "respring loop"
+  ],
+  [
+   "안전 모드",
+   "세이프 모드",
+   "safe mode",
+   "safemode",
+   "킬스위치",
+   "kill switch",
+   "watchdog",
+   "워치독"
+  ],
+  [
+   "플레이어",
+   "player",
+   "now playing",
+   "재생 중",
+   "MRNowPlaying",
+   "MPNowPlayingInfoCenter",
+   "MediaControls"
+  ],
+  [
+   "디자인",
+   "스타일",
+   "외형",
+   "design",
+   "style",
+   "appearance",
+   "색상",
+   "color",
+   "모서리",
+   "corner radius"
+  ],
+  [
+   "셀룰러",
+   "모바일 데이터",
+   "cellular",
+   "mobile data",
+   "CoreTelephony"
+  ],
+  [
+   "비행기 모드",
+   "airplane mode",
+   "SBAirplaneModeController",
+   "RadiosPreferences"
+  ],
+  [
+   "네트워크 속도",
+   "인터넷 속도",
+   "network speed",
+   "net speed",
+   "traffic",
+   "getifaddrs",
+   "if_data",
+   "bytes per second"
+  ],
+  [
+   "탈옥 감지",
+   "탈옥 탐지",
+   "탈옥 감지 숨기기",
+   "탈옥 숨기기",
+   "jailbreak detection",
+   "jb detection",
+   "hide jailbreak",
+   "jailbreak bypass",
+   "canOpenURL cydia"
+  ],
+  [
+   "SSL 피닝",
+   "인증서 피닝",
+   "ssl pinning",
+   "certificate pinning",
+   "pinning bypass",
+   "SecTrustEvaluate"
+  ],
+  [
+   "광고 차단",
+   "광고 제거",
+   "ad block",
+   "adblock",
+   "ad-free",
+   "remove ads",
+   "promoted"
+  ],
+  [
+   "위치 위장",
+   "가짜 위치",
+   "GPS 위장",
+   "location spoof",
+   "fake gps",
+   "fake location",
+   "CLLocationManager"
+  ]
+ ]
+}

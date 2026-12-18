@@ -1,0 +1,131 @@
+{
+  "id": "34306/ShimaStyle",
+  "platform": "ios",
+  "curated": {
+    "name": "ShimaStyle",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "summary": "Forces notifications into a Dynamic-Island-style overlay (replacing banners and NC entries) and themes the real island with image/video/colour backgrounds; iOS 16+. No license.",
+    "summary_ko": "알림을 다이내믹 아일랜드 모양 오버레이로 표시(배너·알림센터 대체), 실제 아일랜드 배경 이미지/영상/색상 테마. iOS 16+. 라이선스 없음.",
+    "categories": [
+      "dynamic_island",
+      "notifications"
+    ],
+    "ios_min": "16.0",
+    "rootless": true,
+    "package_ids": [
+      "com.34306.shimastyle"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-DYNAMIC_ISLAND-SHIMASTYLE-NOTIFOVERLAY-001",
+      "IOS-DYNAMIC_ISLAND-SHIMASTYLE-CUSTOMBG-002"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "02359aa18d61c698f1a2592076d020be31887988"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/34306/ShimaStyle",
+      "owner": "34306",
+      "description": "a tweak for Dynamic Island device",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 37,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-03-07T17:01:30Z",
+      "created_at": "2026-03-07T16:57:32Z",
+      "default_branch": "main",
+      "size_kb": 143,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "02359aa18d61c698f1a2592076d020be31887988",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 45,
+      "Logos": 733,
+      "Objective-C": 254
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.34306.shimastyle"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:16.0"
+      ],
+      "min_ios_from_target": [
+        "16.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "NCNotificationDispatcher",
+      "SBSystemApertureContainerView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "dynamic_island",
+      "notifications"
+    ],
+    "category_scores": {
+      "notifications": 2,
+      "dynamic_island": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

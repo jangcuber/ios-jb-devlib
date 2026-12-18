@@ -1,0 +1,181 @@
+{
+  "id": "Jond-ie/pulloverpro",
+  "platform": "ios",
+  "curated": {
+    "name": "PullOver Pro",
+    "summary": "Edge-handle drawer that pulls any app over the current one as a live FBScene presentation; QuickSwitch recents; iOS 15-27 rootless port of c1d3r's GPL tweak.",
+    "summary_ko": "화면 가장자리 핸들을 당기면 다른 앱을 현재 앱 위에 라이브로 띄우는 트윅(c1d3r 원작 GPL, iOS 15-27 루트리스 포팅). FBScene 프레젠터 기반 앱 호스팅 참고용으로 매우 좋음.",
+    "tier": "core",
+    "reuse_value": 5,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": "27.x",
+    "ios_support": [
+      {
+        "range": "15.0-27.x",
+        "evidence": "developer_claim",
+        "source": "control/README"
+      }
+    ],
+    "rootful": false,
+    "rootless": true,
+    "roothide": null,
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "com.johndie.pulloverpro-rootless"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.altlist"
+    ],
+    "toolchain": [
+      "theos",
+      "iPhoneOS16.5 SDK"
+    ],
+    "categories": [
+      "floating_windows",
+      "multitasking",
+      "gestures",
+      "springboard"
+    ],
+    "features": [
+      "IOS-FLOATWIN-PULLOVER-SCENEHOST-001",
+      "IOS-SPRINGBOARD-PULLOVER-OVERLAYWINDOW-002",
+      "IOS-GESTURES-PULLOVER-EDGEHANDLE-003",
+      "IOS-ACTIONS-PULLOVER-AUTOCLOSE-004",
+      "IOS-ACTIONS-PULLOVER-DARWINCMD-005",
+      "IOS-MULTITASK-PULLOVER-RECENTS-006"
+    ],
+    "related": [
+      "Jond-ie/triggr"
+    ],
+    "notes": "README mentions RootHide but the Makefile forces THEOS_PACKAGE_SCHEME=rootless; roothide left null. Licence check of the original removed.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Jond-ie/pulloverpro",
+      "owner": "Jond-ie",
+      "description": "PullOver Pro: pull over any app, anywhere. iOS 15-27, Rootless and RootHide. Original tweak by c1d3r (GPL-3.0).",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 2,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-12T17:34:05Z",
+      "created_at": "2026-11-02T02:47:29Z",
+      "default_branch": "main",
+      "size_kb": 4426,
+      "topics": [
+        "ios-tweak",
+        "jailbreak",
+        "roothide",
+        "rootless",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "076da8f07e707453bc58ed9baadeefb40f0e93e4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 1288,
+      "Header": 460,
+      "Logos": 246,
+      "Objective-C++": 110
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.johndie.pulloverpro-rootless"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.opa334.altlist",
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "CoreGraphics",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "SBControlCenterController",
+      "SBCoverSheetPresentationManager",
+      "SBFluidSwitcherGestureManager",
+      "SBFluidSwitcherViewController",
+      "SBHomeHardwareButton",
+      "SBLockHardwareButton",
+      "SBLockStateAggregator",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "multitasking",
+      "hardware_buttons",
+      "springboard",
+      "lockscreen",
+      "controlcenter",
+      "gestures"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "homescreen": 1,
+      "lockscreen": 2,
+      "controlcenter": 2,
+      "gestures": 2,
+      "hardware_buttons": 4,
+      "multitasking": 5,
+      "animations": 1,
+      "settings_app": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

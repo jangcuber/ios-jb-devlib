@@ -1,0 +1,301 @@
+[
+  {
+    "project": "ryannair05/Cylinder-Reborn",
+    "commit": "9047697343b25254179cb8d8d1677268856cdc7c",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "class_addMethod"
+    ],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-CYLINDER-PAGESCROLL-001",
+      "IOS-THEMING-PANORAMA-PARALLAX-001"
+    ],
+    "comparison": "Page-scroll effects: Cylinder-Reborn (MIT, iOS 11-14 rootful / 15+ rootless) is the maintained fork of rweichler/cylinder with modern visible-page APIs, entry caching and launch-zoom alignment - prefer it over the original. PanoramaPages (MIT, 14+) moves the wallpaper/panorama rather than icons and uses runtime swizzling; combinable with Cylinder since they hook different targets (both observe SBRootFolderView scrolling).",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome",
+      "QuartzCore"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.ryannair05.cylinder (enabled, randomize, effects array) loaded in -[SpringBoard applicationDidFinishLaunching:] and on Darwin notification kCylinderSettingsChanged (tweak/tweak.x 115-165, 197-198); live without respring.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 11.0); Makefile: rootful build TARGET 13.7:11.0/12.0, rootless TARGET latest:15.0; README: rootful iOS 11-14, rootless iOS 15+. @available gates 11/13/14/15."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2014 Reed Weichler; Lua is MIT). Keep notice.",
+    "disable_method": "Settings > Cylinder: disable (close_lua, _enabled=NO, live); uninstall com.ryannair05.cylinder.",
+    "id": "IOS-ANIMATIONS-CYLREBORN-PAGESCROLL-001",
+    "name_ko": "홈 화면 페이지 넘김 3D 효과 (큐브 등) – 스크롤 시 아이콘 변형",
+    "name_en": "Home Screen page-scroll 3D effects (cube, etc.) by transforming icons on scroll",
+    "category": "animations",
+    "keywords": [
+      "page scroll effect",
+      "cube animation",
+      "페이지 넘김 효과",
+      "큐브 효과",
+      "홈 화면 스크롤 애니메이션",
+      "Cylinder",
+      "Barrel",
+      "scrollViewDidScroll",
+      "SBFolderView",
+      "getLeadingVisiblePageIndex",
+      "_scrollOffsetForPageAtIndex",
+      "CATransform3D"
+    ],
+    "summary": "Hooks -[SBFolderView scrollViewDidScroll:] (SBRootFolderView inherits it). Modern path (iOS 14+): asks the folder view for leading/trailing visible page indices, gets each SBIconListView via -iconListViewForPageIndex:, computes offset = contentOffset.x - _scrollOffsetForPageAtIndex:, and calls the Lua effect (manipulate) which sets CATransform3D/alpha/position on cached per-icon entries (CylinderPageContext, dirty flags, restore on leave). Legacy path (<14) iterates SBIconListView subviews of the scroll view. A scroll session ends via an added -performWhenScrollingEndsUsingBlock: (class_addMethod using _addScrollingCompletionBlock:) or a 100 ms idle check, then all pages are restored and setIconsNeedLayout. SBIconListView willRemoveSubview:/didAddSubview:/setIconsNeedLayout keep the cache consistent; iOS 15+ returns SBIconVisibilityHandlingNone from -iconVisibilityHandling (13-14: updateVisibleColumnRange… arg) so off-page icons stay rendered during 3D effects.",
+    "call_flow": "user swipes pages -> SBFolderView -scrollViewDidScroll: (hook) -> CylinderHandleModernFolderScroll -> per visible page: CylinderPageContext prepareForFrame -> manipulate(Lua effect, offset) -> finishFrame (layer transforms) -> scrolling ends -> CylinderFinishActiveFolderScroll -> restore + setIconsNeedLayout",
+    "files": [
+      {
+        "path": "tweak/tweak.x",
+        "lines": "13-60",
+        "role": "list view + scroll hooks"
+      },
+      {
+        "path": "tweak/tweak.x",
+        "lines": "94-113",
+        "role": "icon visibility handling"
+      },
+      {
+        "path": "tweak/tweak.x",
+        "lines": "138-199",
+        "role": "prefs, scroll-end helper, %ctor version gating"
+      },
+      {
+        "path": "tweak/CylinderPageCoordinator.m",
+        "lines": "17-140",
+        "role": "scroll session + per-page dispatch"
+      },
+      {
+        "path": "tweak/CylinderPageContext.m",
+        "lines": "26-120",
+        "role": "entry cache: transform/position/alpha commit and restore"
+      }
+    ],
+    "classes": [
+      "SBFolderView",
+      "SBIconListView",
+      "SBIconScrollView",
+      "SBRootFolderView"
+    ],
+    "methods": [
+      "-scrollViewDidScroll:",
+      "-getLeadingVisiblePageIndex:trailingVisiblePageIndex:",
+      "-iconListViewForPageIndex:",
+      "-_scrollOffsetForPageAtIndex:",
+      "-isScrolling",
+      "-_addScrollingCompletionBlock:",
+      "-willRemoveSubview:",
+      "-didAddSubview:",
+      "-setIconsNeedLayout",
+      "-iconVisibilityHandling",
+      "-updateVisibleColumnRangeWithTotalLists:columnsPerList:iconVisibilityHandling:"
+    ],
+    "version_differences": "<14: iterate scroll view subviews; 14+: visible page index API; 15+: iconVisibilityHandling getter; 13-14 rootful only: updateVisibleColumnRange… argument hook (tweak/tweak.x 170-194).",
+    "reuse_value": 5,
+    "test_method": "Select 'Cube (outside)' in Settings > Cylinder; swipe Home Screen pages: icons rotate as a cube; stop -> layout restored.",
+    "known_issues": "Lua runs every frame on main thread; heavy scripts can drop frames. Effects also apply to folder pages (SBFolderView)."
+  },
+  {
+    "project": "ryannair05/Cylinder-Reborn",
+    "commit": "9047697343b25254179cb8d8d1677268856cdc7c",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "luaL_newstate",
+      "luaL_openselectedlibs",
+      "lua_gc",
+      "lua_pcall"
+    ],
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "public",
+    "frameworks": [
+      "Lua 5.5 (embedded)",
+      "QuartzCore"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.ryannair05.cylinder (enabled, randomize, effects array) loaded in -[SpringBoard applicationDidFinishLaunching:] and on Darwin notification kCylinderSettingsChanged (tweak/tweak.x 115-165, 197-198); live without respring.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 11.0); Makefile: rootful build TARGET 13.7:11.0/12.0, rootless TARGET latest:15.0; README: rootful iOS 11-14, rootless iOS 15+. @available gates 11/13/14/15."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2014 Reed Weichler; Lua is MIT). Keep notice.",
+    "disable_method": "Settings > Cylinder: disable (close_lua, _enabled=NO, live); uninstall com.ryannair05.cylinder.",
+    "id": "IOS-ANIMATIONS-CYLREBORN-LUA-002",
+    "name_ko": "SpringBoard 내장 Lua 스크립트 엔진 (효과 스크립트 샌드박스)",
+    "name_en": "Embedded sandboxed Lua engine for user-written icon effects",
+    "category": "animations",
+    "keywords": [
+      "lua scripting",
+      "custom effects",
+      "루아 스크립트",
+      "사용자 효과 스크립트",
+      "스크립트 엔진 내장",
+      "luaL_newstate",
+      "luaL_openselectedlibs",
+      "/Library/Cylinder",
+      "BASE_TRANSFORM",
+      "PERSPECTIVE_DISTANCE"
+    ],
+    "summary": "Compiles Lua (lua/onelua.c with MAKE_LIB) into the tweak. create_state() opens all libs except io and package, nils dangerous os functions (exit, remove, rename, execute, tmpname, setlocale), uses generational GC, overrides print/loadfile, and exposes globals BASE_TRANSFORM, PERSPECTIVE_DISTANCE, subviews(), popup() plus a UIView-like metatable (lua_UIView.m: rotate/translate/scale, alpha, center, row/column, max_icons…) operating on cached entries rather than real views. Scripts are loaded from /Library/Cylinder/<author>/<name>.lua; broken scripts are removed and reported via notification. Lua init is deferred to applicationDidFinishLaunching because UIScreen metrics are read (avoids bootloop).",
+    "call_flow": "loadPrefs -> init_lua(effects, random) -> create_state -> open_script per effect -> per frame manipulate() -> lua_pcall(effect, page, offset, w, h) -> l_view_index/l_transform_* -> CylinderEntrySetTransform",
+    "files": [
+      {
+        "path": "tweak/luastuff.m",
+        "lines": "20-130",
+        "role": "state creation and sandboxing"
+      },
+      {
+        "path": "tweak/luastuff.m",
+        "lines": "183-257",
+        "role": "script loading"
+      },
+      {
+        "path": "tweak/lua_UIView.m",
+        "lines": "1-270",
+        "role": "view/transform bindings"
+      },
+      {
+        "path": "scripts/EXAMPLE.lua",
+        "lines": "1-30",
+        "role": "effect script API example"
+      }
+    ],
+    "classes": [
+      "CALayer",
+      "UIScreen",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-applicationDidFinishLaunching:",
+      "-setTransform:",
+      "-setOpacity:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Copy a modified EXAMPLE.lua to /Library/Cylinder/me/test.lua, select it, swipe pages; syntax error -> popup error and script removed.",
+    "known_issues": "Script sandbox is a denylist; os/time functions remaining are allowed."
+  },
+  {
+    "project": "ryannair05/Cylinder-Reborn",
+    "commit": "9047697343b25254179cb8d8d1677268856cdc7c",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen",
+      "multitasking"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome",
+      "QuartzCore"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.ryannair05.cylinder (enabled, randomize, effects array) loaded in -[SpringBoard applicationDidFinishLaunching:] and on Darwin notification kCylinderSettingsChanged (tweak/tweak.x 115-165, 197-198); live without respring.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "ModernTransitionHooks only under @available(iOS 14) (tweak/tweak.x 178-181)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2014 Reed Weichler; Lua is MIT). Keep notice.",
+    "disable_method": "Settings > Cylinder: disable (close_lua, _enabled=NO, live); uninstall com.ryannair05.cylinder.",
+    "id": "IOS-ANIMATIONS-CYLREBORN-LAUNCHZOOM-003",
+    "name_ko": "페이지 효과 중 앱 실행/닫기 확대 애니메이션 아이콘 위치 보정",
+    "name_en": "Keep app launch/close zoom aligned with transformed icons (homography tracking)",
+    "category": "animations",
+    "keywords": [
+      "app open animation",
+      "app close animation",
+      "앱 실행 애니메이션",
+      "앱 닫기 애니메이션 위치",
+      "prepareToCrossfadeImageWithView:anchorPoint:options:",
+      "cleanupAfterCrossfade",
+      "_temporarilyHideMatchMovedZoomDownAnimationViewAnimated:",
+      "SBFluidSwitcherViewController",
+      "match move"
+    ],
+    "summary": "On iOS 14+, when SpringBoard prepares the icon crossfade for the app zoom (-[SBIconView prepareToCrossfadeImageWithView:anchorPoint:options:] with MasksCorners), Cylinder records the icon as the transition target; during scroll frames it captures a baseline and computes 3x3 homographies (layer->screen, flattening CATransform3D) to steer the match-moved zoom layer's sublayerTransform/opacity so the window flies to/from the visually transformed icon; it releases control in -cleanupAfterCrossfade and when -[SBFluidSwitcherViewController _temporarilyHideMatchMovedZoomDownAnimationViewAnimated:] hides it.",
+    "call_flow": "close app -> SBIconView -prepareToCrossfadeImageWithView:… (hook) -> CylinderTransitionPrepared ; scroll frame -> CylinderTransitionCaptureBaseline/Follow (homography) ; SBIconView -cleanupAfterCrossfade (hook) -> CylinderTransitionWillCleanup",
+    "files": [
+      {
+        "path": "tweak/tweak.x",
+        "lines": "62-90",
+        "role": "transition hooks"
+      },
+      {
+        "path": "tweak/CylinderTransitionCoordinator.m",
+        "lines": "1-432",
+        "role": "homography math and steering"
+      }
+    ],
+    "classes": [
+      "SBIconView",
+      "SBFluidSwitcherViewController",
+      "CALayer"
+    ],
+    "methods": [
+      "-prepareToCrossfadeImageWithView:anchorPoint:options:",
+      "-cleanupAfterCrossfade",
+      "-_temporarilyHideMatchMovedZoomDownAnimationViewAnimated:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Swipe halfway with a 3D effect and close an app whose icon is on that page: window zooms into the transformed icon.",
+    "known_issues": "Relies on SpringBoard running one icon zoom at a time (comment line 221)."
+  }
+]

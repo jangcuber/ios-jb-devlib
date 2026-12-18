@@ -1,0 +1,114 @@
+{
+  "id": "vivjvh2668/iosspect",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/vivjvh2668/iosspect",
+      "owner": "vivjvh2668",
+      "description": "Audit apps on jailbroken iOS devices using a browser-based dashboard to inspect bundles, run SQL queries, and manage local data containers.",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-14T07:25:28Z",
+      "created_at": "2026-06-02T18:34:56Z",
+      "default_branch": "main",
+      "size_kb": 931,
+      "topics": [
+        "dopamine",
+        "ios",
+        "ios-security",
+        "jailbreak",
+        "mobile-security",
+        "palera1n",
+        "pentesting",
+        "runtime-analysis",
+        "sileo",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "5eaa83cce0518ab219c8a1363322243ed7485c06",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 4866
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.iosspect.tool"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "tool"
+      ],
+      "dependencies": [
+        "firmware",
+        "network-cmds",
+        "openssl",
+        "sqlite3",
+        "z"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "homescreen",
+      "folders",
+      "lockscreen",
+      "floating_windows",
+      "safari"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "folders": 1,
+      "lockscreen": 1,
+      "floating_windows": 1,
+      "safari": 1,
+      "files_packages": 2,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "project": "dayanch96/OledKeyboard",
+    "commit": "f955bac45912f6bbae38825d8fc6244f75a2f180",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-KEYBOARD-OLEDKB-BLACK-001",
+    "name_ko": "다크 모드 키보드를 완전 검정(OLED)으로",
+    "name_en": "True-black (OLED) keyboard background in dark mode",
+    "category": "keyboard",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "oled keyboard",
+      "검정 키보드",
+      "키보드 배경색",
+      "dark keyboard",
+      "UIKeyboard displayLayer:",
+      "UIKBVisualEffectView",
+      "backgroundEffects",
+      "UIKeyboardDockView",
+      "UIPredictionViewController",
+      "TUIEmojiSearchInputView"
+    ],
+    "summary": "Sets black backgrounds only on the bottom-most keyboard containers when dark mode is active (detected via _mapkit_isDarkModeEnabled or ancestor VC traitCollection): UIKeyboard -displayLayer:, UIKeyboardDockView -layoutSubviews (notch dock), UIPredictionViewController -_currentTextSuggestions (prediction bar), UIInputView subclasses TUIEmojiSearchInputView/_SFAutoFillInputView matched by NSClassFromString (classes in private frameworks can't be %hook'ed directly from UIKit filter), and UIKBVisualEffectView -layoutSubviews clears backgroundEffects so the blur is removed.",
+    "call_flow": "keyboard render -> UIKeyboard displayLayer: / UIKBVisualEffectView layoutSubviews (hooked) -> isDarkMode -> backgroundColor black, backgroundEffects nil",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-86",
+        "role": "all hooks"
+      }
+    ],
+    "classes": [
+      "UIKeyboard",
+      "UIPredictionViewController",
+      "UIKeyboardDockView",
+      "UIInputView",
+      "UIKBVisualEffectView"
+    ],
+    "methods": [
+      "-displayLayer:",
+      "-_currentTextSuggestions",
+      "-layoutSubviews",
+      "+activeKeyboard"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "No TARGET/firmware constraint in Makefile/control; uses UIUserInterfaceStyle (iOS 13+ API) so effectively iOS 13+ (inferred, not gated).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "No license file: reference-only; mechanism is trivial to re-implement.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall (no prefs); switch to light mode to see stock look.",
+    "test_method": "Enable dark mode, open any keyboard -> pure black background including prediction bar and emoji search.",
+    "known_issues": "Background color is set on every layout pass; third-party keyboards unaffected.",
+    "functions": [],
+    "alternatives": []
+  }
+]

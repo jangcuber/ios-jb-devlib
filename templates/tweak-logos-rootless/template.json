@@ -1,0 +1,39 @@
+{
+  "id": "tweak-logos-rootless",
+  "platform": "ios",
+  "summary": "Logos tweak for rootless jailbreaks (/var/jb, iOS 15+), wired with jb-paths, safe-mode, local-log, version-compat",
+  "summary_ko": "rootless(/var/jb, iOS 15+) Logos 트윅. jb-paths·safe-mode·local-log·version-compat 포함",
+  "keywords": [
+    "logos",
+    "rootless",
+    "tweak",
+    "springboard",
+    "dopamine",
+    "palera1n",
+    "/var/jb",
+    "safe-mode",
+    "kill switch"
+  ],
+  "language": "Logos/Objective-C",
+  "package_scheme": "rootless",
+  "theos_target": "iphone:clang:16.5:15.0",
+  "archs": "arm64 arm64e",
+  "based_on": "theos NIC iphone/tweak",
+  "components": [
+    "jb-paths",
+    "safe-mode",
+    "local-log",
+    "version-compat"
+  ],
+  "license": "MIT",
+  "build_status": "build_verified",
+  "build_log": "ld: warning: -multiply_defined is obsolete\ndm.pl: building package `com.devlib.proberootless:iphoneos-arm64' in `./packages/com.devlib.proberootless_0.0.1_iphoneos-arm64.deb'\nmake package FINALPACKAGE=1 OK with all 4 components (jb-paths, safe-mode, local-log, version-compat); .deb: var/jb/Library/MobileSubstrate/DynamicLibraries/<Name>.dylib (arm64+arm64e)",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3"
+  },
+  "date": "2026-12-18",
+  "instantiate": "python3 -I tools/new_project.py tweak-logos-rootless <dest> --name MyTweak [--bundle-id com.me.mytweak] [--author Me]",
+  "next_steps": "cd <dest> && make package (THEOS must be set)"
+}

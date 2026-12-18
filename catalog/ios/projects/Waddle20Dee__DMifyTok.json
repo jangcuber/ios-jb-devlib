@@ -1,0 +1,113 @@
+{
+  "id": "Waddle20Dee/DMifyTok",
+  "platform": "ios",
+  "curated": {
+    "name": "DMifyTok",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "summary": "Limits TikTok to DMs and profile viewing.",
+    "summary_ko": "TikTok을 DM/프로필 보기로 제한.",
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "Out of g4 scope; 116-line Tweak.x, author-described as AI-assisted and lightly tested.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Waddle20Dee/DMifyTok",
+      "owner": "Waddle20Dee",
+      "description": "",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-22T13:21:44Z",
+      "created_at": "2026-08-15T17:49:00Z",
+      "default_branch": "main",
+      "size_kb": 3,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "b04fb0d853972da8d26bbac5cc49fbb11a33a7d0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 117
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.waddle.dmifytok"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [
+        "com.ss.iphone.ulike.snssdk1180",
+        "com.zhiliaoapp.musically"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AWETabBarPlusButton",
+      "TTKTabBar",
+      "TTKTabBarController"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "audio_media",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "audio_media": 1,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "NightwindDev/SnowBoard-iOS-16-Fix",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Unofficial crash/badge fix for SnowBoard theme engine on iOS 16 (README says use official update instead).",
+    "summary_ko": "iOS 16에서 SnowBoard 크래시·배지 비공식 수정(공식 업데이트 권장).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "theming"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "16.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT; obsolete by official SnowBoard update; useful only as SnowBoard iOS 16 badge crash reference."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/SnowBoard-iOS-16-Fix",
+      "owner": "NightwindDev",
+      "description": "DEPRECATED | An UNOFFICIAL fix for a crash in SnowBoard and badges on iOS 16!",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2024-07-09T01:54:57Z",
+      "created_at": "2024-07-07T23:01:28Z",
+      "default_branch": "main",
+      "size_kb": 505,
+      "topics": [
+        "arm64",
+        "arm64e",
+        "badges",
+        "ios",
+        "jailbreak",
+        "rootful",
+        "rootless",
+        "snowboard",
+        "themes"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "7474fb0952a076c8a8464602023603e562cee1b6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 45,
+      "Logos": 58
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.snowboardios16fix"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:16.0"
+      ],
+      "min_ios_from_target": [
+        "16.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "com.spark.snowboard",
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBIconBadgeView",
+      "SBIconController"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "homescreen",
+      "actions_automation",
+      "theming",
+      "files_packages",
+      "debugging"
+    ],
+    "category_scores": {
+      "homescreen": 5,
+      "actions_automation": 1,
+      "theming": 1,
+      "files_packages": 1,
+      "debugging": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

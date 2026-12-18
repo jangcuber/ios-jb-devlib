@@ -1,0 +1,128 @@
+{
+  "id": "kolbicz/AppEnumGuard",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "AppEnumGuard",
+    "summary": "Mitigation for CVE-2025-31207 app enumeration (MIT)",
+    "summary_ko": "설치 앱 열거 정보노출(CVE-2025-31207) 완화(MIT, iOS 15-18.4.1).",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "categories": [
+      "privacy_security_ux",
+      "springboard"
+    ],
+    "notes": "Defensive privacy fix; also hides installed apps (incl. jailbreak apps) from sandboxed probing — record only the mitigation pattern if analysed.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/kolbicz/AppEnumGuard",
+      "owner": "kolbicz",
+      "description": "CVE-2025-31207 mitigation and sandboxed tester for rootless and rootHide jailbreaks on iOS 15–18.4.1",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 8,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-29T15:49:01Z",
+      "created_at": "2026-08-02T00:32:02Z",
+      "default_branch": "main",
+      "size_kb": 1595,
+      "topics": [
+        "cve-2025-31207",
+        "ios",
+        "ios17",
+        "jailbreak",
+        "relaxin",
+        "roothide"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "c61826de1a1645539c89866abd73c2516e77c789",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 239,
+      "Objective-C++": 105
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "cz.kolbi.appenumguard"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "ipados",
+      "springboard",
+      "animations",
+      "files_packages",
+      "privacy_security_ux",
+      "app_dev"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "animations": 1,
+      "files_packages": 1,
+      "ipados": 3,
+      "privacy_security_ux": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

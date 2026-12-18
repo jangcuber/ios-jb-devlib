@@ -1,0 +1,124 @@
+[
+  {
+    "id": "IOS-PHOTOS-SNAPVELA-PROBE-001",
+    "name_ko": "사진 앱 삭제 확인·확대 배율 훅 지점 진단(관찰 전용) — PXPhotoKitDeletePhotosActionController / PUUserTransformView, ABI 검증 후 설치",
+    "name_en": "Photos app hook-site diagnostics (observe-only) for delete confirmation and max zoom — PXPhotoKitDeletePhotosActionController / PUUserTransformView with ABI checks",
+    "category": "photos",
+    "subcategories": [
+      "debugging"
+    ],
+    "keywords": [
+      "photos delete confirmation",
+      "사진 삭제 확인 생략",
+      "사진 확대 배율",
+      "photo zoom",
+      "shouldSkipDeleteConfirmation",
+      "_preferredMaximumZoomScale",
+      "PXPhotoKitDeletePhotosActionController",
+      "PUUserTransformView",
+      "MobileSlideShow",
+      "사진 앱 훅",
+      "objc_copyClassList",
+      "method_copyReturnType"
+    ],
+    "summary": "A diagnostic tweak injected only into com.apple.mobileslideshow that locates where a future 'skip delete confirmation' / 'deeper zoom' tweak would hook, without changing behaviour. Probes are installed lazily (Photos loads PhotosUI classes on demand) and only if SVMethodMatches() confirms the expected ABI: PXPhotoKitDeletePhotosActionController -shouldSkipDeleteConfirmation must return BOOL ('B', 2 args) and PUUserTransformView -_preferredMaximumZoomScale must return double ('d'). The probes log the original value plus Photos-only stack frames (PU/PX/PH/PL) and return %orig unchanged. Generic UIViewController -presentViewController:animated:completion:, UIAlertController -viewDidAppear: and UIScrollView zoom setters log modal/alert shapes (style, action count, no titles) and zoom scales; the first alert triggers an objc_copyClassList survey of PU/PX/PH/PL classes with delete/trash/confirm/zoom selectors. Logging is bounded (128 KB file in Caches/SnapVela, 256 unique events) and deliberately records no user strings or image data.",
+    "call_flow": "%ctor (bundle == com.apple.mobileslideshow, DiagnosticsEnabled) -> %init generic hooks -> SVTryPrivateProbes (SVMethodMatches) -> %init(SVDeleteProbe / SVZoomProbe, Class=cls) -> delete tap -> -shouldSkipDeleteConfirmation (log original + stack) ; pinch -> -_preferredMaximumZoomScale (log) ; first alert -> SVSurvey(objc_copyClassList)",
+    "project": "Allukardh/TweakRevival-Lab",
+    "commit": "24858026d9d0e2e99ac986ed9a811181627249bc",
+    "files": [
+      {
+        "path": "tweaks/SnapVela/Tweak.xm",
+        "lines": "46-108",
+        "role": "class filter + runtime survey"
+      },
+      {
+        "path": "tweaks/SnapVela/Tweak.xm",
+        "lines": "138-231",
+        "role": "ABI validation and lazy private probe installation"
+      },
+      {
+        "path": "tweaks/SnapVela/Tweak.xm",
+        "lines": "233-297",
+        "role": "generic modal/alert/zoom observers"
+      },
+      {
+        "path": "tweaks/SnapVela/Tweak.xm",
+        "lines": "299-329",
+        "role": "%ctor: bundle gate, prefs, bounded log file"
+      },
+      {
+        "path": "tweaks/SnapVela/SnapVela.plist",
+        "lines": "1-1",
+        "role": "filter com.apple.mobileslideshow"
+      }
+    ],
+    "classes": [
+      "PXPhotoKitDeletePhotosActionController",
+      "PUUserTransformView",
+      "UIViewController",
+      "UIAlertController",
+      "UIScrollView"
+    ],
+    "methods": [
+      "-shouldSkipDeleteConfirmation",
+      "-_preferredMaximumZoomScale",
+      "-presentViewController:animated:completion:",
+      "-viewDidAppear:",
+      "-setMaximumZoomScale:",
+      "-setZoomScale:animated:"
+    ],
+    "functions": [
+      "objc_copyClassList",
+      "class_copyMethodList",
+      "method_copyReturnType",
+      "method_copyArgumentType",
+      "method_getNumberOfArguments"
+    ],
+    "frameworks": [
+      "UIKit",
+      "PhotosUICore",
+      "PhotosUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.mobileslideshow"
+    ],
+    "prefs": "/var/mobile/Library/Preferences/com.allukardh.snapvela.plist key DiagnosticsEnabled (default on; settings.example.plist).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "tweaks/SnapVela/Makefile TARGET iphone:clang:latest:15.0; no runtime version gate (ABI checks instead).",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "control: 'Photos-only diagnostics ... Does not alter either behavior.' (0.1.0~alpha3)."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "tweaks/SnapVela/control Architecture iphoneos-arm64 (rootless)."
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE). The SVMethodMatches ABI gate + lazy %init(group, Class=cls) pattern is reusable for any app-private hook.",
+    "reuse_value": 3,
+    "disable_method": "Set DiagnosticsEnabled=false in com.allukardh.snapvela.plist (ctor returns before any hook) or uninstall.",
+    "test_method": "Open Photos, delete a photo and pinch-zoom; read <Photos container>/Library/Caches/SnapVela/SnapVela-diagnostics.log or the console for '[SnapVela] target delete getter original=...' and 'target zoom getter ... nativeMax=...'.",
+    "known_issues": "Observation only — a real tweak would return YES from -shouldSkipDeleteConfirmation (removes a safety prompt; deleted items still go to Recently Deleted) or a larger value from -_preferredMaximumZoomScale; neither is verified here. Generic UIScrollView/UIViewController hooks add overhead to every Photos screen while enabled.",
+    "alternatives": [
+      "IOS-PHOTOS-SHAMSARA-DATES-001"
+    ],
+    "comparison": "Shamsara hooks Photos UI classes (PUPhotoBrowserTitleViewController, PUPhotosSectionHeaderView) for display changes with similar SHMMethodAvailable signature checks; SnapVela is the reference for delete/zoom hook sites.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

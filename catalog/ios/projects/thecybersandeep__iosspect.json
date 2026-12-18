@@ -1,0 +1,129 @@
+{
+  "id": "thecybersandeep/iosspect",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Live runtime auditor for jailbroken devices with an HTTPS dashboard served from the phone.",
+    "summary_ko": "탈옥 기기 실시간 런타임 감사 대시보드 (HTTPS)",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "categories": [
+      "debugging"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "Network-exposed dashboard on device.",
+    "notes": "",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/thecybersandeep/iosspect",
+      "owner": "thecybersandeep",
+      "description": "Live iOS runtime auditor for jailbroken devices. HTTPS dashboard served from the phone.",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 16,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-06-28T03:26:57Z",
+      "created_at": "2026-05-30T17:44:47Z",
+      "default_branch": "main",
+      "size_kb": 961,
+      "topics": [
+        "dopamine",
+        "ios",
+        "ios-security",
+        "jailbreak",
+        "mobile-security",
+        "palera1n",
+        "pentesting",
+        "runtime-analysis",
+        "sileo",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "7988161d2330495dfdaa9d8af7278a054ade1af7",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 4866
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.iosspect.tool"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "tool"
+      ],
+      "dependencies": [
+        "firmware",
+        "network-cmds",
+        "openssl",
+        "sqlite3",
+        "z"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "homescreen",
+      "system_utility",
+      "safari",
+      "app_dev"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "safari": 1,
+      "files_packages": 3,
+      "system_utility": 2,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

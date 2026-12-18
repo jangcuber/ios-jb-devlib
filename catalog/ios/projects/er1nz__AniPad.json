@@ -1,0 +1,97 @@
+{
+  "id": "er1nz/AniPad",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/er1nz/AniPad",
+      "owner": "er1nz",
+      "description": "Неофициальная браузерная оболочка AnimeLib для iOS и iPadOS на базе Reynard и Gecko",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-17T02:11:49Z",
+      "created_at": "2026-12-16T18:52:31Z",
+      "default_branch": "main",
+      "size_kb": 1931,
+      "topics": [
+        "anime",
+        "animelib",
+        "gecko",
+        "ios",
+        "ipados",
+        "jailbreak",
+        "reynard",
+        "rootless",
+        "sideloading",
+        "trollstore",
+        "web-wrapper"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "licenses/LICENSE": "GPL-3.0",
+      "licenses/LICENSE.firefox": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "1e02a54e953bca85a4aefb7ecea8ae29ad0bee20",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 554,
+      "Objective-C": 193,
+      "Header": 58
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CoreGraphics",
+      "ImageIO",
+      "arpa",
+      "os"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "ipados",
+      "homescreen",
+      "display",
+      "theming"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "display": 1,
+      "theming": 1,
+      "ipados": 3
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

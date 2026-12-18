@@ -1,0 +1,233 @@
+{
+  "id": "oryanfang/xrkit",
+  "platform": "ios",
+  "curated": {
+    "name": "xrkit",
+    "summary": "All-in-one iOS 17 roothide tweak (Home/Lock Screen, CC, switcher) with its own CC module loader and 15 CC modules (keep-awake, lock, screenshot, hotspot, location, net speed...).",
+    "summary_ko": "iOS 17 roothide 종합 트윅. 자체 제어센터 모듈 로더와 15개 모듈(화면 꺼짐 방지, 잠금, 스크린샷, 핫스팟, 위치, 네트워크 속도 등). PolyForm 비상업 라이선스.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_support": [
+      {
+        "range": "17.3.1",
+        "evidence": "developer_claim",
+        "source": "README/control: only tested on iOS 17.3.1"
+      }
+    ],
+    "rootful": null,
+    "rootless": null,
+    "roothide": true,
+    "package_ids": [
+      "com.xyrith.xrkit"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "categories": [
+      "controlcenter",
+      "aod",
+      "connectivity",
+      "photos",
+      "location_time",
+      "homescreen",
+      "lockscreen"
+    ],
+    "features": [
+      "IOS-AOD-XRKIT-KEEPAWAKE-001",
+      "IOS-AOD-XRKIT-SCREENOFF-002",
+      "IOS-PHOTOS-XRKIT-NOSSPREVIEW-003",
+      "IOS-LOCATION_TIME-XRKIT-LOCTOGGLE-004",
+      "IOS-CONNECTIVITY-XRKIT-NETSPEED-005",
+      "IOS-CONNECTIVITY-XRKIT-HOTSPOT-006"
+    ],
+    "notes": "License is PolyForm Noncommercial 1.0.0 (source-available, not OSS): personal/noncommercial use and modification only, keep Required Notice. Many more mechanisms (CC loader, icon idle fade, auto-unlock after Face ID, switcher) not yet recorded.",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/oryanfang/xrkit",
+      "owner": "oryanfang",
+      "description": "All-in-one tweak for jailbroken iOS 17 (roothide): Home Screen, Lock Screen, Control Center and App Switcher. / iOS 17 越狱综合优化插件（roothide）：主屏幕、锁屏、控制中心、多任务。",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-05T13:36:31Z",
+      "created_at": "2026-11-13T14:17:55Z",
+      "default_branch": "main",
+      "size_kb": 4492,
+      "topics": [
+        "app-switcher",
+        "control-center",
+        "customization",
+        "cydia",
+        "dock",
+        "ios",
+        "ios-17",
+        "ios-tweak",
+        "ios17",
+        "jailbreak",
+        "jailbreak-tweak",
+        "lockscreen",
+        "logos",
+        "objective-c",
+        "roothide",
+        "roothide-jailbreak",
+        "sileo",
+        "springboard",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NOASSERTION",
+    "license_class": "unknown",
+    "license_files": {
+      "LICENSE": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "e76803ab557cbcfc8822478f00914539790e26be",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 1935,
+      "Swift": 350,
+      "Header": 464,
+      "Logos": 4242
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.xyrith.xrkit"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "druid"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "mach",
+      "net",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CCSModuleRepository",
+      "CCSModuleSettingsProvider",
+      "CCUIBaseSliderView",
+      "CCUIContentModuleContentContainerView",
+      "CCUIHeaderPocketView",
+      "CCUIModularControlCenterOverlayViewController",
+      "CCUISettingsListController",
+      "CSCoverSheetViewController",
+      "CSFixedFooterView",
+      "CSMainPageView",
+      "CSQuickActionsViewController",
+      "CSTeachableMomentsContainerView",
+      "DRPasteAnnouncer",
+      "DRRemotePasteAnnouncer",
+      "MTLumaDodgePillView",
+      "MTStaticColorPillView",
+      "NSBundle",
+      "SBAlertItemsController",
+      "SBAppSwitcherSettings",
+      "SBDashBoardCameraPageViewController",
+      "SBDeckSwitcherModifier",
+      "SBDockIconListView",
+      "SBDockView",
+      "SBFluidSwitcherItemContainer",
+      "SBFluidSwitcherItemContainerHeaderView",
+      "SBFluidSwitcherViewController",
+      "SBFolderBackgroundView",
+      "SBFolderIconImageView",
+      "SBHDefaultIconListLayoutProvider",
+      "SBHIconManager",
+      "SBHomeScreenWindow",
+      "SBHomeToDeckSwitcherModifier",
+      "SBHomeToGridSwitcherModifier",
+      "SBIconBadgeView",
+      "SBIconController",
+      "SBIconListPageControl",
+      "SBIconListView",
+      "SBIconProgressView",
+      "SBIconView",
+      "SBLockScreenManager",
+      "SBLockScreenNowPlayingController",
+      "SBMainSwitcherControllerCoordinator",
+      "SBMixedGridSwitcherModifier",
+      "SBRootFolder",
+      "SBRootFolderController",
+      "SBRootFolderView",
+      "SSScreenCapturer",
+      "UIDevice"
+    ],
+    "hooked_class_count": 48,
+    "hook_method_count": 128,
+    "categories_auto": [
+      "homescreen",
+      "controlcenter",
+      "multitasking",
+      "lockscreen",
+      "dock",
+      "folders"
+    ],
+    "category_scores": {
+      "homescreen": 31,
+      "dock": 5,
+      "folders": 5,
+      "lockscreen": 12,
+      "controlcenter": 15,
+      "notifications": 1,
+      "gestures": 2,
+      "multitasking": 14,
+      "theming": 1,
+      "camera": 2,
+      "music": 2,
+      "settings_app": 1,
+      "tweak_prefs": 1,
+      "siri_search": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

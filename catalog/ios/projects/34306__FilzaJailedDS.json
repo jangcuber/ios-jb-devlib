@@ -1,0 +1,113 @@
+{
+  "id": "34306/FilzaJailedDS",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/34306/FilzaJailedDS",
+      "owner": "34306",
+      "description": "Filza Jailed Darksword, support iOS 17.0-26.0.1. This repo open source the tweak inject into the Filza iPA (4.0.0 and back, 4.0.2 seems crash something)",
+      "language": "Objective-C",
+      "license": "NONE",
+      "stars": 549,
+      "forks": 63,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-05-06T11:45:03Z",
+      "created_at": "2026-04-04T22:43:58Z",
+      "default_branch": "main",
+      "size_kb": 1468,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "b0802234110b581b9d185f22fbc907d7341384a3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 2864,
+      "Objective-C": 3988,
+      "C": 10470
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.local.filzaescaped"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "sandbox",
+        "z"
+      ],
+      "target_bundles": [
+        "com.tigisoftware.Filza"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "IOSurface",
+      "UIKit",
+      "choma",
+      "libkern",
+      "mach",
+      "objc",
+      "os",
+      "sys",
+      "uuid",
+      "xpc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "theming",
+      "ipados",
+      "debugging",
+      "dev_runtime",
+      "app_dev"
+    ],
+    "category_scores": {
+      "theming": 1,
+      "files_packages": 2,
+      "ipados": 1,
+      "debugging": 1,
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

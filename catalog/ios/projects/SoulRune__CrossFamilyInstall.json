@@ -1,0 +1,152 @@
+{
+  "id": "SoulRune/CrossFamilyInstall",
+  "platform": "ios",
+  "curated": {
+    "name": "CrossFamilyInstall",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "summary": "Install IPAs built for another device family, skip model/iOS version install checks, spoof model/family/RAM/GPU per install.",
+    "summary_ko": "다른 기기군용 IPA 설치, 설치 검사 우회, 설치별 기기 정보 위조.",
+    "categories": [
+      "files_packages",
+      "app_settings"
+    ],
+    "notes": "RESTRICTED reference (install device-family-restricted apps on own device). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "restricted": "install device-family-restricted apps on own device",
+    "policy_history": "Policy: bypasses install/device-family checks and spoofs hardware identity (security-check bypass)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/SoulRune/CrossFamilyInstall",
+      "owner": "SoulRune",
+      "description": "[Personal] Allows to install ipa's from iPhone/iPad/tvOS and spoof h/w params for apps",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-17T17:11:25Z",
+      "created_at": "2026-07-23T08:45:51Z",
+      "default_branch": "main",
+      "size_kb": 158,
+      "topics": [
+        "cross-family",
+        "ios",
+        "jailbreak",
+        "rootful",
+        "rootless",
+        "spoofing-software",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "3afa47f43dd549c1e7a4d5d27f9d92e27480d0b9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 996,
+      "Objective-C": 4588,
+      "Logos": 1433,
+      "Objective-C++": 310
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.soulrune.crossfamilyinstall"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "mobilesubstrate",
+        "preferenceloader",
+        "substrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [
+        "appstored",
+        "installd",
+        "runningboardd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "mach",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "MIInstallerClient",
+      "NSMutableURLRequest",
+      "NSProcessInfo",
+      "UIDevice",
+      "UIScreen",
+      "UITraitCollection",
+      "UIWindow",
+      "cls"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 21,
+    "categories_auto": [
+      "display",
+      "app_settings",
+      "settings_app",
+      "ipados",
+      "debugging",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "app_settings": 1,
+      "display": 2,
+      "settings_app": 1,
+      "ipados": 1,
+      "debugging": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

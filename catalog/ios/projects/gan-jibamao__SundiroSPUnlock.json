@@ -1,0 +1,118 @@
+{
+  "id": "gan-jibamao/SundiroSPUnlock",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/gan-jibamao/SundiroSPUnlock",
+      "owner": "gan-jibamao",
+      "description": "新大洲本田蓝牙无感解锁 · SpringBoard 插件（不依赖官方 App）｜按车钥匙一秒解锁",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-16T04:39:42Z",
+      "created_at": "2026-10-09T15:53:07Z",
+      "default_branch": "main",
+      "size_kb": 388,
+      "topics": [
+        "bluetooth",
+        "corebluetooth",
+        "dopamine",
+        "ios",
+        "jailbreak",
+        "roothide",
+        "springboard",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a9587e6a159e2ebf0cc0295a656452fb245b9aad",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1503
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.jibamao.spsundiro"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [
+        "roothide"
+      ],
+      "ci_package_schemes": [
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "SpringBoard"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreBluetooth",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "springboard",
+      "homescreen",
+      "lockscreen",
+      "actions_automation",
+      "animations",
+      "shortcuts"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 1,
+      "lockscreen": 1,
+      "actions_automation": 1,
+      "animations": 1,
+      "shortcuts": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

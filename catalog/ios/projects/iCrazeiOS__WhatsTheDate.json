@@ -1,0 +1,128 @@
+{
+  "id": "iCrazeiOS/WhatsTheDate",
+  "platform": "ios",
+  "curated": {
+    "name": "WhatsTheDate",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "medium",
+    "summary": "Fades the lock screen timer subtitle back to the date after N seconds; resets on backlight off.",
+    "summary_ko": "잠금화면 타이머 표시를 N초 뒤 날짜로 되돌림. 화면 꺼질 때 리셋. 라이선스 없음.",
+    "categories": [
+      "lockscreen"
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.icraze.whatsthedate"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-LOCKSCREEN-WHATSTHEDATE-TIMERSWAP-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "56e559e7d20a47eb1f4c07dbe3c13d636937302b"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iCrazeiOS/WhatsTheDate",
+      "owner": "iCrazeiOS",
+      "description": "Jailbreak tweak: Automatically dismiss the timer duration on the lockscreen after a few seconds.",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 12,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-03-19T07:57:20Z",
+      "created_at": "2020-06-17T18:02:18Z",
+      "default_branch": "master",
+      "size_kb": 27,
+      "topics": [
+        "ios-tweak",
+        "jailbreak-tweak",
+        "objective-c",
+        "theos",
+        "theos-tweak",
+        "uikit"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "56e559e7d20a47eb1f4c07dbe3c13d636937302b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 87,
+      "Header": 5,
+      "Objective-C": 47
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.icraze.whatsthedate"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "CSTimerView",
+      "SBBacklightController",
+      "SBFLockScreenDateSubtitleDateView"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "aod",
+      "lockscreen",
+      "phone_messages",
+      "location_time"
+    ],
+    "category_scores": {
+      "lockscreen": 1,
+      "aod": 2,
+      "phone_messages": 1,
+      "location_time": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

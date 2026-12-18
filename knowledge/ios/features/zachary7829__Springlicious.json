@@ -1,0 +1,276 @@
+[
+  {
+    "project": "zachary7829/Springlicious",
+    "commit": "03730c71bdcf836a8538fc76ceeb9671ac061f34",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-DOCK-NEONBOARD-DOCKBG-007",
+      "IOS-DOCK-DOCKCTRL-BACKGROUND-006",
+      "IOS-DOCK-FLOATINGDOCK7-ROUNDED-001"
+    ],
+    "comparison": "Dock background: DockController (GPL, iOS 11+) is the most complete (hide, color, force light/dark material, floating dock aware); Springlicious (MIT) hides via setBackgroundAlpha: 0 / colors via setBackgroundView: but sets alpha inside -frame getter; NeonBoard applies theme images (<=14); floatingDock7 is iOS 7 cosmetic layer styling only.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.zachary7829.springliciousprefs read lazily in each hook (Tweak.xm 520-521); colors stored as UIColor class selector names.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 13.0); comment 'iOS13&14' on grid hook. Max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2022 zachary7829).",
+    "disable_method": "Turn options off (most apply on next layout) or uninstall com.zachary7829.springlicious.",
+    "id": "IOS-DOCK-SPRINGLICIOUS-DOCKBG-001",
+    "name_ko": "독 배경 숨김·투명도·색상, 독 숨기기 (일반/플로팅 독)",
+    "name_en": "Dock background hide/alpha/color and hide dock (regular + floating)",
+    "category": "dock",
+    "keywords": [
+      "hide dock",
+      "dock transparency",
+      "독 숨기기",
+      "독 배경 투명",
+      "독 색상",
+      "SBDockView",
+      "SBFloatingDockView",
+      "setBackgroundAlpha:",
+      "setBackgroundView:",
+      "SBFloatingDockPlatterView"
+    ],
+    "summary": "SBDockView -setBackgroundAlpha: forced to 0, -setHidden:/-hidden forced YES to hide the dock, -setBackgroundView: sets backgroundColor from a UIColor class selector name (e.g. redColor via objc_msgSend). SBFloatingDockView gets the same; dock alpha is applied as a side effect inside the -frame getter (anti-pattern).",
+    "call_flow": "dock layout -> SBDockView -frame (alpha side effect) / -setBackgroundAlpha:(0) / -setBackgroundView: (tint)",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "75-172",
+        "role": "dock + floating dock hooks"
+      }
+    ],
+    "classes": [
+      "SBDockView",
+      "SBFloatingDockView",
+      "SBFloatingDockPlatterView"
+    ],
+    "methods": [
+      "-frame",
+      "-setBackgroundAlpha:",
+      "-setHidden:",
+      "-hidden",
+      "-setBackgroundView:"
+    ],
+    "reuse_value": 2,
+    "test_method": "Hide dock background: dock platter disappears, icons remain.",
+    "known_issues": "Mutating alpha inside -frame getter is called very often; SBFloatingDockPlatterView -setHidden: is an empty override (never hides/unhides)."
+  },
+  {
+    "project": "zachary7829/Springlicious",
+    "commit": "03730c71bdcf836a8538fc76ceeb9671ac061f34",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-FOLDERS-BOLDERS-GRID-001",
+      "IOS-HOMESCREEN-SBTWEAKER-GRID-001"
+    ],
+    "comparison": "Grid sizes: Bolders (GPL, iOS 14+) scopes folder rows/cols to the folder layout and fixes capacity; SBTweaker (MIT, iOS 15+) scopes Home Screen/dock grids by icon location; Springlicious (MIT, iOS 13-14) hooks SBIconListGridLayoutConfiguration numberOfPortraitRows/Columns unscoped, which also changes non-folder grids - least robust.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.zachary7829.springliciousprefs read lazily in each hook (Tweak.xm 520-521); colors stored as UIColor class selector names.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 13.0); comment 'iOS13&14' on grid hook. Max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2022 zachary7829).",
+    "disable_method": "Turn options off (most apply on next layout) or uninstall com.zachary7829.springlicious.",
+    "id": "IOS-FOLDERS-SPRINGLICIOUS-GRID-002",
+    "name_ko": "폴더 행/열 수 변경 (SBIconListGridLayoutConfiguration, iOS 13~14)",
+    "name_en": "Folder rows/columns via SBIconListGridLayoutConfiguration (iOS 13-14)",
+    "category": "folders",
+    "keywords": [
+      "folder columns",
+      "folder rows",
+      "폴더 열 수",
+      "폴더 행 수",
+      "폴더 그리드",
+      "SBIconListGridLayoutConfiguration",
+      "numberOfPortraitRows",
+      "numberOfPortraitColumns"
+    ],
+    "summary": "Returns 4/5/6 from -[SBIconListGridLayoutConfiguration numberOfPortraitRows]/-numberOfPortraitColumns. Note: it does not check which configuration (root, dock, folder) is being asked, so the value applies to every grid that uses this class - the comment says folder but home screen/dock are affected too unless they use other configs.",
+    "call_flow": "SpringBoard layout -> SBIconListGridLayoutConfiguration -numberOfPortraitRows (hook) -> 4..6",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "325-348",
+        "role": "grid configuration hook"
+      }
+    ],
+    "classes": [
+      "SBIconListGridLayoutConfiguration"
+    ],
+    "methods": [
+      "-numberOfPortraitRows",
+      "-numberOfPortraitColumns"
+    ],
+    "reuse_value": 2,
+    "test_method": "Set folder columns 5, respring, open a folder.",
+    "known_issues": "Unscoped: no folder check (compare Bolders/SBTweaker which scope by layout location)."
+  },
+  {
+    "project": "zachary7829/Springlicious",
+    "commit": "03730c71bdcf836a8538fc76ceeb9671ac061f34",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "folders",
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-SBTWEAKER-PAGEDOTS-011",
+      "IOS-HOMESCREEN-NEONBOARD-PAGEDOTS-006",
+      "IOS-HOMESCREEN-SEARCHDOTS-PILL-001",
+      "IOS-HOMESCREEN-SEARCHDOTS-TAP-002",
+      "IOS-HOMESCREEN-NEONBOARD-LABELS-004",
+      "IOS-HOMESCREEN-NOLABELSX-HIDE-001",
+      "IOS-HOMESCREEN-COZYBADGES-LABELBADGE-001",
+      "IOS-THEMING-MATCHLABELS-AVGCOLOR-001",
+      "IOS-THEMING-COZYBADGES-DOMINANT-002",
+      "IOS-FOLDERS-NEONBOARD-FOLDERBG-008",
+      "IOS-FOLDERS-BOLDERS-ICONSCALE-005"
+    ],
+    "comparison": "Page dots: SBTweaker offsets dots/Search pill via transform (iOS 15+, MIT); NeonBoard swaps dot images (theme, <=14); SearchDots (GPL) rebuilds SBIconListPageControl into a Search pill with tap actions on 15.0-15.7 (native on 16+); Springlicious only hides dots (setHidden YES). | Icon labels: _labelImageParameters/SBIconLabelImageParameters hooks (CozyBadges subclass, MatchingIconLabels textColor, NeonBoard rendering) are the clean way to restyle labels; setLabelHidden:/iconLabelAlpha hooks (Springlicious, RemoveWidgetBackground for widgets) are the clean way to hide them; NoLabelsX's recursive class-name walk works across versions but is brute-force. MatchingIconLabels (MIT, 1x1 bitmap average) is the smallest reusable color sampler; CozyBadges adds dominant-color + cache. | Folder backgrounds: NeonBoard themes folder icon/open-folder backgrounds with images (<=14); Springlicious scales SBFloatyFolderView backgroundAlpha (iOS 13-14); Bolders hides the folder icon background and removes the open-folder platter (full-screen mode) on iOS 14+.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.zachary7829.springliciousprefs read lazily in each hook (Tweak.xm 520-521); colors stored as UIColor class selector names.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 13.0); comment 'iOS13&14' on grid hook. Max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2022 zachary7829).",
+    "disable_method": "Turn options off (most apply on next layout) or uninstall com.zachary7829.springlicious.",
+    "id": "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003",
+    "name_ko": "아이콘 라벨·페이지 점 숨김, 배지 색/투명도, 폴더 배경 투명도",
+    "name_en": "Hide icon labels / page dots, badge tint & alpha, folder background alpha",
+    "category": "homescreen",
+    "keywords": [
+      "hide labels",
+      "hide page dots",
+      "아이콘 이름 숨기기",
+      "페이지 점 숨기기",
+      "배지 색상",
+      "폴더 배경 투명",
+      "setLabelHidden:",
+      "SBIconListPageControl",
+      "SBIconBadgeView",
+      "SBFloatyFolderView setBackgroundAlpha:"
+    ],
+    "summary": "-[SBIconView setLabelHidden:] forced YES; -[SBIconListPageControl setHidden:] forced YES; SBIconBadgeView/SBDarkeningImageView -tintColor return a UIColor selector color and badge alpha via -frame; -[SBFloatyFolderView setBackgroundAlpha:] scaled by a percentage; SBIconListView alpha via -frame.",
+    "call_flow": "SBIconView -setLabelHidden:(YES) ; SBIconListPageControl -setHidden:(YES) ; SBFloatyFolderView -setBackgroundAlpha:(pct)",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "184-192",
+        "role": "page dots"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "303-311",
+        "role": "folder bg alpha"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "350-358",
+        "role": "labels"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "414-457",
+        "role": "badge tint/alpha, icon list alpha"
+      }
+    ],
+    "classes": [
+      "SBIconView",
+      "SBIconListPageControl",
+      "SBIconBadgeView",
+      "SBDarkeningImageView",
+      "SBFloatyFolderView",
+      "SBIconListView"
+    ],
+    "methods": [
+      "-setLabelHidden:",
+      "-setHidden:",
+      "-tintColor",
+      "-setBackgroundAlpha:",
+      "-frame"
+    ],
+    "reuse_value": 2,
+    "test_method": "Enable hide labels and page dots; respring.",
+    "known_issues": "Also includes unrelated status bar / battery / DND / lockscreen hooks in the same file (not recorded here)."
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "id": "34306/JailedHookNoOrig",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/34306/JailedHookNoOrig",
+      "owner": "34306",
+      "description": "Hook no original for jailed devices, limit at 6 (because of Apple). Based on iSH hook and Ellekit",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 35,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-03-14T17:31:32Z",
+      "created_at": "2024-10-11T06:09:25Z",
+      "default_branch": "main",
+      "size_kb": 26,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "faace4d0c3a077b92bafb784de56e3ee4496b453",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 77,
+      "C": 950,
+      "Header": 547
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.34306.hookjailed"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.riotgames.league.wildrift"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,840 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-LSRESTORE-CLOCK-001",
+    "name_ko": "iOS 16 잠금화면 시계 글꼴·위치를 iOS 15 스타일로 변경",
+    "name_en": "Restyle iOS 16 lock screen clock font and position (iOS 15 look)",
+    "category": "lockscreen",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "잠금화면 시계",
+      "시계 글꼴",
+      "시계 위치",
+      "lock screen clock",
+      "clock font",
+      "CSProminentTimeView",
+      "SBFLockScreenDateView",
+      "customTimeFont",
+      "_UIAnimatingLabel",
+      "iOS 16 clock"
+    ],
+    "summary": "On iOS 16 the lock screen time is drawn by CSProminentTimeView (inside CSProminentDisplayView). The tweak sets -[SBFLockScreenDateView setCustomTimeFont:] only when the size differs (unconditional set caused an endless layout loop), forces the font on the _UIAnimatingLabel when its superview is CSProminentTimeView, and substitutes the frame/center passed to CSProminentTimeView -setFrame:/-setCenter: so the baseline lands at a computed Y (transforms were mis-compensated by UIKit). A re-entrancy flag (sLSRApplying) lets its own nested setters pass through. Target size/baseline come from per-device constants plus SBFLockScreenMetrics class metrics read via objc_msgSend with fallbacks.",
+    "call_flow": "CoverSheet layout -> CSProminentTimeView -setFrame:/-setCenter: (hook replaces origin.y from LSRCurrentLayout().timeBaselineY) -> -layoutSubviews sets textLabel.font = LSRClockFont(); _UIAnimatingLabel -setFont: overrides font when superview is CSProminentTimeView",
+    "project": "aronsz26/LockScreenRestore",
+    "commit": "1a2ae21d47f17a70b879c0345b490241aa994427",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "96-240",
+        "role": "per-device layout constants, SBFLockScreenMetrics lookup, iOS15 font construction"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "289-394",
+        "role": "SBFLockScreenDateView/CSProminentTimeView hooks, baseline placement helpers"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "434-456",
+        "role": "_UIAnimatingLabel font override scoped by superview"
+      }
+    ],
+    "classes": [
+      "SBFLockScreenDateView",
+      "CSProminentTimeView",
+      "CSProminentDisplayView",
+      "_UIAnimatingLabel",
+      "SBFLockScreenMetrics"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-setCustomTimeFont:",
+      "-setFrame:",
+      "-setCenter:",
+      "-setFont:",
+      "+timeFont",
+      "+proudLockScaleFactor",
+      "+subtitleBaselineOffsetFromTopOfScreen"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist com.aronsz26.lockscreenrestore read directly from disk (/var/jb/var/mobile/Library/Preferences first) in %ctor; each feature is a %group %init'ed only if its key is on (default on). Changes need a respring (prefs pane has a Respring button). Wallpaper changes use Darwin notification com.aronsz26.lockscreenrestore/wallpaper.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.7",
+      "notes": "control Depends firmware (>= 16.0), (<< 17.0); TARGET iphone:clang:16.5:14.0. Code compensates iOS 16 layout specifically.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: code may be copied with the copyright notice. Constants are iOS 16-specific measurements; re-check on other versions.",
+    "reuse_value": 5,
+    "disable_method": "Turn the matching switch off in Settings > LockScreenRestore and respring (groups are only %init'ed at SpringBoard launch); or uninstall the deb / ElleKit safe mode.",
+    "test_method": "Lock device on iOS 16: clock should be thinner/smaller and baseline at iOS 15 position; swipe to unlock and check no jitter; change Settings > Clock Size and respring.",
+    "known_issues": "Hard-coded per-screen-height constants; Dynamic Island screens fall back to 0.8x iOS 16 size. Setting frames in layout passes can loop if values are always re-assigned (code guards with equality checks).",
+    "alternatives": [
+      "IOS-LOCKSCREEN-LSTIMESEC-SECONDS-001",
+      "IOS-LOCKSCREEN-SIMPLELOCKCLOCK-STYLE-001",
+      "IOS-LOCKSCREEN-FLEXCLOCK-DIGITS-001"
+    ],
+    "comparison": "Most robust of the iOS 16 clock hooks analysed: it substitutes setFrame/setCenter values instead of applying transforms and guards every assignment against layout loops. Single-version (16.x) though; LSTimeSeconds-iOS17 targets 17 via CSProminentTimeView too.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-LSRESTORE-DATE-002",
+    "name_ko": "잠금화면 날짜 텍스트 형식·글꼴 변경",
+    "name_en": "Change lock screen date text format and font",
+    "category": "lockscreen",
+    "subcategories": [
+      "theming",
+      "location_time"
+    ],
+    "keywords": [
+      "잠금화면 날짜",
+      "날짜 형식",
+      "date format",
+      "lock screen date",
+      "CSProminentSubtitleDateView",
+      "_UIAnimatingLabel setText",
+      "NSDateFormatter",
+      "Dynamic Type"
+    ],
+    "summary": "CSProminentSubtitleDateView formats via its private _formatter and writes its label directly, and something else re-assigns the short date text, so the tweak hooks the view (-setDate:, -_updateLabel, -layoutSubviews, -didMoveToWindow) and also _UIAnimatingLabel -setText:/-setAttributedText: scoped to labels whose superview is the date view, replacing text with a fixed 'EEEE, MMMM d' formatter and the font with a Dynamic Type-scaled size from +[SBFLockScreenDateSubtitleView scaledFontSize:withMaximumFontSizeCategory:]. UIContentSizeCategoryDidChangeNotification triggers a refresh.",
+    "call_flow": "CSProminentSubtitleDateView -setDate:/-_updateLabel -> %orig -> LSRApplyIOS15Date() sets label text/font if different; _UIAnimatingLabel -setText: -> LSRIOS15DateTextForLabel() rewrites when superview is the date view",
+    "project": "aronsz26/LockScreenRestore",
+    "commit": "1a2ae21d47f17a70b879c0345b490241aa994427",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "242-275",
+        "role": "date font size from SBFLockScreenDateSubtitleView / UIFontMetrics"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "396-498",
+        "role": "formatter, label choke-point hooks, date view hooks"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "2820-2832",
+        "role": "content size change observer in %ctor"
+      }
+    ],
+    "classes": [
+      "CSProminentSubtitleDateView",
+      "_UIAnimatingLabel",
+      "SBFLockScreenDateSubtitleView"
+    ],
+    "methods": [
+      "-setDate:",
+      "-_updateLabel",
+      "-layoutSubviews",
+      "-didMoveToWindow",
+      "-setText:",
+      "-setAttributedText:",
+      "+scaledFontSize:withMaximumFontSizeCategory:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist com.aronsz26.lockscreenrestore read directly from disk (/var/jb/var/mobile/Library/Preferences first) in %ctor; each feature is a %group %init'ed only if its key is on (default on). Changes need a respring (prefs pane has a Respring button). Wallpaper changes use Darwin notification com.aronsz26.lockscreenrestore/wallpaper.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.7",
+      "notes": "control Depends firmware (>= 16.0), (<< 17.0); TARGET iphone:clang:16.5:14.0. Code compensates iOS 16 layout specifically.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: code may be copied with the copyright notice. Constants are iOS 16-specific measurements; re-check on other versions.",
+    "reuse_value": 4,
+    "disable_method": "Turn the matching switch off in Settings > LockScreenRestore and respring (groups are only %init'ed at SpringBoard launch); or uninstall the deb / ElleKit safe mode.",
+    "test_method": "Lock screen shows 'Sunday, September 27' style date; change Text Size in Settings and verify date resizes without respring.",
+    "known_issues": "Fixed English-ordered pattern even for other locales (intentional).",
+    "alternatives": [
+      "IOS-LOCKSCREEN-HOUDINI-HIDE-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-LSRESTORE-VIBRANCY-003",
+    "name_ko": "잠금화면 시계 비브런시(틴트) 제거·흰색 고정",
+    "name_en": "Disable lock screen clock vibrancy tint (solid white text)",
+    "category": "lockscreen",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "시계 색상",
+      "비브런시 제거",
+      "clock color",
+      "vibrancy",
+      "BSUIVibrancyEffectView",
+      "CSProminentDisplayViewController",
+      "effectiveTextColor",
+      "depth effect",
+      "심도 효과"
+    ],
+    "summary": "On iOS 16 the time/date are drawn through a BSUIVibrancyEffectView portal (labels at alpha 0 behind it). In CSProminentDisplayView -layoutSubviews the tweak sets vibrancyEffectView.isEnabled = NO, re-places time/date/transient subtitles, and CSProminentDisplayViewController -setTextColor:/-effectiveTextColor are forced to white. The wallpaper depth-effect foreground (PBUIPosterFloatingLayerReplica) is hidden permanently via -setHidden: override.",
+    "call_flow": "CSProminentDisplayView -layoutSubviews -> %orig -> vibrancyEffectView.isEnabled=NO -> LSRPlaceView(time/date/subtitles); PBUIPosterFloatingLayerReplica -setHidden: -> %orig(YES)",
+    "project": "aronsz26/LockScreenRestore",
+    "commit": "1a2ae21d47f17a70b879c0345b490241aa994427",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "500-538",
+        "role": "vibrancy disable + text color"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "582-593",
+        "role": "hide depth effect layer"
+      }
+    ],
+    "classes": [
+      "CSProminentDisplayView",
+      "CSProminentDisplayViewController",
+      "BSUIVibrancyEffectView",
+      "PBUIPosterFloatingLayerReplica"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-setTextColor:",
+      "-effectiveTextColor",
+      "-didMoveToWindow",
+      "-setHidden:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist com.aronsz26.lockscreenrestore read directly from disk (/var/jb/var/mobile/Library/Preferences first) in %ctor; each feature is a %group %init'ed only if its key is on (default on). Changes need a respring (prefs pane has a Respring button). Wallpaper changes use Darwin notification com.aronsz26.lockscreenrestore/wallpaper.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.7",
+      "notes": "control Depends firmware (>= 16.0), (<< 17.0); TARGET iphone:clang:16.5:14.0. Code compensates iOS 16 layout specifically.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: code may be copied with the copyright notice. Constants are iOS 16-specific measurements; re-check on other versions.",
+    "reuse_value": 4,
+    "disable_method": "Turn the matching switch off in Settings > LockScreenRestore and respring (groups are only %init'ed at SpringBoard launch); or uninstall the deb / ElleKit safe mode.",
+    "test_method": "Set a tinted clock in the iOS 16 poster editor; with tweak the clock should still be pure white and appear above the depth-effect subject.",
+    "known_issues": null,
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-LSRESTORE-PADLOCK-004",
+    "name_ko": "잠금화면 자물쇠 아이콘 크기·위치·잠금해제 후 유지",
+    "name_en": "Resize padlock glyph and keep it open after Face ID",
+    "category": "lockscreen",
+    "subcategories": [
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "자물쇠 아이콘",
+      "페이스 아이디 자물쇠",
+      "padlock",
+      "proud lock",
+      "SBUIProudLockIconView",
+      "CSProudLockViewController",
+      "BSUICAPackageView",
+      "Face ID lock icon"
+    ],
+    "summary": "SBUIProudLockIconView's BSUICAPackageView glyph is only centered by its parent, so a CGAffineTransform (scale from 1/+[SBFLockScreenMetrics proudLockScaleFactor], vertical drop) is applied in -layoutSubviews. -setAlpha:/-setTransform: are pinned to 1/identity and -[CSProudLockViewController _shouldApplyScaleAndBlurForAuthenticated] returns NO so the open padlock stays after authentication (iOS 15 behaviour). Purely visual; does not affect authentication.",
+    "call_flow": "SBUIProudLockIconView -layoutSubviews -> find BSUICAPackageView -> set transform; -setAlpha: -> %orig(1.0); CSProudLockViewController -_shouldApplyScaleAndBlurForAuthenticated -> NO",
+    "project": "aronsz26/LockScreenRestore",
+    "commit": "1a2ae21d47f17a70b879c0345b490241aa994427",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "554-580",
+        "role": "padlock hooks"
+      }
+    ],
+    "classes": [
+      "SBUIProudLockIconView",
+      "CSProudLockViewController",
+      "BSUICAPackageView"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-setAlpha:",
+      "-setTransform:",
+      "-_shouldApplyScaleAndBlurForAuthenticated"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist com.aronsz26.lockscreenrestore read directly from disk (/var/jb/var/mobile/Library/Preferences first) in %ctor; each feature is a %group %init'ed only if its key is on (default on). Changes need a respring (prefs pane has a Respring button). Wallpaper changes use Darwin notification com.aronsz26.lockscreenrestore/wallpaper.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.7",
+      "notes": "control Depends firmware (>= 16.0), (<< 17.0); TARGET iphone:clang:16.5:14.0. Code compensates iOS 16 layout specifically.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: code may be copied with the copyright notice. Constants are iOS 16-specific measurements; re-check on other versions.",
+    "reuse_value": 3,
+    "disable_method": "Turn the matching switch off in Settings > LockScreenRestore and respring (groups are only %init'ed at SpringBoard launch); or uninstall the deb / ElleKit safe mode.",
+    "test_method": "Face ID device: lock, look at phone; padlock opens and stays visible at larger size until swipe.",
+    "known_issues": null,
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-LSRESTORE-FOCUS-005",
+    "name_ko": "잠금화면 집중 모드(Focus) 표시 위치 변경",
+    "name_en": "Reposition lock screen Focus pill and count indicator",
+    "category": "lockscreen",
+    "subcategories": [
+      "notifications"
+    ],
+    "keywords": [
+      "집중 모드",
+      "포커스 표시",
+      "Focus pill",
+      "CSFocusActivityView",
+      "CSFocusActivityManager",
+      "NCNotificationListCountIndicatorView",
+      "focus indicator",
+      "lock screen focus"
+    ],
+    "summary": "CSFocusActivityView -layoutSubviews moves its activityIndicator up and clears clipsToBounds up to the UIStackView; -pointInside:withEvent: on CSFocusActivityView/CSAdjunctItemView is extended so the moved pill stays tappable. CSFocusActivityManager -_shouldHideFocusActivityIndicator returns NO; NCNotificationListCountIndicatorView title/symbol are nil'ed and _symbolImageView hidden via ivar.",
+    "call_flow": "CSFocusActivityView -layoutSubviews -> %orig -> indicator.center.y -= lift -> unclip ancestors; -pointInside: -> also test indicator frame",
+    "project": "aronsz26/LockScreenRestore",
+    "commit": "1a2ae21d47f17a70b879c0345b490241aa994427",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "674-763",
+        "role": "Focus group"
+      }
+    ],
+    "classes": [
+      "CSFocusActivityView",
+      "CSAdjunctItemView",
+      "CSFocusActivityManager",
+      "NCNotificationListCountIndicatorView"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-pointInside:withEvent:",
+      "-_shouldHideFocusActivityIndicator",
+      "-setTitleString:",
+      "-setSymbolImageName:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist com.aronsz26.lockscreenrestore read directly from disk (/var/jb/var/mobile/Library/Preferences first) in %ctor; each feature is a %group %init'ed only if its key is on (default on). Changes need a respring (prefs pane has a Respring button). Wallpaper changes use Darwin notification com.aronsz26.lockscreenrestore/wallpaper.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.7",
+      "notes": "control Depends firmware (>= 16.0), (<< 17.0); TARGET iphone:clang:16.5:14.0. Code compensates iOS 16 layout specifically.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: code may be copied with the copyright notice. Constants are iOS 16-specific measurements; re-check on other versions.",
+    "reuse_value": 3,
+    "disable_method": "Turn the matching switch off in Settings > LockScreenRestore and respring (groups are only %init'ed at SpringBoard launch); or uninstall the deb / ElleKit safe mode.",
+    "test_method": "Enable a Focus, lock: pill sits below date and is tappable.",
+    "known_issues": null,
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-LSRESTORE-TOPDOWN-006",
+    "name_ko": "잠금화면 알림 목록 위에서부터 표시·카드 모양 변경",
+    "name_en": "Lock screen notification list top-down layout and card styling",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen",
+      "theming"
+    ],
+    "keywords": [
+      "알림 목록",
+      "알림 위에서부터",
+      "알림 카드 모서리",
+      "notification list",
+      "layoutFromBottom",
+      "NCNotificationListView",
+      "NCNotificationShortLookView",
+      "NCNotificationMasterList",
+      "corner radius",
+      "Display As List",
+      "알림 표시 형식"
+    ],
+    "summary": "NCNotificationListView -layoutFromBottom / -setLayoutFromBottom: forced NO so the iOS 16 list grows from the top; CSCombinedListViewController -_listViewDefaultContentInsets raises the top inset to below the date. NCNotificationMasterList currentListDisplayStyleSetting forced to 0 (List instead of Count/Stack) and -isScrollingListContent returns NO at rest so pull-to-search still works. Card look: NCNotificationShortLookView -_setContinuousCornerRadius: forced to 18.5 (also _stackDimmingOverlayView via ivar) and NCNotificationSeamlessContentView -_layoutSubviewInBounds:measuringOnly: lays out in an enlarged rect then shifts bounds.origin by 4pt to tighten every inset without re-implementing layout. History header alpha follows revealPercentage; overscroll is cancelled via layer.sublayerTransform.",
+    "call_flow": "CSCombinedListViewController -_listViewDefaultContentInsets (top inset) -> NCNotificationListView layoutFromBottom=NO -> NCNotificationSeamlessContentView layout with enlarged bounds -> NCNotificationShortLookView corner radius 18.5",
+    "project": "aronsz26/LockScreenRestore",
+    "commit": "1a2ae21d47f17a70b879c0345b490241aa994427",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "540-552",
+        "role": "list top inset"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "765-1012",
+        "role": "LSRNotifications group"
+      }
+    ],
+    "classes": [
+      "NCNotificationListView",
+      "NCNotificationMasterList",
+      "NCNotificationShortLookView",
+      "NCNotificationSeamlessContentView",
+      "NCNotificationListSectionHeaderView",
+      "CSCombinedListViewController",
+      "CSCoverSheetView"
+    ],
+    "methods": [
+      "-layoutFromBottom",
+      "-setLayoutFromBottom:",
+      "-_listViewDefaultContentInsets",
+      "-setCurrentListDisplayStyleSetting:",
+      "-currentListDisplayStyleSetting",
+      "-isScrollingListContent",
+      "-_setContinuousCornerRadius:",
+      "-_layoutSubviewInBounds:measuringOnly:",
+      "-setContentViewOffset:scale:",
+      "-setRevealPercentage:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist com.aronsz26.lockscreenrestore read directly from disk (/var/jb/var/mobile/Library/Preferences first) in %ctor; each feature is a %group %init'ed only if its key is on (default on). Changes need a respring (prefs pane has a Respring button). Wallpaper changes use Darwin notification com.aronsz26.lockscreenrestore/wallpaper.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.7",
+      "notes": "control Depends firmware (>= 16.0), (<< 17.0); TARGET iphone:clang:16.5:14.0. Code compensates iOS 16 layout specifically.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: code may be copied with the copyright notice. Constants are iOS 16-specific measurements; re-check on other versions.",
+    "reuse_value": 5,
+    "disable_method": "Turn the matching switch off in Settings > LockScreenRestore and respring (groups are only %init'ed at SpringBoard launch); or uninstall the deb / ElleKit safe mode.",
+    "test_method": "Receive several notifications while locked: they stack under the date top-down; pull down from the list to open Spotlight; check history ('Notification Centre') header only appears after swipe up.",
+    "known_issues": "Overrides user's Display As choice while enabled (setting itself preserved).",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-VELVET3-BANNER-001",
+      "IOS-NOTIFICATIONS-CUCU-BANNER-001"
+    ],
+    "comparison": "Bounds-origin trick for inset tightening is more robust than moving subviews (comment notes subview moves accumulate).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO_MEDIA-LSRESTORE-NOWPLAYING-007",
+    "name_ko": "잠금화면 음악 플레이어(Now Playing) 레이아웃 변경 - MediaRemoteUI",
+    "name_en": "Restyle lock screen Now Playing player (MediaRemoteUI process)",
+    "category": "audio_media",
+    "subcategories": [
+      "lockscreen",
+      "music"
+    ],
+    "keywords": [
+      "잠금화면 음악 플레이어",
+      "지금 재생 중",
+      "now playing",
+      "lock screen music player",
+      "MRUNowPlayingViewController",
+      "MRUNowPlayingView",
+      "MediaRemoteUI",
+      "MRUSlider",
+      "kMRUContextCoverSheet"
+    ],
+    "summary": "On iOS 16 the lock screen media platter is rendered by the MediaRemoteUI process, so the tweak's filter includes MediaRemoteUI and %ctor inits LSRMediaPlayer only there. Hooks on MRUNowPlayingViewController check self.context == CoverSheet: -showRouteLabel YES, -updateNowPlayingInfo rewrites subtitle to 'Artist — Album' and sets the app icon, -didSelectArtworkView: calls -launchNowPlayingApp. Layout hooks on MRUNowPlayingView/MRUArtworkView/MRUNowPlayingHeaderView/time/transport/volume views and MRUSlider re-frame subviews. In SpringBoard, NCNotificationListSupplementaryHostingView corner radius is changed (LSRMediaPlatter).",
+    "call_flow": "MediaRemoteUI: MRUNowPlayingViewController -updateNowPlayingInfo -> %orig -> if context==CoverSheet -> labelView.subtitle = artist — album; MRUNowPlayingView -layoutSubviews -> custom frames",
+    "project": "aronsz26/LockScreenRestore",
+    "commit": "1a2ae21d47f17a70b879c0345b490241aa994427",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "2031-2312",
+        "role": "MRU interfaces, layout helpers, app icon via sharedAssetsProvider"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "2313-2579",
+        "role": "LSRMediaPlayer + LSRMediaPlatter groups"
+      },
+      {
+        "path": "LockScreenRestore.plist",
+        "lines": "1-1",
+        "role": "filter: SpringBoard, MediaRemoteUI, Preferences"
+      }
+    ],
+    "classes": [
+      "MRUNowPlayingViewController",
+      "MRUNowPlayingView",
+      "MRUArtworkView",
+      "MRUNowPlayingHeaderView",
+      "MRUNowPlayingLabelView",
+      "MRUSlider",
+      "NCNotificationListSupplementaryHostingView"
+    ],
+    "methods": [
+      "-showRouteLabel",
+      "-updateNowPlayingInfo",
+      "-didSelectArtworkView:",
+      "-launchNowPlayingApp",
+      "-sizeThatFits:",
+      "-layoutSubviews",
+      "-updateVisualStyling"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.MediaRemoteUI",
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist com.aronsz26.lockscreenrestore read directly from disk (/var/jb/var/mobile/Library/Preferences first) in %ctor; each feature is a %group %init'ed only if its key is on (default on). Changes need a respring (prefs pane has a Respring button). Wallpaper changes use Darwin notification com.aronsz26.lockscreenrestore/wallpaper.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.7",
+      "notes": "control Depends firmware (>= 16.0), (<< 17.0); TARGET iphone:clang:16.5:14.0. Code compensates iOS 16 layout specifically.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: code may be copied with the copyright notice. Constants are iOS 16-specific measurements; re-check on other versions.",
+    "reuse_value": 4,
+    "disable_method": "Turn the matching switch off in Settings > LockScreenRestore and respring (groups are only %init'ed at SpringBoard launch); or uninstall the deb / ElleKit safe mode.",
+    "test_method": "Play music, lock: player shows Artist — Album, route label, tapping artwork opens the app.",
+    "known_issues": "MediaRemoteUI is sandboxed: prefs readable only via the paths tried in %ctor; it restarts with SpringBoard.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ANIMATIONS-LSRESTORE-UNLOCKANIM-008",
+    "name_ko": "잠금해제 전환 애니메이션 파라미터 변경",
+    "name_en": "Customize unlock transition via CSCoverSheetTransitionsSettings",
+    "category": "animations",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "잠금해제 애니메이션",
+      "unlock animation",
+      "cover sheet transition",
+      "CSCoverSheetTransitionsSettings",
+      "blursPanel",
+      "iconsFlyIn",
+      "setDefaultValues",
+      "잠금 해제 효과"
+    ],
+    "summary": "Unlock transition is data-driven by CSCoverSheetTransitionsSettings (a PTSettings subclass) with per-case sub-settings (same/different wallpaper, initial/subsequent, over app). Hooking -setDefaultValues, the tweak writes iOS 15.6.1 default values into each sub-settings object through dynamically built setters (set<Key>:) after checking the method signature type (double vs BOOL), skipping keys iOS 16 lacks. Getters for same/different wallpaper settings are redirected when the tweak's own wallpaper designs differ.",
+    "call_flow": "CSCoverSheetTransitionsSettings -setDefaultValues -> %orig -> LSRApplyIOS15Transitions(self) -> for each sub-settings -> LSRSetTransitionValue(key,value) via NSMethodSignature-typed objc_msgSend",
+    "project": "aronsz26/LockScreenRestore",
+    "commit": "1a2ae21d47f17a70b879c0345b490241aa994427",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "2581-2710",
+        "role": "transition values + hooks"
+      }
+    ],
+    "classes": [
+      "CSCoverSheetTransitionsSettings"
+    ],
+    "methods": [
+      "-setDefaultValues",
+      "-sameWallpaperInitialTransitionSettings",
+      "-differentWallpaperInitialTransitionSettings",
+      "-sameWallpaperSubsequentTransitionSettings",
+      "-differentWallpaperSubsequentTransitionSettings",
+      "-overAppTransitionSettings"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist com.aronsz26.lockscreenrestore read directly from disk (/var/jb/var/mobile/Library/Preferences first) in %ctor; each feature is a %group %init'ed only if its key is on (default on). Changes need a respring (prefs pane has a Respring button). Wallpaper changes use Darwin notification com.aronsz26.lockscreenrestore/wallpaper.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.7",
+      "notes": "control Depends firmware (>= 16.0), (<< 17.0); TARGET iphone:clang:16.5:14.0. Code compensates iOS 16 layout specifically.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: code may be copied with the copyright notice. Constants are iOS 16-specific measurements; re-check on other versions.",
+    "reuse_value": 4,
+    "disable_method": "Turn the matching switch off in Settings > LockScreenRestore and respring (groups are only %init'ed at SpringBoard launch); or uninstall the deb / ElleKit safe mode.",
+    "test_method": "Swipe up to unlock: home wallpaper follows with parallax, icons fly in, no wallpaper zoom.",
+    "known_issues": "Keys differ per iOS version; the signature check makes unknown keys no-ops.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-LSRESTORE-LIVEWALL-009",
+    "name_ko": "잠금화면/홈 라이브·다이내믹 배경화면 뷰 삽입",
+    "name_en": "Insert live/dynamic wallpaper view into SpringBoard wallpaper window",
+    "category": "lockscreen",
+    "subcategories": [
+      "theming",
+      "display"
+    ],
+    "keywords": [
+      "라이브 배경화면",
+      "다이내믹 배경화면",
+      "live wallpaper",
+      "_SBWallpaperSecureWindow",
+      "PBUIBokehWallpaperView",
+      "CSCoverSheetViewController viewDidAppear",
+      "AVPlayerLayer",
+      "lock screen wallpaper"
+    ],
+    "summary": "A custom LSRLiveWallpaperView (AVPlayer video / still / CoreMotion-driven bokeh) is inserted directly above the system wallpaper content in _SBWallpaperSecureWindow -layoutSubviews. CSCoverSheetViewController -viewDidAppear:/-viewWillDisappear: post internal notifications so the view swaps lock vs home designs; -viewDidLoad adds a long-press recognizer to play the live video; poster switcher gesture methods are emptied. SpringBoard -frontDisplayDidChange: pauses playback when an app is frontmost. PBUIBokehWallpaperView/Circle hooks re-implement iOS 15 motion.",
+    "call_flow": "_SBWallpaperSecureWindow -layoutSubviews -> insertSubview:LSRLiveWallpaperView aboveSubview:firstSubview; CSCoverSheetViewController -viewDidAppear: -> post kLSRShownScreenNotification -> view reloads variant",
+    "project": "aronsz26/LockScreenRestore",
+    "commit": "1a2ae21d47f17a70b879c0345b490241aa994427",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1014-1130",
+        "role": "wallpaper design dirs, motion filter"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1250-1530",
+        "role": "LSRLiveWallpaperView (AVPlayer)"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1818-1978",
+        "role": "LSRWallpaper hooks"
+      }
+    ],
+    "classes": [
+      "_SBWallpaperSecureWindow",
+      "CSCoverSheetViewController",
+      "SpringBoard",
+      "PBUIBokehWallpaperView",
+      "PBUIBokehWallpaperCircle",
+      "PBUIWallpaperView",
+      "SBWallpaperEffectView"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-viewDidLoad",
+      "-viewDidAppear:",
+      "-viewWillDisappear:",
+      "-frontDisplayDidChange:",
+      "-_setupPosterSwitcherGestureRecognizer",
+      "-_screenDidUpdate:",
+      "-updatePositionWithTime:dx:dy:lockScreen:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "AVFoundation",
+      "CoreMotion",
+      "PaperBoardUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist com.aronsz26.lockscreenrestore read directly from disk (/var/jb/var/mobile/Library/Preferences first) in %ctor; each feature is a %group %init'ed only if its key is on (default on). Changes need a respring (prefs pane has a Respring button). Wallpaper changes use Darwin notification com.aronsz26.lockscreenrestore/wallpaper.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "16.7",
+      "notes": "control Depends firmware (>= 16.0), (<< 17.0); TARGET iphone:clang:16.5:14.0. Code compensates iOS 16 layout specifically.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: code may be copied with the copyright notice. Constants are iOS 16-specific measurements; re-check on other versions.",
+    "reuse_value": 4,
+    "disable_method": "Turn the matching switch off in Settings > LockScreenRestore and respring (groups are only %init'ed at SpringBoard launch); or uninstall the deb / ElleKit safe mode.",
+    "test_method": "Pick a live design in Settings > Wallpaper (tweak pane), lock: long-press plays video; open an app and check playback pauses.",
+    "known_issues": "Disables the iOS 16 poster switcher long-press while enabled.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "project": "andyching168/stagepad",
+    "commit": "2a1fbb75284a255e07319e7126e08768db06e543",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "17.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 17.0); README requires iPadOS 17.0, Dopamine rootless + ElleKit + TrollStore; TARGET latest:15.0.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "reuse": "full",
+    "reuse_notes": "MIT (Andy Ching 2026): copy with notice.",
+    "dependencies": [
+      "ellekit"
+    ],
+    "disable_method": "Keyboard options default off in the app; uninstall deb (removes LaunchDaemon); closing the app releases buttons and destroys the virtual device.",
+    "id": "IOS-EXTINPUT-STAGEPAD-VHID-001",
+    "name_ko": "가상 HID 마우스 장치 생성 (IOHIDUserDevice) — iPad를 트랙패드로",
+    "name_en": "Create a virtual HID mouse with IOHIDUserDevice (iPad screen as trackpad)",
+    "category": "external_input",
+    "subcategories": [
+      "ipados",
+      "system_utility"
+    ],
+    "keywords": [
+      "virtual mouse",
+      "가상 마우스",
+      "가상 트랙패드",
+      "IOHIDUserDeviceCreateWithOptions",
+      "IOHIDUserDeviceHandleReport",
+      "HID report descriptor",
+      "Stage Manager external display",
+      "unix socket daemon",
+      "LaunchDaemon",
+      "포인터"
+    ],
+    "summary": "A root LaunchDaemon (tw.andyching.keepmykeyboardd) dlopens IOKit and resolves IOHIDUserDeviceCreateWithOptions / HandleReport / SetDispatchQueue / Activate / Cancel via dlsym, then creates a virtual HID device with a standard boot-mouse report descriptor (3 buttons, X/Y/wheel + AC Pan), Transport 'Virtual', custom VID/PID. Movement/click/scroll deltas are clamped to int8 and sent with IOHIDUserDeviceHandleReport. The TrollStore touchpad app talks to the daemon over a Unix socket (/var/mobile/Library/KeepMyKeyboard/keepmykeyboardd.sock, 0600, no network). The system then treats it as a real mouse, enabling iPadOS pointer on Stage Manager external displays.",
+    "call_flow": "Touchpad app gesture -> KMKDaemonClient (unix socket) -> daemon -> KMKSendReport -> IOHIDUserDeviceHandleReport -> backboardd HID -> pointer moves",
+    "files": [
+      {
+        "path": "Daemon/main.m",
+        "lines": "19-130,255-319",
+        "role": "HID function loading, device creation, reports, socket server"
+      },
+      {
+        "path": "TouchpadApp/KMKDaemonClient.m",
+        "lines": "1-168",
+        "role": "socket client"
+      },
+      {
+        "path": "layout/Library/LaunchDaemons/tw.andyching.keepmykeyboardd.plist",
+        "lines": "1-24",
+        "role": "launchd job"
+      },
+      {
+        "path": "Daemon/entitlements.plist",
+        "lines": "1-14",
+        "role": "HID user device entitlements"
+      }
+    ],
+    "classes": [
+      "IOHIDUserDevice (CF type, private IOKit)",
+      "KMKDaemonClient"
+    ],
+    "methods": [
+      "main"
+    ],
+    "functions": [
+      "IOHIDUserDeviceCreateWithOptions",
+      "IOHIDUserDeviceHandleReport",
+      "IOHIDUserDeviceSetDispatchQueue",
+      "IOHIDUserDeviceActivate",
+      "IOHIDUserDeviceCancel",
+      "dlsym"
+    ],
+    "frameworks": [
+      "IOKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "keepmykeyboardd (LaunchDaemon)",
+      "Stagepad app (TrollStore)"
+    ],
+    "prefs": "App-side settings; keyboard options in KMK_PREFERENCES_PATH with notify KMK_PREFERENCES_NOTIFICATION.",
+    "test_method": "Install deb + IPA, open Stagepad: status 'virtual mouse connected'; pointer appears on external display and moves with finger.",
+    "known_issues": "Requires private HID entitlement on the daemon; usleep(750 ms) after activation; iPadOS 17 only tested.",
+    "reuse_value": 5,
+    "alternatives": []
+  },
+  {
+    "project": "andyching168/stagepad",
+    "commit": "2a1fbb75284a255e07319e7126e08768db06e543",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "17.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 17.0); README requires iPadOS 17.0, Dopamine rootless + ElleKit + TrollStore; TARGET latest:15.0.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "reuse": "full",
+    "reuse_notes": "MIT (Andy Ching 2026): copy with notice.",
+    "dependencies": [
+      "ellekit"
+    ],
+    "disable_method": "Keyboard options default off in the app; uninstall deb (removes LaunchDaemon); closing the app releases buttons and destroys the virtual device.",
+    "id": "IOS-KEYBOARD-STAGEPAD-KEEPSWKB-001",
+    "name_ko": "하드웨어 키보드/포인터 연결 시에도 소프트웨어 키보드 유지",
+    "name_en": "Keep the software keyboard when a pointer/hardware device is attached or focus is on the external display",
+    "category": "keyboard",
+    "subcategories": [
+      "external_input",
+      "ipados"
+    ],
+    "keywords": [
+      "software keyboard",
+      "소프트웨어 키보드 유지",
+      "화면 키보드 표시",
+      "_shouldMinimizeForHardwareKeyboard",
+      "_shouldSuppressSoftwareKeyboardForResponder:ignoringPolicyDelegate:",
+      "UIKeyboardVisualModeManager",
+      "softwareKeyboardAllowedOnExternalScreen",
+      "BKSMousePointerService",
+      "addPointerDeviceObserver:"
+    ],
+    "summary": "A UIKit-wide tweak decides whether to force the on-screen keyboard: it observes pointer devices through BackBoardServices BKSMousePointerService sharedInstance -addPointerDeviceObserver: (custom observer with mousePointerDevicesDidConnect:/DidDisconnect:, re-reading _attachedDevices) and checks whether text focus is on an external display via +[UIKeyboardImpl activeKeyboardSceneDelegate].textEntryFocusOnExternalDisplay. When forced, UIKeyboardImpl -_shouldMinimizeForHardwareKeyboard, -_shouldSuppressSoftwareKeyboardIgnoringPolicyDelegate: and -_shouldSuppressSoftwareKeyboardForResponder:ignoringPolicyDelegate: return NO, and UIKeyboardVisualModeManager +windowingSoftwareKeyboardAllowed / +softwareKeyboardAllowedOnExternalScreen return YES. State is held in atomics; prefs reloaded via notify_register_dispatch.",
+    "call_flow": "pointer connects -> BKSMousePointerService observer -> gPointingDeviceAvailable; text focus -> UIKeyboardImpl _shouldSuppressSoftwareKeyboard... (hooked) -> NO -> keyboard shown",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-167",
+        "role": "pointer observation + keyboard suppression overrides"
+      }
+    ],
+    "classes": [
+      "UIKeyboardImpl",
+      "UIKeyboardVisualModeManager",
+      "BKSMousePointerService"
+    ],
+    "methods": [
+      "-_shouldMinimizeForHardwareKeyboard",
+      "-_shouldSuppressSoftwareKeyboardIgnoringPolicyDelegate:",
+      "-_shouldSuppressSoftwareKeyboardForResponder:ignoringPolicyDelegate:",
+      "+windowingSoftwareKeyboardAllowed",
+      "+softwareKeyboardAllowedOnExternalScreen",
+      "+activeKeyboardSceneDelegate",
+      "-addPointerDeviceObserver:"
+    ],
+    "functions": [
+      "notify_register_dispatch"
+    ],
+    "frameworks": [
+      "UIKit",
+      "BackBoardServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps (Filter com.apple.UIKit)"
+    ],
+    "prefs": "KMK_PREFERENCES_PATH plist keys enabled/showWithPointer/externalDisplay (all default off); notify KMK_PREFERENCES_NOTIFICATION.",
+    "test_method": "Connect a mouse (or Stagepad virtual mouse), tap a text field: on-screen keyboard still appears.",
+    "known_issues": "Options default off; relies on private selectors (iPadOS 17).",
+    "reuse_value": 4,
+    "alternatives": []
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "project": "AnthoPakPak/QuickPrefs",
+    "commit": "298a12df98b26836c6c3632165ffc818757706c7",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-HOME-QUICKPREFS-SHORTCUTS-001",
+    "name_ko": "설정 앱 아이콘 3D 터치/길게 누르기 메뉴에 트윅 설정 바로가기 추가",
+    "name_en": "Add custom quick actions (tweak prefs deep links, respring) to the Settings icon's 3D Touch/context menu",
+    "category": "homescreen",
+    "subcategories": [
+      "settings_app",
+      "tweak_prefs",
+      "shortcuts"
+    ],
+    "keywords": [
+      "quick actions",
+      "빠른 동작",
+      "3D 터치 메뉴",
+      "앱 아이콘 메뉴",
+      "SBSApplicationShortcutItem",
+      "applicationShortcutItems",
+      "activateShortcut:withBundleIdentifier:forIconView:",
+      "prefs:root=",
+      "_openURL:",
+      "트윅 설정 바로가기"
+    ],
+    "summary": "Inject custom items into an app icon's shortcut menu: iOS 11-12 hook SBUIAppIconForceTouchControllerDataProvider -applicationShortcutItems (+ SBUIAppIconForceTouchController -appIconForceTouchShortcutViewController:activateApplicationShortcutItem:), iOS 13+ hook SBIconView -applicationShortcutItems and +activateShortcut:withBundleIdentifier:forIconView:. For com.apple.Preferences it appends SBSApplicationShortcutItem objects (type 'QuickPrefsItem', localizedTitle = pane path, bundleIdentifierToLaunch) before/after stock items; activation maps 'respring', 'safe mode', 'uicache', 'ldrestart' to actions and otherwise builds a prefs:root=<ID>&path=<sub>/<sub> URL opened via -[UIApplication _openURL:]. Titles are prettified in SBUIAction / _UIContextMenuActionView. A 'PathFinder' helper in Settings long-presses a PSTableCell to show/copy its specifier identifier for building paths.",
+    "call_flow": "long-press Settings icon -> SBIconView applicationShortcutItems (hooked) -> + custom items -> tap -> activateShortcut:... (hooked) -> prefs:root=... _openURL:",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "79-160,186-260,331-369",
+        "role": "items, actions, hooks, ctor"
+      },
+      {
+        "path": "Tweak/PathFinder.xm",
+        "lines": "1-106",
+        "role": "specifier identifier finder in Settings"
+      }
+    ],
+    "classes": [
+      "SBIconView",
+      "SBSApplicationShortcutItem",
+      "SBUIAppIconForceTouchControllerDataProvider",
+      "SBUIAppIconForceTouchController",
+      "SBUIAction",
+      "_UIContextMenuActionView",
+      "PSListController",
+      "PSSpecifier"
+    ],
+    "methods": [
+      "-applicationShortcutItems",
+      "+activateShortcut:withBundleIdentifier:forIconView:",
+      "-appIconForceTouchShortcutViewController:activateApplicationShortcutItem:",
+      "-applicationBundleIdentifierForShortcuts",
+      "-initWithTitle:subtitle:image:badgeView:handler:",
+      "-_openURL:"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardServices",
+      "Preferences"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.Preferences"
+    ],
+    "prefs": "HBPreferences com.anthopak.quickprefs (Cephei): itemsList, position, removeStockItems, pathFinderEnabled.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "notes": "README: iOS 11 and 12; code has %group iOS13_up (SBIconView) so iOS 13+ supported in later versions. No TARGET in Makefile.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "Cephei (HBPreferences)"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 4,
+    "disable_method": "Prefs enabled off.",
+    "test_method": "Add 'Bluetooth' or a tweak ID in prefs, long-press Settings icon: item opens that pane directly.",
+    "known_issues": "prefs:root=<tweak> relies on PreferenceLoader entry IDs; canOpenURL check commented out (always YES).",
+    "functions": [],
+    "alternatives": []
+  }
+]

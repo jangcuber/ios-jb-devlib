@@ -1,0 +1,123 @@
+{
+  "id": "cat-three/RunNint",
+  "platform": "ios",
+  "curated": {
+    "summary": "Collection of tweaks letting Nintendo/FGO/Pokémon Go run on jailbroken devices (jailbreak-detection bypass).",
+    "summary_ko": "닌텐도·FGO·포켓몬고 탈옥 탐지 우회 → 정책상 제외.",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules / g3 task policy. No feature records written.",
+    "notes": "RESTRICTED reference (jailbreak-detection hiding (games, offline)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "3f284266651d5fb8d20e5d00b98739ed71655b13",
+    "restricted": "jailbreak-detection hiding (games, offline)",
+    "policy_history": "POLICY: jailbreak-detection bypass for games."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/cat-three/RunNint",
+      "owner": "cat-three",
+      "description": "[Archived, Discontinued] iOS tweak that allows running Pokémon Go and Miitomo on jailbroken devices.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 8,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-02-25T17:08:47Z",
+      "created_at": "2017-04-26T02:33:56Z",
+      "default_branch": "master",
+      "size_kb": 47,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "3f284266651d5fb8d20e5d00b98739ed71655b13",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 370
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.cat.runfategrandorder",
+        "com.cat.runfireemblem",
+        "com.cat.runmiitomo",
+        "com.cat.runpokemongo"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.aniplex.fategrandorder.en",
+        "com.nianticlabs.pokemongo",
+        "com.nintendo.zaaa",
+        "com.nintendo.zaba"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "AppsFlyerUtils",
+      "CLSAnalyticsMetadataController",
+      "NSBundle",
+      "NSFileManager",
+      "SmartBeatUtil",
+      "UIApplication",
+      "USParametersProvider"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 12,
+    "categories_auto": [
+      "location_time",
+      "folders",
+      "actions_automation",
+      "audio_media",
+      "files_packages",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "folders": 1,
+      "actions_automation": 1,
+      "audio_media": 1,
+      "files_packages": 1,
+      "phone_messages": 1,
+      "location_time": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

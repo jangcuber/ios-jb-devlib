@@ -1,0 +1,168 @@
+{
+  "id": "schlub51/iPadSwitcher-Revived",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-MULTI-IPADSWITCHER-STYLE-001"
+    ],
+    "categories": [
+      "multitasking",
+      "ipados",
+      "animations"
+    ],
+    "ios_min": "16.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "16.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 16.0); description 'for iOS 16'; TARGET build min 15.0."
+      }
+    ],
+    "rootful": false,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "com.schlub51.ipadswitcherrevived"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "iPadSwitcher Revived",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "active (last push 2026-07; iOS 16+ rootless)",
+    "code_quality": "medium",
+    "summary": "iPad-style grid app switcher on iPhone via SBAppSwitcherSettings style override. MIT.",
+    "summary_ko": "iPhone 앱 전환기를 iPad 격자 스타일로(SBAppSwitcherSettings). MIT로 재사용 가능.",
+    "related": [
+      "khanhduytran0/TrollPad",
+      "tomaszpoliszuk/AppSwitcherController"
+    ],
+    "alternatives": [
+      "tomaszpoliszuk/AppSwitcherController"
+    ],
+    "notes": "Simplest permissive grid-switcher implementation.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/schlub51/iPadSwitcher-Revived",
+      "owner": "schlub51",
+      "description": "iPad-style grid app switcher for iOS 16 rootless",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-08T11:13:50Z",
+      "created_at": "2026-07-08T11:13:35Z",
+      "default_branch": "main",
+      "size_kb": 3332,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "7bbbc73277706dea76a2d7e711b02c03cd922cde",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 220,
+      "Objective-C": 37,
+      "Header": 30
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.schlub51.ipadswitcherrevived"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBAppSwitcherSettings",
+      "SBFluidSwitcherViewController",
+      "SBMainSwitcherControllerCoordinator",
+      "SBMixedGridSwitcherModifier",
+      "UIDevice"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 13,
+    "categories_auto": [
+      "multitasking",
+      "springboard",
+      "settings_app",
+      "animations",
+      "ipados",
+      "system_utility"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "multitasking": 9,
+      "animations": 1,
+      "settings_app": 2,
+      "ipados": 1,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

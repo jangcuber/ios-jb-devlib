@@ -1,0 +1,156 @@
+{
+  "id": "Skittyblock/Sushi",
+  "platform": "ios",
+  "curated": {
+    "name": "Sushi",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Now-playing banner with media controls (iOS 13-17): SBSecureWindow overlay, SBMediaController + MediaRemote, scrubbable progress.",
+    "summary_ko": "미디어 컨트롤이 있는 재생 중 배너 (iOS 13~17): SBSecureWindow 오버레이, SBMediaController + MediaRemote, 진행바 스크럽.",
+    "ios_min": "13.0",
+    "ios_max": "17.x",
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "xyz.skitty.sushi"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "audio_media",
+      "notifications"
+    ],
+    "keywords": [
+      "now playing banner",
+      "재생 배너",
+      "MediaRemote"
+    ],
+    "notes": "GPL-3.0 → reference-only.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-AUDIO-SUSHI-NOWPLAYINGBANNER-001",
+      "IOS-AUDIO-SUSHI-MRCONTROLS-002"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Skittyblock/Sushi",
+      "owner": "Skittyblock",
+      "description": "iOS now playing banners with music controls",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 37,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-03-09T23:13:35Z",
+      "created_at": "2021-06-29T18:41:47Z",
+      "default_branch": "master",
+      "size_kb": 1575,
+      "topics": [
+        "cydia",
+        "ios",
+        "ios-tweak",
+        "logos",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "2ce0056cb38894cd122cd0559ce614f618f2f8be",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 304,
+      "Objective-C": 1544,
+      "Logos": 321
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.skitty.sushi"
+      ],
+      "theos_targets": [
+        "iphone:clang::12.0 # need to set lower deployment target for skittyprefs"
+      ],
+      "min_ios_from_target": [
+        "12.0 # need to set lower deployment target for skittyprefs"
+      ],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "MediaRemote",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBLockHardwareButton",
+      "SBMediaController",
+      "SBReachabilityManager",
+      "SUNowPlayingWindow",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 14,
+    "categories_auto": [
+      "audio_media",
+      "springboard",
+      "hardware_buttons",
+      "music",
+      "controlcenter",
+      "notifications"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "controlcenter": 1,
+      "notifications": 1,
+      "hardware_buttons": 2,
+      "audio_media": 5,
+      "music": 2,
+      "files_packages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,185 @@
+[
+  {
+    "project": "elevenY123/Infinidock16-test",
+    "commit": "ea8dd05cd119b8a57ca35cd87c4161dad45db7a9",
+    "license": "BSD-2-Clause",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "objc_setAssociatedObject"
+    ],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-DOCK-SBTWEAKER-DOCKCOUNT-008",
+      "IOS-DOCK-DOCKCTRL-MAXITEMS-004",
+      "IOS-DOCK-INFINIDOCK16-CAPACITY-002"
+    ],
+    "comparison": "Dock capacity: SBTweaker (iOS 15+, MIT) changes grid columns + model capacity together and applies without respring - most robust for 1-8 fixed icons on modern iOS. DockController (iOS 11+, GPL) only raises list-model maxIconCount (5 on iPhone, up to 20 iPad), relying on stock layout. Infinidock16 (iOS 15-16 only, BSD-2) raises capacity to 100 and adds a UIScrollView inside SBDockIconListView - only option for >8 icons but version-gated to 15-16 and heavier (frame correction hooks).",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain dev.infinidock16.revival (enable marker, paging) read via IF16PreferenceValue (Tweak.xm 53-71); hooks installed only when enabled at %ctor -> respring to apply.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "16.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware (>= 15.0), (<< 17.0); %ctor gates majorVersion 15-16."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "adapt",
+    "reuse_notes": "LICENSE: BSD-2 (Copyright 2010-2014 Xuzz Productions) inherited from chpwn's Infinidock; retain notice. Revival code authorship (chpwn, subdiox, JaySuen per control) - verify provenance before full reuse.",
+    "disable_method": "Disable in settings + respring (hooks not installed).",
+    "id": "IOS-DOCK-INFINIDOCK16-SCROLL-001",
+    "name_ko": "가로 스크롤 독 (최대 100개 아이콘, 페이지 넘김 옵션)",
+    "name_en": "Horizontally scrolling dock with up to 100 icons (optional paging)",
+    "category": "dock",
+    "keywords": [
+      "scrolling dock",
+      "infinite dock",
+      "스크롤 독",
+      "독 아이콘 늘리기",
+      "독 100개",
+      "Infinidock",
+      "SBDockIconListView",
+      "maxIcons",
+      "UIScrollView",
+      "originForIconAtCoordinate:numberOfIcons:"
+    ],
+    "summary": "+[SBDockIconListView maxIcons] returns 100. On didMoveToWindow/layoutSubviews it installs a UIScrollView (associated object, pagingEnabled from prefs) plus content view inside the dock list view, reparents icon views into it (-addSubview: redirect), lays them out horizontally from a captured anchor Y, and corrects positions SpringBoard sets via -[SBIconView setCenter:]/-setFrame: hooks. -originForIconAtCoordinate:numberOfIcons: is adjusted for scroll layout.",
+    "call_flow": "dock appears -> SBDockIconListView -didMoveToWindow (hook) -> IF16InstallScrollViewIfNeeded -> IF16MoveExistingIconsIntoScrollView -> IF16LayoutDock ; SBIconView -setCenter: (corrected)",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "136-300",
+        "role": "scroll view install + icon reparenting"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "543-703",
+        "role": "SBDockIconListView / SBIconView hooks"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "759-805",
+        "role": "%ctor version gate"
+      }
+    ],
+    "classes": [
+      "SBDockIconListView",
+      "SBIconView",
+      "UIScrollView"
+    ],
+    "methods": [
+      "+maxIcons",
+      "-originForIconAtCoordinate:numberOfIcons:",
+      "-didMoveToWindow",
+      "-addSubview:",
+      "-layoutSubviews",
+      "-setCenter:",
+      "-setFrame:"
+    ],
+    "reuse_value": 4,
+    "test_method": "iOS 16 rootless: drag 8 apps into dock, swipe dock horizontally.",
+    "known_issues": "Writes diagnostics file (IF16DiagnosticsPath); drag-and-drop into hidden scroll positions may be imprecise."
+  },
+  {
+    "project": "elevenY123/Infinidock16-test",
+    "commit": "ea8dd05cd119b8a57ca35cd87c4161dad45db7a9",
+    "license": "BSD-2-Clause",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-DOCK-SBTWEAKER-DOCKCOUNT-008",
+      "IOS-DOCK-DOCKCTRL-MAXITEMS-004",
+      "IOS-DOCK-INFINIDOCK16-SCROLL-001"
+    ],
+    "comparison": "Dock capacity: SBTweaker (iOS 15+, MIT) changes grid columns + model capacity together and applies without respring - most robust for 1-8 fixed icons on modern iOS. DockController (iOS 11+, GPL) only raises list-model maxIconCount (5 on iPhone, up to 20 iPad), relying on stock layout. Infinidock16 (iOS 15-16 only, BSD-2) raises capacity to 100 and adds a UIScrollView inside SBDockIconListView - only option for >8 icons but version-gated to 15-16 and heavier (frame correction hooks).",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain dev.infinidock16.revival (enable marker, paging) read via IF16PreferenceValue (Tweak.xm 53-71); hooks installed only when enabled at %ctor -> respring to apply.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "16.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware (>= 15.0), (<< 17.0); %ctor gates majorVersion 15-16."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "adapt",
+    "reuse_notes": "LICENSE: BSD-2 (Copyright 2010-2014 Xuzz Productions) inherited from chpwn's Infinidock; retain notice. Revival code authorship (chpwn, subdiox, JaySuen per control) - verify provenance before full reuse.",
+    "disable_method": "Disable in settings + respring (hooks not installed).",
+    "id": "IOS-DOCK-INFINIDOCK16-CAPACITY-002",
+    "name_ko": "독 모델 용량·레이아웃 열 수 확장 (iOS 15~16)",
+    "name_en": "Raise dock model capacity and layout columns (iOS 15-16)",
+    "category": "dock",
+    "keywords": [
+      "dock capacity",
+      "dock columns",
+      "독 용량",
+      "독 열 수",
+      "SBIconListModel initWithFolder:maxIconCount:",
+      "SBHDefaultIconListLayoutProvider",
+      "layoutForIconLocation:",
+      "SBIconLocationDock",
+      "numberOfPortraitColumns"
+    ],
+    "summary": "-[SBIconListModel initWithFolder:maxIconCount:] raises maxIconCount to 100 for SBRootFolderWithDock (or 4-icon RootFolder models); -[SBHDefaultIconListLayoutProvider layoutForIconLocation:] for SBIconLocationDock sets the grid configuration to 1 row x 100 columns (portrait and landscape).",
+    "call_flow": "SpringBoard builds dock model -> SBIconListModel -initWithFolder:maxIconCount:(100) ; layout -> SBHDefaultIconListLayoutProvider -layoutForIconLocation:(Dock) -> 1x100",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "705-757",
+        "role": "model + layout provider hooks"
+      }
+    ],
+    "classes": [
+      "SBIconListModel",
+      "SBRootFolderWithDock",
+      "SBHDefaultIconListLayoutProvider",
+      "SBIconListGridLayoutConfiguration"
+    ],
+    "methods": [
+      "-initWithFolder:maxIconCount:",
+      "-layoutForIconLocation:",
+      "-setNumberOfPortraitColumns:",
+      "-setNumberOfPortraitRows:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Add >5 apps to dock: accepted.",
+    "known_issues": "Heuristic 'maxIconCount == 4' may match non-dock models."
+  }
+]

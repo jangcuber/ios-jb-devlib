@@ -1,0 +1,104 @@
+{
+  "id": "chazzarchibald-ops/engram-vita",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/chazzarchibald-ops/engram-vita",
+      "owner": "chazzarchibald-ops",
+      "description": "Home screen, lock screen and quick menu tweak suite for the PS Vita (3.60 and 3.65, taiHEN): Cylinder-style scroll animations, Motion Depth, 3D icon layouts, a coverflow music player with Color Flow and a visualizer, Fluid smoke, system-wide loading animations and your own fonts. Change it all in Settings.",
+      "language": "C++",
+      "license": "MIT",
+      "stars": 39,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-11T04:38:00Z",
+      "created_at": "2026-11-09T13:09:50Z",
+      "default_branch": "main",
+      "size_kb": 11969,
+      "topics": [
+        "animations",
+        "custom-fonts",
+        "henkaku",
+        "home-screen",
+        "homebrew",
+        "livearea",
+        "ps-vita",
+        "psvita",
+        "taihen",
+        "taihen-plugin",
+        "tweak",
+        "vita-homebrew",
+        "vitasdk"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "installer/qrcodegen/LICENSE.txt": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "b52c497cc7f82296aa7df91d884205a0787598ad",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C++": 17022,
+      "Header": 15112,
+      "C": 12819
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "curl",
+      "psp2",
+      "psp2kern"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "theming",
+      "homescreen",
+      "music",
+      "lockscreen",
+      "gestures",
+      "display"
+    ],
+    "category_scores": {
+      "homescreen": 3,
+      "lockscreen": 1,
+      "gestures": 1,
+      "display": 1,
+      "animations": 1,
+      "theming": 4,
+      "audio_media": 1,
+      "music": 2,
+      "settings_app": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

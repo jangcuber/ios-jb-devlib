@@ -1,0 +1,172 @@
+{
+  "id": "therealFoxster/DontEatMyContent",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-APPTWEAK-DEMC-SAFEAREA-001"
+    ],
+    "categories": [
+      "app_tweaks_social",
+      "display",
+      "dynamic_island",
+      "audio_media"
+    ],
+    "ios_min": "14.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "14.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 14.0); TARGET latest:14.0; depends on YouTube app version."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "me.foxster.donteatmycontent"
+    ],
+    "archs": [
+      "arm64"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "DontEatMyContent",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "active (last push 2026-03)",
+    "code_quality": "high",
+    "summary": "Keeps YouTube fullscreen 2:1+ video below notch/Dynamic Island via safe-area constraints; in-app settings. MIT.",
+    "summary_ko": "YouTube 전체화면 영상이 노치/다이내믹 아일랜드에 가리지 않게 safe area 제약. MIT.",
+    "related": [
+      "PoomSmart/YTSettingsExamples"
+    ],
+    "alternatives": [],
+    "notes": "Not a premium unlock.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/therealFoxster/DontEatMyContent",
+      "owner": "therealFoxster",
+      "description": "Prevent the notch/Dynamic Island from munching on 2:1 video content in YouTube",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 87,
+      "forks": 27,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-03-05T02:53:36Z",
+      "created_at": "2022-09-19T16:43:43Z",
+      "default_branch": "master",
+      "size_kb": 159,
+      "topics": [
+        "c",
+        "dynamic-island",
+        "ios",
+        "iphone",
+        "notch",
+        "objective-c",
+        "reverse-engineering",
+        "youtube"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "176adb9a163741c3cf74d9ad66d55e6643589b30",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 48,
+      "Logos": 405
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.foxster.donteatmycontent"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtube"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "YTHeaders",
+      "sys"
+    ],
+    "hooked_classes": [
+      "YTAppSettingsPresentationData",
+      "YTEngagementPanelContainerViewController",
+      "YTMainAppEngagementPanelViewController",
+      "YTPlayerView",
+      "YTPlayerViewController",
+      "YTSettingsSectionItemManager",
+      "YTVideoFreeZoomOverlayView",
+      "YTVideoZoomOverlayView",
+      "YTWatchMiniBarViewController"
+    ],
+    "hooked_class_count": 9,
+    "hook_method_count": 16,
+    "categories_auto": [
+      "app_tweaks_social",
+      "ipados",
+      "actions_automation",
+      "shortcuts",
+      "dynamic_island"
+    ],
+    "category_scores": {
+      "actions_automation": 2,
+      "ipados": 3,
+      "shortcuts": 1,
+      "app_tweaks_social": 19,
+      "dynamic_island": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

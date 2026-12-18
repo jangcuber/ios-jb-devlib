@@ -1,0 +1,180 @@
+{
+  "id": "tomaszpoliszuk/AppLibraryController",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "App Library Controller",
+    "summary": "Controls the iOS 14 App Library: disable it, open straight into the alphabetical list, hide labels/backgrounds/titles, badges, and enable/fix it on iPadOS 14.",
+    "summary_ko": "iOS 14 앱 보관함 제어: 끄기, 알파벳 목록으로 바로 열기, 라벨/배경/제목 숨김, 배지, iPadOS 14 활성화·레이아웃 보정.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "archived",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "14.0",
+    "ios_max": "15.0",
+    "ios_support": [
+      {
+        "range": "14.0-15.0",
+        "evidence": "developer_claim",
+        "source": "control"
+      }
+    ],
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "com.tomaszpoliszuk.applibrarycontroller"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "homescreen",
+      "ipados"
+    ],
+    "features": [
+      "IOS-HOMESCREEN-APPLIBCTRL-DISABLE-001",
+      "IOS-HOMESCREEN-APPLIBCTRL-LISTMODE-002",
+      "IOS-HOMESCREEN-APPLIBCTRL-LABELS-003",
+      "IOS-IPADOS-APPLIBCTRL-IPADLAYOUT-004"
+    ],
+    "keywords": [
+      "App Library",
+      "앱 보관함"
+    ],
+    "related": [
+      "tomaszpoliszuk/DockController"
+    ],
+    "alternatives": [
+      "kolbicz/SBTweaker"
+    ],
+    "notes": "GPL-3.0; most complete App Library selector map for iOS 14.x. Activator listeners subproject not analysed."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tomaszpoliszuk/AppLibraryController",
+      "owner": "tomaszpoliszuk",
+      "description": "App Library Controller - Control App Library",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 18,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-02-15T14:13:23Z",
+      "created_at": "2020-10-12T13:23:55Z",
+      "default_branch": "master",
+      "size_kb": 552,
+      "topics": [
+        "app-library",
+        "ios",
+        "ios14",
+        "iphone",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "1d373db35ef9ec725efcbc5aeb7a3714fbd4612d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 137,
+      "Logos": 458,
+      "Objective-C++": 99
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tomaszpoliszuk.applibrarycontroller"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "SBFTouchPassThroughView",
+      "SBHAppLibrarySettings",
+      "SBHAppLibraryVisualConfiguration",
+      "SBHFeatherBlurNavigationBar",
+      "SBHIconManager",
+      "SBHLibraryCategoryPodBackgroundView",
+      "SBHLibraryPodFolderController",
+      "SBHLibraryPodFolderView",
+      "SBHLibrarySearchController",
+      "SBHLibraryViewController",
+      "SBHomeScreenOverlayViewController",
+      "SBIconController",
+      "SBIconView",
+      "SBLeafIcon",
+      "SBRootFolderView",
+      "_SBHLibraryPodIconListView",
+      "_SBHLibraryPodIconView"
+    ],
+    "hooked_class_count": 17,
+    "hook_method_count": 38,
+    "categories_auto": [
+      "homescreen",
+      "ipados",
+      "folders",
+      "notifications",
+      "actions_automation",
+      "theming"
+    ],
+    "category_scores": {
+      "homescreen": 23,
+      "folders": 1,
+      "notifications": 1,
+      "actions_automation": 1,
+      "theming": 1,
+      "settings_app": 1,
+      "ipados": 3,
+      "app_tweaks_social": 1,
+      "siri_search": 1,
+      "privacy_security_ux": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

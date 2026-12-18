@@ -1,0 +1,180 @@
+[
+  {
+    "project": "NightwindDev/PowerSettings",
+    "commit": "7e53cbf086c0babf5fbd1875314787afda986022",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "reuse": "full",
+    "reuse_value": 5,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "id": "IOS-SETTINGS-POWERSETTINGS-NAVBTN-001",
+    "name_ko": "설정 앱 루트 화면에 버튼 추가 (Swift + MSHookMessageEx, iOS 18 SwiftUI 대응)",
+    "name_en": "Add a nav-bar button to the Settings root screen from a Swift tweak (PSUIPrefsListController / iOS 18 SwiftUI host)",
+    "category": "settings_app",
+    "subcategories": [
+      "tweak_prefs",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "settings app button",
+      "설정 앱 버튼 추가",
+      "Swift tweak",
+      "MSHookMessageEx",
+      "PSUIPrefsListController",
+      "NavigationStackHostingController",
+      "UIHostingController",
+      "class_addMethod",
+      "imp_implementationWithBlock",
+      "iOS 18 Settings SwiftUI"
+    ],
+    "summary": "Pure-Swift tweak (Theos Swift + Tweak.S entry calling @_cdecl swift_init). It picks the Settings root VC class: on iOS 18 the SwiftUI generic _TtGC7SwiftUI32NavigationStackHostingControllerVS_7AnyView_ (Settings was rewritten in SwiftUI), else PSUIPrefsListController. viewDidLoad is hooked with MSHookMessageEx using a @convention(block) IMP that calls the original via unsafeBitCast and then sets navigationItem.rightBarButtonItem (SF Symbol gear) targeting a selector added with class_addMethod(imp_implementationWithBlock). The action presents a SwiftUI view in UIHostingController.",
+    "call_flow": "Settings root VC viewDidLoad -> MSHookMessageEx block -> orig -> rightBarButtonItem(gear, _ps_handleButtonClick:) -> tap -> class_addMethod block -> present UIHostingController(PowerSettingsView)",
+    "files": [
+      {
+        "path": "Sources/Tweak.swift",
+        "lines": "1-50",
+        "role": "Swift hooking + button"
+      },
+      {
+        "path": "Sources/PowerSettingsView.swift",
+        "lines": "1-66",
+        "role": "SwiftUI sheet"
+      }
+    ],
+    "classes": [
+      "PSUIPrefsListController",
+      "SwiftUI.NavigationStackHostingController<AnyView>",
+      "UIHostingController",
+      "UIBarButtonItem"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-_ps_handleButtonClick:"
+    ],
+    "functions": [
+      "MSHookMessageEx",
+      "class_addMethod",
+      "imp_implementationWithBlock",
+      "objc_getClass"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SwiftUI",
+      "Preferences",
+      "CydiaSubstrate"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); TARGET latest:13.0; #available(iOS 18) branch chooses SwiftUI host class.",
+      "evidence": "source_analysis"
+    },
+    "disable_method": "Uninstall (Preferences restarts).",
+    "test_method": "Open Settings: gear button at top right; tap -> sheet with power actions.",
+    "known_issues": "Forced cast `as! AnyClass` crashes Settings if the class name changes (e.g. iOS 19 SwiftUI generic name).",
+    "alternatives": []
+  },
+  {
+    "project": "NightwindDev/PowerSettings",
+    "commit": "7e53cbf086c0babf5fbd1875314787afda986022",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "reuse": "full",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "libroot"
+    ],
+    "id": "IOS-SYSUTIL-POWERSETTINGS-POWER-001",
+    "name_ko": "리스프링/안전 모드/유저스페이스 재부팅/재부팅/종료 실행",
+    "name_en": "Respring, safe mode, userspace reboot, reboot and shutdown actions",
+    "category": "system_utility",
+    "subcategories": [
+      "debugging"
+    ],
+    "keywords": [
+      "respring",
+      "리스프링",
+      "안전 모드",
+      "userspace reboot",
+      "재부팅",
+      "전원 끄기",
+      "FBSSystemService",
+      "posix_spawn",
+      "killall -SEGV SpringBoard",
+      "launchctl reboot userspace",
+      "jbRootPath"
+    ],
+    "summary": "Actions are implemented as: respring = posix_spawn jbRootPath('/usr/bin/killall') SpringBoard; safe mode = killall -SEGV SpringBoard (substrate/ElleKit safe mode is triggered by a SpringBoard crash); userspace reboot = launchctl reboot userspace (only if the jailbreak ships launchctl); reboot/shutdown = FBSSystemService.shared().reboot()/shutdown() from FrontBoardServices. Paths resolved with libroot jbRootPath so the same binary works rootless/roothide.",
+    "call_flow": "SwiftUI button -> confirmation alert -> PowerSettingsViewModel action -> Spawn.run(posix_spawn) or FBSSystemService reboot/shutdown",
+    "files": [
+      {
+        "path": "Sources/PowerSettingsViewModel.swift",
+        "lines": "1-31",
+        "role": "actions"
+      },
+      {
+        "path": "Sources/Spawn.swift",
+        "lines": "1-21",
+        "role": "posix_spawn wrapper"
+      },
+      {
+        "path": "Sources/PowerAction.swift",
+        "lines": "1-28",
+        "role": "action enum"
+      }
+    ],
+    "classes": [
+      "FBSSystemService"
+    ],
+    "methods": [
+      "+sharedService",
+      "-reboot",
+      "-shutdown"
+    ],
+    "functions": [
+      "posix_spawn",
+      "jbRootPath"
+    ],
+    "frameworks": [
+      "FrontBoardServices",
+      "libroot"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0).",
+      "evidence": "source_analysis"
+    },
+    "disable_method": "Uninstall.",
+    "test_method": "Tap Respring -> SpringBoard restarts; Safe Mode -> SpringBoard comes back in safe mode banner.",
+    "known_issues": "posix_spawn from the sandboxed-ish Preferences process requires jailbreak spawn permissions; return codes ignored.",
+    "alternatives": []
+  }
+]

@@ -1,0 +1,270 @@
+[
+  {
+    "id": "IOS-ACTIONS-ACTIVATOR-LISTENER-001",
+    "name_ko": "Activator 리스너 구현: 제스처/버튼 이벤트에 내 동작 연결 (LAListener)",
+    "name_en": "Activator LAListener contract: register an action that users can bind to any gesture",
+    "category": "actions_automation",
+    "subcategories": [
+      "gestures",
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "libactivator",
+      "LAListener",
+      "registerListener:forName:",
+      "activator:receiveEvent:",
+      "Activator 액션",
+      "제스처에 동작 연결",
+      "LASharedActivator",
+      "event.handled",
+      "Activator listener"
+    ],
+    "summary": "A tweak loaded in SpringBoard creates an object conforming to <LAListener> and calls [LASharedActivator registerListener:obj forName:@\"com.you.action\"] (SpringBoard only). Activator then calls activator:receiveEvent: (or the forListenerName: variant) when an assigned event fires; the listener performs the action and sets event.handled = YES to suppress the default behaviour. Optional methods supply metadata (localized title/description/group, compatible event modes springboard/application/lockscreen, icons with scale, requiresNeedsPoweredDisplay), handle abort events for chorded gestures, receiveUnlockingDeviceEvent at the lock screen, and configuration view controllers. Listener metadata can also come from /Library/Activator/Listeners/<name>/Info.plist (infoDictionaryValueOfKey).",
+    "call_flow": "%ctor in SpringBoard -> dlopen libactivator -> [LASharedActivator registerListener:self forName:name] ; user binds gesture in Activator settings -> Activator event -> -activator:receiveEvent:forListenerName: -> do action -> event.handled = YES",
+    "project": "rpetrich/libactivator",
+    "commit": "bfac8ee70e8ad6560305dc7f0fa586c1b5696ef1",
+    "files": [
+      {
+        "path": "LAListener.h",
+        "lines": "1-56",
+        "role": "listener protocol"
+      },
+      {
+        "path": "LAActivator.h",
+        "lines": "11-47",
+        "role": "registration/sending/assignments"
+      },
+      {
+        "path": "LAEvent.h",
+        "lines": "1-17",
+        "role": "event object"
+      }
+    ],
+    "classes": [
+      "LAActivator",
+      "LAEvent"
+    ],
+    "methods": [
+      "+sharedInstance",
+      "-registerListener:forName:",
+      "-unregisterListenerWithName:",
+      "-activator:receiveEvent:forListenerName:",
+      "-activator:abortEvent:forListenerName:",
+      "-activator:requiresLocalizedTitleForListenerName:",
+      "-activator:requiresCompatibleEventModesForListenerWithName:",
+      "-setHandled:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "libactivator",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Assignments are stored by Activator itself (per profile); listener has no own prefs unless it provides a configuration controller.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "Headers only (Public Release 1.9.0, 2014). Runtime library is closed-source; current Activator builds from the vendor are distributed separately — supported iOS versions are not derivable from these headers.",
+      "evidence": null
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "libactivator"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file; libactivator binary is closed-source. Use the headers as the API contract (Theos ships libactivator headers in its vendor dir); do not copy implementation.",
+    "reuse_value": 4,
+    "disable_method": "unregisterListenerWithName: or uninstall the listener tweak; Activator settings can unassign.",
+    "test_method": "Register listener in SpringBoard, assign e.g. 'Volume Up Press' in Activator, verify receiveEvent: runs (log).",
+    "known_issues": "Activator must be installed and support the iOS version; check `LASharedActivator.isRunningInsideSpringBoard` and dlopen failure for optional integration (weak-link).",
+    "alternatives": [],
+    "comparison": "Gesture tweaks without Activator hook SpringBoard event sources directly (see g1 actions records); Activator gives users free event/action mapping but is a closed-source dependency.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-ACTIVATOR-EVENTS-002",
+    "name_ko": "Activator 이벤트 이름 목록과 커스텀 이벤트 송출 (LAEvent / LAEventDataSource)",
+    "name_en": "Activator event-name catalog and sending custom events (LAEventDataSource, sendEventToListener)",
+    "category": "actions_automation",
+    "subcategories": [
+      "gestures",
+      "statusbar",
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "LAEventNameStatusBarTapDouble",
+      "LAEventNameVolumeUpPress",
+      "LAEventDataSource",
+      "registerEventDataSource:forEventName:",
+      "sendEventToListener:",
+      "커스텀 이벤트",
+      "상태바 두 번 탭 이벤트",
+      "LAEventModeSpringBoard",
+      "LAEventNameMotionShake"
+    ],
+    "summary": "LAEvent.h exports ~90 event name constants (menu/lock/volume buttons, status bar taps/holds/swipes, edge slide-ins, multi-finger pinch/tap, headset, power, lock screen clock, Wi-Fi join/leave, Touch ID press, icon flicks) and userInfo keys (LAEventUserInfoDisplayIdentifier, IconView). A tweak that detects its own trigger can publish it as a new event: implement <LAEventDataSource> (localized title/group/description, isHidden, compatible modes, removal/config) and call registerEventDataSource:forEventName:, then on trigger create [LAEvent eventWithName:name mode:LASharedActivator.currentEventMode] and [LASharedActivator sendEventToListener:event]; check event.handled to decide whether to run the stock behaviour. Modes: LAEventModeSpringBoard/Application/LockScreen; notifications for assignment/listener changes.",
+    "call_flow": "own hook detects gesture -> [LAEvent eventWithName:@\"com.you.event\" mode:currentEventMode] -> [LASharedActivator sendEventToListener:e] -> assigned listener(s) receiveEvent -> if (!e.handled) %orig",
+    "project": "rpetrich/libactivator",
+    "commit": "bfac8ee70e8ad6560305dc7f0fa586c1b5696ef1",
+    "files": [
+      {
+        "path": "LAEvent.h",
+        "lines": "1-134",
+        "role": "event names + LAEvent"
+      },
+      {
+        "path": "LAEventDataSource.h",
+        "lines": "1-26",
+        "role": "data source protocol"
+      },
+      {
+        "path": "LAActivator.h",
+        "lines": "49-132",
+        "role": "events/modes/blacklist/profile API"
+      }
+    ],
+    "classes": [
+      "LAEvent",
+      "LAActivator"
+    ],
+    "methods": [
+      "+eventWithName:mode:",
+      "-sendEventToListener:",
+      "-sendAbortToListener:",
+      "-registerEventDataSource:forEventName:",
+      "-assignedListenerNameForEvent:",
+      "-currentEventMode",
+      "-localizedTitleForEventName:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "libactivator",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "Headers only (Public Release 1.9.0, 2014). Runtime library is closed-source; current Activator builds from the vendor are distributed separately — supported iOS versions are not derivable from these headers.",
+      "evidence": null
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "libactivator"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file; libactivator binary is closed-source. Use the headers as the API contract (Theos ships libactivator headers in its vendor dir); do not copy implementation.",
+    "reuse_value": 4,
+    "disable_method": "unregisterEventDataSourceWithEventName:.",
+    "test_method": "Fire your event from a hook; assign a stock listener (e.g. Flashlight) in Activator and verify it runs.",
+    "known_issues": "Event names are runtime string constants from the closed library; link with -lactivator or resolve via dlsym when weak-linking.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-TWEAKPREFS-ACTIVATOR-SETTINGS-003",
+    "name_ko": "내 설정 화면에 Activator 이벤트/리스너 설정 컨트롤러 삽입",
+    "name_en": "Embed Activator settings controllers (LAListenerSettingsViewController / LAEventSettingsController) in tweak prefs",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "LAListenerSettingsViewController",
+      "LAEventSettingsController",
+      "LASettingsViewController",
+      "Activator 설정 연동",
+      "listenerName",
+      "activator prefs cell",
+      "LAListenerConfigurationViewController"
+    ],
+    "summary": "LASettingsViewController subclasses can be pushed from a tweak's preference bundle: LAListenerSettingsViewController with listenerName shows which events trigger your listener (assign from your own settings), LAEventSettingsController initWithModes:eventName: picks listeners for an event, LAModeSettingsController lists events in a mode. LAListenerConfigurationViewController / LAEventConfigurationViewController are bases for per-listener/event configuration pages (performSave, showsSaveButton) returned by the listener's requiresConfigurationViewControllerClassNameForListenerWithName:bundle:.",
+    "call_flow": "PSLinkCell action -> LAListenerSettingsViewController *vc = [LAListenerSettingsViewController new]; vc.listenerName = @\"com.you.action\"; push",
+    "project": "rpetrich/libactivator",
+    "commit": "bfac8ee70e8ad6560305dc7f0fa586c1b5696ef1",
+    "files": [
+      {
+        "path": "LASettingsViewController.h",
+        "lines": "1-41",
+        "role": "settings controllers"
+      },
+      {
+        "path": "LAListener.h",
+        "lines": "52-54",
+        "role": "configuration hooks"
+      }
+    ],
+    "classes": [
+      "LASettingsViewController",
+      "LAListenerSettingsViewController",
+      "LAEventSettingsController",
+      "LAListenerConfigurationViewController"
+    ],
+    "methods": [
+      "-setListenerName:",
+      "-initWithModes:eventName:",
+      "-performSave"
+    ],
+    "functions": [],
+    "frameworks": [
+      "libactivator",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "Headers only (Public Release 1.9.0, 2014). Runtime library is closed-source; current Activator builds from the vendor are distributed separately — supported iOS versions are not derivable from these headers.",
+      "evidence": null
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "libactivator"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file; libactivator binary is closed-source. Use the headers as the API contract (Theos ships libactivator headers in its vendor dir); do not copy implementation.",
+    "reuse_value": 4,
+    "disable_method": "UI only.",
+    "test_method": "Push the controller from a PSLinkCell; assignments appear in Activator.",
+    "known_issues": "Requires Activator installed; guard with NSClassFromString.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

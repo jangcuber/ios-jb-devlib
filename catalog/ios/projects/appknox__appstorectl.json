@@ -1,0 +1,108 @@
+{
+  "id": "appknox/appstorectl",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/appknox/appstorectl",
+      "owner": "appknox",
+      "description": "An on-device App Store CLI for jailbroken iOS.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 65,
+      "forks": 14,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-14T18:43:16Z",
+      "created_at": "2026-08-25T02:55:54Z",
+      "default_branch": "master",
+      "size_kb": 265,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a1c5a802bd0902fdac096aeb08e58474d36c4f38",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 3697,
+      "Header": 1221,
+      "C": 3005,
+      "Logos": 160
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.appknox.appstorectl"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "zip"
+      ],
+      "target_bundles": [
+        "com.apple.PassbookUIService",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "UIKit",
+      "libkern",
+      "mach",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "PKPaymentAuthorizationRemoteAlertViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "homescreen",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

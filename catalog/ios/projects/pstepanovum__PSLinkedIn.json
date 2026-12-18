@@ -1,0 +1,128 @@
+{
+  "id": "pstepanovum/PSLinkedIn",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/pstepanovum/PSLinkedIn",
+      "owner": "pstepanovum",
+      "description": "LinkedIn without the feed: an iOS tweak that keeps your network, notifications, jobs and messages, and removes the scrolling.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 2,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-11T02:03:57Z",
+      "created_at": "2026-10-05T14:25:02Z",
+      "default_branch": "main",
+      "size_kb": 45,
+      "topics": [
+        "digital-wellbeing",
+        "distraction-free",
+        "ios",
+        "linkedin",
+        "sideloading",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "modules/fishhook/LICENSE": "BSD-3-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "6da82c43b6818eaeed0ea8d96ddb8933d360b534",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 265,
+      "Header": 321,
+      "Logos": 392,
+      "Objective-C": 957
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.pstepanovum.pslinkedin"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.2"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "16.2"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.linkedin.LinkedIn"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Security",
+      "UIKit",
+      "mach",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "LINMainNavViewController",
+      "NSBundle",
+      "NSFileManager",
+      "NSUserDefaults",
+      "UINavigationController",
+      "UIViewController",
+      "UIWindow"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 10,
+    "categories_auto": [
+      "app_tweaks_social",
+      "notifications",
+      "audio_media",
+      "music",
+      "settings_app",
+      "backup_restore"
+    ],
+    "category_scores": {
+      "notifications": 1,
+      "audio_media": 1,
+      "music": 1,
+      "settings_app": 1,
+      "backup_restore": 1,
+      "system_utility": 1,
+      "app_tweaks_social": 2,
+      "phone_messages": 1,
+      "siri_search": 1,
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

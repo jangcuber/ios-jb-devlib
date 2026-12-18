@@ -1,0 +1,121 @@
+{
+  "id": "hbang/Quanta",
+  "platform": "ios",
+  "curated": {
+    "name": "Quanta",
+    "summary": "Combined phone + Smart Battery Case percentage in status bar, battery health prefs.",
+    "summary_ko": "스마트 배터리 케이스 결합 잔량 표시(Apache-2.0). 상태바 데이터 엔트리 수정 + IOKit 배터리 정보 읽기 예시.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "ws.hbang.quanta"
+    ],
+    "categories": [
+      "battery_charging",
+      "statusbar"
+    ],
+    "features": [
+      "IOS-BATTERY-QUANTA-CASEPCT-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/hbang/Quanta",
+      "owner": "hbang",
+      "description": "Better status bar support for Apple Smart Battery Case",
+      "language": "Logos",
+      "license": "Apache-2.0",
+      "stars": 11,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-02-16T21:32:10Z",
+      "created_at": "2020-02-16T21:31:56Z",
+      "default_branch": "master",
+      "size_kb": 15,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "afa13d253a81fd0ef14c41071034ec3d6ee5bc36",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 17,
+      "Logos": 262,
+      "Objective-C": 140
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "ws.hbang.quanta"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "CepheiPrefs",
+        "CydiaSubstrate",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CepheiPrefs",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "BCBatteryDeviceController",
+      "UIStatusBar_Base",
+      "_UIStatusBarData"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "statusbar",
+      "battery_charging"
+    ],
+    "category_scores": {
+      "statusbar": 5,
+      "battery_charging": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

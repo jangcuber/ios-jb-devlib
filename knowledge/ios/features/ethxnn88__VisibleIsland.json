@@ -1,0 +1,107 @@
+[
+  {
+    "id": "IOS-DYNAMIC_ISLAND-VISIBLEISLAND-FIX-001",
+    "name_ko": "노치 기기용 다이내믹 아일랜드 위치·크기·색 보정 및 배너 위치 수정",
+    "name_en": "Fix Dynamic Island placement/scale/colour on notched devices and move banners below it",
+    "category": "dynamic_island",
+    "subcategories": [
+      "display",
+      "notifications"
+    ],
+    "keywords": [
+      "노치 아이폰 다이내믹 아일랜드",
+      "아일랜드 위치 보정",
+      "dynamic island older devices",
+      "SBSystemApertureWindow",
+      "_SBSystemApertureMagiciansCurtainView",
+      "SBBannerWindow frame",
+      "hw.machine",
+      "_SBSystemApertureContainerViewContentView"
+    ],
+    "summary": "SBSystemApertureWindow -layoutSubviews applies a scale transform and per-model origin.y (sysctlbyname hw.machine: iPhone10,3 … with 20.5/22.5 pt offsets) or custom X/Y; _SBSystemApertureMagiciansCurtainView hidden when fixing; _SBGainMapView removed when 'hide when not in use'; _SBSystemApertureContainerViewContentView gets a custom background colour; SBFTouchPassThroughView subviews[1]/[2] (key line / backdrop) hidden or faded by index; SBBannerWindow -frame / -setFrame: return per-model rects so banners appear below the island. The tweak assumes the island itself is already enabled on the device by other means.",
+    "call_flow": "SBSystemApertureWindow -layoutSubviews -> Model deviceModel -> transform + frame; SBBannerWindow -frame -> per-model rect",
+    "project": "ethxnn88/VisibleIsland",
+    "commit": "85b14f94eb5e9e671daac6454928a6d6164649eb",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-82",
+        "role": "prefs, device model"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "83-338",
+        "role": "aperture window offsets"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "339-406",
+        "role": "curtain/gain map/colour/line"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "407-713",
+        "role": "banner window frames"
+      }
+    ],
+    "classes": [
+      "SBSystemApertureWindow",
+      "_SBSystemApertureMagiciansCurtainView",
+      "_SBGainMapView",
+      "_SBSystemApertureContainerViewContentView",
+      "SBFTouchPassThroughView",
+      "SBBannerWindow",
+      "FBSystemService"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-didMoveToWindow",
+      "-frame",
+      "-setFrame:",
+      "-exitAndRelaunch:"
+    ],
+    "functions": [
+      "sysctlbyname"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Prefs reloaded on Darwin com.ethxnn88.visibleislandprefs-updated; respring via FBSystemService -exitAndRelaunch: on com.ethxnn88.visibleislandprefs-respring.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "notes": "control firmware (>= 16.0); THEOS_PACKAGE_SCHEME=roothide; INSTALL_TARGET_PROCESSES backboardd aggregated. Notched iPhones X-14 (per-model offsets via hw.machine).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file -> reference only.",
+    "reuse_value": 2,
+    "disable_method": "Switches in prefs; uninstall.",
+    "test_method": "On a notched device with the island enabled, toggle fix: island aligns with the notch; banners drop below.",
+    "known_issues": "Hard-coded per-model tables with estimated values ('FIND OFFSETS - USING ESTIMATED'); subview-index heuristics are fragile; removing _SBGainMapView can break hit-testing (see IslandSwipe notes).",
+    "alternatives": [
+      "IOS-DYNAMIC_ISLAND-MINELAND-POSITION-001",
+      "IOS-DYNAMIC_ISLAND-ISLANDSWIPE-IDLEHIDE-002"
+    ],
+    "comparison": "Per-model hard-coded window offsets vs mineland's percentage offset of the aperture VC view; IslandSwipe hides idle background via opacity instead of removal.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

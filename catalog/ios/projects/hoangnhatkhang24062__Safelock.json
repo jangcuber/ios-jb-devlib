@@ -1,0 +1,147 @@
+{
+  "id": "hoangnhatkhang24062/Safelock",
+  "platform": "ios",
+  "curated": {
+    "name": "Safelock",
+    "summary": "Extra secure lock window toggled by a volume combo, blocks buttons/biometrics.",
+    "summary_ko": "볼륨 동시 누르기로 추가 잠금창, 잠금 중 버튼·생체인증 차단(MIT). 버튼 조합/차단 훅 목록.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": "16.99",
+    "rootful": false,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.khanghoang.safelock"
+    ],
+    "categories": [
+      "hardware_buttons",
+      "lockscreen"
+    ],
+    "features": [
+      "IOS-HWBTN-SAFELOCK-BLOCKBUTTONS-001"
+    ],
+    "notes": "Adds protection (not a bypass).",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/hoangnhatkhang24062/Safelock",
+      "owner": "hoangnhatkhang24062",
+      "description": "SafeLock - rootless jailbreak tweak for iOS 15/16",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-16T11:31:34Z",
+      "created_at": "2026-12-16T11:24:22Z",
+      "default_branch": "main",
+      "size_kb": 13,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "3675dadebef593beab8814fbc0466f621304e9d5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 640,
+      "Objective-C": 79,
+      "Header": 5
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.khanghoang.safelock"
+      ],
+      "theos_targets": [
+        "iphone:clang:13.7:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "13.7"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "SBDashBoardBiometricUnlockController",
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions",
+      "SBLockHardwareButton",
+      "SBUIBiometricResource",
+      "SBVolumeHardwareButton"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 23,
+    "categories_auto": [
+      "hardware_buttons",
+      "tweak_prefs",
+      "files_packages",
+      "lockscreen",
+      "audio_media",
+      "settings_app"
+    ],
+    "category_scores": {
+      "folders": 1,
+      "lockscreen": 2,
+      "controlcenter": 1,
+      "hardware_buttons": 8,
+      "audio_media": 2,
+      "settings_app": 2,
+      "tweak_prefs": 3,
+      "files_packages": 3,
+      "siri_search": 1,
+      "privacy_security_ux": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

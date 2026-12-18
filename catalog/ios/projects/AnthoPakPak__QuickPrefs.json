@@ -1,0 +1,179 @@
+{
+  "id": "AnthoPakPak/QuickPrefs",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-HOME-QUICKPREFS-SHORTCUTS-001"
+    ],
+    "categories": [
+      "homescreen",
+      "settings_app",
+      "tweak_prefs",
+      "shortcuts"
+    ],
+    "ios_min": "11.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "11.0-?",
+        "evidence": "source_analysis",
+        "source": "README: iOS 11 and 12; code has %group iOS13_up (SBIconView) so iOS 13+ supported in later versions. No TARGET in Makefile."
+      }
+    ],
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "Cephei (HBPreferences)"
+    ],
+    "package_ids": [
+      "com.anthopak.quickprefs"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e",
+      "x86_64"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "QuickPrefs",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "stale (last push 2024-03; iOS 11-13)",
+    "code_quality": "medium",
+    "summary": "Adds custom app-icon quick actions (prefs deep links, respring) to the Settings icon. MIT.",
+    "summary_ko": "설정 앱 아이콘 빠른 동작 메뉴에 트윅 설정 바로가기/리스프링 추가. MIT.",
+    "related": [
+      "DHowett/preferenceloader"
+    ],
+    "alternatives": [
+      "NightwindDev/PowerSettings"
+    ],
+    "notes": "Reusable for adding shortcut items to any icon.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/AnthoPakPak/QuickPrefs",
+      "owner": "AnthoPakPak",
+      "description": "Quickly access tweak prefs with Force Touch (Theos iOS tweak)",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 43,
+      "forks": 13,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-03-11T18:21:07Z",
+      "created_at": "2019-06-06T19:26:32Z",
+      "default_branch": "master",
+      "size_kb": 785,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "298a12df98b26836c6c3632165ffc818757706c7",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 116,
+      "Objective-C": 193,
+      "Logos": 577
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.anthopak.quickprefs"
+      ],
+      "theos_targets": [
+        "iphone:clang:13.0:11.0",
+        "simulator:clang:latest:7.0 iphone:clang:13.0:11.0"
+      ],
+      "min_ios_from_target": [
+        "11.0",
+        "7.0 iphone"
+      ],
+      "sdk_from_target": [
+        "13.0",
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "x86_64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "PSListController",
+      "PreferencesAppController",
+      "SBIconView",
+      "SBUIAction",
+      "SBUIAppIconForceTouchController",
+      "SBUIAppIconForceTouchControllerDataProvider",
+      "_UIContextMenuActionView",
+      "_UIContextMenuCellContentView"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "settings_app",
+      "tweak_prefs",
+      "homescreen",
+      "actions_automation",
+      "app_tweaks_social",
+      "siri_search"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "actions_automation": 2,
+      "settings_app": 4,
+      "tweak_prefs": 4,
+      "app_tweaks_social": 1,
+      "siri_search": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

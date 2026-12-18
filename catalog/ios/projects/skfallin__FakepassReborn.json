@@ -1,0 +1,160 @@
+{
+  "id": "skfallin/FakepassReborn",
+  "platform": "ios",
+  "curated": {
+    "name": "Fakepass Reborn",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Software lock-screen PIN for rootless arm64e iOS 16.5.1 devices without a native passcode (fork of fakepass); spoofs DevicePINController for UI.",
+    "summary_ko": "네이티브 암호 없는 기기용 소프트웨어 잠금 PIN (iOS 16.5.1 rootless, fakepass 포크).",
+    "categories": [
+      "lockscreen",
+      "privacy_security_ux"
+    ],
+    "code_quality": "medium",
+    "verification": "static_analysis",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Adds a lock, does not bypass one. README itself warns: no data protection; disabling injection removes it.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "a690748da0b51809b63dd816ff22d28f50faf436"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/skfallin/FakepassReborn",
+      "owner": "skfallin",
+      "description": "Experimental rootless arm64e adaptation of FakePass for a software lock-screen PIN. XS Max / iOS 16.5.1 prototype tested. No Face ID or Apple Pay.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-16T12:29:41Z",
+      "created_at": "2026-10-10T19:52:19Z",
+      "default_branch": "main",
+      "size_kb": 63,
+      "topics": [
+        "arm64e",
+        "ios",
+        "jailbreak",
+        "rootless",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a690748da0b51809b63dd816ff22d28f50faf436",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 102,
+      "Logos": 574,
+      "Header": 26
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.skfallin.fakepassreborn"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:16.5"
+      ],
+      "min_ios_from_target": [
+        "16.5"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.opa334.libsandy",
+        "cy+cpu.arm64e",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "sandy"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "FrontBoardServices",
+      "Preferences",
+      "SpringBoard",
+      "SpringBoardServices"
+    ],
+    "hooked_classes": [
+      "DevicePINController",
+      "DevicePINPane",
+      "MCPasscodeManager",
+      "MCProfileConnection",
+      "NSBundle",
+      "SBBacklightController",
+      "SBCoverSheetSystemGesturesDelegate",
+      "SBDoubleClickSleepWakeHardwareButtonInteraction",
+      "SBFDeviceBlockTimer",
+      "SBFDeviceLockOutController",
+      "SBFMobileKeyBag",
+      "SBFMobileKeyBagState",
+      "SBFUserAuthenticationController",
+      "SBLockScreenManager",
+      "SBMainWorkspace",
+      "SOSManager"
+    ],
+    "hooked_class_count": 16,
+    "hook_method_count": 25,
+    "categories_auto": [
+      "lockscreen",
+      "springboard",
+      "system_utility",
+      "aod",
+      "gestures",
+      "hardware_buttons"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "lockscreen": 7,
+      "aod": 2,
+      "gestures": 2,
+      "hardware_buttons": 2,
+      "animations": 1,
+      "files_packages": 1,
+      "backup_restore": 1,
+      "system_utility": 3,
+      "debugging": 1,
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

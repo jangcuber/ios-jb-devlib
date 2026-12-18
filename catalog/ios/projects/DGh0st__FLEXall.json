@@ -1,0 +1,135 @@
+{
+  "id": "DGh0st/FLEXall",
+  "platform": "ios",
+  "curated": {
+    "name": "FLEXall",
+    "summary": "FLEX loader with status bar long-press forwarding (iOS 13+) and 3-finger window gesture.",
+    "summary_ko": "FLEX 로더. iOS 13+ 상태바 길게 누르기를 앱으로 전달하는 원조 구현. 라이선스 없음.",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.dgh0st.flexall"
+    ],
+    "categories": [
+      "statusbar",
+      "debugging"
+    ],
+    "features": [
+      "IOS-STATUSBAR-FLEXALL-LONGPRESS-001"
+    ],
+    "alternatives": [
+      "NSExceptional/FLEXing"
+    ],
+    "notes": "No LICENSE.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/DGh0st/FLEXall",
+      "owner": "DGh0st",
+      "description": "Another FLEX loader that can be activated using long press on status bar or long three finger press anywhere.",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 69,
+      "forks": 15,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-08-07T17:07:44Z",
+      "created_at": "2019-05-11T07:16:33Z",
+      "default_branch": "master",
+      "size_kb": 38,
+      "topics": [
+        "cydia-tweak",
+        "ios",
+        "jailbreak",
+        "logos",
+        "mobilesubstrate",
+        "objective-c",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "1ec6d4fb48ffc7b44837808db717d6c2fc3dbf7f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 449
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.dgh0st.flexall"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "libflex",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "FLEXManager",
+      "FLEXObjectExplorerViewController",
+      "FLEXWindow",
+      "SBMainDisplaySceneLayoutStatusBarView",
+      "UIStatusBarManager",
+      "UIStatusBarWindow",
+      "UIViewController",
+      "UIWindow"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 16,
+    "categories_auto": [
+      "statusbar",
+      "debugging",
+      "tweak_prefs",
+      "gestures",
+      "app_settings",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "statusbar": 7,
+      "gestures": 1,
+      "app_settings": 1,
+      "tweak_prefs": 2,
+      "debugging": 7,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

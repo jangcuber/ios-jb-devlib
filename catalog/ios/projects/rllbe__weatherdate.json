@@ -1,0 +1,158 @@
+{
+  "id": "rllbe/weatherdate",
+  "platform": "ios",
+  "curated": {
+    "name": "WeatherDate",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "Lock screen weather label, live Weather icon, weather greeting, reveal notifications after authentication; throttled updates via system WALockscreenWidgetViewController (iOS 10-14).",
+    "summary_ko": "잠금화면 날씨 라벨, 실시간 날씨 아이콘, 날씨 인사말, 인증 후 알림 펼치기 (iOS 10-14). 시스템 날씨 위젯 컨트롤러 재사용, 갱신 절약.",
+    "categories": [
+      "location_time",
+      "lockscreen",
+      "homescreen",
+      "notifications"
+    ],
+    "ios_min": "10.0",
+    "rootful": true,
+    "package_ids": [
+      "in.net.mario.tweak.weatherlabel"
+    ],
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-LOCATION_TIME-WEATHERDATE-LSWEATHER-001",
+      "IOS-HOMESCREEN-WEATHERDATE-LIVEICON-002",
+      "IOS-NOTIFICATIONS-WEATHERDATE-REVEALONAUTH-003"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "f9ffce9f085b6807dd22d970f2f232cfa27fbbd4"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/rllbe/weatherdate",
+      "owner": "rllbe",
+      "description": "iOS jailbreak tweak: show weather info on lockscreen & stock weather app icon",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 5,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-06-27T02:06:32Z",
+      "created_at": "2021-06-27T02:02:03Z",
+      "default_branch": "main",
+      "size_kb": 49,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "f9ffce9f085b6807dd22d970f2f232cfa27fbbd4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1465,
+      "Objective-C": 14,
+      "Header": 6
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "in.net.mario.tweak.weatherlabel"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7s"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetViewBase",
+      "CSTodayPageView",
+      "NCNotificationCombinedListViewController",
+      "NCNotificationListSectionRevealHintView",
+      "NCNotificationStructuredListViewController",
+      "SBApplicationInfo",
+      "SBBacklightController",
+      "SBDashBoardMainPageView",
+      "SBDashBoardTodayPageView",
+      "SBFLockScreenAlternateDateLabel",
+      "SBFLockScreenDateSubtitleDateView",
+      "SBFLockScreenDateSubtitleView",
+      "SBFLockScreenDateView",
+      "SBFUserAuthenticationController",
+      "SBHIconManager",
+      "SBIconController",
+      "SBIconView",
+      "SBLiveWeatherIcon",
+      "SBLiveWeatherIconImageView",
+      "SBLockScreenManager",
+      "SpringBoard",
+      "WALockscreenWidgetViewController",
+      "WATodayAutoupdatingLocationModel"
+    ],
+    "hooked_class_count": 23,
+    "hook_method_count": 80,
+    "categories_auto": [
+      "lockscreen",
+      "homescreen",
+      "notifications",
+      "location_time",
+      "springboard",
+      "aod"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 7,
+      "lockscreen": 13,
+      "aod": 2,
+      "notifications": 6,
+      "widgets": 2,
+      "location_time": 5
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

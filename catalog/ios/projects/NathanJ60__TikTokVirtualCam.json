@@ -1,0 +1,126 @@
+{
+  "id": "NathanJ60/TikTokVirtualCam",
+  "platform": "ios",
+  "curated": {
+    "name": "TikTokVirtualCam",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "summary": "Replaces TikTok's camera feed with an arbitrary video (virtual camera).",
+    "summary_ko": "TikTok 카메라 피드를 임의 동영상으로 대체(가상 카메라).",
+    "categories": [
+      "camera"
+    ],
+    "notes": "Policy: excluded — camera-feed spoofing in a third-party app (enables deception / live-verification bypass). No license. No feature records.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NathanJ60/TikTokVirtualCam",
+      "owner": "NathanJ60",
+      "description": "iOS jailbreak tweak to replace TikTok's camera feed with a custom video source",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 7,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-11-25T11:41:05Z",
+      "created_at": "2025-11-25T11:41:03Z",
+      "default_branch": "main",
+      "size_kb": 113,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "3ec420ee790badca0b7fd96db50cab3454e31164",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 278
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.jacasnat.tiktokvirtualcam"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.zhiliaoapp.musically"
+      ],
+      "target_executables": [
+        "TikTok"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CoreMedia",
+      "CoreVideo",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AVCaptureDevice",
+      "AVCaptureSession",
+      "AVCaptureVideoDataOutput",
+      "IESMMCaptureKit"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 7,
+    "categories_auto": [
+      "camera",
+      "dev_runtime",
+      "homescreen",
+      "actions_automation",
+      "music",
+      "files_packages"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "camera": 7,
+      "music": 1,
+      "files_packages": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

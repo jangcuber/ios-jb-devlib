@@ -1,0 +1,293 @@
+[
+  {
+    "id": "IOS-LOCATION_TIME-WEATHERDATE-LSWEATHER-001",
+    "name_ko": "잠금화면 날짜 아래 날씨 라벨 (배터리 고려 갱신 주기·위치 갱신 주기)",
+    "name_en": "Lock screen weather line under the date with battery-aware refresh and location update cycle",
+    "category": "location_time",
+    "subcategories": [
+      "lockscreen",
+      "battery_charging"
+    ],
+    "keywords": [
+      "잠금화면 날씨",
+      "날씨 라벨",
+      "lock screen weather label",
+      "WALockscreenWidgetViewController",
+      "_updateTimerFired:",
+      "_updateWithReason:",
+      "CLInUseAssertion",
+      "WATodayAutoupdatingLocationModel",
+      "SBFLockScreenDateSubtitleDateView"
+    ],
+    "summary": "Uses SpringBoard's shared WALockscreenWidgetViewController (%property updateInterval/updateCycle/updateCount) as the weather source: %new -lockScreenLabelString builds 'conditions temperature' (WAConditionsLineStringFromCurrentForecasts) or the localized WEATHER_OFFLINE string. -_updateTimerFired: is skipped when an app is frontmost and device unlocked, or when the screen is off/dim (SBBacklightController screenIsOn/screenIsDim). -_updateWithReason: only re-locates every N cycles, taking a CLInUseAssertion for com.apple.weather and releasing it after WATodayAutoupdatingLocationModel -_locationUpdateCompleted:error:completion: (keeps last location on error). Labels live in SBFLockScreenDateSubtitleDateView / SBFLockScreenDateView %new layout methods; refresh on lock (SBLockScreenManager -_reallySetUILocked:) and frontDisplayDidChange.",
+    "call_flow": "SBBacklightController -animateBacklightToFactor:1 -> updateForWidgetPresented: -> _updateTimerFired: (throttled) -> _updateWithReason: -> setCurrentForecastModel: -> updateWeatherViews -> date view layout",
+    "project": "rllbe/weatherdate",
+    "commit": "f9ffce9f085b6807dd22d970f2f232cfa27fbbd4",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "502-815",
+        "role": "lock screen labels"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "963-1101",
+        "role": "weather controller throttling, location"
+      }
+    ],
+    "classes": [
+      "WALockscreenWidgetViewController",
+      "WATodayAutoupdatingLocationModel",
+      "WAForecastModel",
+      "CLInUseAssertion",
+      "SBFLockScreenDateSubtitleView",
+      "SBFLockScreenDateSubtitleDateView",
+      "SBFLockScreenDateView",
+      "SBBacklightController",
+      "SBLockScreenManager",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-_updateTimerFired:",
+      "-_updateWithReason:",
+      "-setCurrentForecastModel:",
+      "-updateForChangedSettings:",
+      "-_locationUpdateCompleted:error:completion:",
+      "-_reallySetUILocked:",
+      "-frontDisplayDidChange:",
+      "+newAssertionForBundleIdentifier:withReason:"
+    ],
+    "functions": [
+      "WAConditionsLineStringFromCurrentForecasts",
+      "notify_register_dispatch_and_run_once"
+    ],
+    "frameworks": [
+      "Weather (private)",
+      "WeatherFoundation",
+      "CoreLocation",
+      "CoverSheet",
+      "SpringBoardHome",
+      "UserNotificationsKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences in.net.mario.tweak.weatherlabelprefs via notify_register_dispatch_and_run_once on in.net.mario.tweak.weatherlabel/prefs; WLPreferenceManager applies changes live.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "notes": "control firmware (>= 10.0); branches for iOS 11+ (isNewOSVersion), NCNotificationCombinedListViewController (12) vs NCNotificationStructuredListViewController (13+), SBDashBoard* vs CS* page views.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; manual retain/release (MRC) code.",
+    "reuse_value": 4,
+    "disable_method": "Per-feature switches; uninstall.",
+    "test_method": "Lock: weather line under date; observe that updates stop while screen off.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-LOCATION_TIME-HEARTLINES-WEATHER-004"
+    ],
+    "comparison": "Reuses the system's shared widget controller with throttled refresh, whereas libPDDokdo (Heartlines) instantiates its own controller.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HOMESCREEN-WEATHERDATE-LIVEICON-002",
+    "name_ko": "날씨 앱 아이콘을 실시간 날씨 아이콘으로 (+배지에 온도)",
+    "name_en": "Live Weather app icon (and temperature badge)",
+    "category": "homescreen",
+    "subcategories": [
+      "location_time"
+    ],
+    "keywords": [
+      "날씨 앱 아이콘 실시간",
+      "라이브 아이콘",
+      "live weather icon",
+      "SBApplicationInfo iconClass",
+      "%subclass SBApplicationIcon",
+      "iconImageViewClassForLocation:",
+      "iconViewDisplaysBadges:",
+      "SBIconImageView"
+    ],
+    "summary": "SBApplicationInfo -iconClass returns a %subclass SBLiveWeatherIcon (of SBApplicationIcon) for com.apple.weather, whose -iconImageViewClassForLocation: returns %subclass SBLiveWeatherIconImageView drawing a live weather view (masked with MobileIcons AppIconMask). SBIconView -_setIcon:animated: clears layer contents on recycling; SBIconController / SBHIconManager -iconViewDisplaysBadges: forced YES for the temperature badge.",
+    "call_flow": "SBApplicationInfo -iconClass -> SBLiveWeatherIcon -> SBLiveWeatherIconImageView -> liveWeatherView updateWeatherDisplay",
+    "project": "rllbe/weatherdate",
+    "commit": "f9ffce9f085b6807dd22d970f2f232cfa27fbbd4",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1233-1410",
+        "role": "live icon subclasses + badge"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "380-500",
+        "role": "weather view drawing"
+      }
+    ],
+    "classes": [
+      "SBApplicationInfo",
+      "SBApplicationIcon",
+      "SBIconImageView",
+      "SBIconView",
+      "SBIconController",
+      "SBHIconManager"
+    ],
+    "methods": [
+      "-iconClass",
+      "-iconImageViewClassForLocation:",
+      "-_setIcon:animated:",
+      "-iconViewDisplaysBadges:",
+      "-updateImageAnimated:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Weather (private)",
+      "WeatherFoundation",
+      "CoreLocation",
+      "CoverSheet",
+      "SpringBoardHome",
+      "UserNotificationsKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences in.net.mario.tweak.weatherlabelprefs via notify_register_dispatch_and_run_once on in.net.mario.tweak.weatherlabel/prefs; WLPreferenceManager applies changes live.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "notes": "control firmware (>= 10.0); branches for iOS 11+ (isNewOSVersion), NCNotificationCombinedListViewController (12) vs NCNotificationStructuredListViewController (13+), SBDashBoard* vs CS* page views.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; manual retain/release (MRC) code.",
+    "reuse_value": 4,
+    "disable_method": "Per-feature switches; uninstall.",
+    "test_method": "Enable live icon: Weather icon shows current condition/temperature.",
+    "known_issues": "MRC code; icon recycling edge cases handled ad hoc.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-WEATHERDATE-REVEALONAUTH-003",
+    "name_ko": "잠금 상태에선 알림 기록 숨기고 인증(Face ID) 성공 시 모두 펼치기",
+    "name_en": "Reveal notification history automatically once authenticated (hidden while not)",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen",
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "인증 후 알림 표시",
+      "알림 기록 펼치기",
+      "reveal notifications when unlocked",
+      "revealNotificationHistory:animated:",
+      "forceNotificationHistoryRevealed:animated:",
+      "SBFUserAuthenticationController _evaluateAuthenticationAttempt:outError:",
+      "isAuthenticated",
+      "animateBacklightToFactor"
+    ],
+    "summary": "Captures the list controller (NCNotificationStructuredListViewController 13+ / NCNotificationCombinedListViewController 12) and adds %new -wl_showAllNotifications: calling -revealNotificationHistory:animated: or -forceNotificationHistoryRevealed:animated:. It observes (does not alter) the result of SBFUserAuthenticationController -_evaluateAuthenticationAttempt:outError: (2 = success) and SBBacklightController -animateBacklightToFactor:duration:source:completion: with _userAuthController isAuthenticated to reveal history only after authentication; collapses again when the screen dims. Also replaces the 'No Older Notifications' hint with a weather greeting (NCNotificationListSectionRevealHintView).",
+    "call_flow": "auth success -> _evaluateAuthenticationAttempt returns 2 -> wl_showAllNotifications:YES -> revealNotificationHistory:animated:",
+    "project": "rllbe/weatherdate",
+    "commit": "f9ffce9f085b6807dd22d970f2f232cfa27fbbd4",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "817-961",
+        "role": "reveal hint + list capture"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1103-1131",
+        "role": "auth/backlight observers"
+      }
+    ],
+    "classes": [
+      "NCNotificationStructuredListViewController",
+      "NCNotificationCombinedListViewController",
+      "NCNotificationListSectionRevealHintView",
+      "SBFUserAuthenticationController",
+      "SBBacklightController",
+      "SBLockScreenManager"
+    ],
+    "methods": [
+      "-revealNotificationHistory:animated:",
+      "-forceNotificationHistoryRevealed:animated:",
+      "-_evaluateAuthenticationAttempt:outError:",
+      "-isAuthenticated",
+      "-animateBacklightToFactor:duration:source:completion:",
+      "-_userAuthController"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Weather (private)",
+      "WeatherFoundation",
+      "CoreLocation",
+      "CoverSheet",
+      "SpringBoardHome",
+      "UserNotificationsKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences in.net.mario.tweak.weatherlabelprefs via notify_register_dispatch_and_run_once on in.net.mario.tweak.weatherlabel/prefs; WLPreferenceManager applies changes live.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "notes": "control firmware (>= 10.0); branches for iOS 11+ (isNewOSVersion), NCNotificationCombinedListViewController (12) vs NCNotificationStructuredListViewController (13+), SBDashBoard* vs CS* page views.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; manual retain/release (MRC) code.",
+    "reuse_value": 4,
+    "disable_method": "Per-feature switches; uninstall.",
+    "test_method": "With notification history collapsed, wake and Face ID authenticate: history expands; dim: collapses.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-LOCKSCREEN-HEARTLINES-UPNEXT-002"
+    ],
+    "comparison": "Hooks the authentication evaluator only to observe the return value — a safe pattern; never change its return value (that would be a bypass).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "id": "konstruktoid/ansible-role-docker-rootless",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/konstruktoid/ansible-role-docker-rootless",
+      "owner": "konstruktoid",
+      "description": "Ansible role to install a rootless Docker server",
+      "language": "Shell",
+      "license": "Apache-2.0",
+      "stars": 90,
+      "forks": 29,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-16T11:12:43Z",
+      "created_at": "2021-01-26T20:33:42Z",
+      "default_branch": "main",
+      "size_kb": 1529,
+      "topics": [
+        "almalinux",
+        "ansible",
+        "ansible-role",
+        "centos",
+        "debian",
+        "docker",
+        "docker-daemon",
+        "docker-rootless",
+        "hardening",
+        "molecule",
+        "rootless",
+        "security",
+        "ubuntu"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "13f0724653772c82d85187287e1b917900d68125",
+    "remote_status": "ok",
+    "languages_loc": {},
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "dock",
+      "actions_automation",
+      "shortcuts",
+      "system_utility"
+    ],
+    "category_scores": {
+      "dock": 1,
+      "actions_automation": 1,
+      "shortcuts": 1,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

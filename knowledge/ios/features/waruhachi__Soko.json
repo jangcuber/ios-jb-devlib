@@ -1,0 +1,319 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-SOKO-WIDGETS-001",
+    "name_ko": "잠금화면 위젯(컴플리케이션) 행을 화면 하단으로 이동 (iOS 26 스타일)",
+    "name_en": "Move lock screen widget (complication) row to the bottom (iOS 26 style)",
+    "category": "lockscreen",
+    "subcategories": [
+      "widgets"
+    ],
+    "keywords": [
+      "잠금화면 위젯 위치",
+      "잠금화면 위젯 하단",
+      "lock screen widgets bottom",
+      "complication row",
+      "CSComplicationContainerViewController",
+      "CSProminentLayoutController frameForElements",
+      "BSUIVibrancyEffectView",
+      "slideableContentView",
+      "bs_addChildViewController",
+      "iOS 26 lock screen"
+    ],
+    "summary": "In SpringBoard, SokoDockCoordinator (associated with CSCoverSheetViewController in -viewDidLoad) reparents coverSheet.complicationContainerViewController: it detaches it from SBFLockScreenDateViewController and bs_addChildViewController:withSuperview: into a BSUIVibrancyEffectView host inserted in CSCoverSheetView.slideableContentView above _dateTimeClippingView. The row frame comes from a private CSProminentLayoutController -frameForElements:withBoundingRect: (complication row element) with origin.y set just above the quick-action buttons' center. Vibrancy configuration/contentType and complicationRowAlpha are mirrored from CSProminentDisplayViewController (its -_updateViewColors/-setVibrancyContentType:/-setContentAlpha:forElements: hooks post notifications); dateViewScale is applied as a transform during transitions. CSComplicationManager -_updateComplicationsForActivePosterConfiguration reads the active poster's layout flag to enable/disable.",
+    "call_flow": "CSComplicationManager -_updateComplicationsForActivePosterConfiguration -> usesBottomLayout -> SokoDockCoordinator setEnabled -> CSCoverSheetView -layoutSubviews -> coverSheetViewDidLayout -> attachIfNeeded (reparent complications into vibrancy host) -> layoutDock (CSProminentLayoutController row frame, y above quick actions)",
+    "project": "waruhachi/Soko",
+    "commit": "c3631aea3c31d1513dbd5a7c4110f30243ff6b31",
+    "files": [
+      {
+        "path": "Tweak/Soko.x",
+        "lines": "1-132",
+        "role": "runtime-gated hook installation per process"
+      },
+      {
+        "path": "Tweak/SokoHooks/SokoDock.x",
+        "lines": "1-104",
+        "role": "CoverSheet hooks"
+      },
+      {
+        "path": "Tweak/SokoDockCoordinator/SokoDockCoordinator.m",
+        "lines": "241-448",
+        "role": "reparent, layout, vibrancy/alpha sync"
+      }
+    ],
+    "classes": [
+      "CSCoverSheetViewController",
+      "CSCoverSheetView",
+      "CSComplicationManager",
+      "CSComplicationContainerViewController",
+      "CSProminentDisplayViewController",
+      "CSProminentLayoutController",
+      "SBFLockScreenDateViewController",
+      "BSUIVibrancyEffectView",
+      "PRSPosterConfiguration"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-_updateComplicationsContainerView",
+      "-listMinY",
+      "-layoutSubviews",
+      "-_layoutDateView",
+      "-_updateComplicationsForActivePosterConfiguration",
+      "-_updateViewColors",
+      "-setVibrancyContentType:",
+      "-setContentAlpha:forElements:",
+      "-frameForElements:withBoundingRect:",
+      "-bs_addChildViewController:withSuperview:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "PosterKit",
+      "PosterBoardUI",
+      "BaseBoardUI",
+      "FrontBoardServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "No settings app: layout is chosen per poster in the Lock Screen editor and persisted inside PRPosterComplicationLayout (extra NSCoder key SokoComplicationsUseBottomLayout). Marker file jbroot(/var/mobile/Library/Preferences/moe.waru.soko.default-layout) applies a pending default.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "18.x",
+      "notes": "control Depends firmware (>= 16.0), (<< 19.0); README badge iOS 16–18. Hooks chosen at runtime by instancesRespondToSelector: checks per version.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0. Excellent reference for PosterKit/CoverSheet widget row internals; copy only into GPL projects.",
+    "reuse_value": 5,
+    "disable_method": "Swipe the widget row back up in the Lock Screen editor (per poster) or uninstall the deb; layouts keep an extra coder key that stock iOS ignores.",
+    "test_method": "Customize a Lock Screen with widgets, swipe the widget row down in the editor, exit: widgets sit above flashlight/camera; notifications stay above them.",
+    "known_issues": "Relies on many private ivars (_portraitComplicationContainerHeight, _dateTimeClippingView, _prominentDisplayViewController) – each version checked by respondsToSelector/ivar existence.",
+    "alternatives": [
+      "IOS-LOCKSCREEN-AXON16-ICONBAR-002",
+      "IOS-LOCKSCREEN-DIARY-WIN10-001"
+    ],
+    "comparison": "Reuses Apple's own widget controller and vibrancy instead of drawing custom widgets — the most native way to relocate lock screen widgets on 16-18.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-SOKO-LISTINSETS-002",
+    "name_ko": "잠금화면 알림 목록 하단 여백·시작 위치 조정",
+    "name_en": "Adjust lock screen notification list bottom insets / start Y for a bottom widget row",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "알림 목록 여백",
+      "알림 위치 조정",
+      "notification list inset",
+      "listMinY",
+      "notificationStructuredListViewControllerRequestsEdgeInsetsForOverlayFooterView:",
+      "_layoutOverlayFooterViewIfNecessary",
+      "NCNotificationStructuredListView footerView",
+      "overlay footer"
+    ],
+    "summary": "-[CSCoverSheetViewController listMinY] is reduced by the complication container height when the row moved down. Footer (overlay footer = 'Notification Centre' history header / quick actions area) insets are increased via -[CSCombinedListViewController notificationStructuredListViewControllerRequestsEdgeInsetsForOverlayFooterView:(forOrientation:)] or, depending on iOS version, NCNotificationListView -_layoutOverlayFooterViewIfNecessary / NCNotificationStructuredListView -layoutSubviews, so notifications never overlap the widgets.",
+    "call_flow": "CSCoverSheetViewController -listMinY -> SokoNotificationList listMinYByAdjustingListMinY: ; CSCombinedListViewController -…EdgeInsetsForOverlayFooterView: -> add dock height",
+    "project": "waruhachi/Soko",
+    "commit": "c3631aea3c31d1513dbd5a7c4110f30243ff6b31",
+    "files": [
+      {
+        "path": "Tweak/SokoHooks/SokoDock.x",
+        "lines": "106-211",
+        "role": "footer/inset hooks by version"
+      },
+      {
+        "path": "Tweak/SokoDockCoordinator/SokoNotificationList.m",
+        "lines": "1-238",
+        "role": "list adjustments"
+      },
+      {
+        "path": "Tweak/SokoHooks/SokoDockFooterInsetsForOrientation.x",
+        "lines": "1-19",
+        "role": "orientation variant"
+      }
+    ],
+    "classes": [
+      "CSCoverSheetViewController",
+      "CSCombinedListViewController",
+      "NCNotificationListView",
+      "NCNotificationStructuredListView",
+      "NCNotificationStructuredListViewController"
+    ],
+    "methods": [
+      "-listMinY",
+      "-notificationStructuredListViewControllerRequestsEdgeInsetsForOverlayFooterView:",
+      "-notificationStructuredListViewControllerRequestsEdgeInsetsForOverlayFooterView:forOrientation:",
+      "-_layoutOverlayFooterViewIfNecessary",
+      "-setFrame:",
+      "-layoutSubviews"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "PosterKit",
+      "PosterBoardUI",
+      "BaseBoardUI",
+      "FrontBoardServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "No settings app: layout is chosen per poster in the Lock Screen editor and persisted inside PRPosterComplicationLayout (extra NSCoder key SokoComplicationsUseBottomLayout). Marker file jbroot(/var/mobile/Library/Preferences/moe.waru.soko.default-layout) applies a pending default.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "18.x",
+      "notes": "control Depends firmware (>= 16.0), (<< 19.0); README badge iOS 16–18. Hooks chosen at runtime by instancesRespondToSelector: checks per version.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0. Excellent reference for PosterKit/CoverSheet widget row internals; copy only into GPL projects.",
+    "reuse_value": 4,
+    "disable_method": "Swipe the widget row back up in the Lock Screen editor (per poster) or uninstall the deb; layouts keep an extra coder key that stock iOS ignores.",
+    "test_method": "With bottom widgets, receive many notifications: last card stops above the widget row.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-NOTIFICATIONS-LSRESTORE-TOPDOWN-006"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-SOKO-POSTERMODEL-003",
+    "name_ko": "포스터(잠금화면)별 설정을 PosterKit 모델에 저장 (NSCoder 확장)",
+    "name_en": "Persist per-poster tweak settings inside PosterKit's complication layout (NSCoder extension)",
+    "category": "lockscreen",
+    "subcategories": [
+      "widgets",
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "잠금화면별 설정",
+      "포스터 설정 저장",
+      "per lock screen setting",
+      "PRPosterComplicationLayout",
+      "encodeWithCoder",
+      "initWithBSXPCCoder",
+      "PREditingSceneViewController",
+      "PosterBoard",
+      "lock screen editor swipe"
+    ],
+    "summary": "Hooks PRPosterComplicationLayout -encodeWithCoder:/-initWithCoder:/-encodeWithBSXPCCoder:/-initWithBSXPCCoder:/-copyWithZone:/-isEqual: to carry an associated BOOL (extra coder key) so the flag travels between PosterBoard, poster extensions and SpringBoard and is saved with the poster. In PosterBoard the editor (PREditingSceneViewController, PRComplicationContainerViewController) gets swipe handlers; CSProminentLayoutController -_frameForElement:withBoundingRect:variant: is adjusted so the editor preview shows the row at the bottom. Process-specific init: SpringBoard vs PosterBoard vs poster extensions (Astronomy has its own hook).",
+    "call_flow": "Editor swipe -> SokoPosterLayout setUsesBottomLayout -> associated flag on PRPosterComplicationLayout -> encodeWithCoder adds key -> stored -> SpringBoard CSComplicationManager reads -> dock enabled",
+    "project": "waruhachi/Soko",
+    "commit": "c3631aea3c31d1513dbd5a7c4110f30243ff6b31",
+    "files": [
+      {
+        "path": "Tweak/SokoPosterModel/SokoPosterModel.m",
+        "lines": "1-73",
+        "role": "flag storage helpers"
+      },
+      {
+        "path": "Tweak/SokoHooks/SokoPosterModel.x",
+        "lines": "1-78",
+        "role": "coder hooks"
+      },
+      {
+        "path": "Tweak/SokoHooks/SokoPoster.x",
+        "lines": "1-125",
+        "role": "editor hooks"
+      },
+      {
+        "path": "Tweak/Soko.plist",
+        "lines": "1-15",
+        "role": "filter: SpringBoard, PosterBoard, PosterKit, MercuryPoster"
+      }
+    ],
+    "classes": [
+      "PRPosterComplicationLayout",
+      "PRPosterConfiguredProperties",
+      "PREditingSceneViewController",
+      "PRComplicationContainerViewController",
+      "PREditorRootViewController",
+      "CSProminentLayoutController",
+      "PRMutablePosterConfiguration"
+    ],
+    "methods": [
+      "-encodeWithCoder:",
+      "-initWithCoder:",
+      "-encodeWithBSXPCCoder:",
+      "-initWithBSXPCCoder:",
+      "-copyWithZone:",
+      "-isEqualToComplicationLayout:",
+      "-_frameForElement:withBoundingRect:variant:",
+      "-storeComplicationLayout:error:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "PosterKit",
+      "PosterBoardUI",
+      "BaseBoardUI",
+      "FrontBoardServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.PosterBoard",
+      "poster extensions"
+    ],
+    "prefs": "No settings app: layout is chosen per poster in the Lock Screen editor and persisted inside PRPosterComplicationLayout (extra NSCoder key SokoComplicationsUseBottomLayout). Marker file jbroot(/var/mobile/Library/Preferences/moe.waru.soko.default-layout) applies a pending default.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": "18.x",
+      "notes": "control Depends firmware (>= 16.0), (<< 19.0); README badge iOS 16–18. Hooks chosen at runtime by instancesRespondToSelector: checks per version.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0. Excellent reference for PosterKit/CoverSheet widget row internals; copy only into GPL projects.",
+    "reuse_value": 4,
+    "disable_method": "Swipe the widget row back up in the Lock Screen editor (per poster) or uninstall the deb; layouts keep an extra coder key that stock iOS ignores.",
+    "test_method": "Set different layouts on two posters, switch posters: each keeps its layout across respring.",
+    "known_issues": "Adds a non-Apple key to poster archives (ignored by stock decoding).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

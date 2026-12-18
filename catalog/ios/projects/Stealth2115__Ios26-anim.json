@@ -1,0 +1,132 @@
+{
+  "id": "Stealth2115/Ios26-anim",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Approximates iOS 26 app open/close animations on iOS 16.7 (spring, corner-radius morph, glass blur).",
+    "summary_ko": "iOS 16.7에서 iOS 26 스타일 앱 열기/닫기 애니메이션 근사.",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "animations"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "16.0",
+    "ios_max": "16.7.x",
+    "rootful": null,
+    "rootless": null,
+    "roothide": true,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). No LICENSE -> reference-only. Placeholder package id (com.yourname...). Compare Speedster for spring settings hooks."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Stealth2115/Ios26-anim",
+      "owner": "Stealth2115",
+      "description": "Ios 26 animation for older iphones",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 3,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-05-12T13:34:31Z",
+      "created_at": "2026-05-12T12:35:08Z",
+      "default_branch": "main",
+      "size_kb": 18,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "75c5e1c71672d9290b44599d21b56d5fa3476f69",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 174
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.yourname.ios26anim"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "SBAppLaunchAnimator",
+      "SBAppToAppWorkspaceTransition",
+      "SBFluidBehaviorSettings",
+      "SBIconView",
+      "SBIconZoomAnimator",
+      "SBMainWorkspace",
+      "SBMainWorkspaceTransitionRequest"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "animations",
+      "springboard",
+      "homescreen",
+      "dev_runtime",
+      "files_packages",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "springboard": 6,
+      "homescreen": 4,
+      "actions_automation": 1,
+      "animations": 12,
+      "theming": 1,
+      "files_packages": 2,
+      "system_utility": 1,
+      "connectivity": 1,
+      "dev_runtime": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

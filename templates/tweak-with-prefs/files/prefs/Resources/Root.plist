@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  devlib prefs-ui specifier patterns. Every value cell needs "defaults" (domain) + "key";
+  keep "default" identical to DefaultPrefs() in Tweak.x.
+  Saving posts "__BUNDLE_ID__/ReloadPrefs" automatically (DLPrefsListController).
+-->
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>__NAME__</string>
+	<key>items</key>
+	<array>
+		<!-- master switch + footer -->
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Off takes effect immediately. After a respring with it off no hooks are loaded at all; switching it back on then needs a respring.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>default</key>
+			<true/>
+			<key>label</key>
+			<string>Enabled</string>
+		</dict>
+
+		<!-- switch + edit text + slider -->
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Greeting</string>
+			<key>footerText</key>
+			<string>Shown once after SpringBoard starts (respring to test).</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>showGreeting</string>
+			<key>default</key>
+			<false/>
+			<key>label</key>
+			<string>Show greeting</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>greeting</string>
+			<key>default</key>
+			<string>Hello from __NAME__</string>
+			<key>label</key>
+			<string>Message</string>
+			<key>placeholder</key>
+			<string>Text</string>
+			<key>autoCaps</key>
+			<string>sentences</string>
+			<key>noAutoCorrect</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>delay</string>
+			<key>default</key>
+			<real>1</real>
+			<key>min</key>
+			<real>0</real>
+			<key>max</key>
+			<real>5</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+
+		<!-- link list (choose one of several values) -->
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>style</string>
+			<key>default</key>
+			<integer>0</integer>
+			<key>label</key>
+			<string>Style</string>
+			<key>validTitles</key>
+			<array>
+				<string>Alert</string>
+				<string>Action sheet</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+			</array>
+		</dict>
+
+		<!-- actions (both ask for confirmation in code) -->
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Reset removes every stored value of __BUNDLE_ID__.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Respring</string>
+			<key>action</key>
+			<string>respring:</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Reset to defaults</string>
+			<key>action</key>
+			<string>resetToDefaults:</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+		</dict>
+	</array>
+</dict>
+</plist>

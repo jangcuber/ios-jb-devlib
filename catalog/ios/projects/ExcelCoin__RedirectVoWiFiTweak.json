@@ -1,0 +1,110 @@
+{
+  "id": "ExcelCoin/RedirectVoWiFiTweak",
+  "platform": "ios",
+  "curated": {
+    "name": "RedirectVoWiFiTweak",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "summary": "Redirects the Wi-Fi Calling IKEv2/IPSec tunnel to the user's own server with a PSK instead of SIM auth (research).",
+    "summary_ko": "Wi-Fi 통화 IKEv2 터널을 SIM 인증 대신 PSK로 자체 서버로 리다이렉트 (연구용).",
+    "categories": [
+      "connectivity",
+      "phone_messages"
+    ],
+    "notes": "Research tweak tied to a blog post; touches carrier VoWiFi auth path — reference only, do not deploy. License NOASSERTION.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ExcelCoin/RedirectVoWiFiTweak",
+      "owner": "ExcelCoin",
+      "description": "Redirects the Wi-Fi Calling IKEv2/IPSec tunnel to your own server with your own PSK key instead of SIM card auth.",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 38,
+      "forks": 12,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-01-03T04:24:44Z",
+      "created_at": "2022-01-02T22:31:05Z",
+      "default_branch": "main",
+      "size_kb": 7,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NOASSERTION",
+    "license_class": "unknown",
+    "license_files": {
+      "LICENSE": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "ca42451ebe27a6dfd2363d7a89c27b8ef4af7a06",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 114
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "org.excelcoin.phone.redirectvowifitweak"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "CommCenter"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation"
+    ],
+    "hooked_classes": [
+      "NEIKEv2Session"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "connectivity",
+      "multitasking",
+      "phone_messages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "multitasking": 1,
+      "phone_messages": 1,
+      "connectivity": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

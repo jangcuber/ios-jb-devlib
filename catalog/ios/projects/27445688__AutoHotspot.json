@@ -1,0 +1,143 @@
+{
+  "id": "27445688/AutoHotspot",
+  "platform": "ios",
+  "curated": {
+    "name": "AutoHotspot",
+    "summary": "launchd daemon that turns Personal Hotspot on when a learned BLE device is nearby and there is no Wi-Fi, and off when it leaves.",
+    "summary_ko": "블루투스로 내 다른 기기가 근처에 있고 Wi-Fi 미연결이면 개인용 핫스팟 자동 켜기/끄기(데몬). MIT.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "rootful": null,
+    "rootless": true,
+    "roothide": true,
+    "package_ids": [
+      "com.xcode.autohotspot"
+    ],
+    "dependencies": [
+      "preferenceloader"
+    ],
+    "categories": [
+      "connectivity",
+      "actions_automation"
+    ],
+    "features": [
+      "IOS-CONNECTIVITY-AUTOHOTSPOT-BTPROXIMITY-001"
+    ],
+    "notes": "Daemon needs private entitlements (daemon/entitlements.plist). probe/ tool not analysed.",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/27445688/AutoHotspot",
+      "owner": "27445688",
+      "description": "越狱插件：另一台 iPhone 在身边且本机没连 Wi‑Fi 时自动打开个人热点（roothide） / Auto Personal Hotspot when your other iPhone is nearby",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T09:09:55Z",
+      "created_at": "2026-10-23T09:03:24Z",
+      "default_branch": "main",
+      "size_kb": 47,
+      "topics": [
+        "ios-tweak",
+        "jailbreak",
+        "personal-hotspot",
+        "roothide",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "b1cf27b2db3aa38b833dd325991e4c31ea8baba2",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 202,
+      "Objective-C": 1645
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.xcode.autohotspot"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [
+        "roothide"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool"
+      ],
+      "dependencies": [
+        "firmware",
+        "preferenceloader"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreBluetooth",
+      "Preferences",
+      "SystemConfiguration",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "connectivity",
+      "settings_app",
+      "tweak_prefs",
+      "ipados",
+      "app_dev"
+    ],
+    "category_scores": {
+      "settings_app": 1,
+      "tweak_prefs": 1,
+      "files_packages": 3,
+      "ipados": 1,
+      "connectivity": 2,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

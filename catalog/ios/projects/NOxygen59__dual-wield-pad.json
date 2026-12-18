@@ -1,0 +1,114 @@
+{
+  "id": "NOxygen59/dual-wield-pad",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/NOxygen59/dual-wield-pad",
+      "owner": "NOxygen59",
+      "description": "Tweak rootless iOS 16 : perspective corrigée quand on rabat l'écran sur Magic Keyboard — vibecodé par Claude pour un iPad Pro 12.9 M1",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-19T06:39:33Z",
+      "created_at": "2026-10-19T04:27:14Z",
+      "default_branch": "main",
+      "size_kb": 15,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "f913c653a0ff86f79045535b79b8adef90a98d03",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 156,
+      "Logos": 312,
+      "Header": 35,
+      "Objective-C": 25
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.dualwieldpad"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:16.0"
+      ],
+      "min_ios_from_target": [
+        "16.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreMotion",
+      "GameController",
+      "Preferences",
+      "QuartzCore",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SpringBoard"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "springboard",
+      "files_packages",
+      "keyboard",
+      "display",
+      "ipados"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "keyboard": 1,
+      "display": 1,
+      "files_packages": 2,
+      "ipados": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

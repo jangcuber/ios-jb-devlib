@@ -1,0 +1,168 @@
+{
+  "id": "NohamR/Tweaks",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/NohamR/Tweaks",
+      "owner": "NohamR",
+      "description": "iOS/tvOS tweaks I made",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 8,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-02T10:58:32Z",
+      "created_at": "2026-02-23T15:58:23Z",
+      "default_branch": "main",
+      "size_kb": 3390,
+      "topics": [
+        "ios",
+        "logos",
+        "theos",
+        "theos-tweak",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "57ab6e6a8f48da1330c9d207defb74865091904b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1582
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.rev.gpxviewer2unlock",
+        "io.infuseteam.infuserootless",
+        "xyz.noham.networklogger",
+        "xyz.nohamr.bgsessionfix",
+        "xyz.nohamr.businessjb",
+        "xyz.nohamr.canarddumper",
+        "xyz.nohamr.cloudquit",
+        "xyz.nohamr.creditagricolejb",
+        "xyz.nohamr.goodnotespro",
+        "xyz.nohamr.hatchdragons",
+        "xyz.nohamr.oqeeplus",
+        "xyz.nohamr.servercatpremium",
+        "xyz.nohamr.textasticpro",
+        "xyz.nohamr.tf1plus",
+        "xyz.nohamr.volkswagenjb"
+      ],
+      "theos_targets": [
+        "appletv:latest:18.3",
+        "iphone:latest:14.0",
+        "iphone:latest:15.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "14.0",
+        "15.0",
+        "18.3"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "appletvos-arm64",
+        "iphoneos-arm",
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "app.bundle.id",
+        "com.TimeBase.TimeBase",
+        "com.example.cloudquit",
+        "com.firecore.infuse",
+        "com.goodnotesapp.goodnotes",
+        "com.goodnotesapp.x",
+        "com.runawayplay.dragons",
+        "com.textasticapp.textastic-universal",
+        "com.tf1.applitf1",
+        "com.volkswagen.WeConnect.production",
+        "family.gander.gpxviewer2",
+        "fr.creditagricole.monbudget",
+        "fr.labanquepostale.pmo.mescomptes",
+        "fr.lecanardenchaine.app",
+        "net.oqee.appleos",
+        "tech.baye.servercat"
+      ],
+      "target_executables": [
+        "App",
+        "infuse",
+        "mytf1"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CloudKit",
+      "CommonCrypto",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CKContainer",
+      "CKRecordID",
+      "CKSystemSharingUIObserver",
+      "DlyArchiveReader",
+      "DlyCoreArchive",
+      "FCIAPGUIHelper",
+      "FCInAppPurchaseServiceBase",
+      "FCInAppPurchaseServiceDummy",
+      "FCProductCollectionCell",
+      "FCTVSettingsController",
+      "FCUpgradeToProViewController",
+      "FCVersionView",
+      "FWRequestConfiguration",
+      "IMAAdsLoader",
+      "IMAAdsManager",
+      "IMAAdsRequest",
+      "JailbreakDetection",
+      "NSBundle",
+      "NSFileManager",
+      "NSPersistentCloudKitContainerOptions",
+      "NSURLSession",
+      "NSURLSessionConfiguration",
+      "TextasticStore",
+      "VSSubscriptionRegistrationCenter",
+      "_TtC6infuse31InAppPurchaseServiceFreemiumSK2",
+      "cls"
+    ],
+    "hooked_class_count": 26,
+    "hook_method_count": 66,
+    "categories_auto": [
+      "phone_messages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "phone_messages": 12,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

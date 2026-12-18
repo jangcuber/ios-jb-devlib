@@ -1,0 +1,171 @@
+{
+  "id": "p-x9/ShowTouch",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-DISPLAY-SHOWTOUCH-INDICATOR-001"
+    ],
+    "categories": [
+      "display",
+      "floating_windows",
+      "controlcenter"
+    ],
+    "ios_min": "14.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "14.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 14.0); TARGET latest:14.5."
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "dependencies": [
+      "Orion runtime (dev.theos.orion14)",
+      "preferenceloader",
+      "TouchTracker (git submodule, MIT, p-x9)"
+    ],
+    "package_ids": [
+      "com.p-x9.showtouch",
+      "com.p-x9.showtouch.cctoggle"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos",
+      "orion"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "ShowTouch",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "stale (last push 2023-10)",
+    "code_quality": "high",
+    "summary": "System-wide touch indicators (Orion/Swift) with CC toggle; uses TouchTracker package. MIT.",
+    "summary_ko": "시스템 전역 터치 위치 표시(Orion Swift), 제어센터 토글 포함. MIT.",
+    "related": [
+      "dayanch96/ShowMyTouches"
+    ],
+    "alternatives": [
+      "dayanch96/ShowMyTouches"
+    ],
+    "notes": "Orion Swift tweak example.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/p-x9/ShowTouch",
+      "owner": "p-x9",
+      "description": "A jailbreak tweak that displays a mark at the touched location on the Window.",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 18,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-10-15T05:40:24Z",
+      "created_at": "2023-04-18T11:53:53Z",
+      "default_branch": "main",
+      "size_kb": 47,
+      "topics": [
+        "jailbreak",
+        "jailbreak-tweak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "17e6a0d78c66e12de13499d6d9de84b978c17c09",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 1400,
+      "Objective-C": 10,
+      "Header": 9
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.p-x9.showtouch",
+        "com.p-x9.showtouch.cctoggle"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:13.7",
+        "iphone:clang:latest:14.5"
+      ],
+      "min_ios_from_target": [
+        "13.7",
+        "14.5"
+      ],
+      "sdk_from_target": [
+        "14.5",
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "${ORION}",
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": true,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "ControlCenterUIKit",
+      "Orion"
+    ],
+    "hooked_classes": [
+      "UIViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "floating_windows",
+      "display",
+      "location_time"
+    ],
+    "category_scores": {
+      "floating_windows": 1,
+      "display": 1,
+      "location_time": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

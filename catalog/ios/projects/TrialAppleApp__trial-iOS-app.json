@@ -1,0 +1,84 @@
+{
+  "id": "TrialAppleApp/trial-iOS-app",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "README: changes app logic to extend trial periods of many apps (paid-feature/trial unlocking).",
+    "summary_ko": "앱 체험 기간 연장(유료 기능/체험 우회).",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules (no jailbreak exploits, detection/auth bypass, piracy/paid unlock, data/secret extraction).",
+    "notes": "Policy-flagged at triage; no feature records written; code not reused.",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/TrialAppleApp/trial-iOS-app",
+      "owner": "TrialAppleApp",
+      "description": "Long-term trials of iOS apps ",
+      "language": null,
+      "license": "GPL-3.0",
+      "stars": 30,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-03-11T05:15:26Z",
+      "created_at": "2025-02-11T06:25:42Z",
+      "default_branch": "master",
+      "size_kb": 14,
+      "topics": [
+        "ios-app",
+        "theos",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "13fe27b05a88c6fc9fd570ca3004c4547aba98da",
+    "remote_status": "ok",
+    "languages_loc": {},
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

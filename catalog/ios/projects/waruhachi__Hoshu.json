@@ -1,0 +1,125 @@
+{
+  "id": "waruhachi/Hoshu",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "SwiftUI GUI wrapper for rootless-patcher .deb conversion.",
+    "summary_ko": "rootless-patcher .deb 변환 GUI.",
+    "tier": "candidate",
+    "reuse_value": 1,
+    "categories": [
+      "files_packages"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). GPL-3.0; misfiled (packages)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/waruhachi/Hoshu",
+      "owner": "waruhachi",
+      "description": "a GUI wrapper for Nightwind's rootless-patcher",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 4,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-02-19T20:40:13Z",
+      "created_at": "2026-02-16T19:52:12Z",
+      "default_branch": "main",
+      "size_kb": 3590,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "rootless-patcher",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "90ac0d24475a0a01389c7a7f606db0a0a2669bd6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 3953,
+      "Header": 33,
+      "Objective-C": 72
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "moe.waru.hoshu"
+      ],
+      "theos_targets": [
+        "iphone:16.5:14.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "14.0"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootful",
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "xcodeproj"
+      ],
+      "dependencies": [
+        "com.nightwind.rootless-patcher",
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "display",
+      "files_packages",
+      "shortcuts",
+      "system_utility",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "display": 1,
+      "files_packages": 1,
+      "shortcuts": 1,
+      "system_utility": 1,
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

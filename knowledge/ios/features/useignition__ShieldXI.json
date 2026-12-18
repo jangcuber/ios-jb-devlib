@@ -1,0 +1,167 @@
+[
+  {
+    "project": "useignition/ShieldXI",
+    "commit": "4479fafbc8ba00481a11271ae0dd7e4cefcf328d",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-PRIV-SHIELDXI-APPLOCK-001",
+    "name_ko": "앱 실행 시 Touch ID/Face ID 잠금 (앱 잠금)",
+    "name_en": "Biometric lock before launching selected apps (icon, switcher, folders)",
+    "category": "privacy_security_ux",
+    "subcategories": [
+      "springboard",
+      "multitasking"
+    ],
+    "keywords": [
+      "app lock",
+      "앱 잠금",
+      "앱 실행 인증",
+      "bioprotect",
+      "LAContext",
+      "activateApplication:fromIcon:location:activationSettings:actions:",
+      "SBUIController",
+      "switcherScroller:itemTapped:",
+      "SBFolderIcon launchFromLocation",
+      "libSparkAppList"
+    ],
+    "summary": "Owner-side app lock: launch entry points in SpringBoard are hooked and %orig is deferred until LAContext biometric evaluation succeeds — SBUIController -activateApplication:fromIcon:location:activationSettings:actions: (icon taps), SBAppSwitcherController -switcherScroller:itemTapped: (old switcher), SBFluidSwitcherItemContainerHeaderView, and SBFolderIcon -launchFromLocation:context:activationSettings:actions: for locked folders. Locked bundle ids come from libSparkAppList (identifier fun.ignition.shieldxi, key lockedApps). Failure vibrates and shows a UIAlertController on the topmost presented VC.",
+    "call_flow": "tap icon -> SBUIController activateApplication:... -> bundle in lockedApps? -> LAContext evaluatePolicy -> main queue -> success ? %orig : alert",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "445-457,478-575,1113-1220",
+        "role": "auth helper, folder lock, app launch lock"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "965-1086",
+        "role": "switcher tap lock"
+      }
+    ],
+    "classes": [
+      "SBUIController",
+      "SBFolderIcon",
+      "SBAppSwitcherController",
+      "LAContext",
+      "SparkAppList"
+    ],
+    "methods": [
+      "-activateApplication:fromIcon:location:activationSettings:actions:",
+      "-launchFromLocation:context:activationSettings:actions:",
+      "-switcherScroller:itemTapped:",
+      "-evaluatePolicy:localizedReason:reply:"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "LocalAuthentication"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei/HBPreferences-style prefs bundle (shieldxiprefs) + libSparkAppList for app selection.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "No TARGET or firmware dependency; uses SBUIController activateApplication:fromIcon:... (iOS 11-era signature, README calls it an iOS 11 BioProtect X alternative) — newer iOS launch paths (SBIconView/ SBMainWorkspace) are not hooked.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.spark.libsparkapplist",
+      "ws.hbang.common"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT. Do not copy the 'intruder photo' (covert front-camera capture via capture.m) — it photographs other people without consent; not recorded here.",
+    "reuse_value": 3,
+    "disable_method": "Prefs 'enabled' off; remove apps from lockedApps; uninstall.",
+    "test_method": "Lock Notes; tap its icon -> Touch ID prompt; cancel -> app does not open.",
+    "known_issues": "iOS 11-era hook points; app can still be opened by URL schemes/Siri/notifications (not hooked). Duplicate reason assignment overrides custom message (bug at Tweak.xm ~1136).",
+    "alternatives": [
+      "IOS-SAFARI-SAFARIPLUS-BIOAUTH-001"
+    ],
+    "functions": []
+  },
+  {
+    "project": "useignition/ShieldXI",
+    "commit": "4479fafbc8ba00481a11271ae0dd7e4cefcf328d",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-MULTI-SHIELDXI-SNAPBLUR-001",
+    "name_ko": "앱 전환기에서 잠긴 앱 스냅샷 흐리게 처리",
+    "name_en": "Blur app switcher snapshots of locked apps",
+    "category": "multitasking",
+    "subcategories": [
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "switcher snapshot blur",
+      "앱 전환기 미리보기 가리기",
+      "스냅샷 블러",
+      "SBReusableSnapshotItemContainer",
+      "setSnapshotView:",
+      "rolesToLayoutItemsMap",
+      "UIVisualEffectView",
+      "privacy blur"
+    ],
+    "summary": "-[SBReusableSnapshotItemContainer setSnapshotView:] (iOS 11 switcher) reads its appLayout.rolesToLayoutItemsMap[@1] display item bundle id and, if locked, overlays a full-size UIVisualEffectView (UIBlurEffectStyleDark) on the card. Commented code shows an attempt with CAFilter gaussianBlur / CIGaussianBlur on the snapshot image.",
+    "call_flow": "switcher card reuse -> setSnapshotView: -> %orig -> bundle locked? -> addSubview(UIVisualEffectView)",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "777-830",
+        "role": "snapshot blur"
+      }
+    ],
+    "classes": [
+      "SBReusableSnapshotItemContainer",
+      "SBAppLayout",
+      "SBDisplayItem"
+    ],
+    "methods": [
+      "-setSnapshotView:",
+      "-rolesToLayoutItemsMap",
+      "-displayIdentifier"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "SBReusableSnapshotItemContainer exists in iOS 11-12 switcher; newer iOS uses SBFluidSwitcherItemContainer. No explicit gates.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "com.spark.libsparkapplist"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "Remove app from locked list; uninstall.",
+    "test_method": "Lock an app, open it, go to switcher -> its card is blurred.",
+    "known_issues": "Reused containers may keep a stale blur subview (never removed when reused for an unlocked app).",
+    "functions": [],
+    "alternatives": []
+  }
+]

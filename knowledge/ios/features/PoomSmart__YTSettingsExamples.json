@@ -1,0 +1,92 @@
+[
+  {
+    "project": "PoomSmart/YTSettingsExamples",
+    "commit": "2c0f59c0f2e8fac6c8eb2c9abbc0d22307749e09",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 11.0); Makefile TARGET latest:11.0 (rootful) / 15.0 (rootless, roothide). Depends on YouTube app version (private YT classes), not iOS.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "YouTube app (private classes)"
+    ],
+    "target_processes": [
+      "com.google.ios.youtube"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: template code intended to be copied into YouTube tweaks.",
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "id": "IOS-APPTWEAK-YTSETEX-INJECT-001",
+    "name_ko": "서드파티 앱(YouTube) 설정 화면에 트윅 설정 섹션 주입",
+    "name_en": "Inject a tweak settings section into a host app's own settings UI (YouTube)",
+    "category": "app_tweaks_social",
+    "subcategories": [
+      "app_settings",
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "in-app settings",
+      "앱 내 설정 주입",
+      "트윅 설정 페이지",
+      "YouTube settings",
+      "YTSettingsSectionItemManager",
+      "updateSectionForCategory:withEntry:",
+      "YTSettingsSectionItem switchItemWithTitle",
+      "YTSettingsPickerViewController",
+      "settingsCategoryOrder",
+      "NSUserDefaults"
+    ],
+    "summary": "Template for adding a native-looking settings page inside the host app instead of Settings.app: +[YTAppSettingsPresentationData settingsCategoryOrder] gets a custom category id (9999) inserted after 'General'; with the grouped-settings experiment, -[YTSettingsGroupData orderedCategories] inserts it too (skipped if YouGroupSettings' +tweaks exists). -[YTSettingsSectionItemManager updateSectionForCategory:withEntry:] dispatches the custom id to a %new method that builds YTSettingsSectionItem rows (switchItemWithTitle:...switchBlock:, itemWithTitle:detailTextBlock:selectBlock:, checkmark items) and pushes YTSettingsPickerViewController for sub-pages, then calls -[YTSettingsViewController setSectionItems:forCategory:title:icon:titleDescription:headerHidden:] (older signature without icon as fallback). Values are stored in the app's NSUserDefaults.standardUserDefaults; localized strings come from a tweak .bundle found in the app bundle (sideload) or /Library/Application Support (jailbreak, PS_ROOT_PATH_NS).",
+    "call_flow": "YouTube settings open -> settingsCategoryOrder (+9999) -> YTSettingsSectionItemManager updateSectionForCategory:9999 -> updateTweakSectionWithEntry: -> YTSettingsSectionItem rows -> setSectionItems:forCategory:title:icon:... -> switch toggled -> NSUserDefaults setBool:forKey:",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-209",
+        "role": "category insertion + section builder"
+      }
+    ],
+    "classes": [
+      "YTAppSettingsPresentationData",
+      "YTSettingsGroupData",
+      "YTSettingsSectionItemManager",
+      "YTSettingsSectionItem",
+      "YTSettingsPickerViewController",
+      "YTSettingsViewController",
+      "YTIIcon"
+    ],
+    "methods": [
+      "+settingsCategoryOrder",
+      "-orderedCategories",
+      "-updateSectionForCategory:withEntry:",
+      "+switchItemWithTitle:titleDescription:accessibilityIdentifier:switchOn:switchBlock:settingItemId:",
+      "+itemWithTitle:accessibilityIdentifier:detailTextBlock:selectBlock:",
+      "+checkmarkItemWithTitle:titleDescription:selectBlock:",
+      "-initWithNavTitle:pickerSectionTitle:rows:selectedItemIndex:parentResponder:",
+      "-setSectionItems:forCategory:title:icon:titleDescription:headerHidden:",
+      "-pushViewController:"
+    ],
+    "prefs": "NSUserDefaults.standardUserDefaults of the host app (keys TweakEnabled, Option1..4); read directly by hooks, no notification needed.",
+    "disable_method": "Toggle the master switch in YouTube > Settings > <Tweak>; remove the dylib.",
+    "test_method": "Open YouTube > Settings: a new section after General shows switches and a picker; values persist across launches.",
+    "known_issues": "YouTube renames/changes settings classes frequently; category id must not collide with other tweaks (YouGroupSettings maintains a registry).",
+    "reuse_value": 5,
+    "alternatives": [
+      "IOS-APPTWEAK-YOUGROUP-GROUP-001"
+    ],
+    "comparison": "YTSettingsExamples shows the per-tweak section; YouGroupSettings adds a shared 'Tweaks' group that collects many tweaks' sections — use both together on new YouTube versions.",
+    "functions": []
+  }
+]

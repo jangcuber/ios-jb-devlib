@@ -1,0 +1,83 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-WHATSTHEDATE-TIMERSWAP-001",
+    "name_ko": "잠금화면 타이머 표시를 몇 초 뒤 날짜로 되돌리기",
+    "name_en": "Auto-dismiss the lock screen timer status and fade the date back in",
+    "category": "lockscreen",
+    "subcategories": [
+      "location_time",
+      "aod"
+    ],
+    "keywords": [
+      "잠금화면 타이머",
+      "날짜 다시 표시",
+      "lock screen timer",
+      "CSTimerView",
+      "movedToWindow:",
+      "SBFLockScreenDateSubtitleDateView",
+      "setBacklightFactorPending:",
+      "screen off detection"
+    ],
+    "summary": "-[CSTimerView movedToWindow:] schedules an NSTimer (kTimeBeforeSwitch, default 3.5 s); on fire the timer view fades to alpha 0 and the captured SBFLockScreenDateSubtitleDateView (from its -didMoveToWindow) fades in via a %new method. -[SBBacklightController setBacklightFactorPending:0] (screen turning off) invalidates the timer.",
+    "call_flow": "CSTimerView -movedToWindow: -> NSTimer -> alpha 0 -> SBFLockScreenDateSubtitleDateView -whatsthedate_fadeIn; SBBacklightController -setBacklightFactorPending:0 -> invalidate",
+    "project": "iCrazeiOS/WhatsTheDate",
+    "commit": "56e559e7d20a47eb1f4c07dbe3c13d636937302b",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-86",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "CSTimerView",
+      "SBFLockScreenDateSubtitleDateView",
+      "SBBacklightController"
+    ],
+    "methods": [
+      "-movedToWindow:",
+      "-didMoveToWindow",
+      "-setBacklightFactorPending:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.icraze.whatsthedateprefs.plist; Darwin com.icraze.whatsthedateprefs.settingschanged; re-read on each timer appearance.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "No TARGET/firmware constraint; CSTimerView/SBFLockScreenDateSubtitleDateView are iOS 13-15 era CoverSheet classes (unverified).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file: reference only, re-implement.",
+    "reuse_value": 2,
+    "disable_method": "kEnabled off (hooks only %init'ed when enabled at launch); uninstall.",
+    "test_method": "Start a Clock timer, lock: timer subtitle shows, then fades to the date after 3.5 s.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-AOD-LSTIMESEC-BACKLIGHT-003"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

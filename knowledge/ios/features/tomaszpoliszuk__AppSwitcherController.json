@@ -1,0 +1,329 @@
+[
+  {
+    "project": "tomaszpoliszuk/AppSwitcherController",
+    "commit": "b940f55d990b798f4e01904864985f685bba065d",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 12.0); TARGET iphone:clang::12; code splits iOS12 vs iOS13+ groups (kCFCoreFoundationVersionNumber 1665.15) and checks iOS14 (1740) APIs. No upper bound.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0-or-later: reuse code only in GPL projects; mechanisms are simple getter/setter overrides easy to re-implement.",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "prefs": "NSUserDefaults suite com.tomaszpoliszuk.appswitchercontroller; Darwin com.tomaszpoliszuk.appswitchercontroller.settingschanged (values re-read live; enableTweak only checked at %ctor).",
+    "disable_method": "Settings > App Switcher Controller > Enable off + respring; uninstall.",
+    "id": "IOS-MULTI-ASC-STYLE-001",
+    "name_ko": "앱 전환기 스타일(덱/그리드) 선택 및 카드 크기·간격 조절",
+    "name_en": "Choose app switcher style (deck/grid) and tune card scale/spacing",
+    "category": "multitasking",
+    "subcategories": [
+      "animations"
+    ],
+    "keywords": [
+      "switcher style",
+      "앱 전환기 스타일",
+      "카드 크기",
+      "deck switcher",
+      "grid switcher",
+      "setSwitcherStyle:",
+      "deckSwitcherPageScale",
+      "depthPadding",
+      "gridSwitcherPageScale",
+      "SBAppSwitcherSettings"
+    ],
+    "summary": "SBAppSwitcherSettings (SpringBoard's PTSettings for the switcher) is patched: -setSwitcherStyle: forces the user's style (0 deck, 1 iOS 12-style, 2 grid), -deckSwitcherPageScale and -gridSwitcherPageScale multiply the stock value by a percentage, -depthPadding and the four grid spacing getters return user values. Values are strings from prefs; empty = stock.",
+    "call_flow": "switcher layout -> SBAppSwitcherSettings getters (hooked) -> user scale/spacing; settings init -> setSwitcherStyle:(forced)",
+    "files": [
+      {
+        "path": "AppSwitcherController.xm",
+        "lines": "86-140",
+        "role": "settings overrides"
+      },
+      {
+        "path": "AppSwitcherController.xm",
+        "lines": "301-349",
+        "role": "prefs + init"
+      }
+    ],
+    "classes": [
+      "SBAppSwitcherSettings"
+    ],
+    "methods": [
+      "-setSwitcherStyle:",
+      "-deckSwitcherPageScale",
+      "-depthPadding",
+      "-gridSwitcherPageScale",
+      "-gridSwitcherVerticalNaturalSpacingPortrait",
+      "-gridSwitcherHorizontalInterpageSpacingLandscape"
+    ],
+    "test_method": "Set style Grid and grid scale 80: open switcher -> grid with smaller cards.",
+    "known_issues": "Style change needs respring (setter is called at settings init).",
+    "alternatives": [
+      "IOS-MULTI-IPADSWITCHER-STYLE-001",
+      "IOS-MULTI-TROLLPAD-GRIDSWITCHER-001"
+    ],
+    "comparison": "Hooking setSwitcherStyle: (this repo) vs. getter switcherStyle/effectiveSwitcherStyle (iPadSwitcher/TrollPad): the getter route takes effect without depending on when settings are initialised; on iPhone iOS 16 grid also needs the iPad idiom spoof during content VC load (iPadSwitcher).",
+    "functions": []
+  },
+  {
+    "project": "tomaszpoliszuk/AppSwitcherController",
+    "commit": "b940f55d990b798f4e01904864985f685bba065d",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 12.0); TARGET iphone:clang::12; code splits iOS12 vs iOS13+ groups (kCFCoreFoundationVersionNumber 1665.15) and checks iOS14 (1740) APIs. No upper bound.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0-or-later: reuse code only in GPL projects; mechanisms are simple getter/setter overrides easy to re-implement.",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "prefs": "NSUserDefaults suite com.tomaszpoliszuk.appswitchercontroller; Darwin com.tomaszpoliszuk.appswitchercontroller.settingschanged (values re-read live; enableTweak only checked at %ctor).",
+    "disable_method": "Settings > App Switcher Controller > Enable off + respring; uninstall.",
+    "id": "IOS-MULTI-ASC-BGEFFECT-001",
+    "name_ko": "앱 전환기 배경(홈 화면/배경화면) 크기·블러·투명도·어둡기 조절",
+    "name_en": "App switcher backdrop: wallpaper/home screen scale, blur, opacity and dimming",
+    "category": "multitasking",
+    "subcategories": [
+      "animations",
+      "theming"
+    ],
+    "keywords": [
+      "switcher blur",
+      "앱 전환기 블러",
+      "배경 흐림",
+      "dimming",
+      "SBFluidSwitcherAnimationSettings",
+      "setHomeScreenBlurInSwitcher:",
+      "setWallpaperScaleInSwitcher:",
+      "setDimmingAlphaInSwitcher:",
+      "home screen scale"
+    ],
+    "summary": "SBFluidSwitcherAnimationSettings setters (called when SpringBoard loads default settings) are intercepted and the argument replaced by user percentages: -setWallpaperScaleInSwitcher:, -setHomeScreenScaleInSwitcher:, -setHomeScreenOpacityInSwitcher:, -setHomeScreenBlurInSwitcher:, -setDimmingAlphaInSwitcher:.",
+    "call_flow": "SpringBoard settings default load -> SBFluidSwitcherAnimationSettings set*InSwitcher:(arg) -> hook replaces arg -> %orig",
+    "files": [
+      {
+        "path": "AppSwitcherController.xm",
+        "lines": "142-173",
+        "role": "animation settings setters"
+      }
+    ],
+    "classes": [
+      "SBFluidSwitcherAnimationSettings"
+    ],
+    "methods": [
+      "-setWallpaperScaleInSwitcher:",
+      "-setHomeScreenScaleInSwitcher:",
+      "-setHomeScreenOpacityInSwitcher:",
+      "-setHomeScreenBlurInSwitcher:",
+      "-setDimmingAlphaInSwitcher:"
+    ],
+    "test_method": "Set blur 0 and dimming 0, respring, open switcher -> background is sharp and undimmed.",
+    "known_issues": "Setter interception only applies when settings are (re)applied — respring needed.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "tomaszpoliszuk/AppSwitcherController",
+    "commit": "b940f55d990b798f4e01904864985f685bba065d",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 12.0); TARGET iphone:clang::12; code splits iOS12 vs iOS13+ groups (kCFCoreFoundationVersionNumber 1665.15) and checks iOS14 (1740) APIs. No upper bound.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0-or-later: reuse code only in GPL projects; mechanisms are simple getter/setter overrides easy to re-implement.",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "prefs": "NSUserDefaults suite com.tomaszpoliszuk.appswitchercontroller; Darwin com.tomaszpoliszuk.appswitchercontroller.settingschanged (values re-read live; enableTweak only checked at %ctor).",
+    "disable_method": "Settings > App Switcher Controller > Enable off + respring; uninstall.",
+    "id": "IOS-MULTI-ASC-CARDUI-001",
+    "name_ko": "앱 전환기 카드 아이콘/이름 숨기기, 상태바 표시, 앱 제안 숨김",
+    "name_en": "Hide card icons/titles, show status bar and hide app suggestions in the switcher",
+    "category": "multitasking",
+    "subcategories": [
+      "statusbar"
+    ],
+    "keywords": [
+      "hide app name switcher",
+      "앱 이름 숨기기",
+      "앱 아이콘 숨기기",
+      "switcher status bar",
+      "SBFluidSwitcherIconImageContainerView",
+      "setTitleOpacity:",
+      "setContainerStatusBarHidden",
+      "SBSwitcherAppSuggestionViewController",
+      "handoff suggestion"
+    ],
+    "summary": "SBFluidSwitcherIconImageContainerView -didMoveToWindow hides itself; SBFluidSwitcherItemContainer -setTitleOpacity: forces 0; SBMainSwitcherViewController -switcherContentController:setContainerStatusBarHidden:animationDuration: forces NO while the switcher is visible so the status bar stays; SBSwitcherAppSuggestionViewController -loadView returns early to suppress Handoff/app suggestions.",
+    "call_flow": "switcher card layout -> setTitleOpacity:(0) / icon container hidden; status bar request -> forced visible; suggestion VC loadView -> skipped",
+    "files": [
+      {
+        "path": "AppSwitcherController.xm",
+        "lines": "68-84,175-191",
+        "role": "card/status bar/suggestion hooks"
+      }
+    ],
+    "classes": [
+      "SBFluidSwitcherIconImageContainerView",
+      "SBFluidSwitcherItemContainer",
+      "SBMainSwitcherViewController",
+      "SBSwitcherAppSuggestionViewController"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-setTitleOpacity:",
+      "-switcherContentController:setContainerStatusBarHidden:animationDuration:",
+      "-loadView"
+    ],
+    "test_method": "Disable app icon/name: switcher cards show only snapshots; enable status bar: clock visible in switcher.",
+    "known_issues": "Skipping loadView entirely may leave an empty view controller.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "tomaszpoliszuk/AppSwitcherController",
+    "commit": "b940f55d990b798f4e01904864985f685bba065d",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 12.0); TARGET iphone:clang::12; code splits iOS12 vs iOS13+ groups (kCFCoreFoundationVersionNumber 1665.15) and checks iOS14 (1740) APIs. No upper bound.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0-or-later: reuse code only in GPL projects; mechanisms are simple getter/setter overrides easy to re-implement.",
+    "reuse_value": 3,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "prefs": "NSUserDefaults suite com.tomaszpoliszuk.appswitchercontroller; Darwin com.tomaszpoliszuk.appswitchercontroller.settingschanged (values re-read live; enableTweak only checked at %ctor).",
+    "disable_method": "Settings > App Switcher Controller > Enable off + respring; uninstall.",
+    "id": "IOS-DOCK-ASC-SWITCHERDOCK-001",
+    "name_ko": "iPad 앱 전환기에서 플로팅 독 숨기기",
+    "name_en": "Hide the iPad floating dock while the app switcher is open",
+    "category": "dock",
+    "subcategories": [
+      "ipados",
+      "multitasking"
+    ],
+    "keywords": [
+      "hide dock in switcher",
+      "앱 전환기 독 숨기기",
+      "floating dock",
+      "_dismissFloatingDockIfPresentedAnimated:completionHandler:",
+      "SBDeckSwitcherModifier",
+      "shouldConfigureInAppDockHiddenAssertion",
+      "SBGridSwitcherViewController",
+      "_SBGridFloorSwitcherModifier"
+    ],
+    "summary": "iOS 13+: SBDeckSwitcherModifier -shouldConfigureInAppDockHiddenAssertion returns YES; for the grid switcher, -[SBGridSwitcherViewController isWindowVisible] and -[SBMainSwitcherViewController isMainSwitcherVisible] observers call [SBIconController.floatingDockController _dismissFloatingDockIfPresentedAnimated:YES completionHandler:nil]; _SBGridFloorSwitcherModifier -appLayoutToScrollToBeforeTransitioning re-presents the dock when the switcher empties (unless Today/Library/Search overlays are showing). iOS 12 uses SBDeckSwitcherPersonality/SBGridSwitcherPersonality -_isPerformingSlideOffTransitionFromSwitcherToHomeScreen.",
+    "call_flow": "switcher visible -> getter hook -> floatingDockController _dismissFloatingDockIfPresentedAnimated: ; back to home / last app closed -> _presentFloatingDockIfDismissedAnimated:",
+    "files": [
+      {
+        "path": "AppSwitcherController.xm",
+        "lines": "21-36,193-299",
+        "role": "dock show/hide per iOS version"
+      }
+    ],
+    "classes": [
+      "SBDeckSwitcherModifier",
+      "SBGridSwitcherViewController",
+      "SBMainSwitcherViewController",
+      "_SBGridFloorSwitcherModifier",
+      "SBFloatingDockController",
+      "SBIconController",
+      "SBDeckSwitcherPersonality",
+      "SBGridSwitcherPersonality"
+    ],
+    "methods": [
+      "-shouldConfigureInAppDockHiddenAssertion",
+      "-isWindowVisible",
+      "-isMainSwitcherVisible",
+      "-appLayoutToScrollToBeforeTransitioning",
+      "-_dismissFloatingDockIfPresentedAnimated:completionHandler:",
+      "-_presentFloatingDockIfDismissedAnimated:completionHandler:",
+      "-_isPerformingSlideOffTransitionFromSwitcherToHomeScreen"
+    ],
+    "test_method": "On iPad, open switcher: dock slides away; return home: dock returns.",
+    "known_issues": "Uses side effects inside getters (called frequently); author comments note edge cases with Today/Spotlight.",
+    "functions": [],
+    "alternatives": []
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "id": "guoc/afterlock",
+  "platform": "ios",
+  "curated": {
+    "name": "AfterLock",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "summary": "Activator event fired N seconds after locking; cancel on unlock via SBLockScreenManager -_setUILocked:.",
+    "summary_ko": "잠금 후 N초 뒤 Activator 이벤트 발생, 해제 시 취소 (SBLockScreenManager _setUILocked:).",
+    "categories": [
+      "lockscreen",
+      "actions_automation"
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "org.thebigboss.gviridis.afterlock"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "libactivator"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-LOCKSCREEN-AFTERLOCK-LOCKSTATE-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "ba30741086fcb51ff6fb5359985d45a9bf9f554d"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/guoc/afterlock",
+      "owner": "guoc",
+      "description": "An Activator event dispatched x seconds after device locking.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 5,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2015-07-18T00:42:56Z",
+      "created_at": "2015-07-17T10:08:26Z",
+      "default_branch": "master",
+      "size_kb": 136,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ba30741086fcb51ff6fb5359985d45a9bf9f554d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 126
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "org.thebigboss.gviridis.afterlock"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "activator",
+        "libactivator",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "dispatch",
+      "libactivator"
+    ],
+    "hooked_classes": [
+      "SBLockScreenManager"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "lockscreen",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "lockscreen": 2,
+      "actions_automation": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

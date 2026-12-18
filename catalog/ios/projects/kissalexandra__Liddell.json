@@ -1,0 +1,132 @@
+{
+  "id": "kissalexandra/Liddell",
+  "platform": "ios",
+  "curated": {
+    "name": "Liddell",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "summary": "Small, colourful notification banners (libKitten icon colours) for iOS 14+.",
+    "summary_ko": "작고 색감 있는 알림 배너 (iOS 14+).",
+    "categories": [
+      "notifications",
+      "theming"
+    ],
+    "code_quality": "medium",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Banner-restyle alternative to Velvet3/cucu; candidate for deep analysis.",
+    "ios_min": "14.0",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "f20c07cc4fbbbdea19c107af94a7bddfea6512a0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/kissalexandra/Liddell",
+      "owner": "kissalexandra",
+      "description": "Little and colorful notification banners",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 67,
+      "forks": 18,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2025-04-08T07:32:09Z",
+      "created_at": "2021-05-25T17:01:40Z",
+      "default_branch": "main",
+      "size_kb": 5535,
+      "topics": [
+        "ios",
+        "jailbreak-tweak",
+        "notifications",
+        "objective-c",
+        "redesign"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "COPYING": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "f20c07cc4fbbbdea19c107af94a7bddfea6512a0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 638,
+      "Objective-C": 677,
+      "Swift": 2035
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.traurige.liddell"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.mrgcgamer.libgcuniversal",
+        "dev.traurige.libkitten",
+        "firmware",
+        "gcuniversal",
+        "kitten",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Kitten",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "BBServer",
+      "NCNotificationShortLookView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "notifications",
+      "ipados",
+      "display",
+      "theming",
+      "system_utility",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "notifications": 6,
+      "display": 1,
+      "theming": 1,
+      "ipados": 3,
+      "system_utility": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

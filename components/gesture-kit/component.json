@@ -1,0 +1,80 @@
+{
+  "id": "gesture-kit",
+  "platform": "ios",
+  "name": "Gesture recognizer helpers",
+  "name_ko": "제스처 인식 헬퍼 (엣지 팬·멀티 탭·상태바 탭·충돌 회피)",
+  "summary": "DLGestureKit: block-based multi-tap sets chained with requireGestureRecognizerToFail, edge pan with distance/direction threshold, long press, shared delegate for conflict avoidance (simultaneous recognition, cancelsTouchesInView=NO, ignore UIControls), SpringBoard home-screen window lookup. DLGestureKitInstallStatusBarTaps(): hooks -[UIStatusBar_Base didMoveToWindow] to add double/triple tap to every status bar.",
+  "keywords": [
+    "gesture",
+    "제스처",
+    "edge pan",
+    "엣지 스와이프",
+    "UIScreenEdgePanGestureRecognizer",
+    "double tap",
+    "triple tap",
+    "두 번 탭",
+    "세 번 탭",
+    "status bar",
+    "상태바",
+    "UIStatusBar_Base",
+    "requireGestureRecognizerToFail",
+    "cancelsTouchesInView",
+    "SBHomeScreenWindow",
+    "SBSystemGestureManager"
+  ],
+  "language": "Objective-C/Logos",
+  "files": [
+    "src/DLGestureKit.h",
+    "src/DLGestureKit.m",
+    "src/DLGestureStatusBar.x"
+  ],
+  "depends_on": [
+    "UIKit",
+    "CydiaSubstrate/ElleKit (status bar hook only)"
+  ],
+  "license": "MIT",
+  "provenance": [
+    {
+      "project": "Jond-ie/triggr",
+      "commit": "80b4816571247cc8040c722eac8b03611edc3336",
+      "path": "Tweak/Tweak.x:1940-1990, 2215-2300",
+      "relation": "inspired-by",
+      "license": "GPL-3.0",
+      "notes": "UIStatusBar_Base didMoveToWindow attach point; SBSystemGestureManager edge-gesture route documented only"
+    },
+    {
+      "project": "nst/iOS-Runtime-Headers",
+      "commit": "fbb634c78269b0169efdead80955ba64eaaa2f21",
+      "path": "PrivateFrameworks/UIKitCore.framework/UIStatusBar_Base.h",
+      "relation": "inspired-by",
+      "license": "see repo",
+      "notes": "class existence"
+    }
+  ],
+  "provenance_note": "original code written for devlib (MIT). GPL/AGPL projects listed are studied for mechanism/facts only; nothing copied.",
+  "private_api": [
+    {
+      "symbol": "UIStatusBar_Base -didMoveToWindow",
+      "evidence": "source_analysis",
+      "source": "Jond-ie/triggr Tweak/Tweak.x:1944-1962 (covers UIStatusBar_Modern and iOS 17 STUIStatusBar_Wrapper per comment); owngoal-dev/SingleMute SingleMute.x:40 (declares UIStatusBar_Base, MIT)",
+      "ios": "iOS 13+ (UIKitCore runtime headers); 17 per triggr comment"
+    },
+    {
+      "symbol": "SBHomeScreenWindow (class name lookup only)",
+      "evidence": "unverified",
+      "source": "not found in cloned repos; lookup falls back to the key window",
+      "ios": null
+    }
+  ],
+  "build_status": "build_verified",
+  "build_check": "compiled (-Werror, arm64+arm64e, rootless, TARGET iphone:clang:16.5:15.0) inside templates common-library; .deb produced on 2026-12-18; not run on a device",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "archs": "arm64 arm64e",
+    "scheme": "rootless"
+  },
+  "date": "2026-12-18",
+  "usage": "[DLGestureKit addTapsOnView:v counts:@[@2,@3] touches:1 handler:^(NSUInteger n){...}]; DLGestureKitInstallStatusBarTaps(^(NSUInteger n, UIView *bar){...});"
+}

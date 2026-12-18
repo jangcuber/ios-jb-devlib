@@ -1,0 +1,168 @@
+{
+  "id": "yazgx97/HiddenJailbreak",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Jailbreak-detection bypass tweak.",
+    "summary_ko": "탈옥 탐지 우회 트윅",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "privacy_security_ux"
+    ],
+    "license_verified": "MIT (GitHub)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "detection bypass",
+    "notes": "RESTRICTED reference (jailbreak-detection hiding on own device). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "features": [],
+    "restricted": "jailbreak-detection hiding on own device",
+    "policy_history": "Policy: excluded from the library (no feature records). README: 'A Bypass Jailbreak Detection Tweak'."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/yazgx97/HiddenJailbreak",
+      "owner": "yazgx97",
+      "description": "A tweak help hidden jailbreak detection",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 28,
+      "forks": 14,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-11-29T03:05:36Z",
+      "created_at": "2021-11-24T02:58:29Z",
+      "default_branch": "main",
+      "size_kb": 54,
+      "topics": [
+        "ios-tweak",
+        "jailbreak-detection",
+        "jailbreak-tweak",
+        "jailbroken",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "70a8bfb3bb24b427714e77c598e900fb1c945b1a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 3554,
+      "Header": 155,
+      "Objective-C": 547
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.noobpk.hiddenjailbreak"
+      ],
+      "theos_targets": [
+        "iphone:14.4:14.0",
+        "iphone:clang:14.4:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "14.0",
+        "14.4"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "Preferences",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [
+      "ADYSecurityChecks",
+      "ANSMetadata",
+      "AWMyDeviceGeneralInfo",
+      "AppsFlyerUtils",
+      "CMARAppRestrictionsDelegate",
+      "CPWRDeviceInfo",
+      "CPWRSessionInfo",
+      "DTTJailbreakDetection",
+      "DigiPassHandler",
+      "EMDSKPPConfiguration",
+      "EMDskppConfigurationBuilder",
+      "EnrollParameters",
+      "FCRSystemMetadata",
+      "GBDeviceInfo",
+      "GemaltoConfiguration",
+      "JailbreakDetectionVC",
+      "KSSystemInfo",
+      "NSArray",
+      "NSBundle",
+      "NSData",
+      "NSDictionary",
+      "NSDirectoryEnumerator",
+      "NSFileHandle",
+      "NSFileManager",
+      "NSFileVersion",
+      "NSFileWrapper",
+      "NSMutableArray",
+      "NSMutableDictionary",
+      "NSProcessInfo",
+      "NSString",
+      "NSURL",
+      "OneSignalJailbreakDetection",
+      "SDMUtils",
+      "SpringBoard",
+      "UBReportMetadataDevice",
+      "UIApplication",
+      "UIDevice",
+      "UIImage",
+      "UtilitySystem",
+      "v_VDMap"
+    ],
+    "hooked_class_count": 40,
+    "hook_method_count": 149,
+    "categories_auto": [
+      "springboard",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

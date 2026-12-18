@@ -1,0 +1,149 @@
+{
+  "id": "EolnMsuk/NetShield2",
+  "platform": "ios",
+  "curated": {
+    "name": "NetShield2",
+    "tier": "candidate",
+    "reuse_value": 4,
+    "summary": "Firewall and live network monitor for iOS 15-18 with actionable permission notifications and saved rules.",
+    "summary_ko": "iOS 15-18 방화벽·네트워크 모니터, 허용 여부 알림.",
+    "categories": [
+      "connectivity",
+      "notifications",
+      "privacy_security_ux"
+    ],
+    "code_quality": "unknown",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Relevant notification-action pattern; belongs to a connectivity/privacy group for deep analysis.",
+    "ios_min": "15.0",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "b43c231a9f624ff0ce0d45d8702f226d9e74b1a1"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/EolnMsuk/NetShield2",
+      "owner": "EolnMsuk",
+      "description": "An iOS jailbreak firewall and live network monitor.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 15,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-29T18:49:34Z",
+      "created_at": "2026-09-26T21:09:30Z",
+      "default_branch": "main",
+      "size_kb": 55025,
+      "topics": [
+        "firewall",
+        "firewall-monitoring",
+        "ios",
+        "ios-jailbreak",
+        "ios-security",
+        "ios16",
+        "ios17",
+        "ios18",
+        "iphone",
+        "jailbreak",
+        "jailbreak-tweak",
+        "netshield",
+        "netshield2",
+        "network-monitoring",
+        "network-security",
+        "rootful",
+        "roothide",
+        "rootless",
+        "tweak",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "b43c231a9f624ff0ce0d45d8702f226d9e74b1a1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 2062,
+      "Objective-C": 19910
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.eolnmsuk.netshield"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootful",
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "appex",
+        "application"
+      ],
+      "dependencies": [
+        "firmware",
+        "uikittools"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "NetworkExtension",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "UserNotifications",
+      "arpa",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "notifications",
+      "files_packages",
+      "homescreen",
+      "lockscreen",
+      "controlcenter",
+      "gestures"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "lockscreen": 1,
+      "controlcenter": 1,
+      "notifications": 2,
+      "gestures": 1,
+      "actions_automation": 1,
+      "settings_app": 1,
+      "files_packages": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

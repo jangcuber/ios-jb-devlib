@@ -1,0 +1,115 @@
+{
+  "id": "jkhsjdhjs/hide-dot-labels",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Hides blue 'recently updated' and orange 'beta' dots next to app labels.",
+    "summary_ko": "앱 이름 옆 '최근 업데이트'(파랑)·'베타'(주황) 점 숨김.",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "homescreen"
+    ],
+    "verification": "metadata_only",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). GPL-3.0; tiny. Springlicious hooks SBIconRecentlyUpdatedLabelAccessoryView/SBIconBetaLabelAccessoryView frames for the same goal."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/jkhsjdhjs/hide-dot-labels",
+      "owner": "jkhsjdhjs",
+      "description": "iOS tweak to hide blue 'recently updated' and orange 'beta' dots next to app labels.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-01-26T00:55:23Z",
+      "created_at": "2024-01-25T00:11:56Z",
+      "default_branch": "main",
+      "size_kb": 78,
+      "topics": [
+        "ios",
+        "ios-tweak",
+        "springboard",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "766004e6633e070a8bf6e15196faabcbca60db0b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 31
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.jkhsjdhjs.hide-dot-labels"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBIconDotLabelAccessoryView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "homescreen",
+      "display"
+    ],
+    "category_scores": {
+      "homescreen": 3,
+      "display": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

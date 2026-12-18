@@ -1,0 +1,118 @@
+{
+  "id": "dlevi309/isMuted",
+  "platform": "ios",
+  "curated": {
+    "name": "isMuted",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "verification": "source_analysis",
+    "summary": "Forces AVPlayer unmuted and bypasses ReplayKit lock/authentication checks so DRM-protected audio can be screen-recorded.",
+    "summary_ko": "AVPlayer 음소거를 강제 해제하고 ReplayKit 잠금/인증 확인을 우회해 DRM 보호 오디오를 화면 녹화로 캡처 (정책상 제외).",
+    "categories": [
+      "audio_media",
+      "controlcenter"
+    ],
+    "package_ids": [
+      "daniel.ismuted"
+    ],
+    "notes": "Policy: excluded — package description states purpose is capturing DRM-protected audio, and it stubs RPControlCenterModuleViewController -moduleAuthenticateWithCompletionHandler: to YES (auth bypass). No feature records.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/dlevi309/isMuted",
+      "owner": "dlevi309",
+      "description": "Allows DRM Protected audio to be captured through screen recording.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 13,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-06-27T19:50:12Z",
+      "created_at": "2021-06-25T19:42:27Z",
+      "default_branch": "main",
+      "size_kb": 4,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "scandalous",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "de21d171a65b796f9738682cdf95ba5b7db72ade",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 28
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "daniel.ismuted"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "replayd"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AVPlayer",
+      "RPControlCenterModuleViewController",
+      "RPRecordingManager"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "controlcenter",
+      "audio_media",
+      "app_tweaks_social",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "controlcenter": 2,
+      "audio_media": 1,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

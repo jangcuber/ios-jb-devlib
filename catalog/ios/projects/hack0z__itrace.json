@@ -1,0 +1,93 @@
+{
+  "id": "hack0z/itrace",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/hack0z/itrace",
+      "owner": "hack0z",
+      "description": "🍰 Trace objc method call for ios and mac",
+      "language": "C",
+      "license": "Apache-2.0",
+      "stars": 206,
+      "forks": 39,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-04-13T12:56:41Z",
+      "created_at": "2014-08-29T09:56:53Z",
+      "default_branch": "master",
+      "size_kb": 57906,
+      "topics": [
+        "hacking",
+        "ios",
+        "jailbreak",
+        "method",
+        "objc",
+        "trace"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "f4a8d80313487c71f349addc3328c67c2404414f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 1316,
+      "Objective-C": 1708,
+      "Header": 1043
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "libkern",
+      "mach",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "display",
+      "theming",
+      "app_tweaks_social",
+      "phone_messages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "display": 1,
+      "theming": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

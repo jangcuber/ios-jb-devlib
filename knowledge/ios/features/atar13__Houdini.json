@@ -1,0 +1,120 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-HOUDINI-HIDE-001",
+    "name_ko": "잠금화면 시계/알림/퀵액션 숨기고 탭·길게 눌러 표시",
+    "name_en": "Hide lock screen clock/notifications/quick actions until tap or long-press",
+    "category": "lockscreen",
+    "subcategories": [
+      "gestures",
+      "notifications"
+    ],
+    "keywords": [
+      "잠금화면 요소 숨기기",
+      "시계 숨기기",
+      "탭해서 보기",
+      "hide lock screen clock",
+      "tap to show clock",
+      "CSCoverSheetViewController gesture",
+      "SBFLockScreenDateView _updateLabels",
+      "CSQuickActionsViewController",
+      "SBUIProudLockContainerViewController",
+      "minimal lock screen"
+    ],
+    "summary": "Controllers are captured in -viewDidLoad (SBFLockScreenDateViewController, NCNotificationStructuredListViewController, CSQuickActionsViewController, CSTeachableMomentsContainerViewController, SBUIProudLockContainerViewController). CSCoverSheetViewController -viewDidLoad adds a UITapGestureRecognizer or UILongPressGestureRecognizer (configurable taps/fingers/duration) with %new handlers. hide()/show() set a flag, call -[SBFLockScreenDateViewController _updateView] (whose -[SBFLockScreenDateView _updateLabels] hook applies hidden/subtitleHidden), and toggle .hidden on the notification scroll view and other controllers' views. 'automaticallyHide' mode re-hides after an NSTimer; NCNotificationListView -_trackingDidBegin/-_scrollViewDidEndDecelerating restart the timer while scrolling. -setScreenOff: re-hides on lock.",
+    "call_flow": "CSCoverSheetViewController -viewDidLoad -> add gesture -> %new -handleTap: -> show() -> timeVC _updateView -> SBFLockScreenDateView -_updateLabels sets hidden -> NSTimer -> hide()",
+    "project": "atar13/Houdini",
+    "commit": "e7c3683bd02962d6b8e556bc18b1519531bf3c76",
+    "files": [
+      {
+        "path": "Houdini.x",
+        "lines": "105-160",
+        "role": "globals, hide/show"
+      },
+      {
+        "path": "Houdini.x",
+        "lines": "166-247",
+        "role": "date view + notification list controller hooks"
+      },
+      {
+        "path": "Houdini.x",
+        "lines": "249-397",
+        "role": "gesture install and handlers"
+      },
+      {
+        "path": "Houdini.x",
+        "lines": "405-484",
+        "role": "scroll tracking, controller capture"
+      },
+      {
+        "path": "Houdini.x",
+        "lines": "486-532",
+        "role": "prefs + %ctor"
+      }
+    ],
+    "classes": [
+      "CSCoverSheetViewController",
+      "SBFLockScreenDateViewController",
+      "SBFLockScreenDateView",
+      "NCNotificationStructuredListViewController",
+      "NCNotificationListView",
+      "CSQuickActionsViewController",
+      "CSTeachableMomentsContainerViewController",
+      "SBUIProudLockContainerViewController"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-setScreenOff:",
+      "-_updateView",
+      "-_updateLabels",
+      "-viewDidAppear:",
+      "-_trackingDidBegin",
+      "-_scrollViewDidEndDecelerating",
+      "-handleTap:",
+      "-handleLongPress:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "SpringBoardFoundation",
+      "Cephei"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences com.atar13.houdiniprefs with registerBool/registerObject (live-updating).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "Hooks iOS 13+ class names (CSCoverSheetViewController, NCNotificationStructuredListViewController); iOS12/13 %group split commented out. No README/control range.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT. Depends on Cephei (HBPreferences); replace with CFPreferences for modern rootless builds.",
+    "reuse_value": 3,
+    "disable_method": "Toggle isEnabled in Settings > Houdini; uninstall deb.",
+    "test_method": "Lock: clock hidden; tap (configured taps/fingers) shows it; in auto-hide mode it disappears after clockDisplayDuration.",
+    "known_issues": "Global controller pointers (not weak); notifications hidden by scrollView.hidden may conflict with other list tweaks. Gesture added to the whole cover sheet may interfere with other taps.",
+    "alternatives": [
+      "IOS-LOCKSCREEN-FLEXCLOCK-BLANK-002",
+      "IOS-LOCKSCREEN-SIMPLELOCKCLOCK-STYLE-001"
+    ],
+    "comparison": "Houdini toggles visibility of whole controllers via hidden (simple, iOS 13-15 era); on iOS 16+ CoverSheetKit, returning empty _timeString (FlexClock) is safer than hidden toggles.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

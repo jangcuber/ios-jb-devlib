@@ -1,0 +1,191 @@
+[
+  {
+    "id": "IOS-AUDIO-SPINNER-NOWPLAYINGOBS-001",
+    "name_ko": "MediaRemote 재생 상태/정보 알림으로 앨범 아트 회전 애니메이션 제어",
+    "name_en": "Spin album artwork driven by MediaRemote now-playing notifications",
+    "category": "audio_media",
+    "subcategories": [
+      "music",
+      "animations"
+    ],
+    "keywords": [
+      "앨범 아트 회전",
+      "spinning artwork",
+      "vinyl",
+      "MRMediaRemoteSetWantsNowPlayingNotifications",
+      "kMRMediaRemoteNowPlayingApplicationIsPlayingDidChangeNotification",
+      "MRMediaRemoteGetNowPlayingInfo",
+      "kMRMediaRemoteNowPlayingInfoElapsedTime",
+      "MRUArtworkView",
+      "UIViewPropertyAnimator",
+      "재생 상태 감지"
+    ],
+    "summary": "ASMediaRemoteObserver (linked against private MediaRemote) calls MRMediaRemoteSetWantsNowPlayingNotifications(true), observes kMRMediaRemoteNowPlayingApplicationIsPlayingDidChangeNotification and kMRMediaRemoteNowPlayingInfoDidChangeNotification, and seeds state with MRMediaRemoteGetNowPlayingApplicationIsPlaying / MRMediaRemoteGetNowPlayingInfo (ElapsedTime, Duration, PlaybackRate). MRUArtworkView gets a %property UIViewPropertyAnimator rotating packageView/artworkImageView by π repeatedly (self-restarting completion); views are registered weakly from MRUNowPlayingViewController -viewWillAppear:, the CoverSheetBackgroundViewController (Swift class _TtC13MediaRemoteUI34CoverSheetBackgroundViewController) and MRUActivityNowPlayingView -initWithWaveformView:, and are paused/resumed with playback state.",
+    "call_flow": "MediaRemote isPlaying change -> ASMediaRemoteObserver -handleIsPlayingDidChange: -> toggleArtworkAnimations -> MRUArtworkView -as_beginRotation/-as_endRotation (UIViewPropertyAnimator)",
+    "project": "owngoal-dev/ArtworkSpinner",
+    "commit": "8a953e4eaf08ebcd80912518545ac7a4615d93ed",
+    "files": [
+      {
+        "path": "ArtworkSpinner.xm",
+        "lines": "94-200",
+        "role": "artwork rotation hooks"
+      },
+      {
+        "path": "ArtworkSpinner.xm",
+        "lines": "500-600",
+        "role": "MediaRemote observer"
+      },
+      {
+        "path": "Makefile",
+        "lines": "1-16",
+        "role": "PRIVATE_FRAMEWORKS MediaRemote"
+      }
+    ],
+    "classes": [
+      "MRUArtworkView",
+      "MRUNowPlayingViewController",
+      "_TtC13MediaRemoteUI34CoverSheetBackgroundViewController",
+      "MRUActivityNowPlayingView",
+      "UIViewPropertyAnimator"
+    ],
+    "methods": [
+      "-viewWillAppear:",
+      "-initWithWaveformView:",
+      "-artworkImageView",
+      "-packageView",
+      "-startAnimation",
+      "-pauseAnimation"
+    ],
+    "functions": [
+      "MRMediaRemoteSetWantsNowPlayingNotifications",
+      "MRMediaRemoteGetNowPlayingApplicationIsPlaying",
+      "MRMediaRemoteGetNowPlayingInfo"
+    ],
+    "frameworks": [
+      "MediaRemote",
+      "MediaRemoteUI",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.MediaRemoteUI",
+      "com.apple.springboard (MediaControls bundle)"
+    ],
+    "prefs": "notify_register_dispatch(PREF_NOTIFY_NAME) -> ReloadPrefs (kIsEnabled, per-surface toggles, speed).",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware>=14.0, Makefile TARGET 14.0 (SDK 16.5); uses MRUActivityNowPlayingView / SBSystemApertureViewController (iOS 16+ Dynamic Island) when present via respondsToSelector checks."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 4,
+    "disable_method": "Disable in prefs (checked at runtime) or uninstall.",
+    "test_method": "Play music; artwork in LS/CC/DI rotates, pauses when playback pauses.",
+    "alternatives": [
+      "IOS-AUDIO-NEXTUP3-MEDIAREMOTE-003"
+    ],
+    "comparison": "ArtworkSpinner links MediaRemote and uses the documented-by-community notification constants directly (simpler); NextUp3 resolves everything with dlsym (more tolerant of missing exports).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DYNISLAND-SPINNER-PROGRESS-002",
+    "name_ko": "다이내믹 아일랜드 테두리에 재생 진행률 링 표시",
+    "name_en": "Media progress ring around the Dynamic Island",
+    "category": "dynamic_island",
+    "subcategories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "다이내믹 아일랜드 진행률",
+      "dynamic island progress",
+      "SBSystemApertureViewController",
+      "_containerSubBackgroundParent",
+      "재생 진행 표시",
+      "elapsed time",
+      "playbackRate",
+      "drawRect progress"
+    ],
+    "summary": "-[SBSystemApertureViewController viewDidLoad] grabs the private _containerSubBackgroundParent ivar (MSHookIvar), takes its last subview (the island background) and pins an ASMediaProgressView 4pt outside it with Auto Layout. The view draws progress in -drawRect: from currentTime/duration/playbackRate pushed by the MediaRemote observer and extrapolates time while playing; visibility toggles with isPlaying.",
+    "call_flow": "SpringBoard SBSystemApertureViewController -viewDidLoad (hook) -> add ASMediaProgressView -> gObserver registerProgressView: -> MediaRemote info -> setCurrentTime:duration:playbackRate: -> drawRect:",
+    "project": "owngoal-dev/ArtworkSpinner",
+    "commit": "8a953e4eaf08ebcd80912518545ac7a4615d93ed",
+    "files": [
+      {
+        "path": "ArtworkSpinner.xm",
+        "lines": "200-300",
+        "role": "ASMediaProgressView"
+      },
+      {
+        "path": "ArtworkSpinner.xm",
+        "lines": "467-500",
+        "role": "aperture hook"
+      },
+      {
+        "path": "ArtworkSpinner.xm",
+        "lines": "640-673",
+        "role": "observer wiring + ctor"
+      }
+    ],
+    "classes": [
+      "SBSystemApertureViewController",
+      "ASMediaProgressView"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-drawRect:",
+      "-setCurrentTime:duration:playbackRate:",
+      "-setPlaying:"
+    ],
+    "functions": [
+      "MSHookIvar"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "MediaRemote"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.MediaRemoteUI",
+      "com.apple.springboard (MediaControls bundle)"
+    ],
+    "prefs": "notify_register_dispatch(PREF_NOTIFY_NAME) -> ReloadPrefs (kIsEnabled, per-surface toggles, speed).",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Dynamic Island (SBSystemAperture*) exists from iOS 16 on iPhone 14 Pro+; tweak-wide min 14.0."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "Disable in prefs (checked at runtime) or uninstall.",
+    "test_method": "iPhone with Dynamic Island: play music; a ring traces progress around the island.",
+    "known_issues": "Relies on ivar name _containerSubBackgroundParent and its last subview.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

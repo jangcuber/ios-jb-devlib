@@ -1,0 +1,169 @@
+[
+  {
+    "id": "IOS-DYNAMIC_ISLAND-MINELAND-POSITION-001",
+    "name_ko": "다이내믹 아일랜드 위치 내리기·투명도·숨기기 (노치 기기용)",
+    "name_en": "Lower / offset / fade the Dynamic Island (SBSystemApertureViewController)",
+    "category": "dynamic_island",
+    "subcategories": [
+      "display"
+    ],
+    "keywords": [
+      "다이내믹 아일랜드 위치",
+      "아일랜드 내리기",
+      "노치 기기 다이내믹 아일랜드",
+      "lower dynamic island",
+      "SBSystemApertureViewController viewWillAppear",
+      "_containerBackgroundParent",
+      "_SBGainMapView",
+      "dynamic island alpha"
+    ],
+    "summary": "-[SBSystemApertureViewController viewWillAppear:] offsets self.view.frame (default 6.5% of screen width, custom X/Y, or scaled) and sets alpha of the _containerBackgroundParent ivar (MSHookIvar) for transparency/custom alpha. Hiding removes _SBGainMapView from its superview in -setFrame:. Intended for notched devices using a software Dynamic Island (e.g. via other tweaks).",
+    "call_flow": "SBSystemApertureViewController -viewWillAppear: -> view.frame = CGRectOffset(...) -> _containerBackgroundParent.alpha",
+    "project": "34306/mineland",
+    "commit": "48327850502f6d81d154f19776b60629434e5640",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "176-214",
+        "role": "gain map hide, aperture offset/alpha, %ctor"
+      }
+    ],
+    "classes": [
+      "SBSystemApertureViewController",
+      "_SBGainMapView"
+    ],
+    "methods": [
+      "-viewWillAppear:",
+      "-setFrame:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.34306.mineland.plist (not jbroot-relative; on rootless prefs are under /var/mobile anyway via cfprefsd) re-read on Darwin com.34306.mineland.settingschanged.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 16.0). Hooks iOS 16 SystemAperture classes.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT; control says original code by KhanhDuyTran. Small and easy to adapt.",
+    "reuse_value": 3,
+    "disable_method": "Turn options off in prefs (frame offset only re-applied on next viewWillAppear → respring); uninstall deb.",
+    "test_method": "Enable default lowering, respring: island sits lower; set custom alpha and respring.",
+    "known_issues": "Offset is applied once per viewWillAppear (cumulative if called repeatedly); removing _SBGainMapView may break hit-testing (see IslandSwipe notes).",
+    "alternatives": [
+      "IOS-DYNAMIC_ISLAND-ISLANDSWIPE-IDLEHIDE-002"
+    ],
+    "comparison": "Simple frame offset; IslandSwipe's opacity approach is safer for hiding.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DYNAMIC_ISLAND-MINELAND-UPSIDEDOWN-002",
+    "name_ko": "홈/잠금화면 거꾸로 회전 허용 + 다이내믹 아일랜드 방향 보정",
+    "name_en": "Allow portrait-upside-down SpringBoard/lock screen and keep the Dynamic Island correct",
+    "category": "dynamic_island",
+    "subcategories": [
+      "springboard",
+      "lockscreen"
+    ],
+    "keywords": [
+      "화면 거꾸로",
+      "180도 회전",
+      "upside down home screen",
+      "supportedInterfaceOrientations",
+      "SBSystemApertureController _applyOrientation",
+      "SBSystemApertureWindow setAutorotates",
+      "_isAllowedToHavePortraitUpsideDown",
+      "SBCoverSheetPrimarySlidingViewController"
+    ],
+    "summary": "Allows upside-down: SBTraitsSceneParticipantDelegate -_isAllowedToHavePortraitUpsideDown YES and -_orientationMode evaluated while UIDevice -userInterfaceIdiom temporarily reports iPad (counter), SpringBoard -homeScreenRotationStyle 1, SBApplication -isMedusaCapable YES, SBHomeScreenViewController and SBCoverSheetPrimarySlidingViewController add UIInterfaceOrientationMaskPortraitUpsideDown. For the island, a category on SBSystemApertureWindow forces super -setAutorotates:YES, SBSystemApertureController -_applyOrientation:withPreviousOrientation:animationSettings: maps upside-down to portrait and animates the aperture view frame; SBSystemApertureCaptureVisibilityShimViewController allows rotation.",
+    "call_flow": "rotate device -> SBTraitsSceneParticipantDelegate -_orientationMode (iPad idiom) -> upside-down allowed -> SBSystemApertureController -_applyOrientation:… -> adjust aperture frame",
+    "project": "34306/mineland",
+    "commit": "48327850502f6d81d154f19776b60629434e5640",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "44-175",
+        "role": "orientation hooks"
+      }
+    ],
+    "classes": [
+      "UIDevice",
+      "SBTraitsSceneParticipantDelegate",
+      "SpringBoard",
+      "SBApplication",
+      "SBHomeScreenViewController",
+      "SBCoverSheetPrimarySlidingViewController",
+      "SBSystemApertureWindow",
+      "SBSystemApertureController",
+      "SBSystemApertureCaptureVisibilityShimViewController"
+    ],
+    "methods": [
+      "-userInterfaceIdiom",
+      "-_isAllowedToHavePortraitUpsideDown",
+      "-_orientationMode",
+      "-homeScreenRotationStyle",
+      "-isMedusaCapable",
+      "-supportedInterfaceOrientations",
+      "-setAutorotates:forceUpdateInterfaceOrientation:",
+      "-_applyOrientation:withPreviousOrientation:animationSettings:",
+      "-__supportedInterfaceOrientations"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.34306.mineland.plist (not jbroot-relative; on rootless prefs are under /var/mobile anyway via cfprefsd) re-read on Darwin com.34306.mineland.settingschanged.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 16.0). Hooks iOS 16 SystemAperture classes.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT; control says original code by KhanhDuyTran. Small and easy to adapt.",
+    "reuse_value": 3,
+    "disable_method": "Turn options off in prefs (frame offset only re-applied on next viewWillAppear → respring); uninstall deb.",
+    "test_method": "Enable upside-down, rotate phone 180° on home screen and lock screen.",
+    "known_issues": "Faking iPad idiom during _orientationMode is a global side-effect; isMedusaCapable YES affects multitasking behaviour.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

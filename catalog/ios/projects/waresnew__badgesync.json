@@ -1,0 +1,164 @@
+{
+  "id": "waresnew/badgesync",
+  "platform": "ios",
+  "curated": {
+    "name": "BadgeSync",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "Icon badge = number of remaining notifications for the app; updates on clear/insert; Axon/Tako aware (iOS 14-16).",
+    "summary_ko": "앱 아이콘 배지를 남은 알림 수로 동기화, 지우기/추가 시 갱신, Axon/Tako 호환 (iOS 14-16).",
+    "categories": [
+      "notifications",
+      "homescreen"
+    ],
+    "ios_min": "14.0",
+    "rootful": true,
+    "rootless": true,
+    "package_ids": [
+      "com.newwares.badgesync"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-NOTIFICATIONS-BADGESYNC-COUNT-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "c513e9c0fa9404c1dd7ea29a3bd45ea4b33c2502"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/waresnew/badgesync",
+      "owner": "waresnew",
+      "description": "Jailbreak tweak (iOS 14-16) for notification badges",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 23,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-05-02T09:43:43Z",
+      "created_at": "2024-07-03T22:58:11Z",
+      "default_branch": "main",
+      "size_kb": 344,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "jailbreak-tweak",
+        "logos",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "c513e9c0fa9404c1dd7ea29a3bd45ea4b33c2502",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 86,
+      "Logos": 138,
+      "Objective-C": 15
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.newwares.badgesync"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "AltList",
+        "Cephei",
+        "CepheiPrefs",
+        "com.opa334.altlist",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AltList",
+      "Cephei",
+      "CepheiPrefs",
+      "Preferences",
+      "objc"
+    ],
+    "hooked_classes": [
+      "AXNManager",
+      "NCNotificationStructuredListViewController",
+      "SBApplication",
+      "TKOController"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "notifications",
+      "springboard",
+      "settings_app",
+      "phone_messages",
+      "homescreen",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "notifications": 4,
+      "actions_automation": 1,
+      "settings_app": 2,
+      "tweak_prefs": 1,
+      "files_packages": 1,
+      "shortcuts": 1,
+      "phone_messages": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

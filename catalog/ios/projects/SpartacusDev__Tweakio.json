@@ -1,0 +1,137 @@
+{
+  "id": "SpartacusDev/Tweakio",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Search packages via Tweakio/Parcility/Canister APIs inside package managers.",
+    "summary_ko": "패키지 매니저 내 Tweakio/Parcility/Canister API 검색",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "files_packages",
+      "siri_search"
+    ],
+    "license_verified": "AGPL-3.0 (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/SpartacusDev/Tweakio",
+      "owner": "SpartacusDev",
+      "description": "Search jailbreak packages using the Tweakio API, Parcility API or Canister API straight from Cydia, Installer, Sileo and Zebra!",
+      "language": "Objective-C",
+      "license": "AGPL-3.0",
+      "stars": 27,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-03-18T11:40:33Z",
+      "created_at": "2021-06-01T16:17:25Z",
+      "default_branch": "main",
+      "size_kb": 466,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "80addf2eb10d620afd40c14773ba9eefdfd620b6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2116,
+      "Header": 361,
+      "Logos": 436
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.spartacus.tweakio"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.saurik.Cydia",
+        "com.spartacus.tweakioapp",
+        "me.apptapp.installer",
+        "org.coolstar.SileoBeta",
+        "org.coolstar.SileoNightly",
+        "org.coolstar.SileoStore",
+        "xyz.willy.Zebra",
+        "xyz.willy.Zebralpha"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "CepheiUI",
+      "Preferences",
+      "UIKit",
+      "WebKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "ATInstaller",
+      "Cydia",
+      "SearchController",
+      "SearchViewController",
+      "SileoAppDelegate",
+      "TWAppDelegate",
+      "ZBAppDelegate",
+      "ZBSearchTableViewController",
+      "ZBTabBarController",
+      "_TtC5Sileo25PackageListViewController"
+    ],
+    "hooked_class_count": 10,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "files_packages",
+      "settings_app",
+      "app_tweaks_social",
+      "siri_search"
+    ],
+    "category_scores": {
+      "settings_app": 1,
+      "files_packages": 15,
+      "app_tweaks_social": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

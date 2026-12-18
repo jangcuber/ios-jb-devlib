@@ -1,0 +1,145 @@
+{
+  "id": "EthanArbuckle/RespringProgress",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "RespringProgress",
+    "summary": "Shows a progress bar under the Apple logo during resprings by counting SpringBoard -init calls and sending progress to backboardd over CFMessagePort.",
+    "summary_ko": "SpringBoard의 -init 호출 수로 시작 진행률을 추정해 리스프링 중 애플 로고 아래 진행 막대를 표시 (CFMessagePort로 backboardd에 전달).",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "maintenance": "stale (code ~iOS 9 era)",
+    "code_quality": "low",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.ethanarbuckle.respringprogress"
+    ],
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "springboard",
+      "debugging"
+    ],
+    "features": [
+      "IOS-SPRINGBOARD-RESPRINGPROGRESS-BAR-001",
+      "IOS-DEBUG-RESPRINGPROGRESS-INITCOUNT-002"
+    ],
+    "keywords": [
+      "respring",
+      "progress bar",
+      "리스프링 진행률",
+      "backboardd"
+    ],
+    "license_verified": "GPL-2.0 (LICENSE)",
+    "risk": "Swizzles -init across SB classes at launch (bootloop risk on unsupported iOS).",
+    "related": [],
+    "alternatives": [],
+    "notes": "Interesting IPC pattern between SpringBoard and backboardd."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/EthanArbuckle/RespringProgress",
+      "owner": "EthanArbuckle",
+      "description": "Adds a progress bar under the Apple logo during resprings that tracks SpringBoards launch progress",
+      "language": "Logos",
+      "license": "GPL-2.0",
+      "stars": 43,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-03-02T08:40:32Z",
+      "created_at": "2015-12-29T07:02:23Z",
+      "default_branch": "master",
+      "size_kb": 12,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-2.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "ee9fb3792bde168eeec67515d93204b29892bc5a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 146
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ethanarbuckle.respringprogress"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.backboardd",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "libkern",
+      "objc"
+    ],
+    "hooked_classes": [
+      "PUIProgressWindow",
+      "SBMappedImageCache"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "springboard",
+      "photos",
+      "animations",
+      "system_utility",
+      "phone_messages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "animations": 1,
+      "photos": 2,
+      "system_utility": 1,
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

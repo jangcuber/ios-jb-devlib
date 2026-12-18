@@ -1,0 +1,82 @@
+[
+  {
+    "id": "IOS-CONTROLCENTER-CCPAGE-ADDPAGE-001",
+    "name_ko": "iOS 10 제어 센터에 페이지 추가 (CCUIControlCenterViewController)",
+    "name_en": "Add an extra page to the iOS 10 paged Control Center",
+    "category": "controlcenter",
+    "subcategories": [
+      "springboard"
+    ],
+    "keywords": [
+      "제어센터 페이지 추가",
+      "control center page",
+      "CCUIControlCenterViewController",
+      "_loadPages",
+      "_addContentViewController:",
+      "CCUIControlCenterPageContainerViewController",
+      "iOS 10 CC",
+      "_scrollviewContentMaxHeight"
+    ],
+    "summary": "For the iOS 10 paged Control Center: -[CCUIControlCenterViewController _loadPages] is hooked to append a %subclass of CCUIControlCenterPageContainerViewController via -_addContentViewController:. -_scrollviewContentMaxHeight returns a custom height when the page is selected and -_frameForChildViewController: recomputes frames for the custom page and neighbours, remembering the original height in a %property.",
+    "call_flow": "CC load -> CCUIControlCenterViewController -_loadPages (%orig) -> -_addContentViewController:[TestPageViewController new] ; layout -> -_scrollviewContentMaxHeight / -_frameForChildViewController:",
+    "project": "Skittyblock/CCPage",
+    "commit": "f257e46dd51684c5e94459fc16f2a6e62e7a4665",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-68",
+        "role": "entire tweak"
+      }
+    ],
+    "classes": [
+      "CCUIControlCenterViewController",
+      "CCUIControlCenterPageContainerViewController"
+    ],
+    "methods": [
+      "-_loadPages",
+      "-_addContentViewController:",
+      "-_scrollviewContentMaxHeight",
+      "-_frameForChildViewController:",
+      "-_selectedContentViewController",
+      "-_selectedViewController"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterUI",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "10.0",
+      "max": "10.x",
+      "evidence": "source_analysis",
+      "notes": "Paged CCUIControlCenterViewController API exists only on iOS 10 (iOS 11 replaced CC with modular CCUIModularControlCenter*). Code is MRC ([pageView release])."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 1,
+    "disable_method": "Uninstall com.skitty.ccpage.",
+    "test_method": "iOS 10 device only: swipe CC pages.",
+    "known_issues": "Empty page skeleton; obsolete on iOS 11+.",
+    "alternatives": [
+      "IOS-CONTROLCENTER-CCSUPPORT-PROVIDER-003"
+    ],
+    "comparison": "iOS 11+ uses modular CC; add modules via CCSupport instead.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

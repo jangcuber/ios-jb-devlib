@@ -1,0 +1,128 @@
+{
+  "id": "Chenlin8023/CallAssist-PortLeak",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Chenlin8023/CallAssist-PortLeak",
+      "owner": "Chenlin8023",
+      "description": "SpringBoard 端口泄漏侦查/止血工具: 定责 CallAssist(电话助手) IOKit 轮询 XPC 泄漏(96%), 接管-宽限-回收针对性回收, 来电助手可继续使用 (原生 roothide arm64e)",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-03T18:12:18Z",
+      "created_at": "2026-10-27T11:10:54Z",
+      "default_branch": "main",
+      "size_kb": 127,
+      "topics": [
+        "arm64e",
+        "diagnostics",
+        "ios",
+        "ipc",
+        "jailbreak",
+        "logos",
+        "mach-port",
+        "memory-leak",
+        "roothide",
+        "springboard",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "c0822d562ee7f17609529dfc47ad88858adef61a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1442
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.local.callassistleakguard"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.InCallService",
+        "com.apple.Preferences",
+        "com.apple.Spotlight",
+        "com.apple.camera",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "dispatch",
+      "mach",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "springboard",
+      "notifications",
+      "battery_charging",
+      "animations",
+      "camera",
+      "tweak_prefs"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "notifications": 1,
+      "battery_charging": 1,
+      "animations": 1,
+      "camera": 1,
+      "tweak_prefs": 1,
+      "files_packages": 1,
+      "phone_messages": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

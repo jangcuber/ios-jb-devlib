@@ -1,0 +1,111 @@
+{
+  "id": "theos/theos",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/theos/theos",
+      "owner": "theos",
+      "description": "A cross-platform suite of tools for building and deploying software for iOS and other platforms.",
+      "language": "Makefile",
+      "license": "NOASSERTION",
+      "stars": 4967,
+      "forks": 1150,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-17T08:15:08Z",
+      "created_at": "2010-02-04T09:19:15Z",
+      "default_branch": "master",
+      "size_kb": 3069,
+      "topics": [
+        "build-system",
+        "ios",
+        "linux",
+        "macos",
+        "makefile",
+        "perl",
+        "theos",
+        "windows"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NOASSERTION",
+    "license_class": "unknown",
+    "license_files": {
+      "docs/License.html": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd",
+    "remote_status": "ok",
+    "languages_loc": {},
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "$(NEUTRAL_ARCH)",
+        "$(_TARGET_VERSION_GE_7_0),x86_64)",
+        "$(_TARGET_VERSION_GE_8_0),,i386)",
+        "$(if",
+        "arm64",
+        "arm64e",
+        "armv6",
+        "armv7",
+        "i386",
+        "x86_64"
+      ],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "legacy",
+        "messages",
+        "package",
+        "rules",
+        "stage",
+        "target",
+        "vercmp"
+      ],
+      "dependencies": [
+        "NO",
+        "\\"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "theming",
+      "app_tweaks_social",
+      "notifications",
+      "floating_windows",
+      "display",
+      "audio_media"
+    ],
+    "category_scores": {
+      "notifications": 1,
+      "floating_windows": 1,
+      "display": 1,
+      "theming": 2,
+      "audio_media": 1,
+      "system_utility": 1,
+      "app_tweaks_social": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "frcoal-repo/notification-logger-tweak",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "notification-logger-tweak",
+    "summary": "Log notifications to files (Unlicense)",
+    "summary_ko": "알림을 파일로 기록(Unlicense, rootless).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "notifications"
+    ],
+    "notes": "Writes notification content (own device) to /var/jb/var/mobile/Documents; privacy-sensitive.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "Unlicense"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/frcoal-repo/notification-logger-tweak",
+      "owner": "frcoal-repo",
+      "description": "Notification Logger Tweak ",
+      "language": "Logos",
+      "license": "Unlicense",
+      "stars": 5,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-18T21:43:42Z",
+      "created_at": "2023-07-12T17:36:49Z",
+      "default_branch": "main",
+      "size_kb": 16,
+      "topics": [
+        "ios",
+        "logos",
+        "objective-c"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Unlicense",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Unlicense"
+    },
+    "source_available": true,
+    "analyzed_commit": "f532d10353c040ccf51674cd651be27dd3ce1477",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 35
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "cfd.frcoal.notification-test"
+      ],
+      "theos_targets": [
+        "iphone:clang:15.0:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "15.0"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "APSIncomingMessage"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "ipados",
+      "notifications",
+      "files_packages",
+      "debugging"
+    ],
+    "category_scores": {
+      "notifications": 1,
+      "files_packages": 1,
+      "ipados": 3,
+      "debugging": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

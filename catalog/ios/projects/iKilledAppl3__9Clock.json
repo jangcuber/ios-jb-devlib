@@ -1,0 +1,149 @@
+{
+  "id": "iKilledAppl3/9Clock",
+  "platform": "ios",
+  "curated": {
+    "summary": "Dark theme for the Clock app (MobileTimer) via many view color hooks.",
+    "summary_ko": "시계 앱 다크 테마(Apache-2.0, 구형).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "theming",
+      "app_tweaks_social"
+    ],
+    "notes": "Legacy pre-iOS 13 dark mode; 576-line view color hooks.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iKilledAppl3/9Clock",
+      "owner": "iKilledAppl3",
+      "description": "Bring back the iOS 9 clock to iOS 10 - 10.3.3",
+      "language": "Logos",
+      "license": "Apache-2.0",
+      "stars": 2,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-06-02T17:08:53Z",
+      "created_at": "2018-06-02T17:08:48Z",
+      "default_branch": "master",
+      "size_kb": 9,
+      "topics": [
+        "cydia",
+        "jailbreak-tweaks",
+        "logos",
+        "objective-c",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "License": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "c259d080891469dd9ae87ab0421343ce5094e874",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 577,
+      "Header": 99,
+      "Objective-C++": 39
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ikilledappl3.9clock"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "MobileGestalt",
+        "cephei",
+        "cepheiprefs",
+        "mobilesubstrate",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.mobiletimer"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AddClockViewController",
+      "MTDateLabel",
+      "MTStopwatchLapCell",
+      "MTTimeView",
+      "MTTimerTonePickerCell",
+      "MTTonePickerCell",
+      "MTTonePickerStyleProvider",
+      "MobileTimerTabBarController",
+      "StopWatchViewController",
+      "TimerControlsView",
+      "TimerTimeView",
+      "UIDatePicker",
+      "UIDatePickerContentView",
+      "UIDatePickerView",
+      "UILabel",
+      "UINavigationBar",
+      "UINavigationBarButton",
+      "UIStatusBar",
+      "UITabBar",
+      "UITableView",
+      "UITableViewCell",
+      "UITableViewIndex",
+      "UITableViewLabel",
+      "UITextInputTraits",
+      "WorldClockCellView",
+      "WorldClockTableViewCell",
+      "_UIContentUnavailableView"
+    ],
+    "hooked_class_count": 27,
+    "hook_method_count": 43,
+    "categories_auto": [
+      "statusbar",
+      "lockscreen"
+    ],
+    "category_scores": {
+      "lockscreen": 1,
+      "statusbar": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

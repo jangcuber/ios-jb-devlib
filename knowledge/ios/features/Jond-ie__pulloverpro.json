@@ -1,0 +1,589 @@
+[
+  {
+    "id": "IOS-FLOATWIN-PULLOVER-SCENEHOST-001",
+    "name_ko": "다른 앱을 라이브로 띄우기 (FBScene 프레젠터로 앱 씬 호스팅)",
+    "name_en": "Host another app's live scene in a SpringBoard view (FBScene uiPresentationManager presenter)",
+    "category": "floating_windows",
+    "subcategories": [
+      "multitasking",
+      "springboard"
+    ],
+    "keywords": [
+      "floating app",
+      "앱 띄우기",
+      "플로팅 앱",
+      "slide over",
+      "슬라이드 오버",
+      "context host",
+      "FBScene",
+      "FBSceneManager scenesPassingTest",
+      "uiPresentationManager createPresenterWithIdentifier",
+      "_UIScenePresenter",
+      "presentationView",
+      "FBSSystemService openApplication __ActivateSuspended",
+      "updateSettingsWithBlock foreground"
+    ],
+    "summary": "Finds the target app's main FBScene via +[FBSceneManager sharedInstance] -scenesPassingTest: (clientProcess.bundleIdentifier, prefer identifier suffix '-default'); if not running, launches it suspended with FBSSystemService -openApplication:options:@{__ActivateSuspended:YES} withResult:. If the scene is backgrounded it sets settings.foreground=YES via -updateSettingsWithBlock: (remembering to undo it). Then scene.uiPresentationManager -createPresenterWithIdentifier:, -modifyPresentationContext: (appearanceStyle=2 = live content, clear background while not hosting), -activate, and embeds presenter.presentationView scaled in its own window. Stop: deactivate + invalidate presenter, background the scene again if it foregrounded it. The view controller retries beginHosting every 1 s until the host view appears.",
+    "call_flow": "beginHosting -> launchInBackground (FBSSystemService openApplication suspended) -> sceneForBundleId -> setScene foreground -> createPresenterWithIdentifier -> modifyPresentationContext(appearanceStyle=2) -> activate -> presentationView added to contentView (scaled)",
+    "project": "Jond-ie/pulloverpro",
+    "commit": "076da8f07e707453bc58ed9baadeefb40f0e93e4",
+    "files": [
+      {
+        "path": "Tweak/ContextHostManager.mm",
+        "lines": "1-109",
+        "role": "scene lookup, presenter, foreground"
+      },
+      {
+        "path": "Tweak/PullOverViewController.m",
+        "lines": "446-519",
+        "role": "begin/end hosting, layout, retry"
+      },
+      {
+        "path": "Tweak/ContextInterfaces.h",
+        "lines": "1-64",
+        "role": "private interfaces"
+      }
+    ],
+    "classes": [
+      "FBSceneManager",
+      "FBScene",
+      "_UIScenePresenter",
+      "UIMutableScenePresentationContext",
+      "FBSSystemService",
+      "UIMutableApplicationSceneSettings"
+    ],
+    "methods": [
+      "-scenesPassingTest:",
+      "-uiPresentationManager",
+      "-createPresenterWithIdentifier:",
+      "-modifyPresentationContext:",
+      "-activate",
+      "-deactivate",
+      "-invalidate",
+      "-presentationView",
+      "-updateSettingsWithBlock:",
+      "-openApplication:options:withResult:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "FrontBoard",
+      "FrontBoardServices",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.pulloverpro-rootless (+ .state for handle position); Darwin notification com.johndie.pulloverpro-rootless/changed rebuilds the drawer without respring.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "27.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), firmware (<< 28.0); Makefile TARGET iphone:clang:16.5:15.0; code comments say hooks were checked against 15.8.6 to 27.0.1. README claims iOS 15-27.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27."
+        }
+      ]
+    },
+    "version_differences": "Comments say same APIs iOS 15-27; original (c1d3r) used older context-host APIs.",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (original by c1d3r, port by Jond_ie). Copying makes your tweak GPL-3.0; fine for personal/GPL tweaks, otherwise re-implement from the mechanism.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> PullOver Pro -> enabled off (window hidden); uninstall package; ElleKit safe mode.",
+    "test_method": "Pin an app, pull the handle: the app appears live and interactive; tapping outside closes and the app returns to background.",
+    "known_issues": "Cannot host the app already in front (shows 'can't host' view). Hosted app may show black after going home; re-attached after 0.5 s.",
+    "alternatives": [],
+    "comparison": "Modern FBScene presenter approach (iOS 15+) is preferred over legacy SBSceneLayerHostView / FBSceneHostManager context-host tricks used by iOS 11-13 tweaks.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SPRINGBOARD-PULLOVER-OVERLAYWINDOW-002",
+    "name_ko": "SpringBoard 상주 오버레이 창 (씬 부착, 터치 통과, 잠금 상태에 따라 표시)",
+    "name_en": "Persistent SpringBoard overlay window: scene attach, touch pass-through, lock-state visibility, orientation observer",
+    "category": "springboard",
+    "subcategories": [
+      "floating_windows",
+      "lockscreen"
+    ],
+    "keywords": [
+      "springboard overlay window",
+      "오버레이 창",
+      "항상 위 창",
+      "touch passthrough hitTest",
+      "터치 통과",
+      "windowScene attach",
+      "SBLockStateAggregator lockState",
+      "addActiveOrientationObserver",
+      "_shouldCreateContextAsSecure",
+      "com.apple.springboard.lockstate"
+    ],
+    "summary": "A UIWindow subclass at UIWindowLevelAlert-1 created in -[SpringBoard applicationDidFinishLaunching:]; -_shouldCreateContextAsSecure returns YES; -hitTest:withEvent: returns nil (pass-through) unless the drawer is open or the touch hits the handle. The window must be attached to SpringBoard's UIWindowScene (main screen) and is re-attached on every visibility check because the scene may connect late. Visibility = unlocked: SBLockStateAggregator -lockState == 0, fallback Darwin com.apple.springboard.lockstate state; re-evaluated on -[SBLockStateAggregator _updateLockState], UISceneDidActivateNotification and at 1/3/8 s after launch. Orientation via -[SpringBoard addActiveOrientationObserver:] (noteInterfaceOrientationChanged: was dropped in iOS 27).",
+    "call_flow": "-[SpringBoard applicationDidFinishLaunching:] -> PullOverWindow.sharedWindow -> attachSceneIfNeeded -> POUpdateVisibility (SBLockStateAggregator.lockState) ; -[SBLockStateAggregator _updateLockState] -> POUpdateVisibility",
+    "project": "Jond-ie/pulloverpro",
+    "commit": "076da8f07e707453bc58ed9baadeefb40f0e93e4",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "16-71",
+        "role": "lock visibility and orientation observer"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "113-136",
+        "role": "window creation"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "228-245",
+        "role": "lock-state hook and ctor observers"
+      },
+      {
+        "path": "Tweak/PullOverWindow.m",
+        "lines": "14-97",
+        "role": "window, scene attach, hitTest"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBLockStateAggregator",
+      "UIWindow",
+      "UIWindowScene"
+    ],
+    "methods": [
+      "-applicationDidFinishLaunching:",
+      "-_updateLockState",
+      "-lockState",
+      "-addActiveOrientationObserver:",
+      "-hitTest:withEvent:",
+      "-_shouldCreateContextAsSecure",
+      "-setWindowScene:"
+    ],
+    "functions": [
+      "notify_register_dispatch",
+      "notify_get_state"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.pulloverpro-rootless (+ .state for handle position); Darwin notification com.johndie.pulloverpro-rootless/changed rebuilds the drawer without respring.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "27.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), firmware (<< 28.0); Makefile TARGET iphone:clang:16.5:15.0; code comments say hooks were checked against 15.8.6 to 27.0.1. README claims iOS 15-27.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (original by c1d3r, port by Jond_ie). Copying makes your tweak GPL-3.0; fine for personal/GPL tweaks, otherwise re-implement from the mechanism.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> PullOver Pro -> enabled off (window hidden); uninstall package; ElleKit safe mode.",
+    "test_method": "Respring; handle appears after unlock, hidden on Lock Screen; touches outside handle reach the app below.",
+    "known_issues": "Lock notification reads unlocked while Lock Screen is still up after Face ID, so the aggregator is primary (issue #1 noted in comments).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-GESTURES-PULLOVER-EDGEHANDLE-003",
+    "name_ko": "화면 가장자리 핸들 끌어서 패널 열기 (페이징 UIScrollView)",
+    "name_en": "Edge handle drag-to-open drawer using a paging UIScrollView",
+    "category": "gestures",
+    "subcategories": [
+      "floating_windows"
+    ],
+    "keywords": [
+      "edge handle",
+      "가장자리 핸들",
+      "끌어서 열기",
+      "drawer",
+      "서랍 패널",
+      "paging scroll view",
+      "UIScrollView pagingEnabled",
+      "handle long press",
+      "nub"
+    ],
+    "summary": "Instead of a pan recogniser, the drawer is a full-screen horizontal paging UIScrollView whose content is two screens wide minus the handle margin; progress = contentOffset.x / (width - margin) drives background dim and opens (1) / closes (0). A second vertical scroll view inside the margin lets the user slide the handle up/down; its offset is saved in the state domain. Handle (UIVisualEffectView pill) has tap and 0.3 s long-press recognisers (QuickSwitch list); 'nubbed' state tucks it half off-screen, auto-nub after a delay.",
+    "call_flow": "user drags handle -> scrollViewDidScroll: progress -> isOpened -> beginHosting ; scrollViewDidEndDecelerating progress==1 -> beginHosting",
+    "project": "Jond-ie/pulloverpro",
+    "commit": "076da8f07e707453bc58ed9baadeefb40f0e93e4",
+    "files": [
+      {
+        "path": "Tweak/PullOverViewController.m",
+        "lines": "39-120",
+        "role": "scroll views and handle setup"
+      },
+      {
+        "path": "Tweak/PullOverViewController.m",
+        "lines": "380-444",
+        "role": "scroll delegate, open state, auto nub"
+      },
+      {
+        "path": "Tweak/POHandle.m",
+        "lines": "23-93",
+        "role": "handle view"
+      }
+    ],
+    "classes": [
+      "UIScrollView",
+      "UIVisualEffectView",
+      "UILongPressGestureRecognizer"
+    ],
+    "methods": [
+      "-scrollViewDidScroll:",
+      "-scrollViewDidEndDecelerating:",
+      "-setContentOffset:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.pulloverpro-rootless (+ .state for handle position); Darwin notification com.johndie.pulloverpro-rootless/changed rebuilds the drawer without respring.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "27.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), firmware (<< 28.0); Makefile TARGET iphone:clang:16.5:15.0; code comments say hooks were checked against 15.8.6 to 27.0.1. README claims iOS 15-27.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (original by c1d3r, port by Jond_ie). Copying makes your tweak GPL-3.0; fine for personal/GPL tweaks, otherwise re-implement from the mechanism.",
+    "reuse_value": 3,
+    "disable_method": "Settings -> PullOver Pro -> enabled off (window hidden); uninstall package; ElleKit safe mode.",
+    "test_method": "Drag the handle leftwards: drawer follows finger and snaps open/closed.",
+    "known_issues": "Left-handed mode mirrors whole window with a -1 x scale transform.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-PULLOVER-AUTOCLOSE-004",
+    "name_ko": "홈 이동/제어센터/알림센터/잠금 시 오버레이 자동 닫기 (SpringBoard 전환 훅)",
+    "name_en": "Auto-close overlay on going home, CC/NC presentation or lock (SpringBoard transition hooks)",
+    "category": "springboard",
+    "subcategories": [
+      "multitasking",
+      "controlcenter",
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "going home detection",
+      "홈 화면 이동 감지",
+      "홈으로 갈 때",
+      "제어센터 열릴 때",
+      "SBFluidSwitcherViewController layoutStateTransitionCoordinator",
+      "unlockedEnvironmentMode",
+      "grabberTongueBeganPulling",
+      "SBControlCenterController _willPresent",
+      "SBCoverSheetPresentationManager _prepareForPresentationTransitionForUserGesture",
+      "frontDisplayDidChange"
+    ],
+    "summary": "Detects 'trip to Home Screen' at the START of the transition: -[SBFluidSwitcherViewController layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:] -> context.toLayoutState.unlockedEnvironmentMode == 1 (Home Screen). Also: -[SBFluidSwitcherGestureManager grabberTongueBeganPulling:withDistance:andVelocity:] (home bar swipe; cancels the tongue instead of going home while open), -[SBHomeHardwareButton singlePressUp:], -[SBLockHardwareButton singlePress:], -[SBControlCenterController _willPresent], -[SBCoverSheetPresentationManager _prepareForPresentationTransitionForUserGesture:]. Fallback -[SpringBoard frontDisplayDidChange:] with nil display = Home Screen (also tracks front bundle id since _accessibilityFrontMostApplication is undeclared on iOS 27).",
+    "call_flow": "-[SBFluidSwitcherViewController layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:] -> toLayoutState.unlockedEnvironmentMode==1 -> controller close",
+    "project": "Jond-ie/pulloverpro",
+    "commit": "076da8f07e707453bc58ed9baadeefb40f0e93e4",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "138-226",
+        "role": "front app, home transition, buttons, CC/NC hooks"
+      }
+    ],
+    "classes": [
+      "SBFluidSwitcherViewController",
+      "SBFluidSwitcherGestureManager",
+      "SBHomeHardwareButton",
+      "SBLockHardwareButton",
+      "SBControlCenterController",
+      "SBCoverSheetPresentationManager",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:",
+      "-toLayoutState",
+      "-unlockedEnvironmentMode",
+      "-grabberTongueBeganPulling:withDistance:andVelocity:",
+      "-grabberTongueCanceledPulling:withDistance:andVelocity:",
+      "-singlePressUp:",
+      "-singlePress:",
+      "-_willPresent",
+      "-_prepareForPresentationTransitionForUserGesture:",
+      "-frontDisplayDidChange:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.pulloverpro-rootless (+ .state for handle position); Darwin notification com.johndie.pulloverpro-rootless/changed rebuilds the drawer without respring.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "27.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), firmware (<< 28.0); Makefile TARGET iphone:clang:16.5:15.0; code comments say hooks were checked against 15.8.6 to 27.0.1. README claims iOS 15-27.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27."
+        }
+      ]
+    },
+    "version_differences": "Comments: all these methods exist on iOS 15.8.6-27.0.1.",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (original by c1d3r, port by Jond_ie). Copying makes your tweak GPL-3.0; fine for personal/GPL tweaks, otherwise re-implement from the mechanism.",
+    "reuse_value": 5,
+    "disable_method": "Settings -> PullOver Pro -> enabled off (window hidden); uninstall package; ElleKit safe mode.",
+    "test_method": "Open drawer, swipe home bar: drawer closes instead of going home; pull CC: drawer closes as CC starts.",
+    "known_issues": "Home-bar swipe is consumed while drawer is open (by design).",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-PULLOVER-DARWINCMD-005",
+    "name_ko": "다른 트윅에서 제어하는 Darwin 알림 명령 (열기/닫기/토글)",
+    "name_en": "Darwin notification commands for other tweaks (open/close/toggle)",
+    "category": "actions_automation",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "darwin notification command",
+      "다른 트윅 연동",
+      "notify_post open",
+      "CFNotificationCenterGetDarwinNotifyCenter",
+      "triggr addon",
+      "toggle drawer"
+    ],
+    "summary": "Registers CFNotificationCenterAddObserver on the Darwin center for com.johndie.pulloverpro-rootless/open, /close, /toggle; the handler uses the last path component of the notification name as the command and ignores it while the drawer is hidden. A Triggr add-on (PullOverTriggr.dylib, detected by access() on its rootless path) uses these.",
+    "call_flow": "notify_post(.../toggle) -> POCommand -> lastPathComponent -> controller open/close",
+    "project": "Jond-ie/pulloverpro",
+    "commit": "076da8f07e707453bc58ed9baadeefb40f0e93e4",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "95-111",
+        "role": "command handler"
+      },
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "235-245",
+        "role": "registration"
+      },
+      {
+        "path": "Shared/POShared.h",
+        "lines": "1-17",
+        "role": "names and add-on detection"
+      }
+    ],
+    "classes": [
+      "PullOverViewController"
+    ],
+    "methods": [
+      "-open",
+      "-close"
+    ],
+    "functions": [
+      "CFNotificationCenterAddObserver",
+      "CFNotificationCenterGetDarwinNotifyCenter",
+      "access"
+    ],
+    "frameworks": [
+      "CoreFoundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.pulloverpro-rootless (+ .state for handle position); Darwin notification com.johndie.pulloverpro-rootless/changed rebuilds the drawer without respring.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "27.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), firmware (<< 28.0); Makefile TARGET iphone:clang:16.5:15.0; code comments say hooks were checked against 15.8.6 to 27.0.1. README claims iOS 15-27.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (original by c1d3r, port by Jond_ie). Copying makes your tweak GPL-3.0; fine for personal/GPL tweaks, otherwise re-implement from the mechanism.",
+    "reuse_value": 3,
+    "disable_method": "Settings -> PullOver Pro -> enabled off (window hidden); uninstall package; ElleKit safe mode.",
+    "test_method": "`notifyutil -p com.johndie.pulloverpro-rootless/toggle` with a pinned app.",
+    "known_issues": "No payload; any process can post.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-MULTITASK-PULLOVER-RECENTS-006",
+    "name_ko": "최근 앱 목록과 앱 아이콘 가져오기 (스위처 레이아웃)",
+    "name_en": "Read recent apps from the app switcher and fetch app icons",
+    "category": "multitasking",
+    "subcategories": [
+      "springboard"
+    ],
+    "keywords": [
+      "recent apps",
+      "최근 앱 목록",
+      "app switcher recents",
+      "SBMainSwitcherControllerCoordinator recentAppLayouts",
+      "SBMainSwitcherViewController",
+      "allItems bundleIdentifier",
+      "_applicationIconImageForBundleIdentifier",
+      "앱 아이콘 이미지"
+    ],
+    "summary": "Tries SBMainSwitcherControllerCoordinator (iOS 16+) then SBMainSwitcherViewController (iOS 15) sharedInstance -recentAppLayouts via KVC; each SBAppLayout's allItems.bundleIdentifier (first) gives unique recent bundle ids. Icons via +[UIImage _applicationIconImageForBundleIdentifier:format:2 scale:].",
+    "call_flow": "recentAppLayouts -> valueForKey:allItems.bundleIdentifier -> unique list -> UIImage _applicationIconImageForBundleIdentifier:format:scale:",
+    "project": "Jond-ie/pulloverpro",
+    "commit": "076da8f07e707453bc58ed9baadeefb40f0e93e4",
+    "files": [
+      {
+        "path": "Tweak/POApplicationHelper.m",
+        "lines": "13-58",
+        "role": "recents and icons"
+      },
+      {
+        "path": "Tweak/QuickSwitchTableView.m",
+        "lines": "62-82",
+        "role": "list refresh"
+      }
+    ],
+    "classes": [
+      "SBMainSwitcherControllerCoordinator",
+      "SBMainSwitcherViewController",
+      "SBAppLayout",
+      "UIImage"
+    ],
+    "methods": [
+      "-recentAppLayouts",
+      "-allItems",
+      "+_applicationIconImageForBundleIdentifier:format:scale:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.johndie.pulloverpro-rootless (+ .state for handle position); Darwin notification com.johndie.pulloverpro-rootless/changed rebuilds the drawer without respring.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "27.x",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0), firmware (<< 28.0); Makefile TARGET iphone:clang:16.5:15.0; code comments say hooks were checked against 15.8.6 to 27.0.1. README claims iOS 15-27.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README claims iOS 15-27."
+        }
+      ]
+    },
+    "version_differences": "Recents moved from SBMainSwitcherViewController (15) to SBMainSwitcherControllerCoordinator (16+) per comment.",
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0 (original by c1d3r, port by Jond_ie). Copying makes your tweak GPL-3.0; fine for personal/GPL tweaks, otherwise re-implement from the mechanism.",
+    "reuse_value": 4,
+    "disable_method": "Settings -> PullOver Pro -> enabled off (window hidden); uninstall package; ElleKit safe mode.",
+    "test_method": "Long-press handle: QuickSwitch lists recent apps.",
+    "known_issues": "KVC wrapped in @try.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

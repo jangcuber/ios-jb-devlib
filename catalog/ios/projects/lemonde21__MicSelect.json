@@ -1,0 +1,158 @@
+{
+  "id": "lemonde21/MicSelect",
+  "platform": "ios",
+  "curated": {
+    "name": "MicSelect",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Forces apps' microphone input (built-in vs headset) by overriding AVAudioSession preferred input; state shared via notify.",
+    "summary_ko": "앱이 쓰는 마이크 입력(내장/헤드셋)을 AVAudioSession preferred input 재정의로 강제. notify 상태 공유.",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "categories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "mic select",
+      "마이크 선택"
+    ],
+    "related": [
+      "Jond-ie/begonecia"
+    ],
+    "notes": "Public-API-only, small and clean.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-AUDIO-MICSELECT-INPUTROUTE-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/lemonde21/MicSelect",
+      "owner": "lemonde21",
+      "description": "Choose which microphone iOS apps use: keep the iPad's built-in mic while wired earphones are plugged in. Rootless tweak for iOS 15 (Dopamine).",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-28T13:13:49Z",
+      "created_at": "2026-10-28T13:11:33Z",
+      "default_branch": "main",
+      "size_kb": 22,
+      "topics": [
+        "discord",
+        "dopamine",
+        "ios",
+        "jailbreak",
+        "microphone",
+        "rootless",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "2d0f763a672fe154429e18fcb403485ae51b2566",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 7,
+      "Logos": 206,
+      "Objective-C": 380
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.lemonde21.micselect"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "Preferences",
+      "os"
+    ],
+    "hooked_classes": [
+      "AVAudioSession"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 7,
+    "categories_auto": [
+      "audio_media",
+      "app_tweaks_social",
+      "springboard",
+      "homescreen",
+      "actions_automation",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 1,
+      "actions_automation": 1,
+      "animations": 1,
+      "audio_media": 4,
+      "safari": 1,
+      "settings_app": 1,
+      "ipados": 1,
+      "shortcuts": 1,
+      "system_utility": 1,
+      "app_tweaks_social": 2,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

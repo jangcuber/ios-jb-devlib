@@ -1,0 +1,110 @@
+{
+  "id": "upbit/iOS_3rdTrackingBlocker",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "iOS_3rdTrackingBlocker",
+    "summary": "Block 3rd-party SDK tracking (MIT)",
+    "summary_ko": "서드파티 SDK 트래킹 차단(MIT).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "privacy_security_ux"
+    ],
+    "notes": "Privacy; app-dev library rather than tweak.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/upbit/iOS_3rdTrackingBlocker",
+      "owner": "upbit",
+      "description": "第三方SDK反跟踪插件，可以查看或屏蔽第三方SDK的上报",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 16,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2015-10-11T01:50:29Z",
+      "created_at": "2014-12-30T13:40:57Z",
+      "default_branch": "master",
+      "size_kb": 176,
+      "topics": [
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "5a4e3b346536f9eb24196201dfdc818951b6aae4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 83
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.zzz.3rdtrackingblocker"
+      ],
+      "theos_targets": [
+        "iphone::8.4"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "8.4"
+      ],
+      "archs": [
+        "arm64",
+        "armv7",
+        "armv7s"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "MTA4QCConfig",
+      "MTAConfig",
+      "MTAWXOConfig",
+      "MobClickApp",
+      "MobClickSession"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "phone_messages"
+    ],
+    "category_scores": {
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

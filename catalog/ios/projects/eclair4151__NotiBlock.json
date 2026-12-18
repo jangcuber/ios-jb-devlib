@@ -1,0 +1,147 @@
+{
+  "id": "eclair4151/NotiBlock",
+  "platform": "ios",
+  "curated": {
+    "name": "NotiBlock",
+    "tier": "reference-only",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "Notification blocking/filtering by content, app, schedule with mute or hard-clear; BBServer-level (iOS 11-14). No license.",
+    "summary_ko": "내용·앱·일정 기반 알림 차단/필터(무음 또는 완전 삭제), BBServer 단계 처리 (iOS 11-14). 라이선스 없음.",
+    "categories": [
+      "notifications"
+    ],
+    "ios_min": "11.0",
+    "ios_max": "14.4",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.shemeshapps.notiblock"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common",
+      "preferenceloader",
+      "applist"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-NOTIFICATIONS-NOTIBLOCK-FILTER-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "46ff8b64cd070715116fb578a52623dbfb757bfa"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/eclair4151/NotiBlock",
+      "owner": "eclair4151",
+      "description": "An iOS jailbreak tweak to write custom filters to block notifications",
+      "language": "Objective-C",
+      "license": "NONE",
+      "stars": 54,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-11-26T21:02:17Z",
+      "created_at": "2020-06-02T02:01:42Z",
+      "default_branch": "master",
+      "size_kb": 2188,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "jailbreak-tweak",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "46ff8b64cd070715116fb578a52623dbfb757bfa",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 344,
+      "Header": 232,
+      "Objective-C": 1266
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.shemeshapps.notiblock"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "applist",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AppList",
+      "Cephei",
+      "CepheiPrefs",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "BBServer",
+      "NCNotificationShortLookViewController",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "notifications",
+      "springboard",
+      "files_packages",
+      "app_settings",
+      "battery_charging",
+      "system_utility"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "notifications": 5,
+      "app_settings": 1,
+      "battery_charging": 1,
+      "files_packages": 2,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

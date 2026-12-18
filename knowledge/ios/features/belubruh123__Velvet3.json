@@ -1,0 +1,362 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-VELVET3-BANNER-001",
+    "name_ko": "알림 배너 색상·모서리·테두리·그림자·강조선 스타일링 (앱별)",
+    "name_en": "Per-app notification banner styling (colour, corners, border, shadow, accent line)",
+    "category": "notifications",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "알림 배너 꾸미기",
+      "알림 색상",
+      "알림 모서리",
+      "notification banner style",
+      "NCNotificationShortLookViewController",
+      "viewForPreview",
+      "MTMaterialView",
+      "sectionIdentifier",
+      "notification corner radius",
+      "알림 테두리"
+    ],
+    "summary": "NCNotificationShortLookViewController -viewDidLoad inserts a 'velvetView' (%property) directly above the MTMaterialView blur found via -backgroundMaterialView or a descendant search. -viewDidLayoutSubviews calls %new -velvetUpdateStyle, which resolves per-app settings by notificationRequest.sectionIdentifier, applies corner radius (continuous curve) to material, overlay, preview view and stack-dimming view, then Velvet3Colorizer colours background/border/shadow/accent line/title/message/date. Colours of type 'icon' come from the app icon (prominentIcon/subordinateIcon on iOS 15/16, UIImageView inside NCBadgedIconView on iOS 18) via ColorDetection. All private access goes through VLTSafePerform/VLTIvar which return nil instead of throwing.",
+    "call_flow": "NCNotificationShortLookViewController -viewDidLoad -> insert velvetView above MTMaterialView -> -viewDidLayoutSubviews -> velvetUpdateStyle -> VLTApplyCorners + Velvet3Colorizer color*(…)",
+    "project": "belubruh123/Velvet3",
+    "commit": "352267e108ff059869228396c1f0be20fd2dd251",
+    "files": [
+      {
+        "path": "src/Tweak.x",
+        "lines": "1-92",
+        "role": "version-tolerant accessors (material, content view, icon, dimming)"
+      },
+      {
+        "path": "src/Tweak.x",
+        "lines": "159-285",
+        "role": "ShortLook group"
+      },
+      {
+        "path": "src/Velvet3Colorizer.m",
+        "lines": "1-246",
+        "role": "colouring helpers"
+      }
+    ],
+    "classes": [
+      "NCNotificationShortLookViewController",
+      "MTMaterialView",
+      "NCNotificationSeamlessContentView",
+      "NCBadgedIconView",
+      "NCNotificationRequest"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-viewDidLayoutSubviews",
+      "-viewDidAppear:",
+      "-viewForPreview",
+      "-backgroundMaterialView",
+      "-notificationRequest",
+      "-sectionIdentifier",
+      "-prominentIcon"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsUIKit",
+      "MaterialKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Velvet3PrefsManager (NSUserDefaults suite com.belubruh123.velvet3, migrated from com.tallplay.velvet3) with per-app keys (settingForKey:withIdentifier: by sectionIdentifier); changes post in-process NSNotification com.belubruh123.velvet3/updateStyle which every hooked view observes.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "18.x",
+      "notes": "control Depends firmware (>= 15.0) and Tag compatible::ios15..ios18; runtime gate @available(iOS 15) in VLTShouldLoad; SYSTEM_VERSION_LESS_THAN(16.0/17.0) branches in Tweak.x.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Velvet 2 (c) NoisyFlake; ColorDetection.m (c) Ole Krause-Sparmann, MIT). Keep notices.",
+    "reuse_value": 5,
+    "disable_method": "Settings toggle 'enabled' (checked in %ctor, needs respring); or create /var/mobile/Library/Preferences/com.belubruh123.velvet3.disabled (kill switch file) from Filza; uninstall deb.",
+    "test_method": "Send a test notification (e.g. Reminders); banner shows the configured border/background; change a setting and the visible banner restyles via updateStyle.",
+    "known_issues": "iOS 18 removed prominentIcon (handled by fallback). Arm64-only build in Makefile (ARCHS reassigned to arm64).",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-CUCU-BANNER-001",
+      "IOS-NOTIFICATIONS-LSRESTORE-TOPDOWN-006"
+    ],
+    "comparison": "Most version-tolerant banner styling found (nil-safe ivar/selector access, class-existence gated %init, iOS 15-18). cucu (iOS 13-14) hooks NCNotificationShortLookView directly with no fallbacks.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-VELVET3-SUMMARY-002",
+    "name_ko": "예약 요약/집중 요약 플래터 스타일링 및 앱 아이콘 숨기기",
+    "name_en": "Style notification summary platter and toggle app icon in notification content",
+    "category": "notifications",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "알림 요약",
+      "예약 요약",
+      "notification summary",
+      "NCNotificationSummaryPlatterView",
+      "NCNotificationSeamlessContentView",
+      "badgedIconView",
+      "hide notification icon",
+      "알림 아이콘 숨기기"
+    ],
+    "summary": "NCNotificationSummaryPlatterView -didMoveToWindow inserts an overlay above its MTMaterialView once (observer registered once via a BOOL %property to avoid duplicate observers) and -layoutSubviews restyles with a fixed identifier. NCNotificationSeamlessContentView -layoutSubviews resolves the owning controller via -_viewControllerForAncestor and toggles badgedIconView visibility, shifting title/message/footer labels.",
+    "call_flow": "NCNotificationSummaryPlatterView -layoutSubviews -> velvetUpdateStyle (corners, colours on summaryTitleLabel/summaryLabel); NCNotificationSeamlessContentView -layoutSubviews -> toggleAppIconVisibility",
+    "project": "belubruh123/Velvet3",
+    "commit": "352267e108ff059869228396c1f0be20fd2dd251",
+    "files": [
+      {
+        "path": "src/Tweak.x",
+        "lines": "287-399",
+        "role": "SummaryPlatter + ContentView groups"
+      }
+    ],
+    "classes": [
+      "NCNotificationSummaryPlatterView",
+      "NCNotificationSeamlessContentView",
+      "PLPlatterView"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-layoutSubviews",
+      "-_viewControllerForAncestor"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsUIKit",
+      "MaterialKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Velvet3PrefsManager (NSUserDefaults suite com.belubruh123.velvet3, migrated from com.tallplay.velvet3) with per-app keys (settingForKey:withIdentifier: by sectionIdentifier); changes post in-process NSNotification com.belubruh123.velvet3/updateStyle which every hooked view observes.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "18.x",
+      "notes": "control Depends firmware (>= 15.0) and Tag compatible::ios15..ios18; runtime gate @available(iOS 15) in VLTShouldLoad; SYSTEM_VERSION_LESS_THAN(16.0/17.0) branches in Tweak.x.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Velvet 2 (c) NoisyFlake; ColorDetection.m (c) Ole Krause-Sparmann, MIT). Keep notices.",
+    "reuse_value": 3,
+    "disable_method": "Settings toggle 'enabled' (checked in %ctor, needs respring); or create /var/mobile/Library/Preferences/com.belubruh123.velvet3.disabled (kill switch file) from Filza; uninstall deb.",
+    "test_method": "Enable Scheduled Summary and wait for delivery; check platter style.",
+    "known_issues": null,
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-VELVET3-RECYCLE-003",
+    "name_ko": "알림 목록 뷰 재활용 비활성화 (iOS 15/16 색상 잔상 방지)",
+    "name_en": "Disable notification list view recycling on iOS 15/16",
+    "category": "notifications",
+    "subcategories": [
+      "debugging"
+    ],
+    "keywords": [
+      "알림 재활용",
+      "알림 색 잔상",
+      "view recycling",
+      "NCNotificationListView",
+      "recycleVisibleViews",
+      "_recycleViewIfNecessary",
+      "stacked notifications",
+      "알림 스택"
+    ],
+    "summary": "Stubs -[NCNotificationListView recycleVisibleViews] and -_recycleViewIfNecessary:(withDataSource:) with empty bodies (no %orig) so stacked notifications don't inherit a recycled neighbour's custom colours. Gated to iOS < 17 because it leaks views and Apple rewrote the list; elsewhere restyling on every layout pass is relied on.",
+    "call_flow": "%ctor: SYSTEM_VERSION_LESS_THAN(17.0) -> %init(ListRecycleFix) -> recycle methods become no-ops",
+    "project": "belubruh123/Velvet3",
+    "commit": "352267e108ff059869228396c1f0be20fd2dd251",
+    "files": [
+      {
+        "path": "src/Tweak.x",
+        "lines": "401-416",
+        "role": "ListRecycleFix"
+      },
+      {
+        "path": "src/Tweak.x",
+        "lines": "459-472",
+        "role": "gated init"
+      }
+    ],
+    "classes": [
+      "NCNotificationListView"
+    ],
+    "methods": [
+      "-recycleVisibleViews",
+      "-_recycleViewIfNecessary:",
+      "-_recycleViewIfNecessary:withDataSource:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsUIKit",
+      "MaterialKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Velvet3PrefsManager (NSUserDefaults suite com.belubruh123.velvet3, migrated from com.tallplay.velvet3) with per-app keys (settingForKey:withIdentifier: by sectionIdentifier); changes post in-process NSNotification com.belubruh123.velvet3/updateStyle which every hooked view observes.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "18.x",
+      "notes": "control Depends firmware (>= 15.0) and Tag compatible::ios15..ios18; runtime gate @available(iOS 15) in VLTShouldLoad; SYSTEM_VERSION_LESS_THAN(16.0/17.0) branches in Tweak.x.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Velvet 2 (c) NoisyFlake; ColorDetection.m (c) Ole Krause-Sparmann, MIT). Keep notices.",
+    "reuse_value": 2,
+    "disable_method": "Settings toggle 'enabled' (checked in %ctor, needs respring); or create /var/mobile/Library/Preferences/com.belubruh123.velvet3.disabled (kill switch file) from Filza; uninstall deb.",
+    "test_method": null,
+    "known_issues": "Leaks views by design; documented as blunt tool.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEBUGGING-VELVET3-WATCHDOG-004",
+    "name_ko": "크래시 루프 감시(워치독)·킬스위치 파일·런타임 구조 덤프",
+    "name_en": "Crash-loop watchdog, kill-switch file and runtime recon dump for SpringBoard tweaks",
+    "category": "debugging",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "크래시 루프 방지",
+      "안전 모드 방지",
+      "킬 스위치",
+      "crash watchdog",
+      "kill switch",
+      "safe mode",
+      "class dump at runtime",
+      "VLTShouldLoad",
+      "ivar safe access"
+    ],
+    "summary": "VLTShouldLoad: (1) if /var/mobile/Library/Preferences/com.belubruh123.velvet3.disabled exists, don't hook; (2) iOS < 15 gate; (3) increments a launch counter file and self-disables after 3 loads that never reached the reset, which VLTArmWatchdogReset writes after SpringBoard survives 20 s. A recon mode dumps class availability, ivars and view trees (VLTReconDump*) to a capped file and can run with no hooks installed. VLTIvar/VLTSafePerform/VLTDescendantOfClass give nil instead of exceptions.",
+    "call_flow": "%ctor -> VLTShouldLoad (kill switch, version, counter++) -> %init groups -> dispatch_after 20s -> counter=0",
+    "project": "belubruh123/Velvet3",
+    "commit": "352267e108ff059869228396c1f0be20fd2dd251",
+    "files": [
+      {
+        "path": "src/VLTRuntime.m",
+        "lines": "1-210",
+        "role": "paths, ivar helpers, corners, watchdog"
+      },
+      {
+        "path": "src/VLTRuntime.m",
+        "lines": "209-406",
+        "role": "recon dump"
+      },
+      {
+        "path": "src/Tweak.x",
+        "lines": "418-479",
+        "role": "%ctor usage"
+      }
+    ],
+    "classes": [
+      "NSFileManager"
+    ],
+    "methods": [
+      "-fileExistsAtPath:"
+    ],
+    "functions": [
+      "VLTShouldLoad",
+      "VLTArmWatchdogReset",
+      "VLTIvar",
+      "VLTSafePerform",
+      "class_getInstanceVariable",
+      "object_getIvar",
+      "dispatch_after"
+    ],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsUIKit",
+      "MaterialKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Velvet3PrefsManager (NSUserDefaults suite com.belubruh123.velvet3, migrated from com.tallplay.velvet3) with per-app keys (settingForKey:withIdentifier: by sectionIdentifier); changes post in-process NSNotification com.belubruh123.velvet3/updateStyle which every hooked view observes.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "18.x",
+      "notes": "control Depends firmware (>= 15.0) and Tag compatible::ios15..ios18; runtime gate @available(iOS 15) in VLTShouldLoad; SYSTEM_VERSION_LESS_THAN(16.0/17.0) branches in Tweak.x.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Velvet 2 (c) NoisyFlake; ColorDetection.m (c) Ole Krause-Sparmann, MIT). Keep notices.",
+    "reuse_value": 5,
+    "disable_method": "Settings toggle 'enabled' (checked in %ctor, needs respring); or create /var/mobile/Library/Preferences/com.belubruh123.velvet3.disabled (kill switch file) from Filza; uninstall deb.",
+    "test_method": "Create the .disabled file and respring: banners are stock. Delete it to re-enable.",
+    "known_issues": "Counter written to /var/mobile/Library/Preferences (not jbroot-relative).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

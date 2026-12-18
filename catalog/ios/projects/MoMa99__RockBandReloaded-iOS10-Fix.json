@@ -1,0 +1,107 @@
+{
+  "id": "MoMa99/RockBandReloaded-iOS10-Fix",
+  "platform": "ios",
+  "curated": {
+    "name": "RockBandReloaded-iOS10-Fix",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "summary": "Rock Band Reloaded (iPad, iOS 10.3.3): suppresses the 'Missing Authentication Token' alert; does not restore online auth.",
+    "summary_ko": "Rock Band Reloaded의 인증 토큰 누락 경고창 억제 (온라인 인증 복원 안 함).",
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "Game-scoped UI workaround; out of scope.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/MoMa99/RockBandReloaded-iOS10-Fix",
+      "owner": "MoMa99",
+      "description": "Jailbreak tweak fixing the white-box authentication alert in Rock Band Reloaded for iPad on iOS 10.3.3.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-17T11:02:51Z",
+      "created_at": "2026-11-17T10:51:45Z",
+      "default_branch": "main",
+      "size_kb": 17,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "4ed378a1354099e93b3ec235dc888fcea5a11e07",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 57
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.local.rbalertbypass"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.ea.rockband2.ipad.inc"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UIAlertView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "display",
+      "audio_media",
+      "files_packages",
+      "ipados",
+      "connectivity",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "display": 1,
+      "audio_media": 1,
+      "files_packages": 1,
+      "ipados": 1,
+      "connectivity": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "id": "IOS-GESTURES-TOUCHVIZ-SYSTEMTOUCHES-001",
+    "name_ko": "SpringBoard에서 모든 화면 터치 가로채기 (_UISystemGestureWindow sendEvent:) → 터치 시각화, 녹화 중에만 표시",
+    "name_en": "Observe every touch on screen from SpringBoard via _UISystemGestureWindow sendEvent: (touch visualizer, recording-aware)",
+    "category": "gestures",
+    "subcategories": [
+      "debugging",
+      "display"
+    ],
+    "keywords": [
+      "show touches",
+      "터치 표시",
+      "터치 시각화",
+      "화면 녹화 터치",
+      "_UISystemGestureWindow sendEvent",
+      "system gesture touch stream",
+      "__UISystemGestureManager _dispatchModeForExternalGestureCompletion",
+      "UIWindowScene touchVisualizerEnabled",
+      "UIScreen isCaptured",
+      "RPScreenRecorder broadcast",
+      "SBReachabilityManager addObserver",
+      "MGCopyAnswer HomeButtonType"
+    ],
+    "summary": "Uses UIKit's built-in touch visualizer (UIWindowScene touchVisualizerWindow / touchVisualizerEnabled, LNTouchVisualizer port) on SpringBoard's scene (picked in -[UIWindowScene _delegate_windowDidBecomeVisible:], ignoring Dynamic Island scenes). Hooks -[_UISystemGestureWindow sendEvent:] - SpringBoard's system gesture window receives the touch stream for the whole display - and forwards touch events to the visualizer window. On real home-button devices (MGCopyAnswer HomeButtonType==1) it hooks __UISystemGestureManager _dispatchModeForExternalGestureCompletion to keep the stream flowing (mode 1 -> 2). Enables only while recording (UIScreen isCaptured, UIScreenCapturedDidChangeNotification), disabled while broadcasting (RPScreenRecorder/RPBroadcastController hooks) or in reachability (SBReachabilityObserver).",
+    "call_flow": "touch anywhere -> -[_UISystemGestureWindow sendEvent:] (SpringBoard) -> IsEnabled() -> [touchVisualizerWindow sendTouchEvent:]",
+    "project": "owngoal-dev/Touch-Viz",
+    "commit": "1b536314d4b10fbb7949f0a532671c6c0c98a29e",
+    "files": [
+      {
+        "path": "TouchViz.xm",
+        "lines": "86-150",
+        "role": "device + state helpers"
+      },
+      {
+        "path": "TouchViz.xm",
+        "lines": "338-400",
+        "role": "ReplayKit broadcast hooks"
+      },
+      {
+        "path": "TouchViz.xm",
+        "lines": "401-507",
+        "role": "scene setup, system gesture window, ctor"
+      },
+      {
+        "path": "LNTouchVisualizer/Private/LNTouchVisualizerWindow.m",
+        "lines": "1-545",
+        "role": "visualizer window"
+      }
+    ],
+    "classes": [
+      "_UISystemGestureWindow",
+      "__UISystemGestureManager",
+      "UIWindowScene",
+      "SBReachabilityManager",
+      "RPScreenRecorder",
+      "RPBroadcastController"
+    ],
+    "methods": [
+      "-sendEvent:",
+      "-_dispatchModeForExternalGestureCompletion",
+      "-_delegate_windowDidBecomeVisible:",
+      "-touchVisualizerWindow",
+      "-setTouchVisualizerEnabled:",
+      "-addObserver:",
+      "-startSystemBroadcastWithHandler:"
+    ],
+    "functions": [
+      "MGCopyAnswer",
+      "notify_register_dispatch"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "ReplayKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Swift prefs bundle; Darwin notify reload.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 15.0; Makefile has rootless/roothide branches."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: keep copyright notice.",
+    "reuse_value": 5,
+    "disable_method": "Prefs toggle; uninstall.",
+    "test_method": "Start screen recording: touch circles visible over apps.",
+    "known_issues": "Only touches that reach the system gesture window stream (dispatch-mode hook needed on home-button devices).",
+    "alternatives": [
+      "IOS-STATUSBAR-TRIGGR-RELAYTAP-001",
+      "IOS-GESTURES-TRIGGR-EDGE-020"
+    ],
+    "comparison": "_UISystemGestureWindow sendEvent: gives SpringBoard a passive copy of all touches - useful for global gesture triggers without injecting into apps; Triggr instead uses system edge recognizers and in-app relays. Passive observation cannot consume touches.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

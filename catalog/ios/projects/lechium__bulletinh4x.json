@@ -1,0 +1,123 @@
+{
+  "id": "lechium/bulletinh4x",
+  "platform": "ios",
+  "curated": {
+    "name": "bulletinh4x",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "summary": "tvOS: show PineBoard system bulletins from any process via NSDistributedNotificationCenter payloads.",
+    "summary_ko": "tvOS: 분산 알림 페이로드로 PineBoard 시스템 배너 표시. iOS 직접 사용 불가.",
+    "categories": [
+      "notifications"
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.nito.bulletinh4x"
+    ],
+    "buildable": "unknown",
+    "notes": "tvOS-only; kept for the IPC-to-bulletin pattern.",
+    "features": [
+      "IOS-NOTIFICATIONS-BULLETINH4X-CRAFT-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "03ea75de559cb2ebf11314c27de871ae73944242"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/lechium/bulletinh4x",
+      "owner": "lechium",
+      "description": "Tweak to craft Bulletins for notifications on jailbroken tvOS",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 7,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-02-07T06:19:41Z",
+      "created_at": "2019-08-31T06:35:30Z",
+      "default_branch": "master",
+      "size_kb": 9,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "03ea75de559cb2ebf11314c27de871ae73944242",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 284
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [
+        "appletv"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "appletvos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.PineBoard",
+        "com.apple.TVSystemBulletinService"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "PBApplication",
+      "PBContentPresentingContainmentViewController",
+      "PBDialogManager",
+      "PBUserNotificationViewControllerAlert",
+      "PineBoard"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 18,
+    "categories_auto": [
+      "notifications",
+      "homescreen",
+      "display",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "notifications": 2,
+      "display": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-SHRINKTIME-SCALE-001",
+    "name_ko": "잠금화면 시계 크기 축소 (가장 큰 라벨 찾아 transform)",
+    "name_en": "Shrink lock screen clock by scaling the largest label",
+    "category": "lockscreen",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "시계 축소",
+      "잠금화면 시계 크기",
+      "shrink clock",
+      "clock scale",
+      "CSProminentDisplayView",
+      "CGAffineTransformMakeScale",
+      "largest label",
+      "iOS 16 lock screen"
+    ],
+    "summary": "CSProminentDisplayView -layoutSubviews walks its subview tree (iterative stack) for the visible UILabel with the largest font, assumed to be the time, and applies CGAffineTransformMakeScale(0.78) once (flagged via associated object).",
+    "call_flow": "CSProminentDisplayView -layoutSubviews -> %orig -> YKFindLargestVisibleLabel -> label.transform = scale(0.78)",
+    "project": "FutabaYuiko/ShrinkTime",
+    "commit": "25a518d15f72786dab5a471bc4544556296b0fa4",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-72",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "CSProminentDisplayView"
+    ],
+    "methods": [
+      "-layoutSubviews"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "notes": "control: 'Minimal lock screen clock tweak for iOS 16'. No gates.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT, 72-line file.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall the deb.",
+    "test_method": "Lock device: clock appears ~78% size.",
+    "known_issues": "Heuristic label search; on iOS 16 the visible clock is rendered through a vibrancy portal (labels at alpha 0, per LockScreenRestore comments), so the alpha>0.01 filter may pick another label; the one-time flag never re-applies if the system resets the transform.",
+    "alternatives": [
+      "IOS-LOCKSCREEN-LSTIMESEC-SCALE-002",
+      "IOS-LOCKSCREEN-LSRESTORE-CLOCK-001"
+    ],
+    "comparison": "Least robust of the clock-size approaches (heuristic + transform). Prefer font replacement (LSTimeSeconds) or setFrame substitution (LockScreenRestore).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

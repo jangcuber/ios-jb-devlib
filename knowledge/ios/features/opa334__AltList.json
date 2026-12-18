@@ -1,0 +1,536 @@
+[
+  {
+    "id": "IOS-APPSETTINGS-ALTLIST-SINGLESEL-001",
+    "name_ko": "AltList 앱 하나 선택 목록 (ATLApplicationListSelectionController)",
+    "name_en": "AltList ATLApplicationListSelectionController single-app picker specifier",
+    "category": "app_settings",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "ATLApplicationListSelectionController",
+      "ATLApplicationSelectionCell",
+      "앱 선택",
+      "app picker",
+      "앱 목록 설정",
+      "PSLinkListCell detail",
+      "choose application",
+      "AltList",
+      "AppList alternative"
+    ],
+    "summary": "Used as `detail` of a PSLinkListCell. loadPreferences reads the selected bundle id through the parent specifier's getter (atl_performGetter, falls back to target/getter ivars on old iOS) or the `default` key; cells are checkmarked when their applicationIdentifier matches; didSelectRow updates checkmarks and saves via the specifier setter (so it lands in the `defaults` domain under `key`). viewWillDisappear reloads the parent specifier so ATLApplicationSelectionCell shows the app name.",
+    "call_flow": "Root.plist PSLinkListCell(detail=ATLApplicationListSelectionController, defaults, key, sections) -> loadPreferences(atl_performGetter) -> didSelectRowAtIndexPath -> savePreferences(atl_performSetterWithValue:) -> parent reloadSpecifier",
+    "project": "opa334/AltList",
+    "commit": "9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7",
+    "files": [
+      {
+        "path": "ATLApplicationListSelectionController.m",
+        "lines": "1-77",
+        "role": "selection logic"
+      },
+      {
+        "path": "PSSpecifier+AltList.m",
+        "lines": "1-85",
+        "role": "getter/setter compatibility"
+      }
+    ],
+    "classes": [
+      "ATLApplicationListSelectionController",
+      "ATLApplicationSelectionCell",
+      "PSSpecifier",
+      "PSTableCell"
+    ],
+    "methods": [
+      "-loadPreferences",
+      "-savePreferences",
+      "-tableView:didSelectRowAtIndexPath:",
+      "-atl_performGetter",
+      "-atl_performSetterWithValue:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Preferences",
+      "MobileCoreServices",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences",
+      "any app hosting PSListControllers"
+    ],
+    "prefs": "Stored by the parent controller's setPreferenceValue:specifier: into `defaults` domain/`key` (string bundle id).",
+    "ios_versions": {
+      "min": "7.0",
+      "max": null,
+      "notes": "Makefile: rootful TARGET iphone:clang:14.5:7.0, rootless TARGET iphone:clang:16.5:15.0; control Depends firmware (>=7.0); README 'Supports iOS 7 and up'. Code has iOS 7 (applicationIdentifier) and iOS 14 (correspondingApplicationRecord appTags) branches.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "com.opa334.altlist",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt freely with copyright notice. Usually consumed as a framework dependency (com.opa334.altlist).",
+    "reuse_value": 5,
+    "disable_method": "UI only.",
+    "test_method": "Add the README example dict to Root.plist; pick an app; `hbprefs read <domain> <key>` shows the bundle id.",
+    "known_issues": "Value is saved immediately on tap; PostNotification of the specifier fires through the parent's setter.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-APPSETTINGS-ALTLIST-MULTISEL-002",
+    "name_ko": "AltList 앱별 스위치 목록 (ATLApplicationListMultiSelectionController)",
+    "name_en": "AltList ATLApplicationListMultiSelectionController per-app switch list",
+    "category": "app_settings",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "ATLApplicationListMultiSelectionController",
+      "defaultApplicationSwitchValue",
+      "앱별 켜기 끄기",
+      "per-app toggle",
+      "블랙리스트 앱",
+      "whitelist apps",
+      "enabled apps array",
+      "AltList"
+    ],
+    "summary": "Detail controller that shows every app with a PSSwitchCell. The stored value is an NSArray of bundle ids that differ from defaultApplicationSwitchValue (i.e. enabled apps when default NO, disabled apps when default YES). setApplicationEnabled:specifier: adds/removes the id in an NSMutableSet and immediately writes allObjects via the parent specifier setter; readApplicationEnabled: inverts accordingly.",
+    "call_flow": "PSLinkListCell(detail=ATLApplicationListMultiSelectionController) -> per-app PSSwitchCell get=readApplicationEnabled: set=setApplicationEnabled:specifier: -> _selectedApplications -> savePreferences -> parent setter (array)",
+    "project": "opa334/AltList",
+    "commit": "9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7",
+    "files": [
+      {
+        "path": "ATLApplicationListMultiSelectionController.m",
+        "lines": "1-87",
+        "role": "switch list"
+      }
+    ],
+    "classes": [
+      "ATLApplicationListMultiSelectionController"
+    ],
+    "methods": [
+      "-setApplicationEnabled:specifier:",
+      "-readApplicationEnabled:",
+      "-cellTypeForApplicationCells",
+      "-prepareForPopulatingSections"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Preferences",
+      "MobileCoreServices",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences",
+      "any app hosting PSListControllers"
+    ],
+    "prefs": "NSArray<NSString*> of bundle ids in `defaults`/`key`; tweak checks [array containsObject:NSBundle.mainBundle.bundleIdentifier].",
+    "ios_versions": {
+      "min": "7.0",
+      "max": null,
+      "notes": "Makefile: rootful TARGET iphone:clang:14.5:7.0, rootless TARGET iphone:clang:16.5:15.0; control Depends firmware (>=7.0); README 'Supports iOS 7 and up'. Code has iOS 7 (applicationIdentifier) and iOS 14 (correspondingApplicationRecord appTags) branches.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "com.opa334.altlist",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt freely with copyright notice. Usually consumed as a framework dependency (com.opa334.altlist).",
+    "reuse_value": 5,
+    "disable_method": "UI only.",
+    "test_method": "Toggle 2 apps; read the array; in the tweak's %ctor gate %init on membership.",
+    "known_issues": "Semantics flip with defaultApplicationSwitchValue — the tweak must use the same default.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-APPSETTINGS-ALTLIST-SUBCTRL-003",
+    "name_ko": "AltList 앱별 하위 설정 페이지 (ATLApplicationListSubcontrollerController)",
+    "name_en": "AltList per-app sub-page (ATLApplicationListSubcontrollerController + ATLApplicationListSubcontroller)",
+    "category": "app_settings",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "ATLApplicationListSubcontrollerController",
+      "ATLApplicationListSubcontroller",
+      "subcontrollerClass",
+      "앱별 세부 설정",
+      "per-app settings page",
+      "previewStringForApplicationWithIdentifier",
+      "applicationID"
+    ],
+    "summary": "Shows apps as PSLinkListCells whose detailControllerClass is the plist's subcontrollerClass. ATLApplicationListSubcontroller subclasses get applicationID from the specifier's applicationIdentifier property and the app name as title, and reload the parent specifier on disappear so a preview string (override previewStringForApplicationWithIdentifier: in a subclass) refreshes.",
+    "call_flow": "PSLinkListCell(detail=ATLApplicationListSubcontrollerController, subcontrollerClass=MyAppPage) -> per-app link -> MyAppPage(ATLApplicationListSubcontroller).setSpecifier -> self.applicationID -> own specifiers keyed by app id",
+    "project": "opa334/AltList",
+    "commit": "9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7",
+    "files": [
+      {
+        "path": "ATLApplicationListSubcontrollerController.m",
+        "lines": "1-43",
+        "role": "link cells"
+      },
+      {
+        "path": "ATLApplicationListSubcontroller.m",
+        "lines": "1-33",
+        "role": "sub-page base"
+      }
+    ],
+    "classes": [
+      "ATLApplicationListSubcontrollerController",
+      "ATLApplicationListSubcontroller"
+    ],
+    "methods": [
+      "-previewStringForApplicationWithIdentifier:",
+      "-detailControllerClassForSpecifierOfApplicationProxy:",
+      "-setSpecifier:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Preferences",
+      "MobileCoreServices",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences",
+      "any app hosting PSListControllers"
+    ],
+    "prefs": "Sub-page handles its own storage (e.g. dictionary keyed by bundle id); see Choicy per README.",
+    "ios_versions": {
+      "min": "7.0",
+      "max": null,
+      "notes": "Makefile: rootful TARGET iphone:clang:14.5:7.0, rootless TARGET iphone:clang:16.5:15.0; control Depends firmware (>=7.0); README 'Supports iOS 7 and up'. Code has iOS 7 (applicationIdentifier) and iOS 14 (correspondingApplicationRecord appTags) branches.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "com.opa334.altlist",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt freely with copyright notice. Usually consumed as a framework dependency (com.opa334.altlist).",
+    "reuse_value": 4,
+    "disable_method": "UI only.",
+    "test_method": "Create MyAppPage subclass with a switch keyed '<appID>_enabled'.",
+    "known_issues": "Preview strings require subclassing the list controller.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-APPSETTINGS-ALTLIST-APPENUM-004",
+    "name_ko": "SpringBoard 없이 설치 앱 목록·숨김 앱 판별 (LSApplicationWorkspace 카테고리)",
+    "name_en": "Enumerate installed apps and classify system/user/hidden without SpringBoard (LSApplicationProxy+AltList)",
+    "category": "app_settings",
+    "subcategories": [
+      "app_dev"
+    ],
+    "keywords": [
+      "LSApplicationWorkspace",
+      "enumerateApplicationsOfType:block:",
+      "atl_allInstalledApplications",
+      "atl_isHidden",
+      "SBAppTags hidden",
+      "설치된 앱 목록",
+      "숨김 앱",
+      "atl_fastDisplayName",
+      "LSApplicationProxy",
+      "ATLApplicationSection sectionPredicate"
+    ],
+    "summary": "atl_allInstalledApplications enumerates types 0 (user) and 1 (system) via enumerateApplicationsOfType:block: (fallback allInstalledApplications), refusing to run inside lsd. atl_isHidden combines appTags (and LSApplicationRecord.appTags on iOS 14 where proxy tags are empty), Info.plist SBAppTags, launchProhibited and com.apple.webapp ids. atl_fastDisplayName reads CFBundleDisplayName/CFBundleName/CFBundleExecutable from the bundle and caches into _localizedName to avoid the slow localizedName IPC (~2ms each). ATLApplicationSection filters with NSPredicates (atl_isSystemApplication, atl_isUserApplication, atl_isHidden, or custom sectionPredicate) and sorts by atl_fastDisplayName; the %ctor pre-warms names on a background queue.",
+    "call_flow": "%ctor (background) -> atl_allInstalledApplications -> atl_fastDisplayName; controller _populateSections -> ATLApplicationSection populateFromAllApplications: (NSPredicate) -> sorted",
+    "project": "opa334/AltList",
+    "commit": "9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7",
+    "files": [
+      {
+        "path": "LSApplicationProxy+AltList.m",
+        "lines": "1-183",
+        "role": "enumeration + hidden + fast name"
+      },
+      {
+        "path": "ATLApplicationSection.m",
+        "lines": "1-182",
+        "role": "section predicates"
+      },
+      {
+        "path": "AltList.x",
+        "lines": "1-22",
+        "role": "prewarm ctor"
+      }
+    ],
+    "classes": [
+      "LSApplicationWorkspace",
+      "LSApplicationProxy",
+      "LSApplicationRecord",
+      "ATLApplicationSection"
+    ],
+    "methods": [
+      "-enumerateApplicationsOfType:block:",
+      "-allInstalledApplications",
+      "-correspondingApplicationRecord",
+      "-appTags",
+      "-atl_allInstalledApplications",
+      "-atl_isHidden",
+      "-atl_fastDisplayName"
+    ],
+    "functions": [
+      "_NSGetExecutablePath"
+    ],
+    "frameworks": [
+      "Preferences",
+      "MobileCoreServices",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences",
+      "any app hosting PSListControllers"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "7.0",
+      "max": null,
+      "notes": "Makefile: rootful TARGET iphone:clang:14.5:7.0, rootless TARGET iphone:clang:16.5:15.0; control Depends firmware (>=7.0); README 'Supports iOS 7 and up'. Code has iOS 7 (applicationIdentifier) and iOS 14 (correspondingApplicationRecord appTags) branches.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "com.opa334.altlist",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt freely with copyright notice. Usually consumed as a framework dependency (com.opa334.altlist).",
+    "reuse_value": 5,
+    "disable_method": "n/a (library code).",
+    "test_method": "Log atl_allInstalledApplications count and hidden ones in a test app/tweak.",
+    "known_issues": "KVC on private _localizedName ivar; never call from lsd (guarded).",
+    "alternatives": [],
+    "comparison": "AppList (rpetrich) queried SpringBoard via RocketBootstrap IPC; AltList's LSApplicationWorkspace approach needs no SpringBoard injection and works in any process.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-APPSETTINGS-ALTLIST-BASE-005",
+    "name_ko": "앱 목록 컨트롤러 공통: 검색바, 아이콘 비동기 로딩, 설치/삭제 자동 갱신, 알파벳 인덱스",
+    "name_en": "ATLApplicationListControllerBase: search bar, async icon loading, install/uninstall auto-reload, alphabetic index",
+    "category": "app_settings",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "ATLApplicationListControllerBase",
+      "useSearchBar",
+      "UISearchController",
+      "_applicationIconImageForBundleIdentifier",
+      "앱 아이콘 비동기",
+      "applicationsDidInstall",
+      "alphabeticIndexingEnabled",
+      "앱 검색"
+    ],
+    "summary": "init registers as LSApplicationWorkspace observer (applicationsDidInstall:/applicationsDidUninstall: -> reloadApplications on main queue) and creates a background serial queue for icons. Each app specifier starts with the com.apple.WebSheet icon placeholder, then UIImage _applicationIconImageForBundleIdentifier:format:scale: is rendered off-main and the specifier reloaded if visible. Optional UISearchController (navigationItem.searchController on iOS 11+, tableHeaderView before) filters by name and optionally bundle id; sections are built from the `sections` plist array; alphabetical sectioning/index titles when only one section.",
+    "call_flow": "viewDidLoad -> _setUpSearchBar; specifiers -> _loadSectionsFromSpecifier -> _populateSections -> createSpecifierForApplicationProxy: (async icon) ; LSApplicationWorkspace observer -> reloadApplications",
+    "project": "opa334/AltList",
+    "commit": "9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7",
+    "files": [
+      {
+        "path": "ATLApplicationListControllerBase.m",
+        "lines": "14-70",
+        "role": "init/observer/search keys"
+      },
+      {
+        "path": "ATLApplicationListControllerBase.m",
+        "lines": "178-245",
+        "role": "search + sections"
+      },
+      {
+        "path": "ATLApplicationListControllerBase.m",
+        "lines": "328-420",
+        "role": "specifier creation + async icon + filtering"
+      }
+    ],
+    "classes": [
+      "ATLApplicationListControllerBase",
+      "UISearchController",
+      "LSApplicationWorkspace",
+      "UIImage"
+    ],
+    "methods": [
+      "-addObserver:",
+      "-applicationsDidInstall:",
+      "+_applicationIconImageForBundleIdentifier:format:scale:",
+      "-createSpecifierForApplicationProxy:",
+      "-updateSearchResultsForSearchController:",
+      "-reloadApplications"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Preferences",
+      "MobileCoreServices",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences",
+      "any app hosting PSListControllers"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "7.0",
+      "max": null,
+      "notes": "Makefile: rootful TARGET iphone:clang:14.5:7.0, rootless TARGET iphone:clang:16.5:15.0; control Depends firmware (>=7.0); README 'Supports iOS 7 and up'. Code has iOS 7 (applicationIdentifier) and iOS 14 (correspondingApplicationRecord appTags) branches.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "com.opa334.altlist",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt freely with copyright notice. Usually consumed as a framework dependency (com.opa334.altlist).",
+    "reuse_value": 4,
+    "disable_method": "UI only.",
+    "test_method": "Install/uninstall an app while the list is open; it refreshes.",
+    "known_issues": "Search updates reload all specifiers (fine for hundreds of apps).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-TWEAKPREFS-ALTLIST-BUNDLELESS-006",
+    "name_ko": "번들 없이 PreferenceLoader entry.plist만으로 앱 목록 설정 만들기",
+    "name_en": "Bundle-less (plist-only) app list settings via PreferenceLoader and AltList.bundle symlink",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "app_settings",
+      "settings_app"
+    ],
+    "keywords": [
+      "PreferenceLoader",
+      "entry.plist",
+      "bundleless preferences",
+      "번들 없는 설정",
+      "AltList.bundle",
+      "/Library/PreferenceLoader/Preferences",
+      "plist only settings",
+      "EXTRA_FRAMEWORKS AltList"
+    ],
+    "summary": "The framework stage step symlinks $(THEOS_PACKAGE_INSTALL_PREFIX)/Library/Frameworks/AltList.framework to /Library/PreferenceBundles/AltList.bundle, so a PreferenceLoader entry.plist can reference bundle 'AltList' and use ATL* controllers as `detail` with no compiled preference bundle. Tweaks that need code link it with `<NAME>_EXTRA_FRAMEWORKS = AltList` and rootless builds set install_name @rpath/AltList.framework/AltList.",
+    "call_flow": "/Library/PreferenceLoader/Preferences/X.plist (entry: bundle=AltList, detail=ATLApplicationListMultiSelectionController, defaults, key) -> PreferenceLoader loads AltList.bundle (symlink) -> controller",
+    "project": "opa334/AltList",
+    "commit": "9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7",
+    "files": [
+      {
+        "path": "Makefile",
+        "lines": "1-29",
+        "role": "framework build + bundle symlink"
+      },
+      {
+        "path": "AltListTestBundlelessPreferences/layout/Library/PreferenceLoader/Preferences/AltListTestBundlelessPreferences.plist",
+        "lines": "1-34",
+        "role": "plist-only example"
+      },
+      {
+        "path": "README.md",
+        "lines": "20-40",
+        "role": "integration"
+      }
+    ],
+    "classes": [
+      "ATLApplicationListMultiSelectionController",
+      "PSListController"
+    ],
+    "methods": [
+      "-specifiers"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Preferences",
+      "MobileCoreServices",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences",
+      "any app hosting PSListControllers"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "7.0",
+      "max": null,
+      "notes": "Makefile: rootful TARGET iphone:clang:14.5:7.0, rootless TARGET iphone:clang:16.5:15.0; control Depends firmware (>=7.0); README 'Supports iOS 7 and up'. Code has iOS 7 (applicationIdentifier) and iOS 14 (correspondingApplicationRecord appTags) branches.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "com.opa334.altlist",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt freely with copyright notice. Usually consumed as a framework dependency (com.opa334.altlist).",
+    "reuse_value": 4,
+    "disable_method": "Delete the entry plist.",
+    "test_method": "Drop the example plist into /var/jb/Library/PreferenceLoader/Preferences and open Settings.",
+    "known_issues": "Requires PreferenceLoader (or equivalent) to load entry plists.",
+    "alternatives": [
+      "IOS-TWEAKPREFS-TWEAKGUIDE-PREFBUNDLE-002"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

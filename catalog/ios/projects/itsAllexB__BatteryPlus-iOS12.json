@@ -1,0 +1,144 @@
+{
+  "id": "itsAllexB/BatteryPlus-iOS12",
+  "platform": "ios",
+  "curated": {
+    "summary": "Brings Low Power Mode and battery features to iOS 12 iPads.",
+    "summary_ko": "iOS 12 아이패드에 저전력 모드 등(GPL-3.0).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "battery_charging",
+      "controlcenter"
+    ],
+    "notes": "iOS 12 iPad only.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/itsAllexB/BatteryPlus-iOS12",
+      "owner": "itsAllexB",
+      "description": "iOS 12 jailbreak tweak for iPad: Low Power Mode (Settings + Control Center), Battery Health, Unplug Reminder and status bar battery colours.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-07T03:24:38Z",
+      "created_at": "2026-10-27T16:11:03Z",
+      "default_branch": "main",
+      "size_kb": 2575,
+      "topics": [
+        "ios12",
+        "ipad",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "94240f20922f1ed5785473597ed51ca70f61b5a5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 107,
+      "Logos": 802,
+      "Objective-C": 875
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.itsallexb.batteryplus"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "ControlCenterUIKit",
+      "CoreText",
+      "IOKit",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "BatteryUIController",
+      "PLModelingUtilities",
+      "SBStatusBarStateAggregator",
+      "UIStatusBarBatteryItemView",
+      "UIStatusBarForegroundStyleAttributes",
+      "UIStatusBarItem",
+      "_UIBatteryView",
+      "_UIStatusBarBatteryItem"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 23,
+    "categories_auto": [
+      "statusbar",
+      "battery_charging",
+      "photos",
+      "homescreen",
+      "controlcenter",
+      "settings_app"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 12,
+      "controlcenter": 1,
+      "battery_charging": 12,
+      "photos": 2,
+      "settings_app": 1,
+      "ipados": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

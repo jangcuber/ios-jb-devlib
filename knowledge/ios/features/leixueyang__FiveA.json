@@ -1,0 +1,83 @@
+[
+  {
+    "id": "IOS-STATUSBAR-FIVEA-NETTYPE-001",
+    "name_ko": "상태바 네트워크 종류 문자열 교체 (5G+ → 5Gᴀ), 구형 아이템·STStatusBarData·현지화 3경로 (CarPlay 포함)",
+    "name_en": "Replace the status bar network-type string (5G+ -> 5Gᴀ) via three paths: legacy item, STStatusBarData entry, localization (covers CarPlay)",
+    "category": "statusbar",
+    "subcategories": [
+      "connectivity"
+    ],
+    "keywords": [
+      "network type text",
+      "네트워크 표시 변경",
+      "5G 표시",
+      "_UIStatusBarCellularItem _stringForCellularType",
+      "STStatusBarDataCellularEntry string crossfadeString",
+      "NSBundle localizedStringForKey:value:table:",
+      "CarPlay status bar",
+      "%init conditional objc_getClass"
+    ],
+    "summary": "Three hook groups, each initialised only if its class exists: _UIStatusBarCellularItem -_stringForCellularType: (legacy path), STStatusBarDataCellularEntry -string/-crossfadeString (iOS 13+ data model) and a global NSBundle -localizedStringForKey:value:table: remap of exactly '5G+' (needed for CarPlayUI, which has its own bundle). Debug logging of '5G' lookups to locate render paths.",
+    "project": "leixueyang/FiveA",
+    "commit": "4bb35a4e492cd6483e98ede2ec8c585865fe0dd1",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-110",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "_UIStatusBarCellularItem",
+      "STStatusBarDataCellularEntry",
+      "NSBundle"
+    ],
+    "methods": [
+      "-_stringForCellularType:",
+      "-string",
+      "-crossfadeString",
+      "-localizedStringForKey:value:table:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SystemStatus",
+      "CarPlayUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "16.4",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 16.4; README says verified on 17.3.1 (developer_claim)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "On 5G+ network status bar and CarPlay show 5Gᴀ.",
+    "known_issues": "DEBUG_LOG left at 1 (NSLog up to 500 lines). Global NSBundle hook is broad.",
+    "alternatives": [
+      "IOS-STATUSBAR-WHIZ-CARRIER-001",
+      "IOS-STATUSBAR-CATE-CARRIERDATE-001",
+      "IOS-STATUSBAR-SINGLEVPN-TINT-001"
+    ],
+    "comparison": "Custom status bar text options: data entry (Whiz-Wireless _UIStatusBarDataCellularEntry setString:, FiveA STStatusBarDataCellularEntry string/crossfadeString) - affects every status bar incl. CarPlay when also combined with NSBundle localized-string remap (FiveA); legacy aggregator (cate); view text (Tappy _setText:). Entry-level hooks are the most robust on iOS 15-17; FiveA shows that CarPlay renders the network type via localization lookups, so a data-only hook misses it.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

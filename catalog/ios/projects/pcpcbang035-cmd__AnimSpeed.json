@@ -1,0 +1,111 @@
+{
+  "id": "pcpcbang035-cmd/AnimSpeed",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "System-wide animation speed-up via UIAnimationDragCoefficient.",
+    "summary_ko": "UIAnimationDragCoefficient로 시스템 애니메이션 속도 조절",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "categories": [
+      "animations"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/pcpcbang035-cmd/AnimSpeed",
+      "owner": "pcpcbang035-cmd",
+      "description": "iOS jailbreak tweak: system-wide animation speedup via UIAnimationDragCoefficient",
+      "language": "C",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-03T11:35:50Z",
+      "created_at": "2026-10-08T19:13:33Z",
+      "default_branch": "main",
+      "size_kb": 77,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "1d95a9722af7f4024bafc04021b46ac709a04345",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 159,
+      "Header": 154,
+      "C": 256
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ho.animspeed"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "springboard",
+      "multitasking",
+      "animations",
+      "tweak_prefs",
+      "folders"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "folders": 1,
+      "controlcenter": 1,
+      "multitasking": 2,
+      "animations": 2,
+      "tweak_prefs": 2,
+      "files_packages": 3,
+      "system_utility": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

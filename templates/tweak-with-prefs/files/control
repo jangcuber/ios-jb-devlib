@@ -1,0 +1,9 @@
+Package: __BUNDLE_ID__
+Name: __NAME__
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: __NAME__ - SpringBoard tweak with a settings page (devlib template tweak-with-prefs)
+Maintainer: __AUTHOR__
+Author: __AUTHOR__
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader (>= 2.2.3)

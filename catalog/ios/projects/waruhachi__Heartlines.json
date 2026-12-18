@@ -1,0 +1,173 @@
+{
+  "id": "waruhachi/Heartlines",
+  "platform": "ios",
+  "curated": {
+    "name": "Heartlines",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "Custom lock screen time/date/up-next/weather stack with artwork-based colours, auth-gated Up Next, timer lifecycle tied to cover sheet; iOS 13-16.",
+    "summary_ko": "잠금화면 시계·날짜·다음 일정·날씨 커스텀 스택, 앨범아트 색상, 인증 후 일정 표시, 커버시트 연동 타이머. iOS 13-16.",
+    "categories": [
+      "lockscreen",
+      "theming",
+      "location_time"
+    ],
+    "ios_min": "13.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "love.litten.heartlines"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common",
+      "com.mrgcgamer.libgcuniversal"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 16.5 SDK"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-LOCKSCREEN-HEARTLINES-TIMEDATE-001",
+      "IOS-LOCKSCREEN-HEARTLINES-UPNEXT-002",
+      "IOS-THEMING-HEARTLINES-ARTWORKCOLOR-003",
+      "IOS-LOCATION_TIME-HEARTLINES-WEATHER-004"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "54f80ef3258e52330754bac0dc7972d3390160a0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/waruhachi/Heartlines",
+      "owner": "waruhachi",
+      "description": "I know there's trembling in your heartlines",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-04-10T22:02:30Z",
+      "created_at": "2025-04-09T20:17:04Z",
+      "default_branch": "main",
+      "size_kb": 7581,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "54f80ef3258e52330754bac0dc7972d3390160a0",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 446,
+      "Objective-C": 1387,
+      "Logos": 1662
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "love.litten.heartlines"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootful",
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.mrgcgamer.libgcuniversal",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "EventKit",
+      "GcUniversal",
+      "MediaRemote",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CSCombinedListViewController",
+      "CSCoverSheetViewController",
+      "CSProminentDisplayView",
+      "CSTodayViewController",
+      "SBBacklightController",
+      "SBDashBoardLockScreenEnvironment",
+      "SBFLockScreenDateSubtitleDateView",
+      "SBFLockScreenDateSubtitleView",
+      "SBFLockScreenDateView",
+      "SBLockScreenManager",
+      "SBLockScreenTimerDialView",
+      "SBMediaController",
+      "SBUIController",
+      "SBUIProudLockIconView",
+      "SpringBoard",
+      "UIMorphingLabel"
+    ],
+    "hooked_class_count": 16,
+    "hook_method_count": 30,
+    "categories_auto": [
+      "lockscreen",
+      "ipados",
+      "springboard",
+      "aod",
+      "audio_media",
+      "files_packages"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "lockscreen": 18,
+      "aod": 2,
+      "notifications": 1,
+      "audio_media": 2,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "ipados": 3,
+      "system_utility": 1,
+      "app_tweaks_social": 1,
+      "location_time": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

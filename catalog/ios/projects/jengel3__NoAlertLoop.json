@@ -1,0 +1,122 @@
+{
+  "id": "jengel3/NoAlertLoop",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "NoAlertLoop",
+    "summary": "Stop infinite JS alert loops in Safari (MIT)",
+    "summary_ko": "사파리 무한 팝업 경고 방지(MIT).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "safari"
+    ],
+    "notes": "",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/jengel3/NoAlertLoop",
+      "owner": "jengel3",
+      "description": "Cydia tweak to prevent websites from creating infinite alerts",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 4,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2015-08-26T01:41:51Z",
+      "created_at": "2015-08-17T02:44:39Z",
+      "default_branch": "master",
+      "size_kb": 152,
+      "topics": [
+        "cydia",
+        "ios",
+        "ios-notifications",
+        "jailbreak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a58f25f611fb8a3d15400a69cc237b4439be5531",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 18,
+      "Logos": 118,
+      "Objective-C++": 25
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.jake0oo0.noalertloop"
+      ],
+      "theos_targets": [
+        ":clang"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.mobilesafari"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "TabDocumentWK2",
+      "UIWebView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "safari",
+      "files_packages",
+      "actions_automation",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "safari": 2,
+      "files_packages": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

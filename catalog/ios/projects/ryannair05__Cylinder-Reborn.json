@@ -1,0 +1,189 @@
+{
+  "id": "ryannair05/Cylinder-Reborn",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "Cylinder Reborn",
+    "summary": "Modern revival of Cylinder: Lua-scripted Home Screen page-scroll icon animations (cube, page fade, ...), with iOS 11-14 rootful and iOS 15+ rootless builds and launch-zoom alignment.",
+    "summary_ko": "Cylinder 부활판: Lua 스크립트 기반 홈 화면 페이지 넘김 아이콘 애니메이션(큐브, 페이드 등). iOS 11~14 rootful, iOS 15+ rootless, 앱 확대 애니메이션 위치 보정.",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "active",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "build_notes": "Rootless default TARGET iphone:clang:latest:15.0; ROOTFUL=1 needs Xcode 11 toolchain for old arm64e ABI.",
+    "verification": "source_analysis",
+    "ios_min": "11.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "11.0-14.x rootful, 15.0+ rootless",
+        "evidence": "developer_claim",
+        "source": "README / Makefile"
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "com.ryannair05.cylinder"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "animations",
+      "homescreen"
+    ],
+    "features": [
+      "IOS-ANIMATIONS-CYLREBORN-PAGESCROLL-001",
+      "IOS-ANIMATIONS-CYLREBORN-LUA-002",
+      "IOS-ANIMATIONS-CYLREBORN-LAUNCHZOOM-003"
+    ],
+    "keywords": [
+      "Cylinder",
+      "page effects",
+      "큐브 효과",
+      "페이지 애니메이션",
+      "lua"
+    ],
+    "risk": "Per-frame Lua in SpringBoard; scripts from /Library/Cylinder are executed (sandboxed denylist).",
+    "known_conflicts": "Other page-scroll effect tweaks (Barrel-like) and Home Screen layout tweaks that override iconVisibilityHandling.",
+    "related": [
+      "rweichler/cylinder"
+    ],
+    "alternatives": [
+      "rweichler/cylinder",
+      "jangcuber/PanoramaPages"
+    ],
+    "notes": "MIT, clean modern code; best reusable base for page scroll animation."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ryannair05/Cylinder-Reborn",
+      "owner": "ryannair05",
+      "description": "A reborn version of Cylinder for iOS 11 and up",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 76,
+      "forks": 12,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-22T16:32:05Z",
+      "created_at": "2021-02-14T02:47:48Z",
+      "default_branch": "master",
+      "size_kb": 2175,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "9047697343b25254179cb8d8d1677268856cdc7c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 429,
+      "Objective-C": 3019,
+      "Logos": 200
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ryannair05.cylinder"
+      ],
+      "theos_targets": [
+        "iphone:clang:13.7:11.0 iphone:clang:13.7:12.0 iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "11.0 iphone"
+      ],
+      "sdk_from_target": [
+        "13.7"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CoreGraphics",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "objc",
+      "os"
+    ],
+    "hooked_classes": [
+      "SBFluidSwitcherViewController",
+      "SBFolderView",
+      "SBIconListView",
+      "SBIconView",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "homescreen",
+      "springboard",
+      "folders",
+      "multitasking",
+      "gestures",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 4,
+      "homescreen": 5,
+      "folders": 3,
+      "gestures": 1,
+      "multitasking": 2,
+      "animations": 1,
+      "settings_app": 1,
+      "system_utility": 1,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

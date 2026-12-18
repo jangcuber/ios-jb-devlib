@@ -1,0 +1,80 @@
+[
+  {
+    "id": "IOS-SIRI_SEARCH-LSHEYSIRI-VOICETRIGGER-001",
+    "name_ko": "잠금화면 켜져 있을 때 충전 없이 '시리야' 활성화",
+    "name_en": "Enable 'Hey Siri' without charger while the lock screen is on",
+    "category": "siri_search",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "시리야 항상",
+      "충전 없이 헤이 시리",
+      "hey siri on lock screen",
+      "VTPreferences",
+      "setVoiceTriggerEnabledWhenChargerDisconnected:",
+      "SBLockScreenView startAnimating",
+      "VoiceTrigger",
+      "voice trigger"
+    ],
+    "summary": "SBLockScreenView -startAnimating (screen on, lock screen visible) calls [[VTPreferences sharedPreferences] setVoiceTriggerEnabledWhenChargerDisconnected:YES] and setVoiceTriggerEnabled:YES; -stopAnimating (screen off) turns the charger-disconnected flag back off to save battery.",
+    "call_flow": "screen on -> SBLockScreenView -startAnimating -> VTPreferences enable; screen off -> -stopAnimating -> disable",
+    "project": "noahsaso/LockScreenHeySiri",
+    "commit": "49f8a0b0260baf20618ba4e1952bca7f81fa40c5",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-46",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "SBLockScreenView",
+      "VTPreferences"
+    ],
+    "methods": [
+      "-startAnimating",
+      "-stopAnimating",
+      "+sharedPreferences",
+      "-setVoiceTriggerEnabled:",
+      "-setVoiceTriggerEnabledWhenChargerDisconnected:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "VoiceTrigger",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences com.noahsaso.lockscreenheysiri Enabled; Darwin com.noahsaso.lockscreenheysiri.prefschanged.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "SBLockScreenView is iOS 8-9 era; on those devices Hey Siri required power (setVoiceTriggerEnabledWhenChargerDisconnected).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 2,
+    "disable_method": "Prefs toggle; uninstall.",
+    "test_method": "iPhone 6 era device, unplugged: wake to lock screen and say 'Hey Siri'.",
+    "known_issues": "Writes the user's Siri preference (setVoiceTriggerEnabled:YES) persistently.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

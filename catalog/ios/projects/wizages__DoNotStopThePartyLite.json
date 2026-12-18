@@ -1,0 +1,106 @@
+{
+  "id": "wizages/DoNotStopThePartyLite",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/wizages/DoNotStopThePartyLite",
+      "owner": "wizages",
+      "description": "Open source version of DoNotStopThePartyLite",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 30,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-04-13T05:33:07Z",
+      "created_at": "2017-04-09T17:53:42Z",
+      "default_branch": "master",
+      "size_kb": 24,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NOASSERTION",
+    "license_class": "unknown",
+    "license_files": {
+      "LICENSE": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "3e12df00ee447df67bfcf549f28e3c8fa4dc9da9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 215,
+      "Logos": 388
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.golddavid.dontstoptheparty.lite"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.Music",
+        "com.apple.assertiond",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "BSLaunchdUtilities",
+      "FBProcessManager",
+      "FBSWorkspace",
+      "FBSWorkspaceClient",
+      "MPULockScreenMediaControlsViewController",
+      "SBMainSwitcherViewController",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 14,
+    "categories_auto": [
+      "springboard",
+      "audio_media",
+      "multitasking",
+      "notifications",
+      "actions_automation",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "notifications": 1,
+      "actions_automation": 1,
+      "multitasking": 2,
+      "animations": 1,
+      "audio_media": 3,
+      "system_utility": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

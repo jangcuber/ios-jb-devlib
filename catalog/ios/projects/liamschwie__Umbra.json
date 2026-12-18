@@ -1,0 +1,120 @@
+{
+  "id": "liamschwie/Umbra",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/liamschwie/Umbra",
+      "owner": "liamschwie",
+      "description": "A jailbreak tweak that hides selected conversations in Apple's Messages app behind a private inbox.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-30T19:30:38Z",
+      "created_at": "2026-09-09T22:47:41Z",
+      "default_branch": "main",
+      "size_kb": 172,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "jailbreak-tweak",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "6a5ac5cfcb2e724cfbd6ebe0b1e52bc00e59cf16",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 745,
+      "Objective-C": 92,
+      "Header": 35
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.liamschwie.umbra"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "LocalAuthentication",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CKConversationListCollectionViewController",
+      "CKConversationSearchController",
+      "CKSearchController",
+      "UIApplication"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 12,
+    "categories_auto": [
+      "phone_messages",
+      "homescreen",
+      "gestures",
+      "display",
+      "theming",
+      "siri_search"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "gestures": 1,
+      "display": 1,
+      "theming": 1,
+      "phone_messages": 7,
+      "siri_search": 1,
+      "privacy_security_ux": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "noahsaso/CleanShot",
+  "platform": "ios",
+  "curated": {
+    "summary": "Hides the status bar when taking a screenshot (legacy).",
+    "summary_ko": "스크린샷 시 상태바 제거(MIT, 구형).",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "categories": [
+      "statusbar"
+    ],
+    "notes": "Legacy.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/noahsaso/CleanShot",
+      "owner": "noahsaso",
+      "description": "Automatically remove your status bar when you take a screenshot!",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 4,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-07-05T09:05:37Z",
+      "created_at": "2014-05-28T04:28:25Z",
+      "default_branch": "master",
+      "size_kb": 44,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ec93676b90aa05e1f3d30ac64ac70542b201aa0a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 59
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.sassoty.cleanshot"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Custom"
+    ],
+    "hooked_classes": [
+      "SBScreenShotter"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "statusbar",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "statusbar": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

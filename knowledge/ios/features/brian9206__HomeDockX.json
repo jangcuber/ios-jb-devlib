@@ -1,0 +1,182 @@
+[
+  {
+    "id": "IOS-GESTURES-HOMEDOCKX-REGION-001",
+    "name_ko": "홈 제스처 영역 제한 (화면 절반/키보드 표시 중 무시) - SBHomeGesturePanGestureRecognizer",
+    "name_en": "Restrict the home gesture to a screen region / ignore while keyboard is up (SBHomeGesturePanGestureRecognizer)",
+    "category": "gestures",
+    "subcategories": [
+      "dock",
+      "keyboard"
+    ],
+    "keywords": [
+      "home gesture region",
+      "홈 제스처 영역",
+      "왼쪽 절반 독",
+      "SBHomeGesturePanGestureRecognizer touchesBegan",
+      "reset gesture",
+      "keyboard visible",
+      "activeInterfaceOrientation",
+      "제스처 충돌 해결"
+    ],
+    "summary": "Besides the BSPlatform homeButtonType=2 enabler (credited to VitaTaf), it hooks -[SBHomeGesturePanGestureRecognizer touchesBegan:withEvent:]: when an app is in front and the floating dock is enabled, a touch in the left half (portrait; inverted upside-down; all touches in landscape) calls touchesEnded:+reset to cancel the home gesture so the dock's edge-pull gets it; with 'noKeyboard' it also cancels while a KeyboardStateListener reports the keyboard visible. Skipped while the Lock Screen (SBDashBoardViewController viewWillAppear/Disappear) is active.",
+    "call_flow": "-[SBHomeGesturePanGestureRecognizer touchesBegan:withEvent:] -> region/keyboard check -> [self touchesEnded:] + [self reset] | %orig",
+    "project": "brian9206/HomeDockX",
+    "commit": "a22752377e18586941be57dbbb496a9d2d9fac07",
+    "files": [
+      {
+        "path": "src/HomeGesture.xm",
+        "lines": "1-249",
+        "role": "gesture enabler + region filter"
+      },
+      {
+        "path": "src/includes/common.h",
+        "lines": "1-28",
+        "role": "front-app / keyboard macros"
+      }
+    ],
+    "classes": [
+      "SBHomeGesturePanGestureRecognizer",
+      "BSPlatform",
+      "SBDashBoardViewController",
+      "SpringBoard",
+      "SBPressGestureRecognizer",
+      "SBHomeHardwareButton"
+    ],
+    "methods": [
+      "-touchesBegan:withEvent:",
+      "-touchesEnded:withEvent:",
+      "-reset",
+      "-homeButtonType",
+      "-activeInterfaceOrientation",
+      "-_accessibilityFrontMostApplication",
+      "-viewWillAppear:",
+      "-setAllowedPressTypes:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "HomeDockXPreference singleton (enableHomeGesture, enableDock, noKeyboard, enableInAppDock, maxSuggestion ...).",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware (>= 11.0); iOS 11-12 era SpringBoard class names (SBFloatingDockController initWithIconController:... 7 args)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "applist"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: copy with attribution. Code credits VitaTaf (GPL) and KpwnZ for the techniques; the hook code here is short and re-typed.",
+    "reuse_value": 4,
+    "disable_method": "Toggle enableHomeGesture / enableDock and respring; uninstall.",
+    "test_method": "Enable dock+gesture; in an app swipe up on left half -> dock, right half -> home.",
+    "known_issues": "Calling touchesEnded+reset inside touchesBegan is a hack; iOS 11-12 only.",
+    "alternatives": [
+      "IOS-GESTURES-HOMEGESTURE-ENABLE-001",
+      "IOS-GESTURES-HGFULL-ENABLE-001",
+      "IOS-GESTURES-NEPTUNE-FLUID-001"
+    ],
+    "comparison": "All four repos share the same core trick (BSPlatform -homeButtonType -> 2 plus feeding the real type back into the SBHome/Lock/VolumeHardwareButton initialisers and remapping the screenshot chord to Lock+Home via SBPressGestureRecognizer). Neptune (LGPL-3.0) is the most complete (also patches SBLockHardwareButton 6/8-arg initialisers, guards everything behind prefs, per-app safe-area insets); HomeGesture-Full adds per-feature prefs and colour options but depends on several prefs libs; VitaTaf/HomeGesture is the minimal reference; HomeDockX (MIT) is the only permissive one and adds touch-region filtering. All are iOS 11-13 era and rootful (iphoneos-arm); on iOS 15+ the selectors differ and these need porting. The region filter in HomeDockX is the useful extra for splitting one edge between two gestures.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DOCK-HOMEDOCKX-FLOATDOCK-002",
+    "name_ko": "아이폰에서 iPad 플로팅 독 활성화 (SBFloatingDockController)",
+    "name_en": "Enable the iPad floating dock on iPhone (SBFloatingDockController)",
+    "category": "dock",
+    "subcategories": [
+      "multitasking",
+      "gestures"
+    ],
+    "keywords": [
+      "floating dock iPhone",
+      "플로팅 독",
+      "iPad dock on iPhone",
+      "SBFloatingDockController isFloatingDockSupported",
+      "_systemGestureManagerAllowsFloatingDockGesture",
+      "edgePullGestureRecognizer",
+      "SBFloatingDockSuggestionsModel",
+      "dismiss dock home button"
+    ],
+    "summary": "+[SBFloatingDockController isFloatingDockSupported] -> YES; captures the controller instance from its initialiser; -_systemGestureManagerAllowsFloatingDockGesture decides per touch: reads the grabber tongue's edgePullGestureRecognizer location and refuses right-half pulls (left half = dock, right half = home gesture). SBFloatingDockSuggestionsModel initialiser/flags set suggestion count, recents. SBHomeHardwareButton -singlePressUp: dismisses a presented dock in apps (_dismissFloatingDockIfPresentedAnimated:completionHandler:). Home screen rotation disabled due to layout bugs.",
+    "call_flow": "+isFloatingDockSupported YES -> in-app bottom edge pull -> _systemGestureManagerAllowsFloatingDockGesture (x < w/2) -> dock",
+    "project": "brian9206/HomeDockX",
+    "commit": "a22752377e18586941be57dbbb496a9d2d9fac07",
+    "files": [
+      {
+        "path": "src/Dock.xm",
+        "lines": "1-112",
+        "role": "floating dock hooks"
+      }
+    ],
+    "classes": [
+      "SBFloatingDockController",
+      "SBFloatingDockRootViewController",
+      "SBGrabberTongue",
+      "SBFloatingDockSuggestionsModel",
+      "SBHomeHardwareButton",
+      "SpringBoard"
+    ],
+    "methods": [
+      "+isFloatingDockSupported",
+      "-_systemGestureManagerAllowsFloatingDockGesture",
+      "-edgePullGestureRecognizer",
+      "-isFloatingDockPresented",
+      "-_dismissFloatingDockIfPresentedAnimated:completionHandler:",
+      "-singlePressUp:",
+      "-homeScreenSupportsRotation"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "HomeDockXPreference singleton (enableHomeGesture, enableDock, noKeyboard, enableInAppDock, maxSuggestion ...).",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware (>= 11.0); iOS 11-12 era SpringBoard class names (SBFloatingDockController initWithIconController:... 7 args)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "applist"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT: copy with attribution. Code credits VitaTaf (GPL) and KpwnZ for the techniques; the hook code here is short and re-typed.",
+    "reuse_value": 3,
+    "disable_method": "Toggle enableHomeGesture / enableDock and respring; uninstall.",
+    "test_method": "Enable dock; in an app pull up from bottom-left: floating dock appears.",
+    "known_issues": "Home Screen rotation forced off.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

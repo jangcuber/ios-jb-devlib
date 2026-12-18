@@ -1,0 +1,154 @@
+{
+  "id": "archikqqq/TendiesLegacy",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Imports/plays Tendies, Batter and video wallpapers on iOS 15 (app + tweak).",
+    "summary_ko": "iOS 15에서 Tendies/Batter/비디오 배경화면 가져오기·재생.",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "theming"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "15.0",
+    "ios_max": "15.x",
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT; wallpaper renderer (CAML parser) could be reusable."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/archikqqq/TendiesLegacy",
+      "owner": "archikqqq",
+      "description": "Open-source jailbreak tweak for iOS 15.8.x (palera1n Rootful) to import and render Nugget (.tendies / .batter) and video wallpapers without PosterBoard.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-29T21:23:53Z",
+      "created_at": "2026-11-29T19:57:37Z",
+      "default_branch": "main",
+      "size_kb": 70,
+      "topics": [
+        "ios15",
+        "iphone6s",
+        "jailbreak",
+        "nugget",
+        "objective-c",
+        "palera1n",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ebd39d5df7876c6122f4b6c6697ec143ea6663a3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2469,
+      "Header": 208,
+      "Logos": 357
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tendieslegacy.tweak"
+      ],
+      "theos_targets": [
+        "iphone:clang:15.6:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "15.6"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application",
+        "tweak"
+      ],
+      "dependencies": [
+        "archive",
+        "com.ex.substitute",
+        "ellekit",
+        "firmware",
+        "mobilesubstrate",
+        "uikittools"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CoreGraphics",
+      "ImageIO",
+      "QuartzCore",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "VideoToolbox",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetViewController",
+      "PBUIWallpaperViewController",
+      "SBBacklightController",
+      "SBFWallpaperView",
+      "SBIconController",
+      "SBLockScreenManager"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 10,
+    "categories_auto": [
+      "theming",
+      "lockscreen",
+      "system_utility",
+      "dev_runtime",
+      "springboard",
+      "homescreen"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 2,
+      "lockscreen": 4,
+      "aod": 2,
+      "actions_automation": 1,
+      "animations": 1,
+      "theming": 5,
+      "files_packages": 2,
+      "system_utility": 3,
+      "dev_runtime": 3
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

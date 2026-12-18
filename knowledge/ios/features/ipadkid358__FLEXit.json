@@ -1,0 +1,106 @@
+[
+  {
+    "id": "IOS-DEBUG-FLEXIT-ACTIVATOR-001",
+    "name_ko": "Activator 제스처로 현재 앱(또는 SpringBoard)에 FLEX 탐색기 열기 (notify_post 앱별 채널)",
+    "name_en": "Open FLEX explorer in the frontmost app (or SpringBoard) from an Activator gesture via per-bundle notify channels",
+    "category": "debugging",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "FLEXit",
+      "FLEX activator",
+      "notify_post",
+      "notify_register_dispatch",
+      "showExplorer",
+      "_accessibilityFrontMostApplication",
+      "FLEX 실행 제스처",
+      "앱별 알림 채널",
+      "_shouldCreateContextAsSecure"
+    ],
+    "summary": "In SpringBoard, +load registers an LAListener 'com.ipadkid.flexit'. On activation it gets the frontmost app (_accessibilityFrontMostApplication) and, if the device is unlocked, notify_post(\"com.ipadkid.flexit/<bundleID>\"); otherwise it shows FLEX in SpringBoard. In every other process, +load registers notify_register_dispatch on its own bundle-specific name and calls [FLEXManager.sharedManager showExplorer] on the main queue. A UIWindow hook returns YES from _shouldCreateContextAsSecure for FLEXWindow so the explorer shows over secure contexts (lock screen). FLEX sources are vendored at build time by setup.sh.",
+    "call_flow": "Activator event (SpringBoard) -> FLEXitListener activator:receiveEvent:forListenerName: -> notify_post(com.ipadkid.flexit/<bundle>) -> target app notify_register_dispatch block -> [FLEXManager.sharedManager showExplorer]",
+    "project": "ipadkid358/FLEXit",
+    "commit": "7f298b34ad1469a5d3bfd8ade1bae7fe40f5e88f",
+    "files": [
+      {
+        "path": "FLEXitListener.m",
+        "lines": "1-51",
+        "role": "listener + per-bundle notify"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "1-7",
+        "role": "secure window context"
+      },
+      {
+        "path": "Makefile",
+        "lines": "1-12",
+        "role": "build (vendored FLEX, activator lib)"
+      },
+      {
+        "path": "setup.sh",
+        "lines": "1-9",
+        "role": "fetch FLEX sources (build-time)"
+      }
+    ],
+    "classes": [
+      "FLEXitListener",
+      "FLEXManager",
+      "SBLockScreenManager",
+      "UIWindow"
+    ],
+    "methods": [
+      "-activator:receiveEvent:forListenerName:",
+      "+load",
+      "-showExplorer",
+      "-_shouldCreateContextAsSecure"
+    ],
+    "functions": [
+      "notify_post",
+      "notify_register_dispatch"
+    ],
+    "frameworks": [
+      "UIKit",
+      "libactivator"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "apps matched by FLEXit.plist filter"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "8.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 8.0); last commit 2018; rootful (iphoneos-arm).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libactivator",
+      "FLEX (vendored)"
+    ],
+    "license": "CC-BY-4.0",
+    "reuse": "adapt",
+    "reuse_notes": "Repo license file is CC-BY-4.0 (attribution required; CC licenses are not designed for software, so keep attribution notes). Vendored FLEX code keeps FLEX's own license (BSD-3 + no-App-Store clause).",
+    "reuse_value": 3,
+    "disable_method": "Unassign the Activator action or uninstall.",
+    "test_method": "Assign gesture, open an app, trigger: FLEX toolbar appears in that app.",
+    "known_issues": "setup.sh fetches FLEX from GitHub at build time (unpinned). Notify names are public — any process can trigger the explorer in another app.",
+    "alternatives": [
+      "IOS-DEBUG-FLEX-ACTIVATE-001",
+      "IOS-DEBUG-LOOKINLOADER-INJECT-001"
+    ],
+    "comparison": "Shows the generic SpringBoard→app command pattern: Activator in SpringBoard + Darwin notify name per bundle id.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

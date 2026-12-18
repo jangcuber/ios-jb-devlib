@@ -1,0 +1,120 @@
+{
+  "id": "Xplo8E/Liter8",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Tethered iOS jailbreak for iPhone 11 (jailbreak exploit tooling).",
+    "summary_ko": "iPhone 11 테더드 탈옥(익스플로잇 도구).",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules (no jailbreak exploits, detection/auth bypass, piracy/paid unlock, data/secret extraction).",
+    "notes": "RESTRICTED reference (jailbreak tooling (research reference)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "restricted": "jailbreak tooling (research reference)",
+    "policy_history": "Policy-flagged at triage; no feature records written; code not reused."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Xplo8E/Liter8",
+      "owner": "Xplo8E",
+      "description": "Tethered iOS 27 jailbreak ",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 278,
+      "forks": 54,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-03T09:52:05Z",
+      "created_at": "2026-09-13T05:40:45Z",
+      "default_branch": "main",
+      "size_kb": 46903,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "usbliter8"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "b10c5df17082305bcbfcae047b5ba321f0164dba",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 20044,
+      "C": 3472,
+      "Objective-C": 4580,
+      "Header": 224,
+      "C++": 269
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [
+        "com.apple.Foundation"
+      ],
+      "target_executables": [
+        "installcoordinationd",
+        "installd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "swiftpm"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "LocalAuthentication",
+      "Security",
+      "dispatch",
+      "mach",
+      "malloc",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "theming",
+      "dev_runtime",
+      "statusbar",
+      "display",
+      "audio_media"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "statusbar": 1,
+      "display": 1,
+      "theming": 2,
+      "audio_media": 1,
+      "files_packages": 1,
+      "connectivity": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

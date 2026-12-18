@@ -1,0 +1,73 @@
+{
+  "id": "developerinsider/isJailBroken",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/developerinsider/isJailBroken",
+      "owner": "developerinsider",
+      "description": "A UIDevice extension to check whether an iOS Device is Jail Broken or not.",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 49,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-02-16T08:28:06Z",
+      "created_at": "2020-02-07T11:38:44Z",
+      "default_branch": "master",
+      "size_kb": 15,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "jailbroken",
+        "swift",
+        "uidevice",
+        "uidevice-extension"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "710626fac6904e2ad38c8b0f83a4cd05e0659001",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 215
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [],
+    "category_scores": {},
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

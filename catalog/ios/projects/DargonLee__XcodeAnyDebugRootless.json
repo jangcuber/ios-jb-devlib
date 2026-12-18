@@ -1,0 +1,88 @@
+{
+  "id": "DargonLee/XcodeAnyDebugRootless",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/DargonLee/XcodeAnyDebugRootless",
+      "owner": "DargonLee",
+      "description": "基于Dopamine越狱工具开发的Tweak，可以调试 iOS 设备任意的 App",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 82,
+      "forks": 17,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-10-22T09:13:05Z",
+      "created_at": "2024-10-08T09:13:13Z",
+      "default_branch": "main",
+      "size_kb": 3397,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "188e71bfd2e2ae0d4524af3664093fac914008c3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 51
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.yourcompany.xcodeanydebugrootless"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "ldid",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "lockdownd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "debugging",
+      "app_dev"
+    ],
+    "category_scores": {
+      "files_packages": 2,
+      "debugging": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

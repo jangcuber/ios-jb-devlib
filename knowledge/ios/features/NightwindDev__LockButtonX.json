@@ -1,0 +1,92 @@
+[
+  {
+    "id": "IOS-HWBTN-LOCKBUTTONX-LONGPRESS-001",
+    "name_ko": "측면 버튼 길게 누르기 = Siri 대신 전원 끄기 메뉴 (Orion/Swift)",
+    "name_en": "Side button long-press opens the power-off menu instead of Siri (Orion / Swift)",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "springboard"
+    ],
+    "keywords": [
+      "side button long press power menu",
+      "측면 버튼 길게 전원 메뉴",
+      "Siri 대신 전원 끄기",
+      "SBLockHardwareButtonActions performLongPressActions",
+      "presentPowerDownTransientOverlay",
+      "showPowerDownAlert",
+      "Orion ClassHook",
+      "Swift tweak"
+    ],
+    "summary": "Orion ClassHook<SBLockHardwareButtonActions> overrides performLongPressActions: iOS 13+ calls -[SBMainWorkspace presentPowerDownTransientOverlay], older -[SpringBoard showPowerDownAlert]. Minimal Swift/Orion example with a C target for orion_init() and private headers via SPM Package.swift.",
+    "call_flow": "side button hold -> -[SBLockHardwareButtonActions performLongPressActions] (replaced) -> SBMainWorkspace presentPowerDownTransientOverlay",
+    "project": "NightwindDev/LockButtonX",
+    "commit": "245ad3658311941bb3753170f80c5ccde1faa189",
+    "files": [
+      {
+        "path": "Sources/LockButtonX/Tweak.x.swift",
+        "lines": "1-17",
+        "role": "Orion hook"
+      },
+      {
+        "path": "Sources/LockButtonXC/include/Tweak.h",
+        "lines": "1-22",
+        "role": "private interfaces"
+      },
+      {
+        "path": "Sources/LockButtonXC/Tweak.m",
+        "lines": "1-9",
+        "role": "orion_init ctor"
+      }
+    ],
+    "classes": [
+      "SBLockHardwareButtonActions",
+      "SBMainWorkspace",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-performLongPressActions",
+      "-presentPowerDownTransientOverlay",
+      "-showPowerDownAlert"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "Orion"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "12.2",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 12.2; #available(iOS 13) branch."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "dev.theos.orion14"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: keep copyright notice.",
+    "reuse_value": 4,
+    "disable_method": "Uninstall.",
+    "test_method": "Hold side button: power-off sliders appear, Siri does not.",
+    "known_issues": "Completely replaces long-press (no Siri via button).",
+    "alternatives": [
+      "IOS-HWBTN-TRIGGR-LOCK-017",
+      "IOS-BATTERY-LOWPOWERSLEEP-LOCKLPM-001",
+      "IOS-HAPTICS-HAPTIX-SYSTEMEVENTS-002"
+    ],
+    "comparison": "Lock/side button hook sites: SBLockHardwareButtonActions -performLongPressActions (LockButtonX: replace Siri with power menu, smallest change), SBLockHardwareButton singlePress/doublePress/longPress (Triggr, HaptiX: event-level, lets you add new triggers), SBSleepWakeHardwareButtonInteraction -_playLockSound (LowPowerSleep, HaptiX: fires after a real lock, good for 'on lock' automation), raw -[SpringBoard _handlePhysicalButtonEvent:] UIPress type 104 (Triggr combos). For new multi-press triggers use SBLockHardwareButton / physical events (Triggr); for 'device locked' side effects _playLockSound is simple but also fires for auto-lock? (only button path - lockUIFromSource is the general one).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

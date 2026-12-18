@@ -1,0 +1,107 @@
+{
+  "id": "ipadkid358/Hid3x",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Hides icons of jailbreak apps (LiberiOS, Electra, etc.) via SBIconModel visibility.",
+    "summary_ko": "탈옥 앱 아이콘(LiberiOS, Electra 등)을 SBIconModel로 숨김.",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "categories": [
+      "homescreen"
+    ],
+    "verification": "metadata_only",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). No LICENSE -> reference-only. Cosmetic icon hiding on SpringBoard only (does not affect app-level jailbreak detection)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ipadkid358/Hid3x",
+      "owner": "ipadkid358",
+      "description": "Hide jailbreak app icons using Substrate",
+      "language": "Logos",
+      "license": "CC-BY-4.0",
+      "stars": 4,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-06-21T17:27:45Z",
+      "created_at": "2017-12-24T20:16:05Z",
+      "default_branch": "master",
+      "size_kb": 12,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "CC-BY-4.0",
+    "license_class": "permissive-attribution",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "b80511b087f0f177ca75b61b06296056cf45ab03",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 33
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ipadkid.hid3x"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "SBIconModel"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "homescreen",
+      "ipados",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 3,
+      "ipados": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

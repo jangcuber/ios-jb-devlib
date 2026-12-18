@@ -1,0 +1,154 @@
+{
+  "id": "mbucc9000/LockNC",
+  "platform": "ios",
+  "curated": {
+    "name": "LockNC",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "high",
+    "summary": "iOS 6: pull-down Notification Center on the lock screen via sendEvent: touch observation and a gate-scoped lock-state override; taps while locked never open content.",
+    "summary_ko": "iOS 6 잠금화면에서 알림센터 끌어내리기 (sendEvent 터치 관찰, 게이트 호출 동안만 잠금 해제로 보고). 잠금 중 탭은 열리지 않음.",
+    "categories": [
+      "lockscreen",
+      "notifications"
+    ],
+    "ios_min": "6.0",
+    "ios_max": "6.1",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "package_ids": [
+      "com.mbucc9000.locknc"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "buildable": "unknown",
+    "notes": "Policy check: not a passcode bypass (opening a notification still requires unlock; only the NC display gate is relaxed, equivalent to iOS 7+ stock setting). Very well-documented reverse engineering.",
+    "features": [
+      "IOS-LOCKSCREEN-LOCKNC-SHADE-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "a517003c27ca703e7fc551eff3c4f3e144f6714d"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/LockNC",
+      "owner": "mbucc9000",
+      "description": "Notification Center on the iOS 6 lock screen. Swipe down from the top to open it; swipe up, press Home, or let the screen sleep to close it.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:53:29Z",
+      "created_at": "2026-10-23T00:53:19Z",
+      "default_branch": "main",
+      "size_kb": 54,
+      "topics": [
+        "cydia",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "lock-screen",
+        "notification-center",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a517003c27ca703e7fc551eff3c4f3e144f6714d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 408,
+      "Objective-C": 45
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.locknc"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBAlertManager",
+      "SBAwayController",
+      "SBBulletinListController",
+      "SBBulletinWindowController",
+      "SBDeviceLockController",
+      "UIApplication"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 10,
+    "categories_auto": [
+      "notifications",
+      "lockscreen",
+      "settings_app",
+      "files_packages",
+      "dev_runtime",
+      "springboard"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 1,
+      "lockscreen": 2,
+      "notifications": 6,
+      "gestures": 1,
+      "animations": 1,
+      "settings_app": 2,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "system_utility": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

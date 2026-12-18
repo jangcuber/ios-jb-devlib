@@ -1,0 +1,174 @@
+{
+  "id": "Skittyblock/SixLS",
+  "platform": "ios",
+  "curated": {
+    "name": "Six (LS)",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "iOS 6 style lock screen in Swift: slide-to-unlock (system unlock request), classic notification list, charging view, custom lock/unlock/charge sounds; iOS 11-14.",
+    "summary_ko": "Swift로 만든 iOS 6 스타일 잠금화면: 밀어서 잠금해제(시스템 잠금해제 요청), 클래식 알림 목록, 충전 화면, 잠금/해제/충전 소리. iOS 11-14.",
+    "categories": [
+      "lockscreen",
+      "notifications",
+      "audio_media"
+    ],
+    "ios_min": "11.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "xyz.skitty.sixls"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "swift"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-LOCKSCREEN-SIXLS-SLIDER-001",
+      "IOS-AUDIO_MEDIA-SIXLS-SOUNDS-002",
+      "IOS-NOTIFICATIONS-SIXLS-LISTMIRROR-003"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "674562e132beaba474efd5f82acef5e16afa6696"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Skittyblock/SixLS",
+      "owner": "Skittyblock",
+      "description": "Bring back the iOS 6 lock screen",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 47,
+      "forks": 13,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-02-24T02:58:03Z",
+      "created_at": "2019-04-21T23:02:45Z",
+      "default_branch": "master",
+      "size_kb": 1483,
+      "topics": [
+        "cydia",
+        "ios",
+        "ios-tweak",
+        "logos",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "674562e132beaba474efd5f82acef5e16afa6696",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 195,
+      "Objective-C": 46,
+      "Swift": 1306,
+      "Logos": 583
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.skitty.sixls"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "org.swift.libswift",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "CoverSheet",
+      "SpringBoardFoundation",
+      "UIKit",
+      "UserNotificationsKit"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetTransitionSettings",
+      "CSCoverSheetViewController",
+      "CSFixedFooterViewController",
+      "CSMainPageContentViewController",
+      "CSModalPresentationViewController",
+      "CSPasscodeViewController",
+      "CSTeachableMomentsContainerViewController",
+      "NCNotificationDispatcher",
+      "NCNotificationMasterList",
+      "NCNotificationStructuredListViewController",
+      "SBCoverSheetPrimarySlidingViewController",
+      "SBCoverSheetScreenEdgePanGestureRecognizer",
+      "SBCoverSheetSlidingViewController",
+      "SBFLockScreenDateViewController",
+      "SBLockScreenManager",
+      "SBMediaController",
+      "SBSleepWakeHardwareButtonInteraction",
+      "SBUIController",
+      "SBUIFaceIDCameraGlyphView",
+      "SBUIProudLockIconView",
+      "SixLSNotificationAlertView",
+      "SixLSNotificationCell"
+    ],
+    "hooked_class_count": 22,
+    "hook_method_count": 37,
+    "categories_auto": [
+      "lockscreen",
+      "notifications",
+      "gestures",
+      "hardware_buttons",
+      "animations",
+      "camera"
+    ],
+    "category_scores": {
+      "lockscreen": 13,
+      "notifications": 6,
+      "gestures": 2,
+      "hardware_buttons": 2,
+      "animations": 2,
+      "camera": 2,
+      "audio_media": 2,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

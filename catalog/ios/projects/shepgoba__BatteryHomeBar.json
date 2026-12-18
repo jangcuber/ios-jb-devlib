@@ -1,0 +1,100 @@
+{
+  "id": "shepgoba/BatteryHomeBar",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/shepgoba/BatteryHomeBar",
+      "owner": "shepgoba",
+      "description": "Make the iOS home bar represent battery level (iOS 11 - iOS 13 tweak)",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 12,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-12-11T02:43:05Z",
+      "created_at": "2019-09-04T00:55:56Z",
+      "default_branch": "master",
+      "size_kb": 963,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ab54060330ad8fb3b276c4e3534c3b63da82f85a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 24,
+      "Logos": 264,
+      "Objective-C": 42
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.shepgoba.batteryhomebar"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "colorpicker",
+        "firmware",
+        "me.nepeta.libcolorpicker",
+        "mobilesubstrate",
+        "org.thebigboss.libcolorpicker"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "MTLumaDodgePillView",
+      "MTStaticColorPillView",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 20,
+    "categories_auto": [
+      "springboard",
+      "gestures",
+      "battery_charging",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "gestures": 1,
+      "battery_charging": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

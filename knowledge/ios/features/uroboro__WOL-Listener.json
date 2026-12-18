@@ -1,0 +1,88 @@
+[
+  {
+    "id": "IOS-CONNECT-WOL-MAGICPACKET-001",
+    "name_ko": "Wake-on-LAN 매직 패킷 전송 액션 (UDP 브로드캐스트, Activator)",
+    "name_en": "Wake-on-LAN magic packet action (UDP broadcast, Activator listener)",
+    "category": "connectivity",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "wake on lan",
+      "WOL",
+      "매직 패킷",
+      "원격 PC 켜기",
+      "magic packet",
+      "UDP broadcast",
+      "SO_BROADCAST",
+      "sendto",
+      "LAListener"
+    ],
+    "summary": "Builds a 102-byte magic packet (6x 0xFF + 16x MAC) from a 'aa:bb:cc:dd:ee:ff' string and sends it with a UDP socket (SO_BROADCAST, sendto to configured IP/port). Registered as an Activator listener only inside SpringBoard; metadata methods supply group/title/description.",
+    "project": "uroboro/WOL-Listener",
+    "commit": "76ee8565bfc1069668cfa812f4569b40f9401090",
+    "files": [
+      {
+        "path": "Listener.xm",
+        "lines": "50-128",
+        "role": "packet build + send"
+      },
+      {
+        "path": "Listener.xm",
+        "lines": "130-207",
+        "role": "listener"
+      }
+    ],
+    "classes": [
+      "LAActivator",
+      "LAEvent"
+    ],
+    "methods": [
+      "-activator:receiveEvent:",
+      "-registerListener:forName:"
+    ],
+    "functions": [
+      "socket",
+      "setsockopt",
+      "sendto",
+      "inet_addr"
+    ],
+    "frameworks": [
+      "libactivator"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "MAC/IP/port prefs.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "No firmware constraint; plain BSD sockets."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libactivator"
+    ],
+    "license": "GPL-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-2.0: derived code must be GPL-2.0 compatible with source.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Trigger on LAN: target PC wakes.",
+    "known_issues": "getMacByteAtIndex calls exit(-1) on a malformed MAC - would kill SpringBoard; validate input when reusing. iOS 14+ local network privacy may apply to apps, not SpringBoard.",
+    "alternatives": [
+      "IOS-ACTIONS-TRIGGR-SHELL-012"
+    ],
+    "comparison": "Self-contained network action; port as a Triggr/libtriggr action instead of Activator for rootless.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

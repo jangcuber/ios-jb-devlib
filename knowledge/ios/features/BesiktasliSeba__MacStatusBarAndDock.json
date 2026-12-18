@@ -1,0 +1,100 @@
+[
+  {
+    "id": "IOS-GESTURES-MACSB-EDGESTRIP-001",
+    "name_ko": "상단 가장자리 터치 스트립 창 (SBMainScreenActiveInterfaceOrientationWindow 런타임 서브클래스) + 상태바 창 레벨 올리기 (자동 숨김 메뉴바)",
+    "name_en": "Top-edge touch strip window (runtime subclass of SBMainScreenActiveInterfaceOrientationWindow) + raising UIStatusBarWindow level for an auto-hiding bar",
+    "category": "gestures",
+    "subcategories": [
+      "statusbar",
+      "ipados",
+      "floating_windows"
+    ],
+    "keywords": [
+      "top edge gesture window",
+      "상단 가장자리 제스처",
+      "상태바 자동 숨김",
+      "edge strip",
+      "SBMainScreenActiveInterfaceOrientationWindow initWithRole:debugName:",
+      "objc_allocateClassPair hitTest",
+      "setHitTestsAsOpaque",
+      "UIStatusBarWindow windowLevel",
+      "UIHoverGestureRecognizer",
+      "iPad menu bar"
+    ],
+    "summary": "When the Mac menu bar auto-hides, SpringBoard creates a 6 pt strip window: a runtime subclass MSBEdgeWindow of SBMainScreenActiveInterfaceOrientationWindow (objc_allocateClassPair + class_addMethod hitTest:withEvent:) initialised with initWithRole:@\"SBFTraitsParticipantRoleRecordingIndicator\" debugName:, rotated-aware placement via convertRect:fromCoordinateSpace:screen.coordinateSpace, a nearly transparent (alpha 0.011) view with layer setHitTestsAsOpaque:YES so the render server routes touches to it, and a UIHoverGestureRecognizer for pointer reveal. While windows occupy the top edge, every UIStatusBarWindow's windowLevel is raised above the window layer (original level kept via associated object) and restored later.",
+    "project": "BesiktasliSeba/MacStatusBarAndDock",
+    "commit": "3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573",
+    "files": [
+      {
+        "path": "statusbar/MSBDBarAutoHide.x",
+        "lines": "347-365",
+        "role": "raise/restore status bar window level"
+      },
+      {
+        "path": "statusbar/MSBDBarAutoHide.x",
+        "lines": "436-500",
+        "role": "edge strip window"
+      }
+    ],
+    "classes": [
+      "SBMainScreenActiveInterfaceOrientationWindow",
+      "UIStatusBarWindow",
+      "UIHoverGestureRecognizer"
+    ],
+    "methods": [
+      "-initWithRole:debugName:",
+      "-hitTest:withEvent:",
+      "-setHitTestsAsOpaque:",
+      "-setWindowLevel:",
+      "-convertRect:fromCoordinateSpace:"
+    ],
+    "functions": [
+      "objc_allocateClassPair",
+      "class_addMethod",
+      "objc_registerClassPair",
+      "objc_setAssociatedObject"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "UIKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Extensive (docs/settings.md).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "18.99",
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 15.0; README says iPadOS 15-18 (iPad only)."
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate | libhooker | ellekit",
+      "com.opa334.altlist",
+      "com.opa334.choicy"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: derived code must stay GPL-3.0 with source; re-implement for other licences.",
+    "reuse_value": 4,
+    "disable_method": "Prefs / uninstall.",
+    "test_method": "iPad: enable auto-hide, touch the top 6 pt: bar reveals.",
+    "known_issues": "Very large codebase (~230k lines); iPad only.",
+    "alternatives": [
+      "IOS-SPRINGBOARD-PULLOVER-OVERLAYWINDOW-002",
+      "IOS-GESTURES-PULLOVER-EDGEHANDLE-003",
+      "IOS-GESTURES-TRIGGR-EDGE-020"
+    ],
+    "comparison": "Edge capture options: dedicated thin SpringBoard window (MacStatusBar strip, Pullover handle; simple hit-testing, must manage level/orientation) vs. system edge gesture recognizers via SBSystemGestureManager (Triggr; cooperates with system gestures, no window). The alpha 0.011 + setHitTestsAsOpaque trick is required for an invisible window to receive touches.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

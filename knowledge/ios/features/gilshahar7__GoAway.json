@@ -1,0 +1,77 @@
+[
+  {
+    "id": "IOS-PRIVACY_SECURITY_UX-GOAWAY-DISABLEDTEXT-001",
+    "name_ko": "'iPhone 사용 불가' 화면 문구 변경 (표시만, 잠금 동작 변경 없음)",
+    "name_en": "Customise the 'iPhone is disabled' lock-out text (display only)",
+    "category": "privacy_security_ux",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "iPhone 사용 불가 문구",
+      "잠금 메시지 변경",
+      "iphone is disabled text",
+      "SBDashBoardModalView",
+      "DeviceBlock",
+      "titleText",
+      "lockout screen message"
+    ],
+    "summary": "SBDashBoardModalView -layoutSubviews: if delegate.debugDescription contains 'DeviceBlock' (the lock-out modal), replaces titleText/subtitleText with user strings; -setSecondaryActionButtonText: replaces the Emergency button label. Lock-out timing and passcode attempts are untouched (e.g. owner contact info on the block screen).",
+    "call_flow": "device blocked -> SBDashBoardModalView -layoutSubviews -> titleText/subtitleText replaced",
+    "project": "gilshahar7/GoAway",
+    "commit": "4d37d6dfb7d34b77e059af2e89bf0855695623ee",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-37",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "SBDashBoardModalView"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-setSecondaryActionButtonText:",
+      "-setTitleText:",
+      "-setSubtitleText:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "/var/mobile/Library/Preferences/com.gilshahar7.goawayprefs.plist read once (static initializer).",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "SBDashBoardModalView is iOS 10-12 (CSModalView on 13+).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT; cosmetic text only.",
+    "reuse_value": 2,
+    "disable_method": "Empty text fields; uninstall.",
+    "test_method": "Enter wrong passcodes until 'iPhone is disabled' appears; custom text shows.",
+    "known_issues": "Bug: -setSecondaryActionButtonText: calls %orig twice (custom then original), so the custom emergency text is immediately overwritten. Identification via debugDescription string is fragile.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

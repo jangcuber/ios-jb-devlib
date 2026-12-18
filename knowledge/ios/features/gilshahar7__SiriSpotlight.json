@@ -1,0 +1,83 @@
+[
+  {
+    "id": "IOS-SIRI_SEARCH-SIRISPOTLIGHT-HANDOFF-001",
+    "name_ko": "Spotlight 검색어를 Siri에 텍스트로 넘기기 ('siri ...' + 취소)",
+    "name_en": "Send a Spotlight query to Siri as text ('siri …' + Cancel)",
+    "category": "siri_search",
+    "subcategories": [
+      "springboard"
+    ],
+    "keywords": [
+      "스포트라이트 시리",
+      "시리에 텍스트 입력",
+      "type to siri",
+      "SPUISearchViewController cancelButtonPressed",
+      "setNextAssistantRecognitionStrings:",
+      "SBAssistantController handleSiriButtonDownEventFromSource:activationEvent:",
+      "Spotlight",
+      "Siri"
+    ],
+    "summary": "-[SPUISearchViewController cancelButtonPressed] reads the search field (MSHookIvar _searchHeader.searchField). If it starts with 'siri', the rest is passed to -[SpringBoard setNextAssistantRecognitionStrings:] (so Siri treats it as recognised speech) and Siri is invoked by simulating a button press: SBAssistantController -handleSiriButtonDownEventFromSource:1 activationEvent:1 / -handleSiriButtonUpEventFromSource:1.",
+    "call_flow": "Cancel tapped -> cancelButtonPressed -> setNextAssistantRecognitionStrings: -> handleSiriButtonDown/Up -> Siri processes text",
+    "project": "gilshahar7/SiriSpotlight",
+    "commit": "7bed4082e1672ba91a8e34bac3d9980c6ef2c79e",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-54",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "SPUISearchViewController",
+      "SPUISearchHeader",
+      "SpringBoard",
+      "SBAssistantController"
+    ],
+    "methods": [
+      "-cancelButtonPressed",
+      "-setNextAssistantRecognitionStrings:",
+      "-handleSiriButtonDownEventFromSource:activationEvent:",
+      "-handleSiriButtonUpEventFromSource:",
+      "-applicationDidFinishLaunching:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "SpotlightUI",
+      "AssistantServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "Bundle filter plist name SpotlightSiri10 suggests iOS 10; SPUISearchViewController/SBAssistantController button-event API (unverified on newer).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Type 'siri what time is it' in Spotlight and tap Cancel.",
+    "known_issues": "Replaces every 'siri' occurrence in the string, not just the prefix.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

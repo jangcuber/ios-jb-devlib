@@ -1,0 +1,94 @@
+[
+  {
+    "project": "singhofmarco/NoSlowAnimations",
+    "commit": "be04635117d61e65b65a40d912f9b952391bdfdc",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "springboard"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-SBTWEAKER-DRAGCOEF-013",
+      "IOS-ANIMATIONS-SBTWEAKER-FASTTRANS-015",
+      "IOS-ANIMATIONS-SPEEDSTER-APPLAUNCH-001",
+      "IOS-ANIMATIONS-SPEEDSTER-INAPP-003",
+      "IOS-FOLDERS-SPEEDSTER-FOLDERANIM-002"
+    ],
+    "comparison": "Animation speed: SBTweaker uses the global UIAnimationDragCoefficient (iOS 17+ decoder, MIT) - one knob for everything, most robust on modern iOS. Speedster (iOS 13+, GPL) tunes individual spring settings (SBFFluidBehaviorSettings response/damping, SBFAnimationSettings mass, CASpringAnimation in apps) - finer control but setter hooks are global and need respring. NoSlowAnimations (MIT) uses SB(F)AnimationFactorySettings slowDownFactor which only exists on iOS 7-9.",
+    "id": "IOS-ANIMATIONS-NOSLOWANIM-FACTOR-001",
+    "name_ko": "SpringBoard 전체 애니메이션 속도 배율 (slowDownFactor, iOS 7~9)",
+    "name_en": "Global SpringBoard animation speed via SBAnimationFactorySettings slowDownFactor (iOS 7-9)",
+    "category": "animations",
+    "keywords": [
+      "animation speed",
+      "slow animations",
+      "애니메이션 속도",
+      "애니메이션 빠르게",
+      "SBAnimationFactorySettings",
+      "SBFAnimationFactorySettings",
+      "slowAnimations",
+      "slowDownFactor",
+      "SBFadeAnimationSettings",
+      "SBHUDController"
+    ],
+    "summary": "Uses SpringBoard's built-in debug 'slow animations' switch in reverse: -slowAnimations returns YES and -slowDownFactor returns the slider value (<1 speeds up) on SBAnimationFactorySettings (iOS 9, CF >= 1240.10) or SBFAnimationFactorySettings (iOS 7/8). SBFadeAnimationSettings -backlightFadeDuration is shortened (0.2/0.1) to avoid lock-screen flashing, and -[SBHUDController presentHUDView:autoDismissWithDelay:] scales the HUD delay (floored at 0.15).",
+    "call_flow": "SpringBoard animation factory -> SB(F)AnimationFactorySettings -slowAnimations (YES) + -slowDownFactor (slider) -> all factory animations scaled",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-116",
+        "role": "all hooks + version switch"
+      },
+      {
+        "path": "NoSlowAnimations.plist",
+        "lines": "1-1",
+        "role": "filter SpringBoard"
+      }
+    ],
+    "classes": [
+      "SBAnimationFactorySettings",
+      "SBFAnimationFactorySettings",
+      "SBFadeAnimationSettings",
+      "SBHUDController"
+    ],
+    "methods": [
+      "-slowAnimations",
+      "-slowDownFactor",
+      "-backlightFadeDuration",
+      "-presentHUDView:autoDismissWithDelay:"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /User/Library/Preferences/com.marcosinghof.NoSlowAnimations.plist (SCisEnabled, Slider, applyOnHUD), reloaded on Darwin notification com.marcosinghof.NoSlowAnimations/settingschanged (live).",
+    "ios_versions": {
+      "min": "7.0.3",
+      "max": "9.x",
+      "evidence": "source_analysis",
+      "notes": "control Pre-Depends firmware (>= 7.0.3), description 'iOS 7, 8 and 9'; CF 1240.10 gate (Tweak.xm 108-114). Newer iOS replaced the factory with fluid behavior settings."
+    },
+    "version_differences": "iOS 7/8 class SBFAnimationFactorySettings; iOS 9 SBAnimationFactorySettings. Later iOS: see SBFFluidBehaviorSettings (Speedster) or UIAnimationDragCoefficient (SBTweaker).",
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (2015 Marco Singhof).",
+    "reuse_value": 2,
+    "disable_method": "Toggle SCisEnabled off (live) or uninstall com.MarcoSinghof.NoSlowAnimations.",
+    "test_method": "iOS 7-9 device: slider 0.5 -> SpringBoard animations ~2x faster.",
+    "known_issues": "Obsolete on iOS 10+; the `Slider <= 0.10` branch is unreachable after `<= 0.30` (Tweak.xm 62-69)."
+  }
+]

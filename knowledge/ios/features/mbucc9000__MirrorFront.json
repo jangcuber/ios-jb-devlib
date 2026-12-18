@@ -1,0 +1,97 @@
+[
+  {
+    "id": "IOS-CAMERA-MIRRORFRONT-SAVE-001",
+    "name_ko": "전면 카메라 사진/동영상을 미리보기처럼 좌우반전 저장",
+    "name_en": "Save front-camera photos/videos mirrored like the preview",
+    "category": "camera",
+    "subcategories": [
+      "photos"
+    ],
+    "keywords": [
+      "전면 카메라 반전",
+      "mirror front camera",
+      "selfie mirror",
+      "AVCaptureConnection setVideoMirrored:",
+      "automaticallyAdjustsVideoMirroring",
+      "AVCaptureStillImageOutput",
+      "CGImageDestination",
+      "EXIF orientation",
+      "셀카 좌우반전"
+    ],
+    "summary": "For video, every front-camera output connection of an AVCaptureSession (hooks on -commitConfiguration, -startRunning, -addInput:, -addOutput:, and AVCaptureMovieFileOutput -startRecordingToOutputFileURL:recordingDelegate:) gets setAutomaticallyAdjustsVideoMirroring:NO + setVideoMirrored:YES; AVCaptureConnection setters are guarded so the app cannot undo it. For stills, the still connection is un-mirrored and -[AVCaptureStillImageOutput captureStillImageAsynchronouslyFromConnection:completionHandler:] wraps the handler: the JPEG sample buffer is decoded (CGImageSource), flipped on the axis that ends up horizontal given the EXIF orientation (5-8 sideways => vertical), re-encoded at 0.93 quality with the original properties and attachments, and handed back as a new CMSampleBuffer.",
+    "call_flow": "still capture -> captureStillImageAsynchronouslyFromConnection (hook) -> handler(sb) -> MFCreateFlippedBuffer(sb) -> original handler(flipped)",
+    "project": "mbucc9000/MirrorFront",
+    "commit": "3f5a4e000cbfc1a31ba33a707b73662f558b2358",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-160",
+        "role": "helpers + JPEG flip"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "163-281",
+        "role": "session/connection/output hooks"
+      }
+    ],
+    "classes": [
+      "AVCaptureSession",
+      "AVCaptureConnection",
+      "AVCaptureStillImageOutput",
+      "AVCaptureMovieFileOutput"
+    ],
+    "methods": [
+      "-commitConfiguration",
+      "-startRunning",
+      "-addInput:",
+      "-addOutput:",
+      "-setAutomaticallyAdjustsVideoMirroring:",
+      "-setVideoMirrored:",
+      "-captureStillImageAsynchronouslyFromConnection:completionHandler:",
+      "-startRecordingToOutputFileURL:recordingDelegate:"
+    ],
+    "functions": [
+      "CMSampleBufferGetDataBuffer",
+      "CGImageSourceCreateWithData",
+      "CGBitmapContextCreate",
+      "CGImageDestinationCreateWithData",
+      "CMGetAttachment"
+    ],
+    "frameworks": [
+      "AVFoundation",
+      "CoreMedia",
+      "ImageIO"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.camera",
+      "SpringBoard (lock screen camera)"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "6.0",
+      "max": "6.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:6.1:6.0; uses AVCaptureStillImageOutput (deprecated iOS 10). Modern Camera uses AVCapturePhotoOutput and has a built-in Mirror Front Camera setting since iOS 14."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall.",
+    "test_method": "iOS 6 device: take a selfie, compare saved photo with preview.",
+    "known_issues": "Writes debug log to /var/mobile/MirrorFront.log.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

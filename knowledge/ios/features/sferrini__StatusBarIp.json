@@ -1,0 +1,85 @@
+[
+  {
+    "id": "IOS-STATUSBAR-STATUSBARIP-TAPIP-001",
+    "name_ko": "상태바 데이터 아이콘 탭 시 Wi-Fi IP 주소 표시 (getifaddrs en0, 구형 상태바)",
+    "name_en": "Tap the status bar data-network icon to flash the Wi-Fi IP (getifaddrs en0, legacy status bar)",
+    "category": "statusbar",
+    "subcategories": [
+      "connectivity",
+      "gestures"
+    ],
+    "keywords": [
+      "status bar IP address",
+      "상태바 IP 주소",
+      "와이파이 IP 보기",
+      "UIStatusBarDataNetworkItemView",
+      "touchesBegan status bar item",
+      "getifaddrs en0",
+      "SBWiFiManager wiFiEnabled",
+      "status bar item tap"
+    ],
+    "summary": "Forces user interaction on UIStatusBarDataNetworkItemView (setUserInteractionEnabled: -> %orig(YES)) and overrides -touchesBegan:withEvent:: if SBWiFiManager wiFiEnabled, fades out sibling items, shows a UILabel with the en0 IPv4 from getifaddrs/inet_ntoa for 2 s, then fades back. Legacy (pre-iOS 11 UIStatusBar*ItemView) per-item tap pattern.",
+    "call_flow": "touchesBegan on UIStatusBarDataNetworkItemView -> getIPAddress (getifaddrs) -> fadeInView -> dispatch_after 2s fadeOutView",
+    "project": "sferrini/StatusBarIp",
+    "commit": "a44bbddf3d3fde4db7c9393ee9a807e4fddc7021",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-108",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "UIStatusBarDataNetworkItemView",
+      "SBWiFiManager"
+    ],
+    "methods": [
+      "-setUserInteractionEnabled:",
+      "-touchesBegan:withEvent:",
+      "-wiFiEnabled"
+    ],
+    "functions": [
+      "getifaddrs",
+      "inet_ntoa",
+      "freeifaddrs"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "No firmware constraint; UIStatusBarDataNetworkItemView is the legacy status bar (removed for modern status bar iOS 11+ on notched / iOS 13+ generally)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall.",
+    "test_method": "Tap Wi-Fi icon on legacy status bar.",
+    "known_issues": "SpringBoard-only class lookup (SBWiFiManager) also loaded in apps if filter is UIKit.",
+    "alternatives": [
+      "IOS-STATUSBAR-TAPPY-TIMETAP-001",
+      "IOS-STATUSBAR-TRIGGR-RELAYTAP-001"
+    ],
+    "comparison": "Per-item tap on legacy item views (StatusBarIp) vs. gesture on modern _UIStatusBarStringView (Tappy) vs. whole-status-bar tap relay with xPosition (Triggr). Use Triggr's approach for iOS 15+.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

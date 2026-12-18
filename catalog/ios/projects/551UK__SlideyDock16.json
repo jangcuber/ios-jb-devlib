@@ -1,0 +1,139 @@
+{
+  "id": "551UK/SlideyDock16",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Horizontally scrolling dock (100 apps, 4/5/6 visible, paging/continuous) for iOS 15-16; same IF16 code base as elevenY123/Infinidock16-test.",
+    "summary_ko": "가로 스크롤 독(100앱, 4/5/6개 표시, 페이징) iOS 15~16; Infinidock16-test와 동일 IF16 코드.",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "categories": [
+      "dock"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "15.0",
+    "ios_max": "16.x",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). LICENSE file is empty -> license unclear -> reference-only. Use elevenY123/Infinidock16-test (BSD-2 notice) records instead."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/551UK/SlideyDock16",
+      "owner": "551UK",
+      "description": "SlideyDock16 is a customisable scrolling Dock tweak for iOS 16, supporting up to 100 apps with 4, 5 or 6 visible icons. Enjoy smooth horizontal scrolling, native iOS styling and the option to switch to a traditional 5-icon Dock while preserving your scrolling layout.",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-02T01:20:45Z",
+      "created_at": "2026-11-01T05:43:57Z",
+      "default_branch": "main",
+      "size_kb": 98,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "BSD-2-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "UNKNOWN",
+      "layout/usr/share/doc/uk.551.slideydock16/LICENSE": "BSD-2-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "5928bb978b415b6f22ce7d5ca2067c3c5d0ed5f9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 840,
+      "Header": 56,
+      "Objective-C": 231
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "uk.551.slideydock16"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "SBDockIconListView",
+      "SBHDefaultIconListLayoutProvider",
+      "SBIconListModel",
+      "SBIconView"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "homescreen",
+      "dock",
+      "animations",
+      "springboard",
+      "gestures",
+      "settings_app"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 6,
+      "dock": 3,
+      "gestures": 1,
+      "animations": 2,
+      "settings_app": 1,
+      "backup_restore": 1,
+      "system_utility": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

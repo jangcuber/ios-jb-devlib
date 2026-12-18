@@ -1,0 +1,98 @@
+{
+  "id": "opa334/Downloadally",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "Downloadally",
+    "summary": "Download button for TikTok (WTFPL)",
+    "summary_ko": "틱톡 다운로드 버튼 추가.",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "Policy: download of third-party platform content.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "WTFPL",
+    "exclusion_reason": "Policy: download of third-party platform content.",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/opa334/Downloadally",
+      "owner": "opa334",
+      "description": "Tweak for iOS App \"TikTok\" - Adds a download button",
+      "language": "Logos",
+      "license": "WTFPL",
+      "stars": 34,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-01-29T14:02:56Z",
+      "created_at": "2017-04-22T14:41:37Z",
+      "default_branch": "master",
+      "size_kb": 21,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "WTFPL",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "8b4083db8631539025ee60dd3bdc7454a8d239af",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 228
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.opa334.downloadally"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.zhiliaoapp.musically"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Photos"
+    ],
+    "hooked_classes": [
+      "AWEAwemePlayInteractionViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "app_tweaks_social": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

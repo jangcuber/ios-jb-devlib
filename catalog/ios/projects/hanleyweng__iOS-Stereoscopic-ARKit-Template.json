@@ -1,0 +1,74 @@
+{
+  "id": "hanleyweng/iOS-Stereoscopic-ARKit-Template",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/hanleyweng/iOS-Stereoscopic-ARKit-Template",
+      "owner": "hanleyweng",
+      "description": "iOS Augmented Reality App template, modified to support a basic stereoscopic (two side-by-side camera) view. A few lines of code (and storyboard tweaks) to make your ARKit experiment compatible with cheap mobile VR headsets* .",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 81,
+      "forks": 13,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-01-01T00:09:45Z",
+      "created_at": "2017-07-01T09:59:20Z",
+      "default_branch": "master",
+      "size_kb": 1027,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "bbe7ab6d4b69cf68a1723c0784fcc55ad57c68ee",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 165
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "multitasking",
+      "camera",
+      "app_dev"
+    ],
+    "category_scores": {
+      "multitasking": 1,
+      "camera": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

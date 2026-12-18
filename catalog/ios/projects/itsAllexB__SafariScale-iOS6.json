@@ -1,0 +1,120 @@
+{
+  "id": "itsAllexB/SafariScale-iOS6",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "SafariScale-iOS6",
+    "summary": "Smaller page scale in iOS 6 Safari (GPL)",
+    "summary_ko": "iOS 6 사파리 페이지 축소(GPL).",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "categories": [
+      "safari"
+    ],
+    "notes": "Legacy.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "GPL-3.0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/itsAllexB/SafariScale-iOS6",
+      "owner": "itsAllexB",
+      "description": "iOS 6 jailbreak tweak: makes web pages in Safari smaller (80% by default, 30-100% in Settings), like zooming out in a desktop browser. Works with Web Port.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-07T10:22:56Z",
+      "created_at": "2026-11-04T13:53:55Z",
+      "default_branch": "main",
+      "size_kb": 2621,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "49bf566b195ab1f921500d8de53ceee08a72b5bd",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 342,
+      "Objective-C": 78
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.itsallexb.safariscale",
+        "com.itsallexb.safariscale.debug"
+      ],
+      "theos_targets": [
+        "iphone:clang:9.3:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "9.3"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.mobilesafari"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "UIWebDocumentView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "safari",
+      "homescreen",
+      "display",
+      "settings_app"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "display": 1,
+      "safari": 3,
+      "settings_app": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "burc334/NightNight",
+  "platform": "ios",
+  "curated": {
+    "name": "NightNight",
+    "tier": "valuable",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Hibernates the phone before the battery dies (LPM, airplane, Wi-Fi/BT off, mute, lock) and restores exactly what it changed on wake (iOS 16+, rootless).",
+    "summary_ko": "배터리가 바닥나기 전 동면(저전력, 비행기, Wi-Fi/BT 끄기, 무음, 잠금) 후 깨어날 때 변경한 것만 복원 (iOS 16+, rootless).",
+    "ios_min": "16.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "categories": [
+      "battery_charging",
+      "connectivity"
+    ],
+    "keywords": [
+      "battery saver",
+      "배터리 절전",
+      "airplane mode",
+      "Wi-Fi toggle"
+    ],
+    "related": [
+      "MTACS/Ampere"
+    ],
+    "notes": "Good catalogue of radio/LPM setters with fallbacks.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-BATTERY-NIGHTNIGHT-HIBERNATE-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/burc334/NightNight",
+      "owner": "burc334",
+      "description": "Hibernate device before the battery dies to save jailbroken state.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-08T21:47:39Z",
+      "created_at": "2026-11-07T16:07:48Z",
+      "default_branch": "main",
+      "size_kb": 115,
+      "topics": [
+        "battery",
+        "hibernation",
+        "ios",
+        "ios18",
+        "jailbreak",
+        "roothide",
+        "rootless",
+        "sileo",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "dbf4b62f127e94b49287902b908fe6a254dc9087",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 1412,
+      "Header": 195,
+      "Logos": 19,
+      "C": 156
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.burc334.nightnight"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:16.0"
+      ],
+      "min_ios_from_target": [
+        "16.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "IOKit",
+      "MediaRemote",
+      "Preferences",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "audio_media",
+      "notifications",
+      "battery_charging",
+      "connectivity",
+      "phone_messages",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "aod": 1,
+      "notifications": 3,
+      "hardware_buttons": 1,
+      "battery_charging": 3,
+      "audio_media": 4,
+      "settings_app": 1,
+      "backup_restore": 1,
+      "phone_messages": 2,
+      "haptics": 1,
+      "connectivity": 3
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

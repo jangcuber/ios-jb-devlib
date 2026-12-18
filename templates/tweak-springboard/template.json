@@ -1,0 +1,41 @@
+{
+  "id": "tweak-springboard",
+  "platform": "ios",
+  "summary": "SpringBoard customization starter: SBIconView / home-screen hooks, per-iOS %group selection, runtime class binding, live prefs reload, safe-mode",
+  "summary_ko": "SpringBoard 커스터마이징 스타터: SBIconView/홈 화면 훅, iOS 버전별 %group, 런타임 클래스 바인딩, 설정 실시간 반영, 리스프링 안전장치",
+  "keywords": [
+    "springboard",
+    "SBIconView",
+    "SBHomeScreenViewController",
+    "SBIconController",
+    "%group",
+    "%init",
+    "version",
+    "home screen",
+    "icon label",
+    "darwin notification",
+    "respring"
+  ],
+  "language": "Logos/Objective-C",
+  "package_scheme": "rootless",
+  "theos_target": "iphone:clang:16.5:15.0",
+  "archs": "arm64 arm64e",
+  "based_on": "theos NIC iphone/tweak",
+  "components": [
+    "jb-paths",
+    "safe-mode",
+    "local-log",
+    "version-compat"
+  ],
+  "license": "MIT",
+  "build_status": "build_verified",
+  "build_log": "ld: warning: -multiply_defined is obsolete\ndm.pl: building package `com.devlib.probespringboard:iphoneos-arm64' in `./packages/com.devlib.probespringboard_0.0.1_iphoneos-arm64.deb'\nBuilt OK (rootless, arm64+arm64e). Not run on a device.",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3"
+  },
+  "date": "2026-12-18",
+  "instantiate": "python3 -I tools/new_project.py tweak-springboard <dest> --name MyTweak",
+  "next_steps": "cd <dest> && make package (THEOS must be set)"
+}

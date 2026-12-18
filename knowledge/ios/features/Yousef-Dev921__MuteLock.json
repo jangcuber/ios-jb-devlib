@@ -1,0 +1,113 @@
+[
+  {
+    "id": "IOS-CAMERA-MUTELOCK-BLOCK-001",
+    "name_ko": "카메라/마이크 차단: AVCaptureSession 입력 거부 + 녹음 권한 거부 + AudioUnitRender 입력 0 (임시 해제 지원)",
+    "name_en": "Camera/mic shield: refuse AVCaptureSession inputs, deny record permission, zero AudioUnitRender input (temporary unlock)",
+    "category": "camera",
+    "subcategories": [
+      "audio_media",
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "카메라 차단",
+      "mic block",
+      "AVCaptureSession canAddInput:",
+      "requestRecordPermission:",
+      "recordPermission",
+      "AudioUnitRender bus 1",
+      "kAudioUnitRenderAction_OutputIsSilence",
+      "UIImagePickerController",
+      "임시 해제",
+      "개인정보 보호"
+    ],
+    "summary": "Layer A (UIKit apps): AVCaptureSession -startRunning/-canAddInput:/-addInput: refuse AVCaptureDeviceInputs whose device has video (camera) or audio (mic) media type while blocking; AVAudioSession -requestRecordPermission: answers NO and -recordPermission returns Denied; UIImagePickerController camera source is dismissed in -viewWillAppear:. Layer B (apps + coreaudiod): AudioUnitRender is found by dlsym and MSHookFunction'ed; for bus 1 (input) buffers are memset to 0 and OutputIsSilence is flagged. State is cached and refreshed on Darwin notify (notify_register_dispatch); MuteLockPolicy supports a timed temporary unlock (dispatch timer) and logs blocked attempts.",
+    "call_flow": "app addInput:(camera) (hook) -> shouldBlockCameraNow -> return (no input) ; mic capture -> AudioUnitRender(bus 1) (hook) -> memset 0 ; unlock 5 min -> policy timer -> re-block",
+    "project": "Yousef-Dev921/MuteLock",
+    "commit": "a83832d652ce01a664544c9fee8a52f0e86dc173",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "72-156",
+        "role": "Layer A AVFoundation hooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "157-221",
+        "role": "Layer B AudioUnitRender"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "222-260",
+        "role": "%ctor"
+      },
+      {
+        "path": "MuteLockPolicy.m",
+        "lines": "100-175",
+        "role": "temporary unlock policy"
+      }
+    ],
+    "classes": [
+      "AVCaptureSession",
+      "AVCaptureDeviceInput",
+      "AVCaptureDevice",
+      "AVAudioSession",
+      "UIImagePickerController"
+    ],
+    "methods": [
+      "-startRunning",
+      "-canAddInput:",
+      "-addInput:",
+      "-hasMediaType:",
+      "-requestRecordPermission:",
+      "-recordPermission",
+      "-viewWillAppear:"
+    ],
+    "functions": [
+      "AudioUnitRender",
+      "MSHookFunction",
+      "dlsym",
+      "notify_register_dispatch"
+    ],
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "UIKit apps",
+      "mediaserverd",
+      "coreaudiod"
+    ],
+    "prefs": "Preferences bundle (block camera/mic, extreme protection, unlock duration, logs); Darwin notifications.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "16.x",
+      "evidence": "source_analysis",
+      "notes": "control firmware>=15.0, <<17.0; Makefile TARGET iphone:clang:latest:15.0, rootless."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate | substitute | libhooker | ellekit",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "Turn off in prefs or temporary unlock; uninstall.",
+    "test_method": "Enable camera block; Camera shows black/no session; enable mic block; Voice Memos records silence.",
+    "known_issues": "'Extreme Protection' option terminates media daemons (disruptive). Refusing inputs (vs BegoneCIA's tracked re-add) may need app restart after unblock.",
+    "alternatives": [
+      "IOS-CAMERA-BEGONECIA-CAMLOC-002",
+      "IOS-AUDIO-BEGONECIA-MICZERO-001"
+    ],
+    "comparison": "BegoneCIA remembers removed inputs and re-adds them live, zeroes mic in mediaserverd AGC units and AudioQueues, and supports iOS 15-27; MuteLock is simpler (refuse + permission denial + AudioUnitRender) and limited to iOS 15-16.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

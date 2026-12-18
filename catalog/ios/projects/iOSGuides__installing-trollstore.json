@@ -1,0 +1,104 @@
+{
+  "id": "iOSGuides/installing-trollstore",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "installing-trollstore",
+    "summary": "TrollStore installation guide (docs)",
+    "summary_ko": "TrollStore 설치 가이드 문서(코드 없음).",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "system_utility"
+    ],
+    "notes": "RESTRICTED reference (TrollStore install guide (reference)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT",
+    "exclusion_reason": "No reusable code; installer relies on CoreTrust exploit.",
+    "restricted": "TrollStore install guide (reference)",
+    "policy_history": "No reusable code; installer relies on CoreTrust exploit."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iOSGuides/installing-trollstore",
+      "owner": "iOSGuides",
+      "description": "Install TrollStore 2 Without Jailbreak on All Devices - Full Guide",
+      "language": null,
+      "license": "MIT",
+      "stars": 289,
+      "forks": 42,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-01-10T19:01:01Z",
+      "created_at": "2024-06-26T03:30:43Z",
+      "default_branch": "main",
+      "size_kb": 17,
+      "topics": [
+        "guide",
+        "install-trollstore-2",
+        "installing-trollstore-trollhelper",
+        "trollinstallerx",
+        "trollsme-trollstore",
+        "trollstore",
+        "trollstore-2",
+        "trollstore-app",
+        "trollstore-github",
+        "trollstore-install",
+        "trollstore-ios-16",
+        "trollstore-ios-17",
+        "trollstore-ipa"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "d0fa843297f04e7a760caf9212268b5ec925c966",
+    "remote_status": "ok",
+    "languages_loc": {},
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "ipados",
+      "system_utility",
+      "app_dev"
+    ],
+    "category_scores": {
+      "ipados": 1,
+      "system_utility": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

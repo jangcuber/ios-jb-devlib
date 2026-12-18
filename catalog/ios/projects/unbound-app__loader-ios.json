@@ -1,0 +1,179 @@
+{
+  "id": "unbound-app/loader-ios",
+  "platform": "ios",
+  "curated": {
+    "summary": "Archived Unbound (Discord client mod) iOS loader.",
+    "summary_ko": "디스코드 클라이언트 모드 로더(GPL-3.0, 보관됨).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "app_tweaks_social",
+      "dev_runtime"
+    ],
+    "notes": "Archived; moved to monorepo. Not input/action related.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/unbound-app/loader-ios",
+      "owner": "unbound-app",
+      "description": "🍎 Theos tweak that bridges Unbound into Discord's native layer to power addon management on iOS.",
+      "language": "Objective-C++",
+      "license": "GPL-3.0",
+      "stars": 93,
+      "forks": 32,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2026-10-24T15:04:05Z",
+      "created_at": "2023-05-13T05:38:31Z",
+      "default_branch": "main",
+      "size_kb": 4270,
+      "topics": [
+        "client",
+        "discord",
+        "ios",
+        "logos",
+        "mod",
+        "objcective-c"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "apt-repo/LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "319c61e5a38226586f4271324e3c15026c955803",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C++": 266,
+      "Header": 6183,
+      "Logos": 3837,
+      "Objective-C": 4817,
+      "Objective-C++": 6956
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "app.unbound.ios"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit"
+      ],
+      "target_bundles": [
+        "com.hammerandchisel.discord"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AuthenticationServices",
+      "CommonCrypto",
+      "CoreFoundation",
+      "CoreGraphics",
+      "CoreHaptics",
+      "CoreText",
+      "React",
+      "ReactCommon",
+      "SafariServices",
+      "Security",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "arpa",
+      "jsi",
+      "mach",
+      "net",
+      "netinet",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "ASAuthorizationController",
+      "AppDelegate",
+      "CHHapticEngine",
+      "DCDAvatarView",
+      "DCDBundleUpdaterManager",
+      "DCDMessageTableViewCell",
+      "DCDSeparatorTableViewCell",
+      "DCDTheme",
+      "FIRInstallations",
+      "NSError",
+      "NSException",
+      "NSFileManager",
+      "NSURL",
+      "RCTHost",
+      "RCTLinkingManager",
+      "SceneDelegate",
+      "SentrySDK",
+      "UIApplication",
+      "UIDocumentBrowserViewController",
+      "UIDocumentPickerViewController",
+      "UIFeedbackGenerator",
+      "UIFont",
+      "UIImpactFeedbackGenerator",
+      "UINotificationFeedbackGenerator",
+      "UISelectionFeedbackGenerator",
+      "UIWindow",
+      "instanceClass"
+    ],
+    "hooked_class_count": 27,
+    "hook_method_count": 44,
+    "categories_auto": [
+      "haptics",
+      "theming",
+      "audio_media",
+      "battery_charging",
+      "files_packages",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "battery_charging": 1,
+      "theming": 2,
+      "audio_media": 2,
+      "files_packages": 1,
+      "app_tweaks_social": 1,
+      "haptics": 6,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

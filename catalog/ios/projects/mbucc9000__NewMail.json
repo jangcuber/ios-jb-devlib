@@ -1,0 +1,124 @@
+{
+  "id": "mbucc9000/NewMail",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/NewMail",
+      "owner": "mbucc9000",
+      "description": "Gmail-style inbox tabs for iOS 6 Mail: Primary, Social, Promotions, Updates and Forums, sorted by Gmail itself on Gmail accounts, plus a Gmail-style conversation view with your own replies in it.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-05T04:20:56Z",
+      "created_at": "2026-11-05T04:20:44Z",
+      "default_branch": "main",
+      "size_kb": 78,
+      "topics": [
+        "cydia",
+        "email",
+        "gmail",
+        "inbox",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "mail",
+        "mobilemail",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ac8571576f881b9718f3336e52331dad80cfd36f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 248,
+      "Objective-C": 1922,
+      "Logos": 979
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.newmail"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "sqlite3"
+      ],
+      "target_bundles": [
+        "com.apple.mobilemail"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CriterionSource",
+      "MCVCMessageDataCell",
+      "MTCategoryController",
+      "MTCategorySource",
+      "MailAppController",
+      "MailboxContentViewCell",
+      "MailboxContentViewController",
+      "MessageCriterion",
+      "SharedMailboxController",
+      "UIWebSelection"
+    ],
+    "hooked_class_count": 10,
+    "hook_method_count": 34,
+    "categories_auto": [
+      "homescreen",
+      "multitasking",
+      "display",
+      "theming"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "multitasking": 1,
+      "display": 1,
+      "theming": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

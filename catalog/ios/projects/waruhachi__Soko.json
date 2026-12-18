@@ -1,0 +1,187 @@
+{
+  "id": "waruhachi/Soko",
+  "platform": "ios",
+  "curated": {
+    "name": "Soko",
+    "tier": "valuable",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "summary": "iOS 26-style bottom lock screen widget row on iOS 16-18: reparents CSComplicationContainerViewController into a vibrancy host, adjusts notification insets, per-poster flag persisted in PosterKit.",
+    "summary_ko": "iOS 16~18에서 잠금화면 위젯 행을 하단으로 이동(iOS 26 스타일). 시스템 위젯 컨트롤러 재배치, 알림 여백 조정, 포스터별 설정 저장.",
+    "categories": [
+      "lockscreen",
+      "widgets",
+      "notifications"
+    ],
+    "ios_min": "16.0",
+    "ios_max": "18.x",
+    "ios_support": [
+      {
+        "range": "16.0-18.x",
+        "evidence": "developer_claim",
+        "source": "control + README"
+      }
+    ],
+    "rootful": null,
+    "rootless": null,
+    "roothide": true,
+    "package_ids": [
+      "moe.waru.soko"
+    ],
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 16.5 SDK"
+    ],
+    "buildable": "unknown",
+    "notes": "SokoPosterModel.h imports <roothide.h> and uses jbroot(); Makefile sets no THEOS_PACKAGE_SCHEME and control says iphoneos-arm, so the shipped scheme is decided at build time (rootless untested here).",
+    "features": [
+      "IOS-LOCKSCREEN-SOKO-WIDGETS-001",
+      "IOS-NOTIFICATIONS-SOKO-LISTINSETS-002",
+      "IOS-LOCKSCREEN-SOKO-POSTERMODEL-003"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "c3631aea3c31d1513dbd5a7c4110f30243ff6b31"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/waruhachi/Soko",
+      "owner": "waruhachi",
+      "description": "iOS 26 style Lock Screen widgets",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 22,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-21T20:47:35Z",
+      "created_at": "2026-09-01T16:17:21Z",
+      "default_branch": "main",
+      "size_kb": 14211,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "c3631aea3c31d1513dbd5a7c4110f30243ff6b31",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1166,
+      "Header": 510,
+      "Objective-C": 1820,
+      "Objective-C++": 37
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "moe.waru.soko"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootful",
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.MercuryPoster",
+        "com.apple.PosterBoard",
+        "com.apple.PosterKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreGraphics",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CSCombinedListViewController",
+      "CSComplicationContainerViewController",
+      "CSComplicationManager",
+      "CSCoverSheetView",
+      "CSCoverSheetViewController",
+      "CSProminentDisplayViewController",
+      "CSProminentLayoutController",
+      "CSWidgetGridViewController",
+      "FBSSceneSettings",
+      "LGClockEditorState",
+      "NCNotificationListView",
+      "NCNotificationStructuredListView",
+      "PBUIPosterLockViewController",
+      "PBUIPosterViewController",
+      "PRComplicationContainerViewController",
+      "PREditingSceneViewController",
+      "PREditor",
+      "PREditorRootViewController",
+      "PRPosterComplicationLayout",
+      "PRPosterConfiguration",
+      "PRPosterConfiguredProperties",
+      "PRPosterEnvironmentImpl",
+      "PUWallpaperPosterEditorController",
+      "SokoAegirEditingController",
+      "SokoAegirRenderingController",
+      "SokoLockScreenPosterCollectionViewCell",
+      "UIApplication"
+    ],
+    "hooked_class_count": 27,
+    "hook_method_count": 71,
+    "categories_auto": [
+      "lockscreen",
+      "theming",
+      "notifications",
+      "widgets",
+      "camera",
+      "photos"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "lockscreen": 12,
+      "notifications": 6,
+      "gestures": 1,
+      "theming": 7,
+      "camera": 2,
+      "photos": 2,
+      "widgets": 4,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

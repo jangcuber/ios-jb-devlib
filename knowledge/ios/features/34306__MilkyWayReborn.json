@@ -1,0 +1,596 @@
+[
+  {
+    "project": "34306/MilkyWayReborn",
+    "commit": "aa4d85ed446fa17c07d60f107b109e6f86da2e5f",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:latest:15.0 (build min); README/control claim iOS 17-18 and 26; code has iOS 13-14/15-16/26 fallbacks via respondsToSelector, no hard gates. Treat 17-26 as developer_claim.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "UIKit",
+      "RunningBoardServices"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse_notes": "No LICENSE file (all rights reserved by default) and derived from closed MilkyWay2 by akusio: study the mechanism, re-implement yourself.",
+    "prefs": "No preference bundle; per-app scale mode read from /var/mobile/Library/Preferences/com.milkyway.reborn.scalemode.plist (NSDictionary read on each call); theme plist com.milkyway.reborn.theme.default.plist.",
+    "disable_method": "Uninstall com.milkyway.reborn or boot SpringBoard safe mode; close windows with the window's close button (stops keep-alive, invalidates RBSAssertion).",
+    "id": "IOS-FLOAT-MILKYWAY-WINDOW-001",
+    "name_ko": "실행 중인 앱을 떠 있는 창으로 표시 (_UISceneLayerHostContainerView)",
+    "name_en": "Floating app window by re-hosting a running app's scene layers (_UISceneLayerHostContainerView)",
+    "category": "floating_windows",
+    "subcategories": [
+      "multitasking",
+      "ipados"
+    ],
+    "keywords": [
+      "floating window",
+      "플로팅 창",
+      "윈도우 모드",
+      "앱 창 띄우기",
+      "windowed multitasking",
+      "_UISceneLayerHostContainerView",
+      "FBScene",
+      "layerManager",
+      "_createHostViewForLayer:",
+      "initWithScene:debugDescription:",
+      "MilkyWay"
+    ],
+    "summary": "For a running app, MWSceneHelper finds its FBScene via several strategies (SBMainWorkspace.sceneManager / FBSceneManager ivars _scenesByID, _workspace maps, iOS 26 _persistentMapSceneIdentityToSceneHandle, allScenes, deep ivar scan, SBSceneManager existingSceneHandleForSceneIdentity:). It instantiates _UISceneLayerHostContainerView initWithScene: (iOS 15-18) or initWithScene:debugDescription: (iOS 26), and for each layer of scene.layerManager calls _createHostViewForLayer: to get live render views. The container is wrapped in MWWindowView (title bar pan to move, corner pan to resize with optional aspect lock, double-tap, min/max/close) whose content is scaled with CGAffineTransformMakeScale; FBSceneLayerManager -_setLayers: hook triggers re-hosting when layers change.",
+    "call_flow": "switcher long-press / icon shortcut -> mw_createWindowForApp -> wakeUpScene -> getFBScene -> _UISceneLayerHostContainerView initWithScene: -> _createHostViewForLayer: per layer -> MWWindowView in MWPassthroughWindow; FBSceneLayerManager _setLayers: -> notifyUpdateLayers -> rebuild host views",
+    "files": [
+      {
+        "path": "MWSceneHelper.m",
+        "lines": "1-178",
+        "role": "scene lookup + layer host view"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "101-200,617-622",
+        "role": "window creation + layer change hook"
+      },
+      {
+        "path": "MWWindowView.m",
+        "lines": "129-260,310-390",
+        "role": "move/resize/scale UI"
+      }
+    ],
+    "classes": [
+      "FBScene",
+      "FBSceneManager",
+      "SBMainWorkspace",
+      "_UISceneLayerHostContainerView",
+      "FBSceneLayerManager",
+      "SBSceneManager"
+    ],
+    "methods": [
+      "-initWithScene:",
+      "-initWithScene:debugDescription:",
+      "-_createHostViewForLayer:",
+      "-layerManager",
+      "-layers",
+      "-_setLayers:",
+      "+existingSceneHandleForSceneIdentity:"
+    ],
+    "functions": [
+      "class_copyIvarList",
+      "object_getIvar"
+    ],
+    "test_method": "Open an app, open the app switcher, long-press its card: the app appears as a movable window over the home screen; drag title bar and corner; interact with content.",
+    "known_issues": "Only mirrors scenes of already-running apps; touches are delivered because layer hosting forwards them but keyboard focus can be flaky (separate keyboardWindow). Deep ivar scanning is heuristic and slow.",
+    "alternatives": [
+      "IOS-FLOAT-CARPLAYCAST-SCENEHOST-001"
+    ],
+    "comparison": "Layer-host mirroring (MilkyWay) needs no new SBAppViewController and works on iOS 15-26 but depends on several private ivar names; carplay-cast's SBAppViewController/scene-entity approach is closer to SpringBoard's own code path and handles cold launch, but was written for iOS 14 and needs updates for newer scene layout classes."
+  },
+  {
+    "project": "34306/MilkyWayReborn",
+    "commit": "aa4d85ed446fa17c07d60f107b109e6f86da2e5f",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:latest:15.0 (build min); README/control claim iOS 17-18 and 26; code has iOS 13-14/15-16/26 fallbacks via respondsToSelector, no hard gates. Treat 17-26 as developer_claim.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "UIKit",
+      "RunningBoardServices"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse_notes": "No LICENSE file (all rights reserved by default) and derived from closed MilkyWay2 by akusio: study the mechanism, re-implement yourself.",
+    "prefs": "No preference bundle; per-app scale mode read from /var/mobile/Library/Preferences/com.milkyway.reborn.scalemode.plist (NSDictionary read on each call); theme plist com.milkyway.reborn.theme.default.plist.",
+    "disable_method": "Uninstall com.milkyway.reborn or boot SpringBoard safe mode; close windows with the window's close button (stops keep-alive, invalidates RBSAssertion).",
+    "id": "IOS-MULTI-MILKYWAY-FOREGROUND-001",
+    "name_ko": "창 모드 앱이 백그라운드로 가지 않게 씬 설정 강제 (foreground/deactivationReasons)",
+    "name_en": "Force windowed scenes to stay foreground (FBScene settings, deactivationReasons, hosting activation state)",
+    "category": "multitasking",
+    "subcategories": [
+      "floating_windows"
+    ],
+    "keywords": [
+      "keep foreground",
+      "백그라운드 방지",
+      "앱 일시정지 방지",
+      "FBScene updateSettings",
+      "setDeactivationReasons:",
+      "UIMutableApplicationSceneSettings",
+      "_UISceneHostingActivationStateHostComponent",
+      "setForeground:",
+      "keep-alive timer"
+    ],
+    "summary": "Three layers that can stop a scene from rendering are patched for managed bundle/scene ids (MWBackgrounderManager): (1) -[FBScene updateSettings:withTransitionContext:completion:] passes a mutableCopy with foreground=YES instead of blocking the update (blocking breaks RunningBoard bookkeeping); (2) -[UIMutableApplicationSceneSettings setDeactivationReasons:] is called with 0; (3) -[_UISceneHostingActivationStateHostComponent setForeground:] (iOS 26 assertion-count based) is forced to YES. MWSceneHelper also runs a 1 s dispatch timer re-asserting foreground. SBApplication -_didExitWithContext: removes the id and invalidates resources.",
+    "call_flow": "system backgrounds scene -> FBScene updateSettings:(fg=NO) -> hook copies settings fg=YES -> %orig; settings setDeactivationReasons:(n) -> %orig(0); hosting component setForeground:NO -> %orig(YES); timer -> setSceneForeground:YES",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "460-611",
+        "role": "three foreground hooks + exit cleanup"
+      },
+      {
+        "path": "MWBackgrounderManager.m",
+        "lines": "1-64",
+        "role": "managed id registry"
+      },
+      {
+        "path": "MWSceneHelper.m",
+        "lines": "180-257",
+        "role": "setSceneForeground + keep-alive timer"
+      }
+    ],
+    "classes": [
+      "FBScene",
+      "UIMutableApplicationSceneSettings",
+      "_UISceneHostingActivationStateHostComponent",
+      "SBApplication"
+    ],
+    "methods": [
+      "-updateSettings:withTransitionContext:completion:",
+      "-updateSettings:withTransitionContext:",
+      "-setDeactivationReasons:",
+      "-setForeground:",
+      "-_didExitWithContext:"
+    ],
+    "test_method": "Window a video app, open a different full-screen app: the window keeps playing/updating.",
+    "known_issues": "If no identifier is found on the settings object, ALL deactivations are blocked while any window exists (fallback branch) — may keep unrelated apps active.",
+    "alternatives": [
+      "IOS-MULTI-CARPLAYCAST-KEEPALIVE-001"
+    ],
+    "comparison": "MilkyWay rewrites the settings to foreground (keeps RunningBoard consistent) and also covers iOS 26's hosting component; carplay-cast simply drops non-foreground FBScene updates, simpler but riskier on newer iOS.",
+    "functions": []
+  },
+  {
+    "project": "34306/MilkyWayReborn",
+    "commit": "aa4d85ed446fa17c07d60f107b109e6f86da2e5f",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:latest:15.0 (build min); README/control claim iOS 17-18 and 26; code has iOS 13-14/15-16/26 fallbacks via respondsToSelector, no hard gates. Treat 17-26 as developer_claim.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "RunningBoardServices"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 5,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse_notes": "No LICENSE file (all rights reserved by default) and derived from closed MilkyWay2 by akusio: study the mechanism, re-implement yourself.",
+    "prefs": "No preference bundle; per-app scale mode read from /var/mobile/Library/Preferences/com.milkyway.reborn.scalemode.plist (NSDictionary read on each call); theme plist com.milkyway.reborn.theme.default.plist.",
+    "disable_method": "Uninstall com.milkyway.reborn or boot SpringBoard safe mode; close windows with the window's close button (stops keep-alive, invalidates RBSAssertion).",
+    "id": "IOS-MULTI-MILKYWAY-RBSASSERT-001",
+    "name_ko": "RunningBoard 어서션으로 앱 프로세스 정지(suspend) 방지",
+    "name_en": "Prevent process suspension with an RBSAssertion (RBSLegacyAttribute)",
+    "category": "multitasking",
+    "subcategories": [
+      "system_utility"
+    ],
+    "keywords": [
+      "RBSAssertion",
+      "RunningBoard",
+      "프로세스 정지 방지",
+      "background running",
+      "백그라운드 실행 유지",
+      "RBSLegacyAttribute",
+      "BKSProcessAssertionPreventTaskSuspend",
+      "RBSTarget targetWithPid:",
+      "acquireWithError:"
+    ],
+    "summary": "After creating a window, SpringBoard acquires a RunningBoardServices assertion on the app's pid: RBSTarget targetWithPid:, RBSLegacyAttribute attributeWithReason:BKSProcessAssertionReasonBackgroundUI flags:(PreventTaskSuspend|PreventTaskThrottleDown|WantsForegroundResourcePriority|PreventThrottleDownUI), RBSAssertion initWithExplanation:target:attributes: then -acquireWithError:. The assertion is retained in a dictionary and invalidated in -[SBApplication _didExitWithContext:] or when the window closes (Bakgrunnur-style).",
+    "call_flow": "mw_createWindowForApp -> app.processState.pid -> RBSTarget -> RBSLegacyAttribute(flags) -> RBSAssertion acquireWithError: -> stored; exit/close -> invalidate",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "200-280,543-560",
+        "role": "assertion acquire + cleanup"
+      }
+    ],
+    "classes": [
+      "RBSAssertion",
+      "RBSTarget",
+      "RBSLegacyAttribute",
+      "SBApplication"
+    ],
+    "methods": [
+      "+targetWithPid:",
+      "+attributeWithReason:flags:",
+      "-initWithExplanation:target:attributes:",
+      "-acquireWithError:",
+      "-invalidate"
+    ],
+    "test_method": "Window an app, then check `ps`/Xcode: process state stays running (not suspended) while not frontmost.",
+    "known_issues": "Must be invalidated or the app drains battery; SpringBoard needs the RunningBoard entitlement it already has.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "34306/MilkyWayReborn",
+    "commit": "aa4d85ed446fa17c07d60f107b109e6f86da2e5f",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:latest:15.0 (build min); README/control claim iOS 17-18 and 26; code has iOS 13-14/15-16/26 fallbacks via respondsToSelector, no hard gates. Treat 17-26 as developer_claim.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "UIKit",
+      "RunningBoardServices"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse_notes": "No LICENSE file (all rights reserved by default) and derived from closed MilkyWay2 by akusio: study the mechanism, re-implement yourself.",
+    "prefs": "No preference bundle; per-app scale mode read from /var/mobile/Library/Preferences/com.milkyway.reborn.scalemode.plist (NSDictionary read on each call); theme plist com.milkyway.reborn.theme.default.plist.",
+    "disable_method": "Uninstall com.milkyway.reborn or boot SpringBoard safe mode; close windows with the window's close button (stops keep-alive, invalidates RBSAssertion).",
+    "id": "IOS-MULTI-MILKYWAY-SWITCHERLP-001",
+    "name_ko": "앱 전환기 카드 길게 누르기 동작 추가",
+    "name_en": "Add a long-press action to app switcher cards",
+    "category": "multitasking",
+    "subcategories": [
+      "gestures"
+    ],
+    "keywords": [
+      "app switcher long press",
+      "앱 전환기 길게 누르기",
+      "SBFluidSwitcherItemContainer",
+      "SBAppSwitcherPageView",
+      "SBAppLayout",
+      "_dismissSwitcherNoninteractivelyToAppLayout:dismissFloatingSwitcher:animated:",
+      "homeScreenAppLayout",
+      "멀티태스킹 카드"
+    ],
+    "summary": "-[SBFluidSwitcherItemContainer initWithFrame:] (and SBAppSwitcherPageView on older layouts) adds a UILongPressGestureRecognizer with a %new target. On began, it reads the container's appLayout (or walks superviews), extracts bundle id / scene id from SBAppLayout (rolesToLayoutItemsMap / layout items), checks SBApplication processState isRunning, performs the action and dismisses the switcher with SBMainSwitcherViewController -_dismissSwitcherNoninteractivelyToAppLayout:[SBAppLayout homeScreenAppLayout] dismissFloatingSwitcher:YES animated:YES.",
+    "call_flow": "switcher card long-press -> mw_longPressAction: -> appLayout -> bundleID -> action -> SBMainSwitcherViewController sharedInstance _dismissSwitcherNoninteractivelyToAppLayout:homeScreenAppLayout",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "12-100,336-459",
+        "role": "layout parsing + long press hooks"
+      }
+    ],
+    "classes": [
+      "SBFluidSwitcherItemContainer",
+      "SBAppSwitcherPageView",
+      "SBAppLayout",
+      "SBMainSwitcherViewController",
+      "SBApplicationController"
+    ],
+    "methods": [
+      "-initWithFrame:",
+      "-appLayout",
+      "-rolesToLayoutItemsMap",
+      "+homeScreenAppLayout",
+      "-_dismissSwitcherNoninteractivelyToAppLayout:dismissFloatingSwitcher:animated:",
+      "-processState"
+    ],
+    "test_method": "Open switcher, long-press a card -> action runs and switcher closes to home.",
+    "known_issues": "Long-press may conflict with switcher's own drag gestures; recognizer added to every container instance.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "34306/MilkyWayReborn",
+    "commit": "aa4d85ed446fa17c07d60f107b109e6f86da2e5f",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:latest:15.0 (build min); README/control claim iOS 17-18 and 26; code has iOS 13-14/15-16/26 fallbacks via respondsToSelector, no hard gates. Treat 17-26 as developer_claim.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "UIKit",
+      "RunningBoardServices"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 5,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse_notes": "No LICENSE file (all rights reserved by default) and derived from closed MilkyWay2 by akusio: study the mechanism, re-implement yourself.",
+    "prefs": "No preference bundle; per-app scale mode read from /var/mobile/Library/Preferences/com.milkyway.reborn.scalemode.plist (NSDictionary read on each call); theme plist com.milkyway.reborn.theme.default.plist.",
+    "disable_method": "Uninstall com.milkyway.reborn or boot SpringBoard safe mode; close windows with the window's close button (stops keep-alive, invalidates RBSAssertion).",
+    "id": "IOS-HOME-MILKYWAY-SHORTCUT-001",
+    "name_ko": "앱 아이콘 길게 누르기 메뉴에 사용자 항목 추가 + 앱을 suspended 상태로 실행",
+    "name_en": "Add a custom icon shortcut (Haptic Touch menu) and launch the app suspended",
+    "category": "homescreen",
+    "subcategories": [
+      "actions_automation",
+      "floating_windows"
+    ],
+    "keywords": [
+      "icon shortcut",
+      "아이콘 단축 메뉴",
+      "햅틱 터치 메뉴",
+      "applicationShortcutItems",
+      "SBSApplicationShortcutItem",
+      "activateShortcut:withBundleIdentifier:forIconView:",
+      "launchApplicationWithIdentifier:suspended:",
+      "3D Touch menu"
+    ],
+    "summary": "-[SBIconView applicationShortcutItems] appends an SBSApplicationShortcutItem (type com.milkyway.reborn.openwindow, bundleIdentifierToLaunch). The class method +[SBIconView activateShortcut:withBundleIdentifier:forIconView:] is hooked to intercept that type: it launches the app in the background with -[SpringBoard launchApplicationWithIdentifier:suspended:YES], then polls every 0.3 s (max 20) with a dispatch timer until the FBScene exists, and creates the floating window.",
+    "call_flow": "long-press icon -> applicationShortcutItems (+item) -> tap -> +activateShortcut:withBundleIdentifier:forIconView: -> launchApplicationWithIdentifier:suspended:YES -> poll getFBScene -> mw_createWindowForApp",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "624-690",
+        "role": "shortcut add + handler"
+      }
+    ],
+    "classes": [
+      "SBIconView",
+      "SBSApplicationShortcutItem",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-applicationShortcutItems",
+      "+activateShortcut:withBundleIdentifier:forIconView:",
+      "-launchApplicationWithIdentifier:suspended:"
+    ],
+    "test_method": "Long-press an app icon -> 'Open in Window' -> app opens as floating window without becoming fullscreen.",
+    "known_issues": "Polling with fixed attempts; no localization.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "34306/MilkyWayReborn",
+    "commit": "aa4d85ed446fa17c07d60f107b109e6f86da2e5f",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:latest:15.0 (build min); README/control claim iOS 17-18 and 26; code has iOS 13-14/15-16/26 fallbacks via respondsToSelector, no hard gates. Treat 17-26 as developer_claim.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "UIKit",
+      "RunningBoardServices"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse_notes": "No LICENSE file (all rights reserved by default) and derived from closed MilkyWay2 by akusio: study the mechanism, re-implement yourself.",
+    "prefs": "No preference bundle; per-app scale mode read from /var/mobile/Library/Preferences/com.milkyway.reborn.scalemode.plist (NSDictionary read on each call); theme plist com.milkyway.reborn.theme.default.plist.",
+    "disable_method": "Uninstall com.milkyway.reborn or boot SpringBoard safe mode; close windows with the window's close button (stops keep-alive, invalidates RBSAssertion).",
+    "id": "IOS-IPADOS-MILKYWAY-MEDUSA-001",
+    "name_ko": "앱별 멀티태스킹(Split View) 지원 강제 (isMedusaCapable)",
+    "name_en": "Force per-app multitasking (Split View/Slide Over) capability via isMedusaCapable",
+    "category": "ipados",
+    "subcategories": [
+      "multitasking",
+      "app_settings"
+    ],
+    "keywords": [
+      "split view",
+      "스플릿 뷰",
+      "화면 분할",
+      "slide over",
+      "Medusa",
+      "isMedusaCapable",
+      "SBApplication",
+      "per-app multitasking"
+    ],
+    "summary": "-[SBApplication isMedusaCapable] (Medusa = SpringBoard's internal name for iPad Split View/Slide Over) is overridden with a per-bundle boolean read from com.milkyway.reborn.scalemode.plist, so apps that don't declare multitasking support can be used in split view / resized, or disabled for apps that misbehave.",
+    "call_flow": "SpringBoard multitasking checks -> -[SBApplication isMedusaCapable] -> plist[bundleID] ?: %orig",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "286-299",
+        "role": "isMedusaCapable override"
+      }
+    ],
+    "classes": [
+      "SBApplication"
+    ],
+    "methods": [
+      "-isMedusaCapable"
+    ],
+    "test_method": "On iPad add an app that requires full screen to the plist with YES -> it can be dragged into Split View.",
+    "known_issues": "Reads the plist from disk on every call (no cache).",
+    "alternatives": [
+      "IOS-IPADOS-SPLITVIEWENABLER-MEDUSA-001"
+    ],
+    "functions": []
+  },
+  {
+    "project": "34306/MilkyWayReborn",
+    "commit": "aa4d85ed446fa17c07d60f107b109e6f86da2e5f",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:latest:15.0 (build min); README/control claim iOS 17-18 and 26; code has iOS 13-14/15-16/26 fallbacks via respondsToSelector, no hard gates. Treat 17-26 as developer_claim.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "api_visibility": "mixed",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "UIKit",
+      "RunningBoardServices"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "reference-only",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse_notes": "No LICENSE file (all rights reserved by default) and derived from closed MilkyWay2 by akusio: study the mechanism, re-implement yourself.",
+    "prefs": "No preference bundle; per-app scale mode read from /var/mobile/Library/Preferences/com.milkyway.reborn.scalemode.plist (NSDictionary read on each call); theme plist com.milkyway.reborn.theme.default.plist.",
+    "disable_method": "Uninstall com.milkyway.reborn or boot SpringBoard safe mode; close windows with the window's close button (stops keep-alive, invalidates RBSAssertion).",
+    "id": "IOS-SB-MILKYWAY-PASSWINDOW-001",
+    "name_ko": "터치를 통과시키는 SpringBoard 오버레이 윈도우",
+    "name_en": "Touch-passthrough overlay window in SpringBoard",
+    "category": "springboard",
+    "subcategories": [
+      "floating_windows"
+    ],
+    "keywords": [
+      "passthrough window",
+      "오버레이 창",
+      "터치 통과",
+      "hitTest",
+      "UIWindowLevelAlert",
+      "initWithWindowScene",
+      "SpringBoard overlay",
+      "overlay window"
+    ],
+    "summary": "On -[SpringBoard applicationDidFinishLaunching:] a UIWindow subclass is created with the first connected UIWindowScene (initWithWindowScene:, falling back to initWithFrame:), windowLevel UIWindowLevelAlert-1, clear background. -hitTest:withEvent: returns nil when the hit view is the window itself, so only subviews (floating windows) receive touches and everything else passes to the home screen/apps beneath. Handles device-orientation notifications on iPhone to rotate content.",
+    "call_flow": "SpringBoard applicationDidFinishLaunching: -> MWPassthroughWindow init(windowScene) -> windowLevel=Alert-1 -> hidden=NO; touch -> hitTest: -> self? nil : subview",
+    "files": [
+      {
+        "path": "MWPassthroughWindow.m",
+        "lines": "1-127",
+        "role": "window class"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "302-330",
+        "role": "creation in SpringBoard"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "UIWindow",
+      "UIWindowScene"
+    ],
+    "methods": [
+      "-applicationDidFinishLaunching:",
+      "-hitTest:withEvent:",
+      "-initWithWindowScene:"
+    ],
+    "test_method": "With no floating windows visible, home screen remains fully interactive; windows receive touches.",
+    "known_issues": "Window level below alerts but above most SpringBoard UI; may cover Control Center gestures area.",
+    "functions": [],
+    "alternatives": []
+  }
+]

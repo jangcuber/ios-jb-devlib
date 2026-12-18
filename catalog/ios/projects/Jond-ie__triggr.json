@@ -1,0 +1,235 @@
+{
+  "id": "Jond-ie/triggr",
+  "platform": "ios",
+  "curated": {
+    "name": "Triggr",
+    "summary": "Activator-style trigger/action system (1.x GPL source): hardware buttons, status bar, edges, icon flicks, events -> ~60 built-in actions, Darwin API, CLI, plist extensions, iOS 18 run daemon.",
+    "summary_ko": "Activator 대체 트리거/액션 시스템(1.x GPL 소스). 하드웨어 버튼, 상태바, 화면 가장자리, 아이콘 플릭, 각종 이벤트를 수십 개 시스템 액션에 연결. 버전별 분기와 안전장치가 매우 꼼꼼함.",
+    "tier": "core",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "15.0-18.x",
+        "evidence": "source_analysis",
+        "source": "Tweak/Tweak.x version comments"
+      },
+      {
+        "range": "15-27",
+        "evidence": "developer_claim",
+        "source": "README (2.x)"
+      }
+    ],
+    "rootful": false,
+    "rootless": true,
+    "roothide": true,
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "com.johndie.triggr"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist",
+      "uikittools"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "actions_automation",
+      "hardware_buttons",
+      "statusbar",
+      "gestures",
+      "shortcuts"
+    ],
+    "features": [
+      "IOS-STATUSBAR-TRIGGR-RELAYTAP-001",
+      "IOS-STATUSBAR-TRIGGR-TAPTIMING-002",
+      "IOS-STATUSBAR-TRIGGR-HOLDSWIPE-003",
+      "IOS-ACTIONS-TRIGGR-DISPATCH-004",
+      "IOS-ACTIONS-TRIGGR-ACTIONTABLE-005",
+      "IOS-ACTIONS-TRIGGR-TOGGLES-006",
+      "IOS-ACTIONS-TRIGGR-FLASHLIGHT-007",
+      "IOS-ACTIONS-TRIGGR-SLEEP-008",
+      "IOS-ACTIONS-TRIGGR-RESPRING-009",
+      "IOS-ACTIONS-TRIGGR-OPENAPP-010",
+      "IOS-SHORTCUTS-TRIGGR-RUNSHORTCUT-011",
+      "IOS-ACTIONS-TRIGGR-SHELL-012",
+      "IOS-ACTIONS-TRIGGR-API-013",
+      "IOS-HWBTN-TRIGGR-HOME-014",
+      "IOS-HWBTN-TRIGGR-VOLUME-015",
+      "IOS-HWBTN-TRIGGR-COMBO-016",
+      "IOS-HWBTN-TRIGGR-LOCK-017",
+      "IOS-HWBTN-TRIGGR-MUTE-018",
+      "IOS-HWBTN-TRIGGR-TOUCHID-019",
+      "IOS-GESTURES-TRIGGR-EDGE-020",
+      "IOS-GESTURES-TRIGGR-ICONFLICK-021",
+      "IOS-GESTURES-TRIGGR-HOMESCREEN-022",
+      "IOS-GESTURES-TRIGGR-SHAKE-023",
+      "IOS-ACTIONS-TRIGGR-EVENTS-024",
+      "IOS-ACTIONS-TRIGGR-PROXIMITY-025",
+      "IOS-ACTIONS-TRIGGR-MENU-026",
+      "IOS-AUDIO-TRIGGR-MEDIAVALUES-027",
+      "IOS-HWBTN-TRIGGR-HOMEBUTTONTYPE-028",
+      "IOS-ACTIONS-TRIGGR-CALLSMUSIC-029"
+    ],
+    "related": [
+      "Jond-ie/libtriggr",
+      "Jond-ie/triggr-beta"
+    ],
+    "notes": "Only 1.x is open (GPL-3.0); 2.x closed. Best single reference in the library for button/status-bar/edge trigger detection across iOS 15-18. Every private call is respondsToSelector-guarded with dry-run availability.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Jond-ie/triggr",
+      "owner": "Jond-ie",
+      "description": "Triggr: Activator-style triggers and actions for jailbroken iPhones. Rootless and RootHide, iOS 15–27.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 12,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-08T19:04:02Z",
+      "created_at": "2026-10-06T00:41:04Z",
+      "default_branch": "main",
+      "size_kb": 2894,
+      "topics": [
+        "activator",
+        "ios-tweak",
+        "jailbreak",
+        "roothide",
+        "rootless"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "80b4816571247cc8040c722eac8b03611edc3336",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2787,
+      "Header": 775,
+      "Logos": 3002
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.johndie.triggr"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "AltList",
+        "com.opa334.altlist",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "uikittools"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AltList",
+      "AudioToolbox",
+      "CallKit",
+      "LocalAuthentication",
+      "MobileCoreServices",
+      "Preferences",
+      "QuartzCore",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "NCNotificationDispatcher",
+      "SBCombinationHardwareButtonActions",
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions",
+      "SBIconView",
+      "SBLockHardwareButton",
+      "SBLockHardwareButtonActions",
+      "SBMainDisplaySystemGestureManager",
+      "SBMediaController",
+      "SBProximitySensorManager",
+      "SBRingerControl",
+      "SBRootFolderView",
+      "SBStatusBarWindow",
+      "SBSystemGestureManager",
+      "SBUIBiometricResource",
+      "SBVolumeHardwareButton",
+      "SpringBoard",
+      "UIApplication",
+      "UIStatusBarManager",
+      "UIStatusBarWindow",
+      "UIStatusBar_Base"
+    ],
+    "hooked_class_count": 21,
+    "hook_method_count": 36,
+    "categories_auto": [
+      "hardware_buttons",
+      "statusbar",
+      "homescreen",
+      "gestures",
+      "actions_automation",
+      "audio_media"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 5,
+      "lockscreen": 2,
+      "statusbar": 8,
+      "notifications": 2,
+      "gestures": 5,
+      "hardware_buttons": 14,
+      "actions_automation": 4,
+      "audio_media": 4,
+      "files_packages": 1,
+      "privacy_security_ux": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "Shigz007/ReturnToLC-Edge",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Shigz007/ReturnToLC-Edge",
+      "owner": "Shigz007",
+      "description": "LiveContainer 返回主界面插件｜A floating back button for LiveContainer guest apps. Tap to return to the launcher without multitasking.",
+      "language": "Objective-C",
+      "license": "AGPL-3.0",
+      "stars": 7,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-12T09:01:32Z",
+      "created_at": "2026-12-10T01:34:21Z",
+      "default_branch": "main",
+      "size_kb": 169,
+      "topics": [
+        "ios",
+        "ipados",
+        "liquid-glass",
+        "livecontainer",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "7248f83815806c769c06b1871a031911a3c64cbe",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 683,
+      "Header": 136,
+      "C": 116
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "dock",
+      "actions_automation",
+      "multitasking",
+      "display",
+      "animations"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "dock": 1,
+      "actions_automation": 1,
+      "multitasking": 1,
+      "display": 1,
+      "animations": 1,
+      "shortcuts": 1,
+      "phone_messages": 1,
+      "dynamic_island": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

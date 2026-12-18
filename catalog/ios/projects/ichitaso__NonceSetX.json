@@ -1,0 +1,138 @@
+{
+  "id": "ichitaso/NonceSetX",
+  "platform": "ios",
+  "curated": {
+    "name": "NonceSetX",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Dopamine app to read/set APNonce generator and save SHSH blobs (iOS 15-18, 26) using x8A4.",
+    "summary_ko": "APNonce 생성기 확인/설정 및 SHSH 저장 (Dopamine, x8A4).",
+    "categories": [
+      "backup_restore",
+      "system_utility"
+    ],
+    "notes": "Uses the jailbreak's kernel primitives via x8A4 (not itself an exploit). Owner-device restore tooling; out of g4 scope. GPL-3.0.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ichitaso/NonceSetX",
+      "owner": "ichitaso",
+      "description": "Check the APNonce generator / APNonce, save SHSH blobs and set the generator on Dopamine (iOS 15-18, 26). Powered by x8A4.",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 17,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-28T12:46:52Z",
+      "created_at": "2026-11-15T01:11:10Z",
+      "default_branch": "main",
+      "size_kb": 2003,
+      "topics": [
+        "apnonce",
+        "cryptex1",
+        "dopamine",
+        "futurerestore",
+        "ios",
+        "ios26",
+        "jailbreak",
+        "nonce-setter",
+        "roothide",
+        "shsh",
+        "theos",
+        "tsschecker",
+        "x8a4"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "3351c2365bab93b4d86718c2dfdfe1b562183626",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 8472,
+      "Objective-C": 1238,
+      "C": 5464
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ichitaso.noncesetx"
+      ],
+      "theos_targets": [
+        "iphone:16.5:15.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "15.0"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application"
+      ],
+      "dependencies": [
+        "libkrw0",
+        "libkrw0-plugin"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "IOKit",
+      "SafariServices",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "XPF",
+      "bsm",
+      "choma",
+      "dispatch",
+      "libkern",
+      "mach",
+      "objc",
+      "os",
+      "sys",
+      "uuid",
+      "x8A4",
+      "xpc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "battery_charging",
+      "files_packages"
+    ],
+    "category_scores": {
+      "battery_charging": 1,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

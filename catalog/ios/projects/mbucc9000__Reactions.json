@@ -1,0 +1,135 @@
+{
+  "id": "mbucc9000/Reactions",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/Reactions",
+      "owner": "mbucc9000",
+      "description": "Native iMessage reactions and text replies on iOS 6, with incoming tapback badges and edits in the original bubble.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-22T20:56:39Z",
+      "created_at": "2026-10-23T00:54:21Z",
+      "default_branch": "main",
+      "size_kb": 238,
+      "topics": [
+        "cydia",
+        "imessage",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "messages",
+        "reactions",
+        "tapback",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "cec0099f3fbf58dea3bdf4d699b3bfef9a2b190f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 12511,
+      "Logos": 855,
+      "Header": 515,
+      "C": 23
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.reactions"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader",
+        "substrate"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS"
+      ],
+      "target_executables": [
+        "imagent"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "QuartzCore",
+      "UIKit",
+      "dispatch",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CKBalloonView",
+      "CKConversation",
+      "CKMessageCell",
+      "CKMessageEntryView",
+      "CKTextMessagePart",
+      "CKTranscriptBubbleData",
+      "CKTranscriptController",
+      "CKTranscriptTransaction"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 45,
+    "categories_auto": [
+      "phone_messages",
+      "homescreen",
+      "settings_app",
+      "files_packages",
+      "dev_runtime",
+      "gestures"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "gestures": 1,
+      "actions_automation": 1,
+      "audio_media": 1,
+      "settings_app": 2,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "phone_messages": 17,
+      "haptics": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

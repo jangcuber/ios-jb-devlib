@@ -1,0 +1,112 @@
+{
+  "id": "BeckettOBrien/Begone",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Adds 'clear badge' action to the icon 3D Touch menu.",
+    "summary_ko": "아이콘 3D Touch 메뉴에 배지 지우기 추가.",
+    "tier": "candidate",
+    "reuse_value": 1,
+    "categories": [
+      "homescreen",
+      "notifications"
+    ],
+    "verification": "metadata_only",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT; tiny."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/BeckettOBrien/Begone",
+      "owner": "BeckettOBrien",
+      "description": "Simple iOS Tweak to clear the notification badge from the 3D touch menu",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 7,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-11-10T22:43:41Z",
+      "created_at": "2020-12-17T23:33:11Z",
+      "default_branch": "main",
+      "size_kb": 5,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "7f282f2c5e67b73ff04a929b9a7bc636e5fe0c63",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 48
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.beckettobrien.begone"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "SBIconView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "homescreen",
+      "notifications"
+    ],
+    "category_scores": {
+      "homescreen": 3,
+      "notifications": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

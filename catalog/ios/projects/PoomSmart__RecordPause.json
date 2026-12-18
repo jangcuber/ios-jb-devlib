@@ -1,0 +1,132 @@
+{
+  "id": "PoomSmart/RecordPause",
+  "platform": "ios",
+  "curated": {
+    "name": "RecordPause",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Pause/resume video recording in the Camera app (iOS 9-17) by enabling Apple's dormant pause button and AVCaptureMovieFileOutput pauseRecording.",
+    "summary_ko": "카메라 앱 동영상 녹화 일시정지/재개 (iOS 9~17): Apple의 숨겨진 일시정지 버튼 경로와 AVCaptureMovieFileOutput pauseRecording 사용.",
+    "ios_min": "9.0",
+    "ios_max": "17.x",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "categories": [
+      "camera"
+    ],
+    "keywords": [
+      "record pause",
+      "녹화 일시정지"
+    ],
+    "related": [
+      "PoomSmart/TapVideoConfig"
+    ],
+    "notes": "No license → reference-only.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CAMERA-RECORDPAUSE-PAUSE-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/PoomSmart/RecordPause",
+      "owner": "PoomSmart",
+      "description": "Pauses/resumes video recording on iOS stock camera app.",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 21,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-03-12T14:13:00Z",
+      "created_at": "2015-03-24T06:03:54Z",
+      "default_branch": "master",
+      "size_kb": 54,
+      "topics": [
+        "camera",
+        "ios",
+        "pause",
+        "recording",
+        "resume",
+        "tweak",
+        "video"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "54e618d885f40f85bb398c374072116810d1dae4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 320,
+      "Header": 49
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ps.recordpause"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0 iphone:clang:14.5:9.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.camera"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "PSHeader",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CAMBottomBar",
+      "CAMDynamicShutterControl",
+      "CAMElapsedTimeView",
+      "CAMViewfinderViewController"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 19,
+    "categories_auto": [
+      "camera"
+    ],
+    "category_scores": {
+      "camera": 10
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

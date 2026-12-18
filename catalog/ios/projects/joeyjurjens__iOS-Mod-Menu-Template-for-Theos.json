@@ -1,0 +1,103 @@
+{
+  "id": "joeyjurjens/iOS-Mod-Menu-Template-for-Theos",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/joeyjurjens/iOS-Mod-Menu-Template-for-Theos",
+      "owner": "joeyjurjens",
+      "description": "This is a Mod Menu template for theos.",
+      "language": "Objective-C",
+      "license": "NONE",
+      "stars": 231,
+      "forks": 130,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-04-05T22:46:48Z",
+      "created_at": "2019-06-04T18:54:56Z",
+      "default_branch": "master",
+      "size_kb": 1115,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "4fea3b12ea4bedfe94bd85fae661367e68a69a2b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C++": 563,
+      "Logos": 142,
+      "Header": 1293,
+      "C++": 893,
+      "Objective-C": 3254
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [
+        "iphone:clang:latest:8.0"
+      ],
+      "min_ios_from_target": [
+        "8.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "#arm64e",
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "@@FILTER@@"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "Accelerate",
+      "AudioToolbox",
+      "UIKit",
+      "libkern",
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "dev_runtime",
+      "homescreen",
+      "app_dev"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "dev_runtime": 2,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

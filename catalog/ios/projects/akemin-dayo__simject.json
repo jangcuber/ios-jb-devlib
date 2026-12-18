@@ -1,0 +1,107 @@
+{
+  "id": "akemin-dayo/simject",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/akemin-dayo/simject",
+      "owner": "akemin-dayo",
+      "description": "simject is a command-line tool and iOS dynamic library that allows developers to easily test their tweaks on the iOS Simulator.",
+      "language": "Shell",
+      "license": "BSD-2-Clause",
+      "stars": 574,
+      "forks": 60,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-02-01T04:27:36Z",
+      "created_at": "2016-06-19T00:07:38Z",
+      "default_branch": "master",
+      "size_kb": 118,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "BSD-2-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "BSD-2-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "0a8ec581d813c570a2dc5e7e5113a08b12dcc803",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 109,
+      "Objective-C++": 312,
+      "Logos": 23
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "net.angelxwind.simjectexampletweak"
+      ],
+      "theos_targets": [
+        "simulator:clang::12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "SpringBoard",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SpringBoard"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "springboard",
+      "floating_windows",
+      "battery_charging",
+      "shortcuts",
+      "system_utility",
+      "debugging"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "floating_windows": 1,
+      "battery_charging": 1,
+      "shortcuts": 1,
+      "system_utility": 1,
+      "debugging": 1,
+      "phone_messages": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

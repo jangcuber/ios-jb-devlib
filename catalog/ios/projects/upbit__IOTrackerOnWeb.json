@@ -1,0 +1,140 @@
+{
+  "id": "upbit/IOTrackerOnWeb",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "HTTP/file I/O tracker dylib with web log viewer.",
+    "summary_ko": "앱의 HTTP/파일 I/O 추적 후 웹에서 로그 보기",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "debugging"
+    ],
+    "license_verified": "Apache-2.0 (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "2014; outdated APIs.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/upbit/IOTrackerOnWeb",
+      "owner": "upbit",
+      "description": "An HTTP/File I/O tracker tweak for iOS. Just inject the dylib to target App and view log on http://iPhone.local:8080",
+      "language": "Objective-C",
+      "license": "Apache-2.0",
+      "stars": 56,
+      "forks": 19,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2014-12-30T13:43:08Z",
+      "created_at": "2014-11-24T09:27:22Z",
+      "default_branch": "master",
+      "size_kb": 605,
+      "topics": [
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0",
+      "CocoaHTTPServer/LICENSE.txt": "BSD-3-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "2c97a1caaabc8da879dc369886cdb67d6c09cf94",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 4317,
+      "Logos": 315,
+      "Objective-C": 23380,
+      "C": 102
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.zzz.iotracker"
+      ],
+      "theos_targets": [
+        "libCocoaHTTPServer.a"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7",
+        "armv7s"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.duokan.reader",
+        "com.lv1.girl",
+        "com.nhnent.SKBPRCS",
+        "com.yodo1.crossyroad",
+        "com.zzz.RankingLog",
+        "fox.sc"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AppKit",
+      "CFNetwork",
+      "Cocoa",
+      "CommonCrypto",
+      "Security",
+      "UIKit",
+      "arpa",
+      "dispatch",
+      "libkern",
+      "libxml",
+      "mach",
+      "net",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "NSData",
+      "NSFileHandle",
+      "NSFileManager",
+      "NSURLConnection",
+      "UIApplication",
+      "UIWebView",
+      "__NSCFURLSession"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 20,
+    "categories_auto": [
+      "tweak_prefs",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "tweak_prefs": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

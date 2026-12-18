@@ -1,0 +1,110 @@
+{
+  "id": "ProcursusTeam/Procursus",
+  "platform": "ios",
+  "curated": {
+    "name": "Procursus",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "summary": "Procursus bootstrap: Makefile-based build system for the jailbreak userland packages.",
+    "summary_ko": "Procursus 부트스트랩: 탈옥 userland 패키지 빌드 시스템(Makefile).",
+    "categories": [
+      "dev_runtime",
+      "files_packages"
+    ],
+    "notes": "Toolchain/bootstrap reference, not a tweak; out of g4 scope. 0BSD.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ProcursusTeam/Procursus",
+      "owner": "ProcursusTeam",
+      "description": "Modern *OS Bootstrap",
+      "language": "Makefile",
+      "license": "0BSD",
+      "stars": 1032,
+      "forks": 145,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-13T13:06:12Z",
+      "created_at": "2019-10-20T11:37:44Z",
+      "default_branch": "main",
+      "size_kb": 18437,
+      "topics": [
+        "cross-compilation",
+        "hacktoberfest",
+        "ios",
+        "jailbreak",
+        "macos",
+        "procursus"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "0BSD",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "ISC"
+    },
+    "source_available": true,
+    "analyzed_commit": "b6185221bf1ce3dda8b4baeee61e75e3f7c7d399",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 139,
+      "C": 631
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CFNetwork",
+      "CoreFoundation",
+      "IOKit",
+      "Kernel",
+      "libkern",
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "battery_charging",
+      "animations",
+      "files_packages",
+      "system_utility",
+      "app_tweaks_social",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "battery_charging": 1,
+      "animations": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

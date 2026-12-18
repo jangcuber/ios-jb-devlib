@@ -1,0 +1,44 @@
+{
+  "id": "tweak-with-prefs",
+  "platform": "ios",
+  "summary": "Rootless SpringBoard Logos tweak + preference bundle (PreferenceLoader) with live-reloading settings, confirmed respring, reset-to-defaults and safe-mode kill switch",
+  "summary_ko": "rootless SpringBoard 트윅 + 설정 번들(PreferenceLoader). 설정 실시간 반영, 확인 후 리스프링, 기본값 초기화, safe-mode 킬 스위치",
+  "keywords": [
+    "tweak",
+    "preferences",
+    "settings",
+    "설정",
+    "preference bundle",
+    "PreferenceLoader",
+    "Root.plist",
+    "PSListController",
+    "respring",
+    "rootless",
+    "live reload",
+    "bundle.mk"
+  ],
+  "language": "Logos/Objective-C",
+  "package_scheme": "rootless",
+  "theos_target": "iphone:clang:16.5:15.0",
+  "archs": "arm64 arm64e",
+  "based_on": "theos NIC iphone/tweak_with_simple_preferences + iphone/preference_bundle (CC0, theos/templates 6c3944e)",
+  "components": [
+    "jb-paths",
+    "prefs-manager",
+    "prefs-ui",
+    "safe-mode"
+  ],
+  "license": "MIT",
+  "build_status": "build_verified",
+  "build_log": "==> Signing ProbePrefsPrefs…\n> Making stage for tweak ProbePrefs…\n> Making stage for bundle ProbePrefsPrefs…\ndm.pl: building package `com.devlib.probeprefs:iphoneos-arm64' in `./packages/com.devlib.probeprefs_0.0.1_iphoneos-arm64.deb'\n.deb files: ., var, var/jb, var/jb/Library, var/jb/Library/MobileSubstrate, var/jb/Library/MobileSubstrate/DynamicLibraries, var/jb/Library/MobileSubstrate/DynamicLibraries/ProbePrefs.dylib, var/jb/Library/MobileSubstrate/DynamicLibraries/ProbePrefs.plist, var/jb/Library/PreferenceBundles, var/jb/Library/PreferenceBundles/ProbePrefsPrefs.bundle, var/jb/Library/PreferenceBundles/ProbePrefsPrefs.bundle/Info.plist, var/jb/Library/PreferenceBundles/ProbePrefsPrefs.bundle/ProbePrefsPrefs, var/jb/Library/PreferenceBundles/ProbePrefsPrefs.bundle/Root.plist, var/jb/Library/PreferenceBundles/ProbePrefsPrefs.bundle/icon.png, var/jb/Library/PreferenceBundles/ProbePrefsPrefs.bundle/icon@2x.png, var/jb/Library/PreferenceBundles/ProbePrefsPrefs.bundle/icon@3x.png, var/jb/Library/PreferenceLoader, var/jb/Library/PreferenceLoader/Preferences, var/jb/Library/PreferenceLoader/Preferences/ProbePrefs.plist",
+  "build_check": "python3 -I tools/new_project.py tweak-with-prefs /private/tmp/claude-501/s/728566954520/scratchpad/t2/tweak-with-prefs --name ProbePrefs && THEOS=~/theos make package FINALPACKAGE=1 -> .deb produced (-Werror, arm64+arm64e). Not installed on a device.",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "clang": "Apple clang 21.0.0 (clang-2100.5.3.3)"
+  },
+  "date": "2026-12-18",
+  "instantiate": "python3 -I tools/new_project.py tweak-with-prefs <dest> --name MyName [--bundle-id com.me.myname] [--author Me]",
+  "next_steps": "cd <dest> && make package FINALPACKAGE=1 (THEOS must be set); see README.md (Korean) incl. 안전한 비활성화/제거"
+}

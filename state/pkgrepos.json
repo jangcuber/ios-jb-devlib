@@ -1,0 +1,82 @@
+{
+  "chariz": {
+    "ok": true,
+    "url": "https://repo.chariz.com/Packages.xz",
+    "packages": 189,
+    "at": "2026-12-18T02:13"
+  },
+  "havoc": {
+    "ok": true,
+    "url": "https://havoc.app/Packages.xz",
+    "packages": 547,
+    "at": "2026-12-18T02:13"
+  },
+  "twickd": {
+    "ok": true,
+    "url": "https://repo.twickd.com/Packages.xz",
+    "packages": 402,
+    "at": "2026-12-18T02:13"
+  },
+  "dynastic": {
+    "ok": true,
+    "url": "https://repo.dynastic.co/Packages.bz2",
+    "packages": 106,
+    "at": "2026-12-18T02:13"
+  },
+  "poomsmart": {
+    "ok": true,
+    "url": "https://poomsmart.github.io/repo/Packages.xz",
+    "packages": 186,
+    "at": "2026-12-18T02:13"
+  },
+  "opa334": {
+    "ok": true,
+    "url": "https://opa334.github.io/Packages.bz2",
+    "packages": 15,
+    "at": "2026-12-18T02:13"
+  },
+  "hbang": {
+    "ok": false,
+    "error": "Packages.xz: URLError; Packages.bz2: URLError; Packages.gz: URLError; Packages: URLError",
+    "at": "2026-12-18T02:13"
+  },
+  "ellekit": {
+    "ok": true,
+    "url": "https://ellekit.space/Packages.xz",
+    "packages": 2,
+    "at": "2026-12-18T02:13"
+  },
+  "karen": {
+    "ok": false,
+    "error": "Packages.xz: HTTPError; Packages.bz2: HTTPError; Packages.gz: HTTPError; Packages: HTTPError",
+    "at": "2026-12-18T02:14"
+  },
+  "level3tjg": {
+    "ok": true,
+    "url": "https://level3tjg.me/repo/Packages.xz",
+    "packages": 62,
+    "at": "2026-12-18T02:14"
+  },
+  "mtac": {
+    "ok": true,
+    "url": "https://mtac.app/repo/Packages.xz",
+    "packages": 14,
+    "at": "2026-12-18T02:14"
+  },
+  "nightwind": {
+    "ok": false,
+    "error": "Packages.xz: URLError; Packages.bz2: URLError; Packages.gz: URLError; Packages: URLError",
+    "at": "2026-12-18T02:14"
+  },
+  "lightmann": {
+    "ok": false,
+    "error": "Packages.xz: HTTPError; Packages.bz2: HTTPError; Packages.gz: HTTPError; Packages: HTTPError",
+    "at": "2026-12-18T02:14"
+  },
+  "bigboss": {
+    "ok": true,
+    "url": "http://apt.thebigboss.org/repofiles/cydia/dists/stable/main/binary-iphoneos-arm/Packages.bz2",
+    "packages": 9980,
+    "at": "2026-12-18T02:15"
+  }
+}

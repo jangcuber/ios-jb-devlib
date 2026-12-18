@@ -1,0 +1,2166 @@
+[
+  {
+    "id": "IOS-CLASS-STATUSBAR-001",
+    "topic": "class_change",
+    "subject": "UIStatusBar (legacy) / UIStatusBar_Modern + _UIStatusBar (UIKitCore)",
+    "versions": {
+      "from": "12.0",
+      "to": "16.x"
+    },
+    "summary": "iOS 12.0 runtime dump already contains the 'modern' status bar stack in UIKitCore: UIStatusBarWindow > UIStatusBar_Modern > _UIStatusBar > _UIStatusBarForegroundView (with UIStatusBar_Base as common superclass). Legacy UIStatusBar still exists next to it. SpringBoard used this UIKit stack through iOS/iPadOS 16.",
+    "details": "Earliest version verified in this KB is 12.0 (nst dump). The modern bar is commonly said to arrive with iPhone X / iOS 11 - not verified here. For iOS 15/16 the hierarchy UIStatusBarWindow > UIStatusBar_Modern > _UIStatusBar > _UIStatusBarForegroundView > _UIStatusBarStringView is documented in MacStatusBarAndDock (iPadOS 15/16). Apps keep using the UIKit classes even on 17+ (see IOS-CLASS-STATUSBAR-002).",
+    "symbols": [
+      "UIStatusBar",
+      "UIStatusBar_Base",
+      "UIStatusBar_Modern",
+      "_UIStatusBar",
+      "_UIStatusBarForegroundView",
+      "_UIStatusBarStringView",
+      "UIStatusBarWindow"
+    ],
+    "keywords": [
+      "status bar",
+      "상태 표시줄",
+      "상태바",
+      "statusbar class",
+      "modern status bar",
+      "UIKitCore",
+      "notch status bar"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/UIKitCore.framework/_UIStatusBar.h"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/UIKitCore.framework/UIStatusBar_Modern.h"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/UIKitCore.framework/UIStatusBar_Base.h"
+      },
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDMenuBar.x:376"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-STATUSBAR-002",
+    "topic": "class_change",
+    "subject": "SpringBoard status bar: _UIStatusBar (UIKit) -> STUIStatusBar (SystemStatusUI.framework)",
+    "versions": {
+      "from": "17.0",
+      "to": null
+    },
+    "summary": "From iOS/iPadOS 17 SpringBoard's own status bars are built from SystemStatusUI.framework classes: SBStatusBarWindow > STUIStatusBar_Wrapper > STUIStatusBar > STUIStatusBarForegroundView > STUIStatusBarStringView (same shape as UIKit's). Hooks on _UIStatusBar* inside SpringBoard stop matching; apps still use UIKit's _UIStatusBar.",
+    "details": "MacStatusBarAndDock gates on operatingSystemVersion.majorVersion >= 17, dlopens /System/Library/PrivateFrameworks/SystemStatusUI.framework/SystemStatusUI if STUIStatusBarForegroundView is missing, then checks all four STUI classes exist before switching names. Triggr notes iOS 17's STUIStatusBar_Wrapper on iPhone too. The framework is named SystemStatusUI (not 'StatusBarUI'). Robust approach: keep a UIKit-name -> STUI-name table and resolve with objc_getClass at runtime, falling back to the UIKit name.",
+    "symbols": [
+      "STUIStatusBar",
+      "STUIStatusBar_Wrapper",
+      "STUIStatusBarForegroundView",
+      "STUIStatusBarStringView",
+      "SBStatusBarWindow",
+      "_UIStatusBar",
+      "UIStatusBar_Modern"
+    ],
+    "keywords": [
+      "status bar iOS 17",
+      "상태바 iOS 17",
+      "SystemStatusUI",
+      "STUI",
+      "status bar hook broken",
+      "상태 표시줄 후킹 안됨",
+      "iPadOS 17 status bar"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDMenuBar.x:377"
+      },
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDMenuBar.x:392"
+      },
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDMenuBarSize.x:155"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:1942"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-STATUSBAR-003",
+    "topic": "api_change",
+    "subject": "Hook UIStatusBar_Base to cover UIStatusBar_Modern (15/16) and STUIStatusBar_Wrapper (17)",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "UIStatusBar_Base is the common superclass of iOS 15/16 UIStatusBar_Modern and iOS 17's STUIStatusBar_Wrapper, so a hook on UIStatusBar_Base (e.g. -didMoveToWindow) reaches every SpringBoard status bar across 15-17+ without version branches.",
+    "details": "Used by Triggr to attach a long-press recognizer to every status bar SpringBoard draws (Home Screen, Lock Screen and the ones over apps). Upper bound not verified beyond the tweak's claimed range (README: iOS 15-27).",
+    "symbols": [
+      "UIStatusBar_Base",
+      "UIStatusBar_Modern",
+      "STUIStatusBar_Wrapper",
+      "-didMoveToWindow"
+    ],
+    "keywords": [
+      "status bar gesture",
+      "상태바 제스처",
+      "status bar long press",
+      "상태바 길게 누르기",
+      "UIStatusBar_Base"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:1941"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:1944"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-STATUSBAR-004",
+    "topic": "class_change",
+    "subject": "Status bar items/battery: _UIStatusBar*Item / _UIBatteryView -> STUIStatusBar*Item / STUIStatusBarBatteryView",
+    "versions": {
+      "from": "17.0",
+      "to": null
+    },
+    "summary": "With the SystemStatusUI move (iOS 17+), SpringBoard's status bar items are renamed: _UIStatusBarWifiItem -> STUIStatusBarWifiItem, _UIStatusBarIndicatorVPNItem -> STUIStatusBarVPNItem, _UIStatusBarActivityItem -> STUIStatusBarActivityItem, _UIStatusBarBatteryItem -> STUIStatusBarBatteryItem, _UIStatusBarBluetoothItem -> STUIStatusBarBluetoothItem, battery views _UIBatteryView/_UIStaticBatteryView -> STUIStatusBarBatteryView/STUIStatusBarStaticBatteryView, and visual providers _UIStatusBarVisualProvider_* -> STUIStatusBarVisualProvider_*.",
+    "details": "Mapping table taken from MacStatusBarAndDock (iPadOS 15-18, tested on iPadOS 17.5.1/18.x per comments). Battery-percentage, signal-icon and carrier tweaks written for 15/16 must resolve both names. MarkTheme also targets STUIStatusBarSignalView/WifiSignalView/CellularSignalView.",
+    "symbols": [
+      "STUIStatusBarWifiItem",
+      "STUIStatusBarVPNItem",
+      "STUIStatusBarBatteryItem",
+      "STUIStatusBarBatteryView",
+      "STUIStatusBarStaticBatteryView",
+      "STUIStatusBarBluetoothItem",
+      "STUIStatusBarVisualProvider_Pad",
+      "_UIBatteryView",
+      "_UIStatusBarBatteryItem",
+      "STUIStatusBarSignalView"
+    ],
+    "keywords": [
+      "battery icon",
+      "배터리 아이콘",
+      "배터리 퍼센트",
+      "battery percentage status bar",
+      "wifi icon",
+      "와이파이 아이콘",
+      "signal bars",
+      "신호 표시",
+      "status bar item"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDMenuBar.x:381"
+      },
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDMenuBarSize.x:435"
+      },
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDSystemMenus.m:2240"
+      },
+      {
+        "type": "repo",
+        "ref": "Hmmzzz/MarkTheme@63b9d83e587a9289afc6b339317caff82f693342:runtime/adapters/MTStatusBarSignalImageAdapter.m:13"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-LOCK-001",
+    "topic": "class_change",
+    "subject": "SBDashBoardViewController -> CSCoverSheetViewController",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "The lock screen / cover sheet root controller is SBDashBoardViewController up to iOS 12 and CSCoverSheetViewController (CoverSheet.framework) from iOS 13. Tweaks supporting both pick the class at runtime (version < 13 -> SBDashBoard*).",
+    "details": "SixLS (iOS 11-14) swaps every lock-screen class with %init(Class=NSClassFromString(...)) based on systemVersion < 13.0. Theos headers mark SBLockScreenManager.lockScreenViewController deprecated in 13.0 with coverSheetViewController as replacement. SBDashBoard* is widely said to be introduced in iOS 10 (replacing SBLockScreenViewController); that start version is NOT verified in this KB. Not all SBDashBoard* classes were renamed (see IOS-CLASS-LOCK-010).",
+    "symbols": [
+      "SBDashBoardViewController",
+      "CSCoverSheetViewController",
+      "SBLockScreenViewController"
+    ],
+    "keywords": [
+      "lock screen",
+      "잠금화면",
+      "잠금 화면",
+      "cover sheet",
+      "커버시트",
+      "dashboard",
+      "lockscreen class rename",
+      "잠금화면 클래스 변경"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:564"
+      },
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:562"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBLockScreenManager.h:15"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-LOCK-002",
+    "topic": "api_change",
+    "subject": "SBLockScreenManager.lockScreenViewController -> coverSheetViewController",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "Getting the lock screen controller from SBLockScreenManager changes in iOS 13: the lockScreenViewController property is deprecated (iOS 7.0-13.0) and coverSheetViewController (CSCoverSheetViewController) is the replacement.",
+    "details": "SBLockScreenManager itself (sharedInstance, lockUIFromSource:withOptions:, unlockUIFromSource:withOptions:, isUILocked) is annotated available since iOS 7 in Theos headers and is still hooked/used by many iOS 15-17 tweaks in this KB (65 files reference it).",
+    "symbols": [
+      "SBLockScreenManager",
+      "lockScreenViewController",
+      "coverSheetViewController",
+      "CSCoverSheetViewController",
+      "-unlockUIFromSource:withOptions:"
+    ],
+    "keywords": [
+      "lock screen manager",
+      "잠금화면 매니저",
+      "unlock device",
+      "기기 잠금 해제",
+      "isUILocked"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBLockScreenManager.h:14"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBLockScreenManager.h:5"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-LOCK-003",
+    "topic": "class_change",
+    "subject": "SBDashBoardMainPageContentViewController -> CSMainPageContentViewController",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "SBDashBoardMainPageContentViewController (iOS 11/12) is named CSMainPageContentViewController from iOS 13 (CoverSheet prefix CS*). Hooks written against the old name silently do nothing on 13+.",
+    "details": "Mapping from SixLS, which supports iOS 11-14 with one binary by choosing the class name at runtime (systemVersion < 13.0 -> old name) and passing it to %init. Verified only as a pair at the 12->13 boundary; the old class's first iOS version is not verified here.",
+    "symbols": [
+      "SBDashBoardMainPageContentViewController",
+      "CSMainPageContentViewController"
+    ],
+    "keywords": [
+      "lock screen main page",
+      "잠금화면 메인 페이지",
+      "CoverSheet",
+      "커버시트",
+      "iOS 13 rename",
+      "iOS 13 클래스 이름 변경"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:565"
+      },
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:562"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-LOCK-004",
+    "topic": "class_change",
+    "subject": "SBDashBoardPasscodeViewController -> CSPasscodeViewController",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "SBDashBoardPasscodeViewController (iOS 11/12) is named CSPasscodeViewController from iOS 13 (CoverSheet prefix CS*). Hooks written against the old name silently do nothing on 13+.",
+    "details": "Mapping from SixLS, which supports iOS 11-14 with one binary by choosing the class name at runtime (systemVersion < 13.0 -> old name) and passing it to %init. Verified only as a pair at the 12->13 boundary; the old class's first iOS version is not verified here.",
+    "symbols": [
+      "SBDashBoardPasscodeViewController",
+      "CSPasscodeViewController"
+    ],
+    "keywords": [
+      "passcode screen",
+      "암호 입력 화면",
+      "passcode view",
+      "CoverSheet",
+      "커버시트",
+      "iOS 13 rename",
+      "iOS 13 클래스 이름 변경"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:566"
+      },
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:562"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-LOCK-005",
+    "topic": "class_change",
+    "subject": "SBDashBoardFixedFooterViewController -> CSFixedFooterViewController",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "SBDashBoardFixedFooterViewController (iOS 11/12) is named CSFixedFooterViewController from iOS 13 (CoverSheet prefix CS*). Hooks written against the old name silently do nothing on 13+.",
+    "details": "Mapping from SixLS, which supports iOS 11-14 with one binary by choosing the class name at runtime (systemVersion < 13.0 -> old name) and passing it to %init. Verified only as a pair at the 12->13 boundary; the old class's first iOS version is not verified here.",
+    "symbols": [
+      "SBDashBoardFixedFooterViewController",
+      "CSFixedFooterViewController"
+    ],
+    "keywords": [
+      "lock screen footer",
+      "잠금화면 하단",
+      "unlock hint",
+      "CoverSheet",
+      "커버시트",
+      "iOS 13 rename",
+      "iOS 13 클래스 이름 변경"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:567"
+      },
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:562"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-LOCK-006",
+    "topic": "class_change",
+    "subject": "SBDashBoardModalPresentationViewController -> CSModalPresentationViewController",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "SBDashBoardModalPresentationViewController (iOS 11/12) is named CSModalPresentationViewController from iOS 13 (CoverSheet prefix CS*). Hooks written against the old name silently do nothing on 13+.",
+    "details": "Mapping from SixLS, which supports iOS 11-14 with one binary by choosing the class name at runtime (systemVersion < 13.0 -> old name) and passing it to %init. Verified only as a pair at the 12->13 boundary; the old class's first iOS version is not verified here.",
+    "symbols": [
+      "SBDashBoardModalPresentationViewController",
+      "CSModalPresentationViewController"
+    ],
+    "keywords": [
+      "lock screen modal",
+      "잠금화면 모달",
+      "CoverSheet",
+      "커버시트",
+      "iOS 13 rename",
+      "iOS 13 클래스 이름 변경"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:569"
+      },
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:562"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-LOCK-008",
+    "topic": "class_change",
+    "subject": "SBCoverSheetTransitionSettings -> CSCoverSheetTransitionSettings",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "SBCoverSheetTransitionSettings (iOS 11/12) is named CSCoverSheetTransitionSettings from iOS 13 (CoverSheet prefix CS*). Hooks written against the old name silently do nothing on 13+.",
+    "details": "Mapping from SixLS, which supports iOS 11-14 with one binary by choosing the class name at runtime (systemVersion < 13.0 -> old name) and passing it to %init. Verified only as a pair at the 12->13 boundary; the old class's first iOS version is not verified here.",
+    "symbols": [
+      "SBCoverSheetTransitionSettings",
+      "CSCoverSheetTransitionSettings"
+    ],
+    "keywords": [
+      "unlock animation",
+      "잠금해제 애니메이션",
+      "cover sheet transition",
+      "CoverSheet",
+      "커버시트",
+      "iOS 13 rename",
+      "iOS 13 클래스 이름 변경"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:576"
+      },
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:562"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-LOCK-009",
+    "topic": "class_change",
+    "subject": "SBTeachableMomentsContainerViewController -> CSTeachableMomentsContainerViewController",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "SBTeachableMomentsContainerViewController (iOS 11/12) is named CSTeachableMomentsContainerViewController from iOS 13 (CoverSheet prefix CS*). Hooks written against the old name silently do nothing on 13+.",
+    "details": "Mapping from SixLS, which supports iOS 11-14 with one binary by choosing the class name at runtime (systemVersion < 13.0 -> old name) and passing it to %init. Verified only as a pair at the 12->13 boundary; the old class's first iOS version is not verified here.",
+    "symbols": [
+      "SBTeachableMomentsContainerViewController",
+      "CSTeachableMomentsContainerViewController"
+    ],
+    "keywords": [
+      "swipe up to unlock hint",
+      "홈 인디케이터 안내",
+      "teachable moments",
+      "CoverSheet",
+      "커버시트",
+      "iOS 13 rename",
+      "iOS 13 클래스 이름 변경"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:578"
+      },
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:562"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-LOCK-007",
+    "topic": "class_change",
+    "subject": "SBLockScreenDateViewController -> SBFLockScreenDateViewController",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "The lock screen clock/date view controller moves from SpringBoard's SBLockScreenDateViewController (<=12) to SpringBoardFoundation's SBFLockScreenDateViewController (13+). The SBFLockScreenDateView view itself already lives in SpringBoardFoundation in iOS 12.",
+    "details": "Controller mapping from SixLS (iOS 11-14). The iOS 12.0 dump contains SBFLockScreenDateView, SBFLockScreenDateSubtitleView and SBFLockScreenDateSubtitleDateView in SpringBoardFoundation.",
+    "symbols": [
+      "SBLockScreenDateViewController",
+      "SBFLockScreenDateViewController",
+      "SBFLockScreenDateView"
+    ],
+    "keywords": [
+      "lock screen clock",
+      "잠금화면 시계",
+      "lock screen date",
+      "잠금화면 날짜"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:568"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/SpringBoardFoundation.framework/SBFLockScreenDateView.h"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-LOCK-010",
+    "topic": "class_change",
+    "subject": "Not every SBDashBoard* class was renamed to CS* in iOS 13",
+    "versions": {
+      "from": "13.0",
+      "to": "18.x"
+    },
+    "summary": "Several SBDashBoard* classes keep their old names on iOS 13-18 and are still hooked by modern tweaks: SBDashBoardStatusBarController (iPadOS 15-18), SBDashBoardBiometricUnlockController and SBDashBoardCameraPageViewController (iOS 13+ tweaks), SBDashBoardLockScreenEnvironment (iOS 13-17 tweak). Do not mechanically rewrite SBDashBoard -> CS.",
+    "details": "Evidence is presence of hooks in tweaks whose READMEs claim the given ranges (MacStatusBarAndDock: iPadOS 15-18; Diary: iOS 13+; HaptiX: iOS 13-17). Always check the class with objc_getClass on the target version.",
+    "symbols": [
+      "SBDashBoardStatusBarController",
+      "SBDashBoardBiometricUnlockController",
+      "SBDashBoardCameraPageViewController",
+      "SBDashBoardLockScreenEnvironment",
+      "-setStatusBarAlpha:style:legibilitySettings:"
+    ],
+    "keywords": [
+      "lock screen status bar",
+      "잠금화면 상태바",
+      "Face ID unlock",
+      "Touch ID unlock",
+      "생체인증 잠금해제",
+      "lock screen camera",
+      "잠금화면 카메라"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:macsettings/LockStatusBar.x:321"
+      },
+      {
+        "type": "repo",
+        "ref": "kissalexandra/Diary@e8a40ad6b44025f961f51c760c1b393e898b222c:Tweak/iPhone/Diary.x:1834"
+      },
+      {
+        "type": "repo",
+        "ref": "kissalexandra/Eneko@9afd4f462229c0016ae80c2d5412c2ffe2279b44:Tweak/Eneko.m:519"
+      },
+      {
+        "type": "repo",
+        "ref": "EolnMsuk/HaptiX@b4c0ca8354c48d4df586ac15642d01aeb53781f6:Tweak.x:451"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-LOCK-011",
+    "topic": "class_change",
+    "subject": "Lock screen date subtitle: SBFLockScreenDateSubtitleView (14/15) -> CSProminentSubtitleDateView (16+)",
+    "versions": {
+      "from": "16.0",
+      "to": null
+    },
+    "summary": "With the iOS 16 lock screen redesign, the date line above the clock is CSProminentSubtitleDateView (methods -_dateString, -_updateLabel). On iOS 14/15 the date text lives in SBFLockScreenDateSubtitleView / SBFLockScreenDateSubtitleDateView (SpringBoardFoundation).",
+    "details": "Jikan gates the iOS 16 path with @available(iOS 16.0, *) and also verifies the selectors with instancesRespondToSelector before %init. LockScreenRestore (iOS 16 tweak) styles CSProminentSubtitleDateView to look like iOS 15 and notes +[SBFLockScreenDateSubtitleView labelFont] is still present on iOS 16.",
+    "symbols": [
+      "CSProminentSubtitleDateView",
+      "SBFLockScreenDateSubtitleView",
+      "SBFLockScreenDateSubtitleDateView",
+      "-_dateString",
+      "-_updateLabel"
+    ],
+    "keywords": [
+      "lock screen date text",
+      "잠금화면 날짜 텍스트",
+      "iOS 16 lock screen",
+      "iOS 16 잠금화면",
+      "date subtitle"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "waruhachi/Jikan@b6ca064583a89c978726d9de409faf52e07073b3:Tweak/Jikan.x:282"
+      },
+      {
+        "type": "repo",
+        "ref": "waruhachi/Jikan@b6ca064583a89c978726d9de409faf52e07073b3:Preferences/Controllers/JikanDeviceCapabilities.m:10"
+      },
+      {
+        "type": "repo",
+        "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:Tweak.xm:415"
+      },
+      {
+        "type": "repo",
+        "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:Tweak.xm:249"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-LOCK-012",
+    "topic": "api_change",
+    "subject": "Lock Screen volume slider returns as a system option in iOS 18.2",
+    "versions": {
+      "from": "18.2",
+      "to": null
+    },
+    "summary": "iOS 16-18.1 removed the Lock Screen volume slider; iOS 18.2+ offers Settings > Accessibility > Audio & Visual > Always Show Volume Control. Tweaks restoring the slider (Crescendo) should defer to / mirror the system switch on 18.2+.",
+    "details": "Developer claim from Crescendo's README (supports iOS 16-26). The Dynamic Island slider is not covered by Apple's option according to the same README.",
+    "symbols": [
+      "CSMediaControlsView",
+      "SBSystemApertureController"
+    ],
+    "keywords": [
+      "lock screen volume slider",
+      "잠금화면 볼륨 슬라이더",
+      "Always Show Volume Control",
+      "볼륨 컨트롤 항상 표시"
+    ],
+    "evidence": "developer_claim",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Yves000/Crescendo@33c60a69d76454c268709b381ad987832403e534:README.md:23"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-COVERSHEET-013",
+    "topic": "api_change",
+    "subject": "SBCoverSheetPresentationManager / SBControlCenterController presentation hooks (iOS 15-27)",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "To react when Notification Center (cover sheet) or Control Center starts coming down, PullOver Pro's port hooks -[SBCoverSheetPresentationManager _prepareForPresentationTransitionForUserGesture:] and -[SBControlCenterController _willPresent]; the porter states both exist on iOS 15-27 (checked 15.8.6 to 27.0.1).",
+    "details": "SBControlCenterController predates the iOS 11 modular Control Center (Theos ships an older header) but still exists as the presenter on modern iOS. SBCoverSheetPresentationManager is referenced by 18 files in this KB.",
+    "symbols": [
+      "SBCoverSheetPresentationManager",
+      "-_prepareForPresentationTransitionForUserGesture:",
+      "SBControlCenterController",
+      "-_willPresent"
+    ],
+    "keywords": [
+      "notification center pull down",
+      "알림센터 내리기",
+      "control center open",
+      "제어센터 열기",
+      "cover sheet presentation"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/Tweak.xm:221"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/Tweak.xm:213"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-WALLPAPER-001",
+    "topic": "class_change",
+    "subject": "SBFStaticWallpaperView / SBFBokehWallpaperView / SBFWallpaperParallaxSettings -> PBUI* (PaperBoardUI.framework)",
+    "versions": {
+      "from": "16.0",
+      "to": null
+    },
+    "summary": "iOS 16 keeps the iOS 15 wallpaper views but renames them into PaperBoardUI.framework: SBFStaticWallpaperView -> PBUIStaticWallpaperView, SBFBokehWallpaperView -> PBUIBokehWallpaperView, SBF...ParallaxSettings -> PBUIWallpaperParallaxSettings (+minimumWallpaperSizeForCurrentDevice).",
+    "details": "LockScreenRestore dlopens /System/Library/PrivateFrameworks/PaperBoardUI.framework/PaperBoardUI before NSClassFromString(@\"PBUIWallpaperParallaxSettings\"). The iOS 12.0 dump shows the SBF* versions (SBFStaticWallpaperView, SBFWallpaperParallaxSettings) in SpringBoardFoundation. iOS 16 also introduces PosterKit/PosterBoard for the new lock screen editor (see frameworks.json).",
+    "symbols": [
+      "SBFStaticWallpaperView",
+      "PBUIStaticWallpaperView",
+      "SBFBokehWallpaperView",
+      "PBUIBokehWallpaperView",
+      "SBFWallpaperParallaxSettings",
+      "PBUIWallpaperParallaxSettings"
+    ],
+    "keywords": [
+      "wallpaper",
+      "배경화면",
+      "월페이퍼",
+      "parallax",
+      "시차 효과",
+      "perspective zoom",
+      "dynamic wallpaper",
+      "iOS 16 wallpaper"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:LSRBokeh.h:3"
+      },
+      {
+        "type": "repo",
+        "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:Tweak.xm:1175"
+      },
+      {
+        "type": "repo",
+        "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:Tweak.xm:1187"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/SpringBoardFoundation.framework/SBFStaticWallpaperView.h"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-NOTIF-001",
+    "topic": "class_change",
+    "subject": "NCNotificationListViewController / NCNotificationCombinedListViewController -> NCNotificationStructuredListViewController",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "Notification list controllers are restructured in iOS 13: SixLS maps NCNotificationListViewController (<=12) to NCNotificationStructuredListViewController (13+). The iOS 12.0 dump contains NCNotificationListViewController and NCNotificationCombinedListViewController and no *Structured* class.",
+    "details": "NCNotificationStructuredListViewController is referenced by ~20 files in this KB (iOS 13-18 tweaks). Notification classes live in UserNotificationsUIKit (UI) and UserNotificationsKit (model).",
+    "symbols": [
+      "NCNotificationListViewController",
+      "NCNotificationCombinedListViewController",
+      "NCNotificationStructuredListViewController"
+    ],
+    "keywords": [
+      "notification list",
+      "알림 목록",
+      "lock screen notifications",
+      "잠금화면 알림",
+      "notification center",
+      "알림센터"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:570"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/UserNotificationsUIKit.framework/NCNotificationCombinedListViewController.h"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/UserNotificationsUIKit.framework/NCNotificationListViewController.h"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-NOTIF-002",
+    "topic": "class_change",
+    "subject": "NCNotificationPriorityList -> NCNotificationMasterList",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "The notification model list is NCNotificationPriorityList up to iOS 12 and NCNotificationMasterList from iOS 13 (per SixLS's runtime mapping; PriorityList is present in the iOS 12.0 dump).",
+    "details": "Used for counting/iterating notifications (e.g. lock-screen notification count tweaks).",
+    "symbols": [
+      "NCNotificationPriorityList",
+      "NCNotificationMasterList"
+    ],
+    "keywords": [
+      "notification count",
+      "알림 개수",
+      "notification model",
+      "알림 데이터"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:571"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/UserNotificationsUIKit.framework/NCNotificationPriorityList.h"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-NOTIF-003",
+    "topic": "api_change",
+    "subject": "iOS 16 lays out lock-screen notifications from the bottom (NCNotificationListView.layoutFromBottom)",
+    "versions": {
+      "from": "16.0",
+      "to": null
+    },
+    "summary": "On iOS 16 the lock-screen notification list is laid out bottom-up (NCNotificationListView layoutFromBottom); iOS 15 listed notifications top-down under the date. Layout tweaks ported from 15 must account for this.",
+    "details": "From LockScreenRestore's 'iOS 15 notifications' group (restores top-down listing on 16). Velvet3 also installs an NCNotificationListView recycling fix only below iOS 17, suggesting list-view internals changed again in 17 (details not verified).",
+    "symbols": [
+      "NCNotificationListView",
+      "layoutFromBottom"
+    ],
+    "keywords": [
+      "notification layout",
+      "알림 배치",
+      "iOS 16 notifications bottom",
+      "알림 아래에서 위로"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:Tweak.xm:768"
+      },
+      {
+        "type": "repo",
+        "ref": "belubruh123/Velvet3@352267e108ff059869228396c1f0be20fd2dd251:src/Tweak.x:470"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-NOTIF-004",
+    "topic": "api_change",
+    "subject": "Notification icon view: badgedIconView.iconView (15/16) -> plain UIImageView inside NCBadgedIconView (18)",
+    "versions": {
+      "from": "18.0",
+      "to": null
+    },
+    "summary": "Notification-styling tweaks that read contentView.badgedIconView.iconView on iOS 15/16 must instead find a UIImageView inside NCBadgedIconView on iOS 18.",
+    "details": "From Velvet3 (iOS 15-18). iOS 17 behaviour not stated in the source.",
+    "symbols": [
+      "NCBadgedIconView",
+      "badgedIconView",
+      "iconView",
+      "NCNotificationShortLookViewController",
+      "NCNotificationSeamlessContentView"
+    ],
+    "keywords": [
+      "notification icon",
+      "알림 아이콘",
+      "notification banner style",
+      "알림 배너 스타일"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "belubruh123/Velvet3@352267e108ff059869228396c1f0be20fd2dd251:src/Tweak.x:37"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-NOTIF-005",
+    "topic": "api_change",
+    "subject": "BBBulletin.footer (iOS 15) and addressBookRecordID removal (iOS 13)",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "Theos headers annotate BBBulletin.footer as available from iOS 15.0 and addressBookRecordID as deprecated 7.0-13.0. NCNotificationRequest (UserNotificationsKit) is the modern request object (present in the iOS 12.0 dump).",
+    "details": "BulletinBoard (BBServer/BBBulletin) remains the delivery layer; XXTouchNG uses -[BBServer publishBulletinRequest:destinations:] with @available(iOS 14.0) branching (different destination masks).",
+    "symbols": [
+      "BBBulletin",
+      "footer",
+      "addressBookRecordID",
+      "NCNotificationRequest",
+      "BBServer",
+      "-publishBulletinRequest:destinations:"
+    ],
+    "keywords": [
+      "post notification",
+      "알림 보내기",
+      "local notification from tweak",
+      "bulletin"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:BulletinBoard/BBBulletin.h:32"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:BulletinBoard/BBBulletin.h:52"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/UserNotificationsKit.framework/NCNotificationRequest.h"
+      },
+      {
+        "type": "repo",
+        "ref": "XXTouchNG/XXTouchNG@98a33aa68ee94c053ed2b613fdceb15ef5a82243:device/DeviceConfigurator.m:862"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-CC-001",
+    "topic": "class_change",
+    "subject": "Monolithic Control Center (SBControlCenterController) -> modular CC (ControlCenterUIKit CCUI*)",
+    "versions": {
+      "from": "11.0",
+      "to": null
+    },
+    "summary": "iOS 11 introduced the modular Control Center: third-party-style modules implement CCUIContentModule and use ControlCenterUIKit classes (CCUIToggleModule, CCUIRoundButton, CCUILabeledRoundButton, CCUICAPackageView), all annotated API_AVAILABLE(ios(11.0)) in Theos headers.",
+    "details": "SBControlCenterController still exists afterwards as the presenter (hooked on iOS 15-27 by PullOver Pro). The iOS 12.0 dump shows ControlCenterUIKit (CCUIToggleModule, CCUIContentModuleContext) and ControlCenterUI (CCUIModularControlCenterViewController). Pre-11 CC internals are not covered here.",
+    "symbols": [
+      "SBControlCenterController",
+      "CCUIToggleModule",
+      "CCUIContentModule",
+      "CCUIRoundButton",
+      "CCUILabeledRoundButton",
+      "CCUICAPackageView",
+      "CCUIModularControlCenterViewController"
+    ],
+    "keywords": [
+      "control center",
+      "제어센터",
+      "컨트롤 센터",
+      "CC module",
+      "CC 모듈",
+      "control center toggle",
+      "제어센터 토글"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:ControlCenterUIKit/CCUIToggleModule.h:4"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:ControlCenterUIKit/CCUIRoundButton.h:5"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/ControlCenterUI.framework/CCUIModularControlCenterViewController.h"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/Tweak.xm:214"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-CC-002",
+    "topic": "class_change",
+    "subject": "CCUIModuleInstanceManager / CCUIModuleSettingsManager (ControlCenterUI)",
+    "versions": {
+      "from": "12.0",
+      "to": "18.x"
+    },
+    "summary": "CCUIModuleInstanceManager (ControlCenterUI.framework) loads module bundles; CCSupport hooks it to inject third-party modules. It is present in the iOS 12.0 dump and, per MacStatusBarAndDock, CCUIModuleSettingsManager and CCUIModuleInstanceManager still live in ControlCenterUI on iPadOS 18.",
+    "details": "Whether CCSupport itself supports the iOS 18 Control Center redesign is not verified in this KB.",
+    "symbols": [
+      "CCUIModuleInstanceManager",
+      "CCUIModuleSettingsManager",
+      "-requestModuleLayoutSizeUpdateForContentModuleContext:"
+    ],
+    "keywords": [
+      "control center module loading",
+      "제어센터 모듈 로드",
+      "CCSupport",
+      "custom CC module",
+      "제어센터 커스텀 모듈"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/ControlCenterUI.framework/CCUIModuleInstanceManager.h"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Tweak.xm:535"
+      },
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:common/CCModuleRegister.h:111"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-CC-003",
+    "topic": "api_change",
+    "subject": "Control Center default module list changes in iOS 15 / 16",
+    "versions": {
+      "from": "15.0",
+      "to": "16.x"
+    },
+    "summary": "CCSupport whitelists the replaykit AudioConference/VideoConference modules as 'fixed' on iOS 15 (else they don't show), re-sorts the default enabled list on 15 (removes DoNotDisturbModule, moves airplaymirroring after OrientationLock) and inserts com.apple.FocusUIModule after audio only on iOS 15 (not needed on 16).",
+    "details": "Gates use kCFCoreFoundationVersionNumber >= iOS_15_0 (1854) and < iOS_16_0 (defined locally as 1932.101). Default module order comes from /System/Library/PrivateFrameworks/ControlCenterServices.framework/DefaultModuleOrder~<device>.plist.",
+    "symbols": [
+      "CCSModuleSettingsProvider",
+      "_defaultFixedModuleIdentifiers",
+      "_defaultUserEnabledModuleIdentifiers",
+      "com.apple.FocusUIModule",
+      "com.apple.replaykit.AudioConferenceControlCenterModule"
+    ],
+    "keywords": [
+      "control center order",
+      "제어센터 순서",
+      "focus module",
+      "집중 모드 모듈",
+      "fixed modules"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Tweak.xm:470"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Tweak.xm:503"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Defines.h:5"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-ICON-001",
+    "topic": "class_change",
+    "subject": "SBIconList -> SBIconListView, SBIcon(view) -> SBIconView, SBIconController -> SBFolderView (scrolling)",
+    "versions": {
+      "from": "4.0",
+      "to": null
+    },
+    "summary": "Very old home-screen code hooks SBIconList / SBIcon (iOS 2-3); from iOS 4 the views are SBIconListView / SBIconView, and from iOS 7 page scrolling is handled by SBFolderView instead of SBIconController.",
+    "details": "Original Cylinder resolves %c(SBIconView) ?: %c(SBIcon), %c(SBIconListView) ?: %c(SBIconList) and picks SBFolderView only for IOS_VERSION >= 7; Theos marks SBIconList API_DEPRECATED_WITH_REPLACEMENT(\"SBIconListView\", ios(2.0, 4.0)). Mostly historical, but explains names seen in old tweak sources.",
+    "symbols": [
+      "SBIconList",
+      "SBIconListView",
+      "SBIcon",
+      "SBIconView",
+      "SBIconController",
+      "SBFolderView",
+      "SBRootFolderView"
+    ],
+    "keywords": [
+      "home screen",
+      "홈 화면",
+      "icon view",
+      "아이콘 뷰",
+      "page scroll",
+      "페이지 스크롤",
+      "legacy springboard"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "rweichler/cylinder@8ee61c2032c9f715dba17cf199cedaa4977b7a69:src/tweak/tweak.x:318"
+      },
+      {
+        "type": "repo",
+        "ref": "rweichler/cylinder@8ee61c2032c9f715dba17cf199cedaa4977b7a69:src/tweak/tweak.x:320"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBIconList.h:3"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-ICON-002",
+    "topic": "api_change",
+    "subject": "SBIconListView maxIcons -> maximumIconCount",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "SBIconListView.maxIcons (iOS 4-12) is replaced by maximumIconCount in iOS 13; iconGridSizeForClass: (SBHIconGridSizeClass) also appears in 13.",
+    "details": "Cylinder Reborn branches with @available(iOS 13, *) between page.maximumIconCount and page.maxIcons.",
+    "symbols": [
+      "SBIconListView",
+      "maxIcons",
+      "maximumIconCount",
+      "iconGridSizeForClass:",
+      "SBHIconGridSize"
+    ],
+    "keywords": [
+      "icon count per page",
+      "페이지당 아이콘 수",
+      "home screen grid",
+      "홈 화면 격자"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBIconListView.h:9"
+      },
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:tweak/CylinderPageContext.m:384"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-ICON-003",
+    "topic": "api_change",
+    "subject": "Icon image API: generateIconImage: -> generateIconImageWithInfo: (13) -> iconImageWithInfo: (17)",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "SBIcon/SBApplicationIcon -generateIconImage:(type) is deprecated in favour of -generateIconImageWithInfo:(SBIconImageInfo) from iOS 13; iOS 17 adds -iconImageWithInfo:. Theme/icon-mask tweaks must branch on these.",
+    "details": "From Theos header availability annotations (SBIcon.h: generateIconImage deprecated ios(3.0, 17.0); SBApplicationIcon.h: deprecated ios(4.0, 13.0)). The two headers disagree on the exact deprecation end; treat 13.0 as when the Info variant appears.",
+    "symbols": [
+      "SBIcon",
+      "SBApplicationIcon",
+      "-generateIconImage:",
+      "-generateIconImageWithInfo:",
+      "-iconImageWithInfo:",
+      "SBIconImageInfo"
+    ],
+    "keywords": [
+      "icon image",
+      "아이콘 이미지",
+      "icon theme",
+      "아이콘 테마",
+      "icon mask"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBIcon.h:25"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBIcon.h:28"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBApplicationIcon.h:10"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-ICON-004",
+    "topic": "class_change",
+    "subject": "SBIconListGridLayoutConfiguration (SpringBoardHome) for grid rows/columns",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "From iOS 13 the home-screen and dock grid is described by SBIconListGridLayoutConfiguration (numberOfPortraitRows/Columns, numberOfLandscapeRows/Columns, portraitLayoutInsets, iconImageInfo) obtained via a list layout's -layoutConfiguration. Grid/dock tweaks modify it instead of older per-view metrics.",
+    "details": "Theos header SpringBoardHome/SBIconListGridLayoutConfiguration.h is API_AVAILABLE(ios(13.0)). DockController, DuoDock, palette18 and SBTweaker use it on 13-18.",
+    "symbols": [
+      "SBIconListGridLayoutConfiguration",
+      "numberOfPortraitColumns",
+      "numberOfPortraitRows",
+      "layoutConfiguration",
+      "SBIconListFlowLayout"
+    ],
+    "keywords": [
+      "home screen grid",
+      "홈 화면 격자",
+      "icon rows columns",
+      "아이콘 행 열",
+      "dock icons count",
+      "독 아이콘 개수"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoardHome/SBIconListGridLayoutConfiguration.h:4"
+      },
+      {
+        "type": "repo",
+        "ref": "tomaszpoliszuk/DockController@ebf23361b8686d3578af8c0a963705352e60c70f:DockController.xm:86"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-ICON-005",
+    "topic": "class_change",
+    "subject": "SBHIconManager (SpringBoardHome) as home-screen controller",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Modern home-screen tweaks (iOS 15-17 in palette18) hook SBHIconManager in SpringBoardHome for icon layout/size/appearance and edit menus, rather than SBIconController alone.",
+    "details": "Exact iOS version where SBHIconManager appeared is NOT verified in this KB (SpringBoardHome itself is 13+; see frameworks.json). palette18 resolves it with NSClassFromString(@\"SBHIconManager\") and %init(..., SBHIconManager = manager).",
+    "symbols": [
+      "SBHIconManager",
+      "SBIconController",
+      "SBHDefaultIconListLayoutProvider",
+      "SBHWidgetStackViewController"
+    ],
+    "keywords": [
+      "icon manager",
+      "아이콘 관리자",
+      "home screen edit",
+      "홈 화면 편집",
+      "icon size",
+      "아이콘 크기"
+    ],
+    "evidence": "community_report",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "sayaome/palette18@32fed64fb17e8817921741bb89f8cccdb7b89c43:src/springboard/layout/IconSizeHooks.x:228"
+      },
+      {
+        "type": "repo",
+        "ref": "sayaome/palette18@32fed64fb17e8817921741bb89f8cccdb7b89c43:README.md:7"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-ICON-006",
+    "topic": "class_change",
+    "subject": "App Library: SBHLibraryViewController + SBIconController overlay state (iOS 14)",
+    "versions": {
+      "from": "14.0",
+      "to": null
+    },
+    "summary": "iOS 14 adds the App Library (SBHLibraryViewController in SpringBoardHome) and Today/Library overlay state on SBIconController (isTodayOverlayPresented, isLibraryOverlayPresented, isAnySearchVisibleOrTransitioning). Code using these must be @available(iOS 14).",
+    "details": "DockController guards these calls with @available(iOS 14, *) before -[floatingDockController _presentFloatingDockIfDismissedAnimated:completionHandler:]; palette18 hooks SBHLibraryViewController for icon size/appearance on 15-17.",
+    "symbols": [
+      "SBHLibraryViewController",
+      "isLibraryOverlayPresented",
+      "isTodayOverlayPresented",
+      "isAnySearchVisibleOrTransitioning",
+      "_SBHLibraryCollectionOfModelThings"
+    ],
+    "keywords": [
+      "App Library",
+      "앱 보관함",
+      "앱 라이브러리",
+      "today view",
+      "오늘 보기",
+      "widget page"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "tomaszpoliszuk/DockController@ebf23361b8686d3578af8c0a963705352e60c70f:DockController.xm:588"
+      },
+      {
+        "type": "repo",
+        "ref": "sayaome/palette18@32fed64fb17e8817921741bb89f8cccdb7b89c43:src/springboard/icons/IconAppearanceHooks.x:306"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-ICON-007",
+    "topic": "api_change",
+    "subject": "SBIcon -isWidgetIcon (home-screen widgets, iOS 14)",
+    "versions": {
+      "from": "14.0",
+      "to": null
+    },
+    "summary": "iOS 14 home-screen widgets appear as icons in the icon model; Theos headers expose -[SBIcon isWidgetIcon] as API_AVAILABLE(ios(14.0)). Icon-iterating tweaks should skip widget icons.",
+    "details": "WidgetKit (public, iOS 14) widgets are hosted by SpringBoardHome widget stack controllers (e.g. SBHWidgetStackViewController in palette18). iOS 16 lock-screen widgets are a separate system (not verified here).",
+    "symbols": [
+      "SBIcon",
+      "-isWidgetIcon",
+      "SBHWidgetStackViewController",
+      "SBWidgetIcon"
+    ],
+    "keywords": [
+      "home screen widget",
+      "홈 화면 위젯",
+      "widget icon",
+      "위젯 아이콘",
+      "WidgetKit"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBIcon.h:17"
+      },
+      {
+        "type": "repo",
+        "ref": "sayaome/palette18@32fed64fb17e8817921741bb89f8cccdb7b89c43:src/springboard/widgets/WidgetSizeHooks.x:33"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-ICON-008",
+    "topic": "api_change",
+    "subject": "Home-screen page scrolling hooks: SBFolderView legacy (<=13) vs modern (14+) vs visibility handling (15+)",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "Page-animation tweaks hooking -[SBFolderView scrollViewDidScroll:] need different handling on iOS 14+; iOS 13 adds -updateVisibleColumnRangeWithTotalLists:columnsPerList:iconVisibilityHandling:, and iOS 15 has -iconVisibilityHandling (return SBIconVisibilityHandlingNone to keep off-screen icons visible).",
+    "details": "Cylinder Reborn: %init(ModernPageHooks/ModernTransitionHooks) when @available(iOS 14), else LegacyPageHooks; ModernVisibilityHooks on 15+, LegacyVisibilityHooks on 13-14 (rootful build only). Also adds -performWhenScrollingEndsUsingBlock: to SBFolderView on 11+ with class_addMethod.",
+    "symbols": [
+      "SBFolderView",
+      "-scrollViewDidScroll:",
+      "-updateVisibleColumnRangeWithTotalLists:columnsPerList:iconVisibilityHandling:",
+      "-iconVisibilityHandling",
+      "SBIconScrollView",
+      "-prepareToCrossfadeImageWithView:anchorPoint:options:"
+    ],
+    "keywords": [
+      "page animation",
+      "페이지 애니메이션",
+      "icon scroll effect",
+      "아이콘 스크롤 효과",
+      "Cylinder"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:tweak/tweak.x:178"
+      },
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:tweak/tweak.x:190"
+      },
+      {
+        "type": "repo",
+        "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:tweak/tweak.x:96"
+      }
+    ]
+  },
+  {
+    "id": "IOS-DEP-ICON-009",
+    "topic": "api_change",
+    "subject": "IconSupport only used below iOS 13",
+    "versions": {
+      "from": null,
+      "to": "12.x"
+    },
+    "summary": "DockController only dlopens IconSupport.dylib (ISIconSupport addExtension:) on iOS < 13; on 13+ grid changes go through SBIconListGridLayoutConfiguration instead, so IconSupport is not needed.",
+    "details": "Source: @available(iOS 13, *) else-branch in DockController. Rootful path hardcoded (/Library/MobileSubstrate/DynamicLibraries/IconSupport.dylib).",
+    "symbols": [
+      "ISIconSupport",
+      "IconSupport.dylib",
+      "-addExtension:"
+    ],
+    "keywords": [
+      "IconSupport",
+      "아이콘 레이아웃 저장",
+      "icon layout safe"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "tomaszpoliszuk/DockController@ebf23361b8686d3578af8c0a963705352e60c70f:DockController.xm:853"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-APP-010",
+    "topic": "api_change",
+    "subject": "SBApplication displayIdentifier -> bundleIdentifier; SBIconModel lookups",
+    "versions": {
+      "from": "8.0",
+      "to": null
+    },
+    "summary": "Use -[SBApplication bundleIdentifier] (iOS 8+) and -[SBIconModel applicationIconForBundleIdentifier:] (8+). Older code uses displayIdentifier / applicationIconForDisplayIdentifier: (4-7) / expectedIconForDisplayIdentifier: (6+).",
+    "details": "Theos header comment notes bundleIdentifier technically exists on iOS 4/5 but should not be used there (Camera/Photos share a bundle). staticApplicationShortcutItems is 9.3+.",
+    "symbols": [
+      "SBApplication",
+      "bundleIdentifier",
+      "displayIdentifier",
+      "SBIconModel",
+      "-applicationIconForBundleIdentifier:",
+      "-expectedIconForDisplayIdentifier:",
+      "staticApplicationShortcutItems"
+    ],
+    "keywords": [
+      "app bundle id",
+      "앱 번들 ID",
+      "SBApplication",
+      "앱 아이콘 찾기"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBApplication.h:9"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBIconModel.h:7"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-DOCK-001",
+    "topic": "class_change",
+    "subject": "SBDockView (iPhone) vs SBFloatingDockView / SBFloatingDockPlatterView (iPad / floating dock)",
+    "versions": {
+      "from": "11.0",
+      "to": null
+    },
+    "summary": "iPhone dock = SBDockView + SBDockIconListView (SBIconController.dockListView is annotated 11.0+); iPad floating dock = SBFloatingDockView with SBFloatingDockPlatterView (mainPlatterView, backgroundView). Background/appearance APIs used by DockController on the floating dock are gated @available(iOS 13).",
+    "details": "DockController (iOS 11+) can show the floating dock on iPhone; it applies iOS 13-only and <15 layout fixes in separate %groups. DuoDock targets SBFloatingDockView on iPadOS 18.6.2. The 11.0 lower bound is from Theos's dockListView annotation; floating dock start version is not separately verified.",
+    "symbols": [
+      "SBDockView",
+      "SBDockIconListView",
+      "SBFloatingDockView",
+      "SBFloatingDockPlatterView",
+      "SBFloatingDockController",
+      "dockListView",
+      "-_presentFloatingDockIfDismissedAnimated:completionHandler:"
+    ],
+    "keywords": [
+      "dock",
+      "독",
+      "floating dock",
+      "플로팅 독",
+      "iPad dock",
+      "아이패드 독",
+      "dock background",
+      "독 배경"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBIconController.h:16"
+      },
+      {
+        "type": "repo",
+        "ref": "tomaszpoliszuk/DockController@ebf23361b8686d3578af8c0a963705352e60c70f:DockController.xm:321"
+      },
+      {
+        "type": "repo",
+        "ref": "tomaszpoliszuk/DockController@ebf23361b8686d3578af8c0a963705352e60c70f:DockController.xm:872"
+      },
+      {
+        "type": "repo",
+        "ref": "Hoangnguyennaaa/DuoDock@7d9b0e368b022e623711f3c1849e83bd7acedabe:README.md:50"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-SWITCHER-001",
+    "topic": "class_change",
+    "subject": "SBDeckSwitcher* vs SBFluidSwitcher* (not a clean rename)",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Gesture-era switcher code hooks SBFluidSwitcherViewController and SBFluidSwitcherGestureManager (used on iOS 13-17 by HaptiX/DockController and by PullOver Pro on 15-27), but 'Deck' names survive as parts of it: SBDeckSwitcherViewController (checked by Witcher on iOS 15.5), SBDeckSwitcherModifier (DockController) and SBDeckSwitcherPanGestureWorkspaceTransaction (iPadOS 15+). Do not assume Deck* vanished.",
+    "details": "The often-quoted 'SBDeckSwitcher (iOS 9/10) -> SBFluidSwitcher (iOS 11)' transition is NOT verified here (web searches found no primary source). Check both families at runtime.",
+    "symbols": [
+      "SBFluidSwitcherViewController",
+      "SBFluidSwitcherGestureManager",
+      "SBDeckSwitcherViewController",
+      "SBDeckSwitcherModifier",
+      "SBDeckSwitcherPanGestureWorkspaceTransaction",
+      "-grabberTongueBeganPulling:withDistance:andVelocity:"
+    ],
+    "keywords": [
+      "app switcher",
+      "앱 전환기",
+      "멀티태스킹",
+      "multitasking",
+      "switcher gesture",
+      "홈 제스처"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "MatoiDev/Witcher@1f6adf8c7341c3fac52fd5fb6c463fb56881e0b0:Witcher.x:235"
+      },
+      {
+        "type": "repo",
+        "ref": "tomaszpoliszuk/DockController@ebf23361b8686d3578af8c0a963705352e60c70f:DockController.xm:552"
+      },
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDStageDesktops.x:2579"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/Tweak.xm:182"
+      },
+      {
+        "type": "repo",
+        "ref": "EolnMsuk/HaptiX@b4c0ca8354c48d4df586ac15642d01aeb53781f6:Tweak.x:330"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-SWITCHER-002",
+    "topic": "class_change",
+    "subject": "Recent apps model: SBMainSwitcherViewController -> SBMainSwitcherControllerCoordinator",
+    "versions": {
+      "from": "16.0",
+      "to": null
+    },
+    "summary": "recentAppLayouts / _deleteAppLayoutsMatchingBundleIdentifier: live on SBMainSwitcherViewController.sharedInstance on iOS 15 and on SBMainSwitcherControllerCoordinator.sharedInstance later. Query the coordinator first, then fall back.",
+    "details": "Conflicting boundary: PullOver Pro's port says the move happened in iOS 16 and Theos marks SBMainSwitcherControllerCoordinator API_AVAILABLE(ios(16.0)); Triggr's comment says iOS 17. Both projects use the same fallback (Coordinator ?: ViewController), which is the safe approach. Kill-all-apps tweaks are affected.",
+    "symbols": [
+      "SBMainSwitcherViewController",
+      "SBMainSwitcherControllerCoordinator",
+      "recentAppLayouts",
+      "-_deleteAppLayoutsMatchingBundleIdentifier:",
+      "sharedInstance",
+      "sharedInstanceIfExists"
+    ],
+    "keywords": [
+      "kill all apps",
+      "모든 앱 종료",
+      "recent apps",
+      "최근 앱",
+      "app switcher model",
+      "백그라운드 앱 정리"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/POApplicationHelper.m:19"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:683"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBMainSwitcherControllerCoordinator.h:5"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-SWITCHER-003",
+    "topic": "api_change",
+    "subject": "_deleteAppLayout:forReason: (<=13) -> _deleteAppLayoutsMatchingBundleIdentifier: + SBAppLayout allItems (14+)",
+    "versions": {
+      "from": "14.0",
+      "to": null
+    },
+    "summary": "Removing an app card: iOS 14+ uses [[appLayout allItems] firstObject].bundleIdentifier and -_deleteAppLayoutsMatchingBundleIdentifier:; older iOS uses -_deleteAppLayout:forReason:.",
+    "details": "XXTouchNG branches with @available(iOS 14.0, *).",
+    "symbols": [
+      "SBAppLayout",
+      "allItems",
+      "SBDisplayItem",
+      "-_deleteAppLayoutsMatchingBundleIdentifier:",
+      "-_deleteAppLayout:forReason:"
+    ],
+    "keywords": [
+      "close app",
+      "앱 종료",
+      "remove app card",
+      "앱 카드 제거"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "XXTouchNG/XXTouchNG@98a33aa68ee94c053ed2b613fdceb15ef5a82243:device/DeviceConfigurator.m:2169"
+      },
+      {
+        "type": "repo",
+        "ref": "XXTouchNG/XXTouchNG@98a33aa68ee94c053ed2b613fdceb15ef5a82243:device/DeviceConfigurator.m:2144"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-SWITCHER-004",
+    "topic": "api_change",
+    "subject": "SBSwitcherController / _shim_activeSwitcherController (16.5) / layoutStatePrimaryElement (17)",
+    "versions": {
+      "from": "16.0",
+      "to": null
+    },
+    "summary": "Theos headers: SBSwitcherController and SBMainSwitcherControllerCoordinator are iOS 16.0+, +[SBMainSwitcherControllerCoordinator _shim_activeSwitcherController] is 16.5+, -[SBSwitcherController layoutStatePrimaryElement] is 17.0+. Use these to find the front app/layout on newer iOS.",
+    "details": "Annotations only; behaviour not exercised here.",
+    "symbols": [
+      "SBSwitcherController",
+      "_shim_activeSwitcherController",
+      "_activeDisplaySwitcherController",
+      "layoutStatePrimaryElement",
+      "SBLayoutElement"
+    ],
+    "keywords": [
+      "front app",
+      "현재 앱",
+      "foreground app",
+      "포그라운드 앱"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBMainSwitcherControllerCoordinator.h:9"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBSwitcherController.h:8"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-SCENE-005",
+    "topic": "api_change",
+    "subject": "Hosting another app's live view: FBSceneLayer/hostManager (10-13) -> FBScene uiPresentationManager / _UIScenePresenter (15+)",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Tweaks that show another app inside SpringBoard (PullOver Pro, floating windows) used FBScene hostManager / FBSceneLayer hosting on iOS 10-13; on iOS 15-16 the path is FBScene -> uiPresentationManager -> _UIScenePresenter.presentationView, and apps are launched suspended via FBSSystemService (activate-suspended option).",
+    "details": "From PullOver Pro's port notes; the original project's ContextHostManager.mm shows the old path. iOS 14 not covered by either.",
+    "symbols": [
+      "FBScene",
+      "FBSceneLayer",
+      "FBSceneHostManager",
+      "uiPresentationManager",
+      "_UIScenePresenter",
+      "presentationView",
+      "FBSSystemService"
+    ],
+    "keywords": [
+      "app in window",
+      "앱 창 띄우기",
+      "picture in picture app",
+      "context hosting",
+      "컨텍스트 호스팅",
+      "floating app"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/ContextHostManager.h:7"
+      },
+      {
+        "type": "repo",
+        "ref": "c1d3rdev/PullOver-Pro@4a227b75668929894d7faa5a83ea4bf2ba81edc0:PullOverPro/ContextHostManager.mm"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-VOLUME-001",
+    "topic": "class_change",
+    "subject": "VolumeControl -> SBVolumeControl",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "SpringBoard's volume object is VolumeControl (+sharedVolumeControl) up to iOS 12 and SBVolumeControl from iOS 13 (increaseVolume, decreaseVolume, volumeStepUp/Down, hideVolumeHUDIfVisible, euVolumeLimit).",
+    "details": "Theos headers: VolumeControl API_DEPRECATED_WITH_REPLACEMENT(\"SBVolumeControl\", ios(2.0, 13.0)); SBVolumeControl API_AVAILABLE(ios(13.0)) with +sharedInstance. Note Triggr found no usable shared instance on 16.7 (see IOS-API-VOLUME-004).",
+    "symbols": [
+      "VolumeControl",
+      "SBVolumeControl",
+      "sharedVolumeControl",
+      "-increaseVolume",
+      "-volumeStepUp",
+      "-hideVolumeHUDIfVisible"
+    ],
+    "keywords": [
+      "volume",
+      "볼륨",
+      "음량",
+      "volume control",
+      "볼륨 조절",
+      "volume HUD"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/VolumeControl.h:3"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBVolumeControl.h:3"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-VOLUME-002",
+    "topic": "class_change",
+    "subject": "Volume HUD: SBHUDController/SBHUDView -> elastic HUD (SBElasticVolumeViewController, SBElasticSliderView)",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "iOS 13 replaced the square volume HUD with the side 'elastic' slider. HUD tweaks on 13+ hook elastic classes (SBElasticSliderView / SBElasticVolumeSliderView, SBVolumeControl -elasticValueViewControllerCurrentValue:) instead of SBHUDController -presentHUDView:autoDismissWithDelay:.",
+    "details": "That iOS 13 introduced the new volume indicator is public (MacRumors June 2019). Class names come from code in liquidass (SBElasticVolumeSliderView : SBElasticSliderView) and MacStatusBarAndDock (elasticValueViewControllerCurrentValue: on SBVolumeControl, iPadOS 15-18). SBElasticVolumeViewController as the exact controller name was not opened in a header here.",
+    "symbols": [
+      "SBHUDController",
+      "SBHUDView",
+      "SBVolumeHUDView",
+      "SBElasticVolumeViewController",
+      "SBElasticSliderView",
+      "SBElasticVolumeSliderView",
+      "-elasticValueViewControllerCurrentValue:",
+      "-presentHUDView:autoDismissWithDelay:"
+    ],
+    "keywords": [
+      "volume HUD",
+      "볼륨 HUD",
+      "볼륨 표시",
+      "elastic slider",
+      "volume indicator",
+      "iOS 13 volume"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "winaviation-tweaks/liquidass@3656bb1d3f09d3e1ed7ea5132ddf04a270934ea8:Hooks/VolumeHUD.x:18"
+      },
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:tabmute/TabMute.x:365"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SBHUDController.h:9"
+      },
+      {
+        "type": "url",
+        "ref": "https://www.macrumors.com/2019/06/03/apple-ios-13-volume-indicator",
+        "note": "iOS 13 new volume indicator (public news)"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-VOLUME-003",
+    "topic": "api_change",
+    "subject": "volumeStepUp/volumeStepDown: return step only on iOS 15, change volume on 16",
+    "versions": {
+      "from": "15.0",
+      "to": "16.x"
+    },
+    "summary": "On iOS 15 (verified 15.8 by Triggr) SBVolumeControl -volumeStepUp/-volumeStepDown only return the step size; apply it with -changeVolumeByDelta:. On iOS 16 calling volumeStepUp/Down performs the step.",
+    "details": "Triggr branches with @available(iOS 16, *).",
+    "symbols": [
+      "SBVolumeControl",
+      "-volumeStepUp",
+      "-volumeStepDown",
+      "-changeVolumeByDelta:"
+    ],
+    "keywords": [
+      "volume up programmatically",
+      "볼륨 올리기 코드",
+      "volume step",
+      "볼륨 단계"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:355"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-VOLUME-004",
+    "topic": "api_change",
+    "subject": "Where SpringBoard keeps volumeControl/ringerControl: SBMainWorkspace (15) vs SpringBoard app object (16); AVSystemController for absolute volume",
+    "versions": {
+      "from": "15.0",
+      "to": "16.x"
+    },
+    "summary": "Triggr reads -volumeControl / -ringerControl from UIApplication.sharedApplication (SpringBoard) on iOS 16 (verified 16.7) and from SBMainWorkspace.sharedInstance on iOS 15 (verified 15.8), trying both. For setting an absolute volume it uses private AVSystemController -setVolumeTo:forCategory: because SBVolumeControl had no shared instance on 16.7.",
+    "details": "The 'no shared instance' observation conflicts with Theos's SBVolumeControl.h (+sharedInstance); prefer the accessor fallback and respondsToSelector checks.",
+    "symbols": [
+      "SBMainWorkspace",
+      "volumeControl",
+      "ringerControl",
+      "AVSystemController",
+      "sharedAVSystemController",
+      "-setVolumeTo:forCategory:"
+    ],
+    "keywords": [
+      "set volume",
+      "볼륨 설정",
+      "ringer volume",
+      "벨소리 볼륨",
+      "AVSystemController"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:335"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:172"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-RINGER-001",
+    "topic": "api_change",
+    "subject": "SBRingerControl: setRingerMuted: -> setRingerMuted:withFeedback:reason:clientType:, init change (iPadOS 17/18)",
+    "versions": {
+      "from": "17.0",
+      "to": null
+    },
+    "summary": "On iPadOS 17/18 the ringer is set only through -[SBRingerControl setRingerMuted:withFeedback:reason:clientType:] (type v36@0:8B16B20@24I32 on 17.5.1 and 18.5); the one-argument -setRingerMuted: and -initWithHUDController:soundController: are gone, the instance is handed over via -[SBVolumeControl initWithHUDController:ringerControl:telephonyManager:conferenceManager:].",
+    "details": "MacStatusBarAndDock installs the 4-argument hook only when the 1-argument selector is missing (respondsToSelector check), so silent-mode indicators don't double-fire. Verified for iPadOS; iPhone 17/18 assumed similar but not verified here. On iOS 15 a hardware ringer flip arrives as -[SpringBoard _ringerChanged:] -> _updateRingerState:withVisuals:updatePreferenceRegister: (Triggr, verified 15.8).",
+    "symbols": [
+      "SBRingerControl",
+      "-setRingerMuted:",
+      "-setRingerMuted:withFeedback:reason:clientType:",
+      "-initWithHUDController:soundController:",
+      "-isRingerMuted",
+      "-_ringerChanged:",
+      "-_updateRingerState:withVisuals:updatePreferenceRegister:"
+    ],
+    "keywords": [
+      "silent mode",
+      "무음 모드",
+      "ringer switch",
+      "벨소리 스위치",
+      "mute switch",
+      "음소거 스위치"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:tabmute/TabMute.x:383"
+      },
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:tabmute/TabMute.x:362"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:1779"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-BUTTON-001",
+    "topic": "api_change",
+    "subject": "Hardware buttons: SBLockHardwareButton / SBHomeHardwareButton / SBVolumeHardwareButton (15-27), iOS 18 press reporting",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Button tweaks hook SBLockHardwareButton (-singlePress:, -buttonDown:), SBLockHardwareButtonActions, SBHomeHardwareButton (-singlePressUp:) and SBVolumeHardwareButton. On iOS 18 a quick series of lock-button presses reports only the first through -performInitialButtonDownActions, so Triggr counts presses in -buttonDown: instead.",
+    "details": "Same hooks used by PullOver Pro's port (15-27) and the original PullOver Pro. Action button (iPhone 15 Pro, iOS 17) hook class is NOT verified in this KB.",
+    "symbols": [
+      "SBLockHardwareButton",
+      "SBLockHardwareButtonActions",
+      "SBHomeHardwareButton",
+      "SBVolumeHardwareButton",
+      "-singlePress:",
+      "-buttonDown:",
+      "-performInitialButtonDownActions",
+      "-singlePressUp:"
+    ],
+    "keywords": [
+      "power button",
+      "전원 버튼",
+      "측면 버튼",
+      "side button",
+      "home button",
+      "홈 버튼",
+      "volume button",
+      "볼륨 버튼",
+      "button actions",
+      "버튼 동작"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:1672"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:1529"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/Tweak.xm:193"
+      },
+      {
+        "type": "repo",
+        "ref": "c1d3rdev/PullOver-Pro@4a227b75668929894d7faa5a83ea4bf2ba81edc0:PullOverPro/PullOverPro.xm:102"
+      }
+    ]
+  },
+  {
+    "id": "IOS-CLASS-APERTURE-001",
+    "topic": "class_change",
+    "subject": "Dynamic Island: SBSystemApertureController / SBSystemApertureViewController / SBSystemApertureWindow",
+    "versions": {
+      "from": "16.0",
+      "to": null
+    },
+    "summary": "Dynamic Island UI in SpringBoard is the SystemAperture family: SBSystemApertureController (owns _systemApertureViewController), SBSystemApertureViewController, SBSystemApertureWindow, SBSystemApertureCaptureVisibilityShimViewController, plus SBSystemApertureResizeGestureRecognizer / SBSystemApertureLongPressGestureRecognizer for the island's gestures.",
+    "details": "Used by Crescendo and NextUp 3 (iOS 16-26 per README) and mineland. Exact first version: Dynamic Island devices (iPhone 14 Pro) shipped with iOS 16.0; the request mentioned 16.1 - which point release first exposed these classes is NOT verified here. Only exists/active on Dynamic Island devices unless enabled by other tools (mineland notes DynamicCowTS).",
+    "symbols": [
+      "SBSystemApertureController",
+      "SBSystemApertureViewController",
+      "SBSystemApertureWindow",
+      "SBSystemApertureResizeGestureRecognizer",
+      "SBSystemApertureLongPressGestureRecognizer",
+      "SBSystemApertureCaptureVisibilityShimViewController"
+    ],
+    "keywords": [
+      "Dynamic Island",
+      "다이내믹 아일랜드",
+      "system aperture",
+      "pill",
+      "live activity",
+      "라이브 액티비티"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "34306/mineland@48327850502f6d81d154f19776b60629434e5640:Tweak.xm:130"
+      },
+      {
+        "type": "repo",
+        "ref": "Yves000/Crescendo@33c60a69d76454c268709b381ad987832403e534:hooks/CRHooksSpringBoard.x:2"
+      },
+      {
+        "type": "repo",
+        "ref": "Yves000/NextUp3@cc55de9d5bb47315987c5ac3538122add4461414:hooks/NUHooksSpringBoard.x:113"
+      },
+      {
+        "type": "repo",
+        "ref": "owngoal-dev/ArtworkSpinner@8a953e4eaf08ebcd80912518545ac7a4615d93ed:ArtworkSpinner.xm:469"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-SB-001",
+    "topic": "api_change",
+    "subject": "SpringBoard -_returnToHomescreenWithCompletion: gone (iOS 15+)",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "-[SpringBoard _returnToHomescreenWithCompletion:] (used by older tweaks to go Home) is gone on iOS 15+; PullOver Pro's port simulates a Home press instead (works 15-27).",
+    "details": "Original PullOver Pro called it directly; the port replaced it. Alternatives: -[SBUIController handleHomeButtonSinglePressUp] style simulated presses (Triggr uses SBUIController handleHomeButtonDoublePressDown for the switcher).",
+    "symbols": [
+      "SpringBoard",
+      "-_returnToHomescreenWithCompletion:",
+      "SBUIController",
+      "-handleHomeButtonDoublePressDown"
+    ],
+    "keywords": [
+      "go to home screen",
+      "홈 화면으로 가기",
+      "return home",
+      "simulate home button",
+      "홈 버튼 시뮬레이션"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/PullOverViewController.m:225"
+      },
+      {
+        "type": "repo",
+        "ref": "c1d3rdev/PullOver-Pro@4a227b75668929894d7faa5a83ea4bf2ba81edc0:PullOverPro/PullOverViewController.m:214"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:880"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-SB-002",
+    "topic": "api_change",
+    "subject": "SpringBoard orientation: hook noteInterfaceOrientationChanged:... -> addActiveOrientationObserver: (iOS 27 drops the method)",
+    "versions": {
+      "from": "15.0",
+      "to": "27.x"
+    },
+    "summary": "The original PullOver Pro hooked -[SpringBoard noteInterfaceOrientationChanged:duration:updateMirroredDisplays:force:logMessage:]; the port registers with -addActiveOrientationObserver: (same API on iOS 15-27) because iOS 27 dropped noteInterfaceOrientationChanged:. _accessibilityFrontMostApplication is also not declared on iOS 27; -frontDisplayDidChange: exists on 15-27.",
+    "details": "Developer statements in code comments (checked by the porter against 15.8.6-27.0.1).",
+    "symbols": [
+      "SpringBoard",
+      "-noteInterfaceOrientationChanged:duration:updateMirroredDisplays:force:logMessage:",
+      "-addActiveOrientationObserver:",
+      "-frontDisplayDidChange:",
+      "_accessibilityFrontMostApplication"
+    ],
+    "keywords": [
+      "orientation change",
+      "화면 회전",
+      "rotation",
+      "front app change",
+      "앱 전환 감지"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/Tweak.xm:132"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/Tweak.xm:139"
+      },
+      {
+        "type": "repo",
+        "ref": "c1d3rdev/PullOver-Pro@4a227b75668929894d7faa5a83ea4bf2ba81edc0:PullOverPro/PullOverPro.xm:52"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-SB-003",
+    "topic": "api_change",
+    "subject": "Opening Settings from SpringBoard: 'prefs:' no longer works on iOS 16, 'App-prefs:' does",
+    "versions": {
+      "from": "16.0",
+      "to": null
+    },
+    "summary": "Triggr found that prefs: URLs no longer open from SpringBoard on iOS 16 while App-prefs: URLs do (verified by the developer).",
+    "details": "Developer verification in code comment.",
+    "symbols": [
+      "prefs:",
+      "App-prefs:",
+      "-[SpringBoard applicationOpenURL:]"
+    ],
+    "keywords": [
+      "open settings",
+      "설정 열기",
+      "settings url scheme",
+      "설정 URL"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:237"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-SB-004",
+    "topic": "api_change",
+    "subject": "iOS 18 SpringBoard may refuse to spawn the jailbreak's sh via its symlinked path",
+    "versions": {
+      "from": "18.0",
+      "to": null
+    },
+    "summary": "Running shell commands from SpringBoard: on iOS 18 SpringBoard may refuse the jailbreak's sh by its symlinked path and reports scripts as not executable; Triggr falls back to a helper daemon (triggrd).",
+    "details": "Observed by the developer; mechanism not analysed. Relevant for tweaks that posix_spawn from SpringBoard on rootless (/var/jb symlink).",
+    "symbols": [
+      "posix_spawn",
+      "/var/jb/bin/sh",
+      "SpringBoard"
+    ],
+    "keywords": [
+      "run shell command",
+      "쉘 명령 실행",
+      "spawn from springboard",
+      "respring command"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:255"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-SCENE-006",
+    "topic": "api_change",
+    "subject": "SpringBoard overlay windows need windowScene (embeddedDisplayWindowScene) on iOS 16",
+    "versions": {
+      "from": "16.0",
+      "to": null
+    },
+    "summary": "Custom UIWindows created inside SpringBoard must be attached to a scene on iOS 16+: VolumeMixer sets window.windowScene = [(SpringBoard *)UIApplication.sharedApplication embeddedDisplayWindowScene] under @available(iOS 16.0) or the window never shows.",
+    "details": "PullOver Pro's port similarly attaches its window to SpringBoard's scene.",
+    "symbols": [
+      "UIWindow",
+      "windowScene",
+      "embeddedDisplayWindowScene",
+      "SpringBoard"
+    ],
+    "keywords": [
+      "overlay window",
+      "오버레이 창",
+      "floating window",
+      "플로팅 창",
+      "window not showing",
+      "창이 안 보임"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "brendonjkding/VolumeMixer@dd8a2de08ed6af01d37109db95ebb7d503fc0827:VMHUDWindow.m:8"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/Tweak.xm:4"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-MATERIAL-001",
+    "topic": "api_change",
+    "subject": "MTMaterialView factory: materialViewWithStyleOptions: -> ...Recipe:options: (11/12) -> ...Recipe:configuration: (13+)",
+    "versions": {
+      "from": "11.0",
+      "to": null
+    },
+    "summary": "Blur/material backgrounds via MaterialKit's MTMaterialView: iOS 13+ use +materialViewWithRecipe:configuration:initialWeighting:, iOS 11-12 +materialViewWithRecipe:options:initialWeighting:, older +materialViewWithStyleOptions:materialSettings:captureOnly:.",
+    "details": "VolumeMixer branches @available(iOS 13) / @available(iOS 11) / class exists; the iOS 12.0 dump confirms the Recipe:options: variants.",
+    "symbols": [
+      "MTMaterialView",
+      "+materialViewWithRecipe:configuration:initialWeighting:",
+      "+materialViewWithRecipe:options:initialWeighting:",
+      "+materialViewWithStyleOptions:materialSettings:captureOnly:"
+    ],
+    "keywords": [
+      "blur background",
+      "블러 배경",
+      "material view",
+      "머티리얼 뷰",
+      "platter"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "brendonjkding/VolumeMixer@dd8a2de08ed6af01d37109db95ebb7d503fc0827:VMHUDView.m:31"
+      },
+      {
+        "type": "repo",
+        "ref": "brendonjkding/VolumeMixer@dd8a2de08ed6af01d37109db95ebb7d503fc0827:VMHUDView.m:35"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/MaterialKit.framework/MTMaterialView.h:44"
+      }
+    ]
+  },
+  {
+    "id": "IOS-API-SB-005",
+    "topic": "api_change",
+    "subject": "-[SpringBoard applicationOpenURL:withApplication:animating:activationSettings:origin:withResult:] (iOS 11+)",
+    "versions": {
+      "from": "11.0",
+      "to": null
+    },
+    "summary": "Theos header marks this URL-opening entry point NS_AVAILABLE_IOS(11_0); URL-interception tweaks targeting 10 and earlier need another selector.",
+    "details": "Annotation only.",
+    "symbols": [
+      "SpringBoard",
+      "-applicationOpenURL:withApplication:animating:activationSettings:origin:withResult:",
+      "SBActivationSettings"
+    ],
+    "keywords": [
+      "open url",
+      "URL 열기",
+      "url handler",
+      "링크 가로채기"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoard/SpringBoard.h:11"
+      }
+    ]
+  }
+]

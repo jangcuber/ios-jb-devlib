@@ -1,0 +1,104 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-LOCKNC-SHADE-001",
+    "name_ko": "잠금화면에서 알림센터 열기 (터치 관찰 + 게이트 한정 잠금상태 보고)",
+    "name_en": "Open Notification Center on the lock screen (touch observation + gate-scoped lock-state override)",
+    "category": "lockscreen",
+    "subcategories": [
+      "notifications",
+      "gestures"
+    ],
+    "keywords": [
+      "잠금화면 알림센터",
+      "잠금 상태에서 알림센터",
+      "notification center on lock screen",
+      "UIApplication sendEvent:",
+      "SBBulletinWindowController _allowsShowNotificationsGestureFromBanner:",
+      "SBBulletinListController showListViewAnimated:",
+      "SBAwayController isLocked",
+      "iOS 6"
+    ],
+    "summary": "Header explains iOS 6 tears down system gestures while locked. The tweak observes every touch in -[UIApplication sendEvent:] after %orig (nothing consumed): a drag starting in the top 40 pt band travelling 40 pt calls -[SBBulletinListController showListViewAnimated:YES] (NC window level raised); a pull up from the bottom 80 pt, Home (-handleMenuButtonTap) or -dimScreen: closes it. The only gate (-_allowsShowNotificationsGestureFromBanner:) is passed by making SBAwayController -isLocked, SBDeviceLockController -isDeviceLockedOrBlocked and SBAlertManager -activeAlert (hide SBAwayController) report unlocked only while gInGate is set; other gate reasons remain. Tapping a notification while locked just closes the shade (-tableView:didSelectRowAtIndexPath:) so nothing opens without unlocking.",
+    "call_flow": "UIApplication -sendEvent: -> LNCTrackTouches -> pull down -> showListViewAnimated: -> SBBulletinWindowController -_allowsShowNotificationsGestureFromBanner: (gInGate: isLocked NO) -> shade shown",
+    "project": "mbucc9000/LockNC",
+    "commit": "a517003c27ca703e7fc551eff3c4f3e144f6714d",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-36",
+        "role": "design notes"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "80-272",
+        "role": "touch tracking + show/hide helpers"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "273-407",
+        "role": "hooks + ctor"
+      }
+    ],
+    "classes": [
+      "UIApplication",
+      "SBAwayController",
+      "SBDeviceLockController",
+      "SBAlertManager",
+      "SBBulletinListController",
+      "SBBulletinWindowController"
+    ],
+    "methods": [
+      "-sendEvent:",
+      "-deactivate",
+      "-handleMenuButtonTap",
+      "-dimScreen:",
+      "-isLocked",
+      "-isDeviceLockedOrBlocked",
+      "-activeAlert",
+      "-tableView:didSelectRowAtIndexPath:",
+      "-_allowsShowNotificationsGestureFromBanner:",
+      "-showListViewAnimated:",
+      "-_assignWindowLevel"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "/var/mobile/Library/Preferences/com.mbucc9000.locknc.plist; Darwin com.mbucc9000.locknc/prefs; debug log /var/mobile/LockNC.log (120 lines per run).",
+    "ios_versions": {
+      "min": "6.0",
+      "max": "6.1",
+      "notes": "TARGET iphone:clang:6.1:6.0, ARCHS armv7; SBAwayController/SBBulletinListController are iOS 6 classes. Stock iOS 7+ already allows NC on the lock screen.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT. iOS 6 armv7 only; value is the documented technique (touch observation + scoped gate override).",
+    "reuse_value": 3,
+    "disable_method": "Prefs toggle (gEnabled); uninstall.",
+    "test_method": "iOS 6 device: lock, drag down from the top edge; NC opens; tap a row -> shade closes, nothing opens.",
+    "known_issues": "Exposes notification content on the lock screen (same as the iOS 7+ stock option). Lock-state override must stay scoped to the gate call; widening it would weaken lock-state checks.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-SIXLS-LISTMIRROR-003"
+    ],
+    "comparison": "Good pattern for 'scoped spoof': flip a check only inside one call (flag set/reset around %orig) rather than globally.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

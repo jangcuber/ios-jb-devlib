@@ -1,0 +1,177 @@
+[
+  {
+    "project": "dayanch96/CallMeMaybe",
+    "commit": "608de912c5491af4e0e3cfd1130daa2423cfa097",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "Makefile TARGET latest:14.0; README: rootful/rootless/roothide.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: reuse only in GPL projects.",
+    "reuse_value": 3,
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "MobilePhone (private)"
+    ],
+    "target_processes": [
+      "com.apple.mobilephone"
+    ],
+    "prefs": "CMMUserDefaults (NSUserDefaults suite kDefaultsSuiteName) keys confirmRecents, confirmFavs, hide*Tab, hideTelCalls/hideAppCalls/hideFTCalls.",
+    "id": "IOS-PHONE-CALLMEMAYBE-CONFIRM-001",
+    "name_ko": "최근 통화/즐겨찾기 탭 시 전화 걸기 전 확인창",
+    "name_en": "Confirm before calling from Recents/Favorites",
+    "category": "phone_messages",
+    "subcategories": [],
+    "keywords": [
+      "call confirmation",
+      "통화 확인",
+      "실수로 전화",
+      "최근 통화 확인",
+      "MPRecentsTableViewController",
+      "MPFavoritesTableViewController",
+      "didSelectRowAtIndexPath",
+      "UIAlertController attributedMessage",
+      "AudioCallActionType"
+    ],
+    "summary": "MPRecentsTableViewController and MPFavoritesTableViewController -tableView:didSelectRowAtIndexPath: are intercepted: instead of %orig, a UIAlertController (attributedTitle icon via NSTextAttachment, attributedMessage with contact name and source highlighted) is shown; the 'Call' action's handler invokes %orig inside the block (Logos captures the original call), 'Cancel' deselects the row. Favorites only confirm AudioCallActionType cells.",
+    "call_flow": "tap recent row -> didSelectRowAtIndexPath (hooked) -> alert -> Call -> %orig (places call)",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-82",
+        "role": "confirm hooks"
+      }
+    ],
+    "classes": [
+      "MPRecentsTableViewController",
+      "MPRecentsTableViewCell",
+      "MPFavoritesTableViewController",
+      "MPFavoritesTableViewCell",
+      "UIAlertController"
+    ],
+    "methods": [
+      "-tableView:didSelectRowAtIndexPath:",
+      "-actionType",
+      "-localizedTitle",
+      "-setAttributedMessage:"
+    ],
+    "disable_method": "Long-press tab bar > Call Me Maybe settings > toggle off.",
+    "test_method": "Tap a recent call: confirmation alert appears; Cancel does not dial.",
+    "known_issues": "Uses private attributedTitle/attributedMessage KVC on UIAlertController.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "dayanch96/CallMeMaybe",
+    "commit": "608de912c5491af4e0e3cfd1130daa2423cfa097",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "Makefile TARGET latest:14.0; README: rootful/rootless/roothide.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: reuse only in GPL projects.",
+    "reuse_value": 3,
+    "api_visibility": "private",
+    "frameworks": [
+      "UIKit",
+      "MobilePhone (private)"
+    ],
+    "target_processes": [
+      "com.apple.mobilephone"
+    ],
+    "prefs": "CMMUserDefaults (NSUserDefaults suite kDefaultsSuiteName) keys confirmRecents, confirmFavs, hide*Tab, hideTelCalls/hideAppCalls/hideFTCalls.",
+    "id": "IOS-APPSET-CALLMEMAYBE-TABMENU-001",
+    "name_ko": "앱 탭 바 길게 눌러 트윅 설정 열기 + 전화 앱 탭/통화 종류 숨기기",
+    "name_en": "Open tweak settings from a long-press context menu on the host app's tab bar; hide Phone tabs and call types",
+    "category": "app_settings",
+    "subcategories": [
+      "phone_messages",
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "in-app settings",
+      "앱 내 트윅 설정",
+      "탭바 길게 누르기",
+      "UIContextMenuInteraction",
+      "UITabBar",
+      "PhoneTabBarController",
+      "showFavoritesTab:recentsTab:contactsTab:keypadTab:voicemailTab:",
+      "탭 숨기기",
+      "showsThirdPartyRecents"
+    ],
+    "summary": "Settings without Settings.app: UITabBar -setSelectedItem: adds a UIContextMenuInteraction whose %new delegate method contextMenuInteraction:configurationForMenuAtLocation: returns a UIMenu with a 'Settings' UIAction presenting the tweak's own Prefs view controller (UITableView-based, in-process) via _viewControllerForAncestor. Tabs are hidden by passing negated prefs into -[PhoneTabBarController showFavoritesTab:recentsTab:contactsTab:keypadTab:voicemailTab:] and -[MobilePhoneApplication showsPhoneDialer]; recents filtering via showsTelephonyRecents / showsThirdPartyRecents / showsFaceTimeAudioRecents / showsFaceTimeVideoRecents.",
+    "call_flow": "long-press tab bar -> UIContextMenuInteraction -> Settings action -> present Prefs (in-app); launch -> PhoneTabBarController showFavoritesTab:... (hooked) -> tabs hidden",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "84-123",
+        "role": "tab hiding + context menu"
+      },
+      {
+        "path": "Prefs/Prefs.m",
+        "lines": "1-283",
+        "role": "in-app settings controller"
+      },
+      {
+        "path": "Utils/CMMUserDefaults.m",
+        "lines": "1-35",
+        "role": "suite defaults"
+      }
+    ],
+    "classes": [
+      "UITabBar",
+      "UIContextMenuInteraction",
+      "PhoneTabBarController",
+      "MobilePhoneApplication",
+      "Prefs"
+    ],
+    "methods": [
+      "-setSelectedItem:",
+      "-contextMenuInteraction:configurationForMenuAtLocation:",
+      "-showFavoritesTab:recentsTab:contactsTab:keypadTab:voicemailTab:",
+      "-showsPhoneDialer",
+      "-showsTelephonyRecents",
+      "-showsThirdPartyRecents",
+      "-showsFaceTimeAudioRecents",
+      "-showsFaceTimeVideoRecents",
+      "-_viewControllerForAncestor"
+    ],
+    "disable_method": "Uninstall.",
+    "test_method": "Long-press Phone tab bar -> Call Me Maybe settings sheet; enable 'hide voicemail' -> tab disappears after relaunch.",
+    "known_issues": "A new UIContextMenuInteraction is added on every setSelectedItem: (duplicates accumulate).",
+    "alternatives": [
+      "IOS-APPTWEAK-YTSETEX-INJECT-001"
+    ],
+    "comparison": "YTSettingsExamples uses the host app's own settings framework (native look); CallMeMaybe presents its own controller from a long-press menu, which works in any tab-bar app without knowing its settings classes.",
+    "functions": []
+  }
+]

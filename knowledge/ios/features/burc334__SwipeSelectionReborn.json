@@ -1,0 +1,103 @@
+[
+  {
+    "project": "burc334/SwipeSelectionReborn",
+    "commit": "6f0cd08e9fd5c6e6dd0fbb44506e13cf4a1ca8e3",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-KEYBOARD-SWIPESEL-CARET-001",
+    "name_ko": "키보드 스와이프로 커서 이동 / Shift·Delete에서 스와이프로 텍스트 선택",
+    "name_en": "Swipe on keyboard to move the caret; swipe from Shift/Delete to select text",
+    "category": "keyboard",
+    "subcategories": [
+      "gestures",
+      "haptics"
+    ],
+    "keywords": [
+      "swipe selection",
+      "커서 이동",
+      "키보드 스와이프",
+      "텍스트 선택",
+      "caret",
+      "UIKeyboardImpl",
+      "UIKeyboardLayoutStar",
+      "positionFromPosition:inDirection:offset:",
+      "setSelectedTextRange",
+      "window.getSelection modify",
+      "SwipeSelection"
+    ],
+    "summary": "UIKeyboardImpl -initWithFrame: / -initWithFrame:forCustomInputView: install (once) a custom UIPanGestureRecognizer subclass plus an SSSelectionKeyArbitrator recognizer (delaysTouchesBegan for Shift/Delete keys) on the keyboard. The %new pan handler: on began records start text range and bails for handwriting/trackpad layouts, long-press, blacklisted inputs or active marked text (IME composition); once horizontal travel exceeds a deadzone (vertical motion cancels) it sets cancelsTouchesInView=YES and converts x offset * speed to a character offset, computing positionFromPosition:inDirection:offset: from the start position (pivoted for selection when started on Shift/Delete, detected via UIKeyboardLayoutStar touchesBegan: key hit) and applying setSelectedTextRange. For WKWebView inputs it instead runs JS window.getSelection().modify('move'|'extend','forward'|'backward','character') via evaluateJavaScript. On end shows the edit menu for a non-empty selection. Optional UIImpactFeedbackGenerator ticks; Apple's continuous-path (QuickPath) is toggled with -setLayoutAllowsContinuousPath: to avoid gesture conflicts.",
+    "call_flow": "UIKeyboardImpl initWithFrame: -> SSInstallGestures -> pan -> SS_KeyboardGestureDidPan: -> deadzone -> positionFromPosition:... -> textRangeFromPosition:toPosition: -> setSelectedTextRange (or JS selection.modify in WKWebView) -> haptic tick -> end -> edit menu",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "124-142,195-236,332-366,368-570,572-609",
+        "role": "JS web move, QuickPath toggle, gesture install, pan handler, key detection, ctor"
+      },
+      {
+        "path": "SSSelectionKeyArbitrator.m",
+        "lines": "1-167",
+        "role": "Shift/Delete arbitration recognizer"
+      },
+      {
+        "path": "SSHapticManager.m",
+        "lines": "1-49",
+        "role": "haptics"
+      }
+    ],
+    "classes": [
+      "UIKeyboardImpl",
+      "UIKeyboardLayoutStar",
+      "UIImpactFeedbackGenerator",
+      "WKWebView"
+    ],
+    "methods": [
+      "-initWithFrame:",
+      "-initWithFrame:forCustomInputView:",
+      "-touchesBegan:withEvent:",
+      "-positionFromPosition:inDirection:offset:",
+      "-textRangeFromPosition:toPosition:",
+      "-setSelectedTextRange:",
+      "-setLayoutAllowsContinuousPath:",
+      "-evaluateJavaScript:completionHandler:",
+      "-inputDelegate",
+      "-_layout"
+    ],
+    "frameworks": [
+      "UIKit",
+      "WebKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "all UIKit apps (keyboard)"
+    ],
+    "prefs": "SSSettings (prefs bundle SwipeSelectionRebornRootListController; enabled, deadzone, swipeSpeed, haptic style, space/shift/delete-only mode, blacklist).",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 16.0); TARGET latest:16.0; README tested on iOS 16 (palera1n roothide) and iOS 18 (Dopamine 3 roothide) — developer_claim.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy with notice. Clean, modern implementation; good base for any keyboard gesture tweak.",
+    "reuse_value": 5,
+    "disable_method": "Prefs 'enabled' off (restores Apple QuickPath setting); uninstall.",
+    "test_method": "In Notes swipe across letters -> caret moves; swipe starting on Shift -> text selected and edit menu shows; in Safari text field caret moves via JS path.",
+    "known_issues": "JS path only works for web content supporting Selection.modify; IME marked text disables the gesture by design.",
+    "alternatives": [
+      "IOS-KEYBOARD-SWIPESHIFTCARET-CARET-001"
+    ],
+    "comparison": "SwipeSelectionReborn hooks UIKeyboardImpl once and uses UITextInput positions (+JS for WKWebView), supports iOS 16-18 rootless/roothide; SwipeShiftCaret installs recognizers on whatever view becomes first responder (swipes on the text view, not keyboard) and targets iOS 5-era APIs (UIWebDocumentView, WKContentView _moveLeft:).",
+    "functions": []
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "id": "DrAhmedHesham/CarPause",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/DrAhmedHesham/CarPause",
+      "owner": "DrAhmedHesham",
+      "description": "Pause CarPlay from Control Center by flipping the same CarKit switch Screen Time uses, with Wi-Fi and Bluetooth left on and automatic reconnect on resume.",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-08T06:27:07Z",
+      "created_at": "2026-11-29T22:18:59Z",
+      "default_branch": "main",
+      "size_kb": 238,
+      "topics": [
+        "carplay",
+        "carplay-tweak",
+        "ccsupport",
+        "control-center",
+        "dopamine",
+        "ios",
+        "ios-tweak",
+        "jailbreak",
+        "jailbreak-tweak",
+        "objective-c",
+        "rootless",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "af43500dfba382022cf5f0c2d7feb486aba1b322",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 821,
+      "Header": 359,
+      "Logos": 1361
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.drahmedhesham.carpause"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.opa334.ccsupport",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "SpringBoard",
+        "bluetoothd",
+        "carkitd",
+        "iaptransportd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "ControlCenterUIKit",
+      "MessageUI",
+      "Preferences",
+      "UIKit",
+      "net",
+      "objc",
+      "sys",
+      "uuid"
+    ],
+    "hooked_classes": [
+      "CRCarKitServiceAgent",
+      "CRCarPlayPreferences"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "homescreen",
+      "controlcenter",
+      "connectivity",
+      "display",
+      "theming",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "controlcenter": 2,
+      "display": 1,
+      "theming": 1,
+      "phone_messages": 1,
+      "connectivity": 2,
+      "location_time": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

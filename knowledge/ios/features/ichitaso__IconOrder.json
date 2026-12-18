@@ -1,0 +1,90 @@
+[
+  {
+    "project": "ichitaso/IconOrder",
+    "commit": "f07b31b37b1610c6edde7a2edb7931c79673bc99",
+    "license": "AGPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "class_addMethod",
+      "jbroot"
+    ],
+    "subcategories": [
+      "backup_restore"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-SBTWEAKER-ICONBACKUP-022",
+      "IOS-HOMESCREEN-ICONSTATE-PRESERVE-001"
+    ],
+    "comparison": "Icon layout preservation: IconState (MIT, 21 lines) and IconOrder (AGPL, roothide-aware, toggle + Gridiculous fix) both shadow SBDefaultIconModelStore save/load and always return the shadow copy (can mask legit external changes). SBTweaker (MIT) instead offers explicit backup and guarded restore of IconState.plist - safer for users, while IconState is the minimal reusable pattern.",
+    "id": "IOS-HOMESCREEN-ICONORDER-PRESERVE-001",
+    "name_ko": "홈 화면 아이콘 배치 보존 (SpringBoard 크래시/재부팅 시 초기화 방지)",
+    "name_en": "Preserve Home Screen icon layout across SpringBoard crashes/reboots",
+    "category": "homescreen",
+    "keywords": [
+      "icon layout backup",
+      "icon state",
+      "아이콘 배치 보존",
+      "아이콘 배열 초기화 방지",
+      "레이아웃 백업",
+      "SBDefaultIconModelStore",
+      "loadCurrentIconState:",
+      "saveCurrentIconState:error:",
+      "IconState.plist"
+    ],
+    "summary": "Mirrors the icon state SpringBoard writes (saveCurrentIconState:error:, normally /var/mobile/Library/SpringBoard/IconState.plist) into its own plist key IconOrder (roothide jbroot path) and, when enabled, returns the saved copy from loadCurrentIconState: so a reset/corrupted IconState.plist after a crash doesn't scramble the layout. Also class_addMethod adds -[SBIconListFlowExtendedLayout maximumIconCount] = rows*cols (GridiculousFix) so custom grid sizes aren't truncated.",
+    "call_flow": "SpringBoard boot -> SBDefaultIconModelStore -loadCurrentIconState: (hook) -> saved IconOrder state ; edit -> -saveCurrentIconState:error: (hook) -> copy to prefs plist",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-75",
+        "role": "all hooks + Gridiculous fix"
+      },
+      {
+        "path": "Common.h",
+        "lines": "1-10",
+        "role": "PREF_PATH (jbroot), keys"
+      }
+    ],
+    "classes": [
+      "SBDefaultIconModelStore",
+      "SBIconListFlowExtendedLayout",
+      "SBIconListGridLayoutConfiguration"
+    ],
+    "methods": [
+      "-loadCurrentIconState:",
+      "-saveCurrentIconState:error:",
+      "-maximumIconCount"
+    ],
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "/var/mobile/Library/Preferences/com.ichitaso.iconorder.plist via jbroot(); key enabled; Darwin notification com.ichitaso.iconorder.prefschanged.",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Pre-Depends firmware (>= 12.0); roothide.h used."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "AGPL-3.0: copying requires AGPL release of the whole tweak. Pattern is trivial to re-implement (cf. NepetaDev/IconState MIT).",
+    "reuse_value": 3,
+    "disable_method": "Toggle enabled off; uninstall.",
+    "test_method": "Rearrange icons, respring: layout kept; with IconState.plist deleted, saved layout restored.",
+    "known_issues": "Returning a stale saved state ignores icon changes made outside SpringBoard (backup restore, Settings) - author comment lines 19-20."
+  }
+]

@@ -1,0 +1,633 @@
+[
+  {
+    "id": "IOS-AOD-XRKIT-KEEPAWAKE-001",
+    "name_ko": "화면 꺼짐 방지(자동 잠금·어두워짐 끄기) 토글 — SBUserAgent setIdleTimerDisabled:forReason: 어서션",
+    "name_en": "Keep-awake toggle (no auto-dim / auto-lock) via SBUserAgent -setIdleTimerDisabled:forReason: assertion",
+    "category": "aod",
+    "subcategories": [
+      "controlcenter",
+      "display"
+    ],
+    "keywords": [
+      "keep awake",
+      "화면 꺼짐 방지",
+      "자동 잠금 끄기",
+      "화면 항상 켜기",
+      "caffeine",
+      "카페인",
+      "idle timer",
+      "auto-lock disable",
+      "setIdleTimerDisabled:forReason:",
+      "isIdleTimerDisabledForReason:",
+      "pluginUserAgent",
+      "SBIdleTimerGlobalCoordinator",
+      "자동 어두워짐"
+    ],
+    "summary": "A Control Center toggle (CCUIToggleModule subclass) that keeps the screen from dimming and auto-locking. It calls [[UIApplication sharedApplication] pluginUserAgent] (SBUserAgent in SpringBoard) -setIdleTimerDisabled:YES/NO forReason:@\"com.xyrith.xrkit.keepawake\"; per the file's comments SpringBoard turns that into an SBIdleTimerGlobalCoordinator idle-timer-disable assertion stored per reason, the same path used while Control Center or a banner is up. The toggle state is read back from -isIdleTimerDisabledForReason: so it always reflects SpringBoard's real state. The comment records that SBBacklightController -preventIdleSleep was tried first and only prevents system sleep after screen-off, not auto-lock. The assertion lives only for the current SpringBoard session (a respring restores normal auto-lock) and the side button still locks.",
+    "call_flow": "CC tap -> XRKKeepAwakeModule -setSelected: -> UIApp -pluginUserAgent -> -setIdleTimerDisabled:forReason:(selected, kXRKKeepAwakeReason) -> [super setSelected:[self isSelected]] ; -isSelected -> -isIdleTimerDisabledForReason:",
+    "project": "oryanfang/xrkit",
+    "commit": "e76803ab557cbcfc8822478f00914539790e26be",
+    "files": [
+      {
+        "path": "Modules/XRKKeepAwakeModule/XRKKeepAwakeModule.m",
+        "lines": "1-39",
+        "role": "whole module: reason string, user agent lookup, get/set"
+      },
+      {
+        "path": "Modules/XRKModule.h",
+        "lines": "15-38",
+        "role": "CCUIToggleModule declaration and XRKGlyph helper"
+      }
+    ],
+    "classes": [
+      "XRKKeepAwakeModule",
+      "CCUIToggleModule",
+      "SpringBoard",
+      "SBUserAgent"
+    ],
+    "methods": [
+      "-pluginUserAgent",
+      "-setIdleTimerDisabled:forReason:",
+      "-isIdleTimerDisabledForReason:",
+      "-setSelected:",
+      "-isSelected"
+    ],
+    "functions": [
+      "objc_msgSend"
+    ],
+    "frameworks": [
+      "UIKit",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "No preference: state is the live SpringBoard assertion (not persisted across respring).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 and control 'firmware (>= 15.0)'. No runtime version gate in this file; selectors are probed with respondsToSelector:. ",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README/control: 'Only tested on iOS 17.3.1'; code comments say symbols were checked against iOS 17.3.1 disassembly."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true,
+      "evidence": "source_analysis",
+      "notes": "Makefile THEOS_PACKAGE_SCHEME = roothide (THEOS = theos-roothide), control Architecture iphoneos-arm64e; uses jbroot() in the CC loader. Rootless/rootful builds not configured."
+    },
+    "dependencies": [
+      "ControlCenterUIKit",
+      "CC module loader (xrkit CCModules.x or CCSupport)"
+    ],
+    "license": "LicenseRef-PolyForm-Noncommercial-1.0.0",
+    "reuse": "adapt",
+    "reuse_notes": "PolyForm Noncommercial 1.0.0 (LICENSE, 'Required Notice: Copyright 2026 Xyrith'): source-available, NOT open source. Use/modification allowed only for noncommercial purposes (a personal tweak for your own device qualifies); keep the Required Notice; cannot be relicensed into MIT/GPL code you publish. For a publishable tweak re-implement from the mechanism described here.",
+    "reuse_value": 4,
+    "disable_method": "Tap the toggle off (invalidates the reason's assertion) or respring; remove the module from Control Center or uninstall the package.",
+    "test_method": "Set Auto-Lock to 30 s, enable the toggle and leave the device idle: the screen must neither dim nor lock; disable it and the normal timeout returns. Respring with the toggle on and verify auto-lock is back.",
+    "known_issues": "Relies on the private SBUserAgent API (selectors probed with respondsToSelector:, silently no-op if missing). Battery drain if forgotten (mitigated: not persisted across respring). Does not keep the screen on while locked (that is lock-screen idle time, see SBTweaker IDLE-020).",
+    "alternatives": [
+      "IOS-ACTIONS-TRIGGR-TOGGLES-006",
+      "IOS-LOCKSCREEN-SBTWEAKER-IDLE-020"
+    ],
+    "comparison": "triggr's keep-awake toggle (TOGGLES-006) acquires the assertion directly via SBIdleTimerGlobalCoordinator -acquireIdleTimerDisableAssertionForReason: and has to keep the assertion object; xrkit goes through SBUserAgent which stores the assertion by reason string, so state can be queried and released without holding references — simpler and closer to the system's own CC/banner usage. SBTweaker IDLE-020 only lengthens the lock-screen idle time and is not a keep-awake switch.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AOD-XRKIT-SCREENOFF-002",
+    "name_ko": "버튼 한 번으로 화면 끄고 잠그기 — SBBacklightController _startFadeOutAnimationFromLockSource:",
+    "name_en": "Turn screen off and lock from a button — SBBacklightController -_startFadeOutAnimationFromLockSource:",
+    "category": "aod",
+    "subcategories": [
+      "controlcenter",
+      "lockscreen",
+      "actions_automation"
+    ],
+    "keywords": [
+      "screen off",
+      "화면 끄기",
+      "잠금 버튼",
+      "lock device",
+      "기기 잠그기",
+      "backlight fade out",
+      "_startFadeOutAnimationFromLockSource:",
+      "SBBacklightController",
+      "전원 버튼 대신",
+      "lock screen toggle",
+      "제어센터 잠금 버튼"
+    ],
+    "summary": "A Control Center button that behaves like pressing the side button: after dismissing Control Center (CCUIContentModuleContext -dismissControlCenter) and waiting 0.35 s so the CC dismissal animation is not frozen mid-way on next wake, it calls [SBBacklightController sharedInstance] -_startFadeOutAnimationFromLockSource:1 via objc_msgSend. That private method fades the backlight out and locks the UI, i.e. the same path as a hardware lock press. A medium UIImpactFeedbackGenerator tap confirms the action.",
+    "call_flow": "CC tap -> XRKLockModule -setSelected: -> XRKHaptic() -> contentModuleContext -dismissControlCenter -> dispatch_after 0.35 s -> XRKShared(\"SBBacklightController\") -> -_startFadeOutAnimationFromLockSource:1",
+    "project": "oryanfang/xrkit",
+    "commit": "e76803ab557cbcfc8822478f00914539790e26be",
+    "files": [
+      {
+        "path": "Modules/XRKLockModule/XRKLockModule.m",
+        "lines": "1-24",
+        "role": "whole module"
+      },
+      {
+        "path": "Modules/XRKModule.h",
+        "lines": "10-38",
+        "role": "CCUIContentModuleContext, XRKShared (sharedInstance lookup), XRKHaptic"
+      }
+    ],
+    "classes": [
+      "XRKLockModule",
+      "SBBacklightController",
+      "CCUIContentModuleContext",
+      "UIImpactFeedbackGenerator"
+    ],
+    "methods": [
+      "-_startFadeOutAnimationFromLockSource:",
+      "+sharedInstance",
+      "-dismissControlCenter",
+      "-setSelected:",
+      "-impactOccurred"
+    ],
+    "functions": [
+      "objc_msgSend",
+      "dispatch_after"
+    ],
+    "frameworks": [
+      "UIKit",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 and control 'firmware (>= 15.0)'. No runtime version gate in this file; selectors are probed with respondsToSelector:. ",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README/control: 'Only tested on iOS 17.3.1'; code comments say symbols were checked against iOS 17.3.1 disassembly."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true,
+      "evidence": "source_analysis",
+      "notes": "Makefile THEOS_PACKAGE_SCHEME = roothide (THEOS = theos-roothide), control Architecture iphoneos-arm64e; uses jbroot() in the CC loader. Rootless/rootful builds not configured."
+    },
+    "dependencies": [
+      "ControlCenterUIKit",
+      "CC module loader (xrkit CCModules.x or CCSupport)"
+    ],
+    "license": "LicenseRef-PolyForm-Noncommercial-1.0.0",
+    "reuse": "adapt",
+    "reuse_notes": "PolyForm Noncommercial 1.0.0 (LICENSE, 'Required Notice: Copyright 2026 Xyrith'): source-available, NOT open source. Use/modification allowed only for noncommercial purposes (a personal tweak for your own device qualifies); keep the Required Notice; cannot be relicensed into MIT/GPL code you publish. For a publishable tweak re-implement from the mechanism described here.",
+    "reuse_value": 3,
+    "disable_method": "Remove the module from Control Center or uninstall the package.",
+    "test_method": "Open CC, tap the lock module: CC closes, then the display fades off and the device is locked (wake shows the lock screen, CC not half-open).",
+    "known_issues": "Lock source value 1 is hard-coded and private; the selector is checked with respondsToSelector: so a rename makes the button a no-op. Calling it while CC is still animating leaves CC half-open on next wake (hence the 0.35 s delay).",
+    "alternatives": [
+      "IOS-BATTERY-NIGHTNIGHT-HIBERNATE-001",
+      "IOS-ACTIONS-TRIGGR-ACTIONTABLE-005"
+    ],
+    "comparison": "triggr's lock action uses SBLockScreenManager -lockUIFromSource:withOptions: (UI lock; backlight follows), while xrkit and NightNight drive SBBacklightController -_startFadeOutAnimationFromLockSource:, which reproduces the hardware-button fade-out exactly. Prefer the backlight path when you want identical visuals to the side button.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-PHOTOS-XRKIT-NOSSPREVIEW-003",
+    "name_ko": "스크린샷 왼쪽 아래 미리보기(썸네일) 끄고 바로 사진 앱에 저장 — SSScreenCapturer shouldUseScreenCapturerForScreenshots",
+    "name_en": "Disable the screenshot corner thumbnail/editor and save straight to Photos — +[SSScreenCapturer shouldUseScreenCapturerForScreenshots] = NO",
+    "category": "photos",
+    "subcategories": [
+      "screenshot",
+      "springboard"
+    ],
+    "keywords": [
+      "screenshot preview",
+      "스크린샷 미리보기 끄기",
+      "스크린샷 썸네일 끄기",
+      "스크린샷 바로 저장",
+      "screenshot thumbnail",
+      "ScreenshotServices",
+      "SSScreenCapturer",
+      "shouldUseScreenCapturerForScreenshots",
+      "SBScreenshotManager",
+      "saveScreenshots",
+      "takeScreenshot",
+      "스크린샷 편집기 안뜨게"
+    ],
+    "summary": "Per the file's comments, -[SpringBoard _takeScreenshotWithOptionsCollection:presentationOptions:] (used by the hardware combo and by -takeScreenshot) first asks +[SSScreenCapturer shouldUseScreenCapturerForScreenshots] (ScreenshotServices.framework). YES hands the capture to the screenshot service (corner thumbnail, tap-to-edit); NO falls back to the legacy -[SBScreenshotManager saveScreenshots] path: white flash and direct save to the photo library, no preview. The tweak dlopens ScreenshotServices, verifies both selectors exist, and hooks the class method to return NO while the noScreenshotPreview pref is on. The same package's Control Center screenshot button dismisses CC, waits 0.6 s, then calls -[SpringBoard takeScreenshot], so it follows the same (preview-less) path. The flash and shutter sound are not changed by this hook.",
+    "call_flow": "hardware combo / -[SpringBoard takeScreenshot] -> _takeScreenshotWithOptionsCollection:presentationOptions: -> +[SSScreenCapturer shouldUseScreenCapturerForScreenshots] (hooked: NO if pref) -> -[SBScreenshotManager saveScreenshots] -> flash + save to Photos",
+    "project": "oryanfang/xrkit",
+    "commit": "e76803ab557cbcfc8822478f00914539790e26be",
+    "files": [
+      {
+        "path": "Tweak/Screenshot.x",
+        "lines": "1-27",
+        "role": "hook + dlopen + selector checks"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "18-72",
+        "role": "%ctor: prefs load, Darwin notify com.xyrith.xrkit/prefschanged, XRKInitScreenshot()"
+      },
+      {
+        "path": "Modules/XRKScreenshotModule/XRKScreenshotModule.m",
+        "lines": "1-22",
+        "role": "CC button: dismiss CC then -[SpringBoard takeScreenshot]"
+      },
+      {
+        "path": "Shared/XRKKeys.h",
+        "lines": "87-87",
+        "role": "pref key noScreenshotPreview"
+      }
+    ],
+    "classes": [
+      "SSScreenCapturer",
+      "SBScreenshotManager",
+      "SpringBoard",
+      "XRKScreenshotModule"
+    ],
+    "methods": [
+      "+shouldUseScreenCapturerForScreenshots",
+      "-saveScreenshots",
+      "-takeScreenshot",
+      "-_takeScreenshotWithOptionsCollection:presentationOptions:",
+      "-dismissControlCenter"
+    ],
+    "functions": [
+      "dlopen"
+    ],
+    "frameworks": [
+      "ScreenshotServices",
+      "SpringBoard",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences domain com.xyrith.xrkit key noScreenshotPreview, read live through XRKOn() on every call; change notification com.xyrith.xrkit/prefschanged.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 and control 'firmware (>= 15.0)'. No runtime version gate in this file; selectors are probed with respondsToSelector:. ScreenshotServices/SSScreenCapturer only exists on iOS 11+ (the screenshot thumbnail UI); the hook is installed only if the selector exists.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README/control: 'Only tested on iOS 17.3.1'; code comments say symbols were checked against iOS 17.3.1 disassembly."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true,
+      "evidence": "source_analysis",
+      "notes": "Makefile THEOS_PACKAGE_SCHEME = roothide (THEOS = theos-roothide), control Architecture iphoneos-arm64e; uses jbroot() in the CC loader. Rootless/rootful builds not configured."
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "LicenseRef-PolyForm-Noncommercial-1.0.0",
+    "reuse": "adapt",
+    "reuse_notes": "PolyForm Noncommercial 1.0.0 (LICENSE, 'Required Notice: Copyright 2026 Xyrith'): source-available, NOT open source. Use/modification allowed only for noncommercial purposes (a personal tweak for your own device qualifies); keep the Required Notice; cannot be relicensed into MIT/GPL code you publish. For a publishable tweak re-implement from the mechanism described here.",
+    "reuse_value": 4,
+    "disable_method": "Turn off 'skip screenshot thumbnail' (noScreenshotPreview) in xrkit settings — the hook then returns %orig; or disable xrkit's master switch (needs respring) / uninstall.",
+    "test_method": "Enable the option, press side+volume up: screen flashes white, no thumbnail appears bottom-left, and the image is already in Photos > Recents.",
+    "known_issues": "Removes the markup/edit flow and full-page (Safari) screenshots that only the screenshot service provides. Shutter sound still follows the ringer switch. Hook is a class method in a framework loaded lazily, hence the explicit dlopen before %init.",
+    "alternatives": [
+      "IOS-PHOTOS-CLEANSHOT-NOSTATUSBAR-001",
+      "IOS-HWBTN-TRIGGR-COMBO-016",
+      "IOS-ACTIONS-TRIGGR-ACTIONTABLE-005"
+    ],
+    "comparison": "This is the cleanest analysed way to suppress the preview: a single boolean class-method hook that keeps Apple's own save path. CleanShot (iOS 7-9 era) replaces SBScreenShotter -saveScreenshot: wholesale to crop the status bar; triggr COMBO-016 only suppresses the screenshot action when a button chord is reused.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCATION_TIME-XRKIT-LOCTOGGLE-004",
+    "name_ko": "위치 서비스 켜기/끄기 토글 — +[CLLocationManager setLocationServicesEnabled:] (연타 보호 포함)",
+    "name_en": "Location Services on/off toggle — +[CLLocationManager setLocationServicesEnabled:] with rapid-toggle guard",
+    "category": "location_time",
+    "subcategories": [
+      "controlcenter",
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "location services toggle",
+      "위치 서비스 끄기",
+      "위치 서비스 토글",
+      "GPS 끄기",
+      "setLocationServicesEnabled:",
+      "locationServicesEnabled",
+      "CLLocationManager",
+      "제어센터 위치 버튼",
+      "location switch",
+      "위치 켜기"
+    ],
+    "summary": "A Control Center toggle that reads +[CLLocationManager locationServicesEnabled] and writes the private class method +setLocationServicesEnabled: (callable from SpringBoard) after dlopening CoreLocation. Because toggling repeatedly while Settings > Privacy > Location Services is open crashes Settings (assert in PUILocationServicesClipsListController -specifiers per the comment), taps within 1.5 s of the last change are ignored and the button is reset to the real state; after each change it re-reads the state after 0.8 s.",
+    "call_flow": "CC tap -> XRKLocationModule -setSelected: -> (now - gLastLocationToggle < 1.5 s ? refreshState : ) -> +[CLLocationManager setLocationServicesEnabled:selected] -> dispatch_after 0.8 s -> -refreshState -> +locationServicesEnabled",
+    "project": "oryanfang/xrkit",
+    "commit": "e76803ab557cbcfc8822478f00914539790e26be",
+    "files": [
+      {
+        "path": "Modules/XRKLocationModule/XRKLocationModule.m",
+        "lines": "1-49",
+        "role": "whole module"
+      }
+    ],
+    "classes": [
+      "CLLocationManager",
+      "XRKLocationModule",
+      "CCUIToggleModule"
+    ],
+    "methods": [
+      "+setLocationServicesEnabled:",
+      "+locationServicesEnabled",
+      "-setSelected:",
+      "-isSelected",
+      "-refreshState"
+    ],
+    "functions": [
+      "dlopen",
+      "objc_msgSend",
+      "CFAbsoluteTimeGetCurrent"
+    ],
+    "frameworks": [
+      "CoreLocation",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None (system setting).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 and control 'firmware (>= 15.0)'. No runtime version gate in this file; selectors are probed with respondsToSelector:. ",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README/control: 'Only tested on iOS 17.3.1'; code comments say symbols were checked against iOS 17.3.1 disassembly."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true,
+      "evidence": "source_analysis",
+      "notes": "Makefile THEOS_PACKAGE_SCHEME = roothide (THEOS = theos-roothide), control Architecture iphoneos-arm64e; uses jbroot() in the CC loader. Rootless/rootful builds not configured."
+    },
+    "dependencies": [
+      "ControlCenterUIKit",
+      "CC module loader (xrkit CCModules.x or CCSupport)"
+    ],
+    "license": "LicenseRef-PolyForm-Noncommercial-1.0.0",
+    "reuse": "adapt",
+    "reuse_notes": "PolyForm Noncommercial 1.0.0 (LICENSE, 'Required Notice: Copyright 2026 Xyrith'): source-available, NOT open source. Use/modification allowed only for noncommercial purposes (a personal tweak for your own device qualifies); keep the Required Notice; cannot be relicensed into MIT/GPL code you publish. For a publishable tweak re-implement from the mechanism described here.",
+    "reuse_value": 4,
+    "disable_method": "Remove the module from Control Center or uninstall; location state itself is a normal system setting (Settings > Privacy > Location Services).",
+    "test_method": "Toggle off: Settings > Privacy > Location Services shows Off and Maps cannot locate; toggle on again. Tap rapidly 5x: the button snaps back instead of flipping, Settings does not crash.",
+    "known_issues": "+setLocationServicesEnabled: is private and requires the caller's entitlements (works from SpringBoard). Turning location off also disables Find My location services.",
+    "alternatives": [
+      "IOS-ACTIONS-TRIGGR-TOGGLES-006"
+    ],
+    "comparison": "triggr TOGGLES-006 calls the same +setLocationServicesEnabled: as one of many switch blocks; xrkit adds the 1.5 s debounce and delayed re-read that avoid the Settings crash when toggled rapidly.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONNECTIVITY-XRKIT-NETSPEED-005",
+    "name_ko": "제어센터 실시간 네트워크 속도(다운/업) 모듈 — getifaddrs 바이트 카운터, 제어센터 표시 중에만 1초 갱신",
+    "name_en": "Control Center live network speed (down/up) tile — getifaddrs byte counters, 1 s refresh only while CC is visible",
+    "category": "connectivity",
+    "subcategories": [
+      "controlcenter",
+      "statusbar"
+    ],
+    "keywords": [
+      "network speed",
+      "네트워크 속도",
+      "인터넷 속도 표시",
+      "실시간 속도",
+      "net speed",
+      "traffic meter",
+      "getifaddrs",
+      "if_data ifi_ibytes ifi_obytes",
+      "pdp_ip",
+      "utun VPN 제외",
+      "제어센터 속도 모듈",
+      "CCUIContentModule",
+      "moduleLayoutSizeForOrientation:"
+    ],
+    "summary": "A 2x1 Control Center content module (not a toggle) built from a shared two-line info view controller macro. XRKReadBytes() walks getifaddrs(): AF_LINK entries that are IFF_UP and named en* (Wi-Fi/Ethernet) or pdp_ip* (cellular) contribute struct if_data ifi_ibytes/ifi_obytes; utun* VPN tunnels are deliberately skipped so VPN traffic is not counted twice. -refresh computes (cur-last)/dt and only accepts samples when 0.2 s < dt < 5 s and counters did not go backwards (32-bit wrap), formatting B/s, KB/s or MB/s. The NSTimer starts in -viewWillAppear: and is invalidated in -viewDidDisappear:, so no work happens while CC is closed. Because the module does not subclass CCUIToggleModule, +load adds the CCUIContentModule / CCUIContentModuleContentViewController protocols at runtime (class_addProtocol), otherwise CCUIModuleInstanceManager skips it.",
+    "call_flow": "CC opens -> XRKNetSpeedViewController -viewWillAppear: -> -refresh + NSTimer 1.0 s -> XRKReadBytes(getifaddrs AF_LINK en*/pdp_ip*) -> delta/dt (guarded) -> XRKFormatSpeed -> titleLabel ↓ / detailLabel ↑ ; CC closes -> -viewDidDisappear: -> timer invalidate",
+    "project": "oryanfang/xrkit",
+    "commit": "e76803ab557cbcfc8822478f00914539790e26be",
+    "files": [
+      {
+        "path": "Modules/XRKNetSpeedModule/XRKNetSpeedModule.m",
+        "lines": "1-83",
+        "role": "byte counters, formatter, refresh, protocol adoption"
+      },
+      {
+        "path": "Modules/XRKModule.h",
+        "lines": "40-106",
+        "role": "XRK_INFO_VC macros (labels, 1 s timer lifecycle, 2x1 size) and XRKAdoptProtocol"
+      }
+    ],
+    "classes": [
+      "XRKNetSpeedModule",
+      "XRKNetSpeedViewController",
+      "NSTimer",
+      "CCUIContentModuleContext"
+    ],
+    "methods": [
+      "-refresh",
+      "-viewWillAppear:",
+      "-viewDidDisappear:",
+      "-contentViewController",
+      "-contentViewControllerForContext:",
+      "-moduleLayoutSizeForOrientation:",
+      "+load"
+    ],
+    "functions": [
+      "getifaddrs",
+      "freeifaddrs",
+      "XRKReadBytes",
+      "XRKFormatSpeed",
+      "class_addProtocol",
+      "objc_getProtocol"
+    ],
+    "frameworks": [
+      "UIKit",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 and control 'firmware (>= 15.0)'. No runtime version gate in this file; selectors are probed with respondsToSelector:. getifaddrs/if_data are stable BSD APIs; the CC content-module protocol/size selectors are the private parts.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README/control: 'Only tested on iOS 17.3.1'; code comments say symbols were checked against iOS 17.3.1 disassembly."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true,
+      "evidence": "source_analysis",
+      "notes": "Makefile THEOS_PACKAGE_SCHEME = roothide (THEOS = theos-roothide), control Architecture iphoneos-arm64e; uses jbroot() in the CC loader. Rootless/rootful builds not configured."
+    },
+    "dependencies": [
+      "ControlCenterUIKit",
+      "CC module loader (xrkit CCModules.x or CCSupport)"
+    ],
+    "license": "LicenseRef-PolyForm-Noncommercial-1.0.0",
+    "reuse": "adapt",
+    "reuse_notes": "PolyForm Noncommercial 1.0.0 (LICENSE, 'Required Notice: Copyright 2026 Xyrith'): source-available, NOT open source. Use/modification allowed only for noncommercial purposes (a personal tweak for your own device qualifies); keep the Required Notice; cannot be relicensed into MIT/GPL code you publish. For a publishable tweak re-implement from the mechanism described here.",
+    "reuse_value": 4,
+    "disable_method": "Remove the module from Control Center (Settings > Control Center) or uninstall.",
+    "test_method": "Add the module, open CC during a download: ↓ value updates every second; close CC and verify (e.g. with a log) that no timer fires. Enable a VPN: values should not double.",
+    "known_issues": "if_data counters are 32-bit and wrap at 4 GiB (sample dropped, one stale second). en* also includes non-Wi-Fi Ethernet/USB; hotspot client traffic on bridge interfaces is not counted. First tick after opening shows '—' until a second sample exists.",
+    "alternatives": [
+      "IOS-STATUSBAR-COMPACTSB-NETSPEED-003"
+    ],
+    "comparison": "Same measurement as CompactStatusBar NETSPEED-003 (getifaddrs en*/pdp_ip*), but xrkit (a) requires IFF_UP, (b) explicitly excludes utun to avoid VPN double counting, (c) bounds dt to 0.2-5 s, and (d) samples only while CC is visible, whereas CompactStatusBar samples every second in the always-visible status bar with a display threshold. Use xrkit's guards with CompactStatusBar's placement for a status-bar meter.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONNECTIVITY-XRKIT-HOTSPOT-006",
+    "name_ko": "개인용 핫스팟 켜기/끄기 토글 — Netrb _NETRBClientSetGlobalServiceState(1023/1022)",
+    "name_en": "Personal Hotspot on/off toggle — Netrb _NETRBClientSetGlobalServiceState (1023 on / 1022 off)",
+    "category": "connectivity",
+    "subcategories": [
+      "controlcenter"
+    ],
+    "keywords": [
+      "personal hotspot",
+      "개인용 핫스팟",
+      "핫스팟 토글",
+      "테더링",
+      "tethering",
+      "Netrb",
+      "_NETRBClientSetGlobalServiceState",
+      "_NETRBClientGetGlobalServiceState",
+      "SBNetworkTetheringStateChangedNotification",
+      "MobileInternetSharing",
+      "다른 사람의 연결 허용",
+      "hotspot toggle"
+    ],
+    "summary": "A Control Center toggle for 'Allow Others to Join' that mirrors the stock Connectivity module button (CCUIConnectivityHotspotViewController, per the file's comments from 17.3.1 disassembly). It dlopens the private Netrb.framework and dlsym's _NETRBClientCreate/_NETRBClientDestroy/_NETRBClientGetGlobalServiceState/_NETRBClientSetGlobalServiceState. Each operation creates a short-lived client on the main queue (with a no-op block), calls Set(client, 1023 on / 1022 off) or Get(client,&state,&reason) and destroys it. -isSelected is called often during CC layout so the state is cached for 1 s; the cache is invalidated by SpringBoard's SBNetworkTetheringStateChangedNotification (looked up via dlsym) and re-read 1.5 s after a set, because the service may start slowly or be refused (e.g. cellular data off). The comment notes WiFiKit -setMISDiscoveryState: only controls discoverability and does not start the service.",
+    "call_flow": "CC tap -> XRKHotspotModule -setSelected: -> XRKNetrbWithClient(_NETRBClientCreate -> _NETRBClientSetGlobalServiceState(1023|1022) -> _NETRBClientDestroy) -> cache -> 1.5 s later invalidate + -refreshState -> -isSelected -> _NETRBClientGetGlobalServiceState == 1023",
+    "project": "oryanfang/xrkit",
+    "commit": "e76803ab557cbcfc8822478f00914539790e26be",
+    "files": [
+      {
+        "path": "Modules/XRKHotspotModule/XRKHotspotModule.m",
+        "lines": "1-108",
+        "role": "whole module: Netrb loader, client helper, cache, toggle"
+      }
+    ],
+    "classes": [
+      "XRKHotspotModule",
+      "CCUIToggleModule",
+      "NSNotificationCenter"
+    ],
+    "methods": [
+      "-setSelected:",
+      "-isSelected",
+      "-refreshState",
+      "-init",
+      "-dealloc"
+    ],
+    "functions": [
+      "_NETRBClientCreate",
+      "_NETRBClientDestroy",
+      "_NETRBClientGetGlobalServiceState",
+      "_NETRBClientSetGlobalServiceState",
+      "dlopen",
+      "dlsym"
+    ],
+    "frameworks": [
+      "Netrb",
+      "ControlCenterUIKit",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None (system state).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0 and control 'firmware (>= 15.0)'. No runtime version gate in this file; selectors are probed with respondsToSelector:. Netrb symbols are resolved with dlsym; if any is missing the toggle is inert.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "README/control: 'Only tested on iOS 17.3.1'; code comments say symbols were checked against iOS 17.3.1 disassembly."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": true,
+      "evidence": "source_analysis",
+      "notes": "Makefile THEOS_PACKAGE_SCHEME = roothide (THEOS = theos-roothide), control Architecture iphoneos-arm64e; uses jbroot() in the CC loader. Rootless/rootful builds not configured."
+    },
+    "dependencies": [
+      "ControlCenterUIKit",
+      "CC module loader (xrkit CCModules.x or CCSupport)"
+    ],
+    "license": "LicenseRef-PolyForm-Noncommercial-1.0.0",
+    "reuse": "adapt",
+    "reuse_notes": "PolyForm Noncommercial 1.0.0 (LICENSE, 'Required Notice: Copyright 2026 Xyrith'): source-available, NOT open source. Use/modification allowed only for noncommercial purposes (a personal tweak for your own device qualifies); keep the Required Notice; cannot be relicensed into MIT/GPL code you publish. For a publishable tweak re-implement from the mechanism described here.",
+    "reuse_value": 4,
+    "disable_method": "Remove the module from CC or uninstall; hotspot itself can be turned off in Settings > Personal Hotspot.",
+    "test_method": "With cellular data on, toggle on: Settings > Personal Hotspot shows 'Allow Others to Join' on and another device sees the network; toggle off. With cellular data off, the button should snap back off after ~1.5 s.",
+    "known_issues": "Magic values 1023/1022 and the Netrb C API are undocumented; carrier-provisioned hotspot restrictions still apply. Runs in SpringBoard, which already has the needed entitlements; a standalone daemon would need its own (see AutoHotspot).",
+    "alternatives": [
+      "IOS-CONNECTIVITY-AUTOHOTSPOT-BTPROXIMITY-001",
+      "IOS-CONNECTIVITY-VPNSHARE-PFRULES-001"
+    ],
+    "comparison": "AutoHotspot (daemon) toggles the same 1023/1022 states through MISManager -setState: plus WFClient -setMISDiscoveryState:immediateDisable:, and reads state from the com.apple.MobileInternetSharing SCDynamicStore key; xrkit uses the lower-level Netrb client exactly like the stock CC button, which is the better choice inside SpringBoard. VPNShare does not toggle the hotspot; it changes misd packet-filter rules.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

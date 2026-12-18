@@ -1,0 +1,254 @@
+[
+  {
+    "project": "tomaszpoliszuk/KeyboardController",
+    "commit": "0e93c19a43e72b239963cf44838d974eb95b5574",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 8.0); Makefile TARGET 14.5:8.0 (rootful) / 14.5:15.0 (rootless); %ctor @available groups iOS 8, 9.3.4, 10, 11, 12.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0-or-later: reuse only in GPL tweaks; all hooks are simple return-value overrides.",
+    "reuse_value": 3,
+    "prefs": "CFPreferences domain com.tomaszpoliszuk.keyboardcontroller (fallback plist file); Darwin com.tomaszpoliszuk.keyboardcontroller.settingschanged.",
+    "disable_method": "Settings > Keyboard Controller > enableTweak off (checked per hook); uninstall.",
+    "test_method": "Set appearance Dark and numberPad->default: open Phone dialer search / any number field -> full dark keyboard.",
+    "known_issues": "Injected into all UIKit processes but %init only for SpringBoard and /Application paths (excludes /var/containers apps? path check uses '/Application' substring which also matches /var/containers/Bundle/Application).",
+    "id": "IOS-KEYBOARD-KBCTRL-TRAITS-001",
+    "name_ko": "모든 앱의 키보드 종류/리턴키/외형(다크) 강제 변경",
+    "name_en": "Override keyboard type, return key type and appearance system-wide via UITextInputTraits",
+    "category": "keyboard",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "keyboard type",
+      "키보드 종류 변경",
+      "리턴 키 변경",
+      "다크 키보드",
+      "keyboardAppearance",
+      "keyboardType",
+      "returnKeyType",
+      "UITextInputTraits",
+      "UIKeyboardTypeASCIICapable"
+    ],
+    "summary": "UIKit consults UITextInputTraits for every text input. The tweak (filtered to com.apple.UIKit but %init only in SpringBoard and /Application* processes) hooks -keyboardAppearance to return a forced UIKeyboardAppearance, and maps each original -keyboardType / -setKeyboardType: value (0-11) to a user-chosen replacement table, same for -returnKeyType (0-11). This lets e.g. every numberPad become a full keyboard or the keyboard always dark.",
+    "call_flow": "text field focus -> UIKeyboardImpl reads traits -> UITextInputTraits keyboardType/returnKeyType/keyboardAppearance (hooked) -> mapped value",
+    "files": [
+      {
+        "path": "KeyboardController.xm",
+        "lines": "72-150",
+        "role": "CFPreferences read"
+      },
+      {
+        "path": "KeyboardController.xm",
+        "lines": "152-246",
+        "role": "traits overrides"
+      },
+      {
+        "path": "KeyboardController.xm",
+        "lines": "539-569",
+        "role": "process gating + init"
+      }
+    ],
+    "classes": [
+      "UITextInputTraits"
+    ],
+    "methods": [
+      "-keyboardAppearance",
+      "-keyboardType",
+      "-setKeyboardType:",
+      "-returnKeyType"
+    ],
+    "functions": [
+      "CFPreferencesCopyKeyList",
+      "CFPreferencesCopyMultiple"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "apps under /Application(s)"
+    ],
+    "alternatives": []
+  },
+  {
+    "project": "tomaszpoliszuk/KeyboardController",
+    "commit": "0e93c19a43e72b239963cf44838d974eb95b5574",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 8.0); Makefile TARGET 14.5:8.0 (rootful) / 14.5:15.0 (rootless); %ctor @available groups iOS 8, 9.3.4, 10, 11, 12.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0-or-later: reuse only in GPL tweaks; all hooks are simple return-value overrides.",
+    "reuse_value": 3,
+    "prefs": "CFPreferences domain com.tomaszpoliszuk.keyboardcontroller (fallback plist file); Darwin com.tomaszpoliszuk.keyboardcontroller.settingschanged.",
+    "disable_method": "Settings > Keyboard Controller > enableTweak off (checked per hook); uninstall.",
+    "test_method": "Set appearance Dark and numberPad->default: open Phone dialer search / any number field -> full dark keyboard.",
+    "known_issues": "Injected into all UIKit processes but %init only for SpringBoard and /Application paths (excludes /var/containers apps? path check uses '/Application' substring which also matches /var/containers/Bundle/Application).",
+    "id": "IOS-KEYBOARD-KBCTRL-LAYOUT-001",
+    "name_ko": "한 손 키보드 고정, 받아쓰기/지구본 키 표시, 이모지 스킨톤 도움말, 키 파란 테마 제어",
+    "name_en": "Force one-handed keyboard, dictation/globe key visibility and key theming",
+    "category": "keyboard",
+    "subcategories": [],
+    "keywords": [
+      "one handed keyboard",
+      "한 손 키보드",
+      "받아쓰기 키 숨기기",
+      "dictation key",
+      "globe key",
+      "currentHandBias",
+      "shouldShowDictationKey",
+      "shouldShowInternationalKey",
+      "UIKeyboardLayoutStar",
+      "useBlueThemingForKey"
+    ],
+    "summary": "UIKeyboardLayoutStar -currentHandBias returns the configured bias (left/right one-handed) and -_setBiasEscapeButtonVisible: hides the escape arrow; dictation key visibility is overridden in -shouldShowDictationKey (LayoutStar), UIKeyboardSplitTransitionView -showDictationKey, UIPeripheralHost -hasDictationKeyboard, UIKeyboardImpl -shouldShowDictationKey (iOS 10) and UITextInputTraits forceDisable/forceEnableDictation; globe key via UIKeyboardImpl -shouldShowInternationalKey (iOS 11); UIKBRenderFactory -useBlueThemingForKey: removes blue return key; emoji skin-tone help suppressed via UIKeyboardEmojiPreferences.",
+    "call_flow": "keyboard layout build -> UIKeyboardLayoutStar currentHandBias / shouldShowDictationKey (hooked) -> layout variant",
+    "files": [
+      {
+        "path": "KeyboardController.xm",
+        "lines": "266-435",
+        "role": "layout/visibility overrides per iOS group"
+      }
+    ],
+    "classes": [
+      "UIKeyboardLayoutStar",
+      "UIKeyboardSplitTransitionView",
+      "UIPeripheralHost",
+      "UIInputSwitcherView",
+      "UIKBRenderFactory",
+      "UIKeyboardImpl",
+      "UIKeyboardEmojiPreferences",
+      "UIKeyboardEmojiCollectionInputView"
+    ],
+    "methods": [
+      "-currentHandBias",
+      "-_setBiasEscapeButtonVisible:",
+      "-shouldShowDictationKey",
+      "-showDictationKey",
+      "-hasDictationKeyboard",
+      "-_isHandBiasSwitchVisible",
+      "-useBlueThemingForKey:",
+      "-shouldShowInternationalKey",
+      "-hasDisplayedSkinToneHelp"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "apps under /Application(s)"
+    ],
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "tomaszpoliszuk/KeyboardController",
+    "commit": "0e93c19a43e72b239963cf44838d974eb95b5574",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "8.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 8.0); Makefile TARGET 14.5:8.0 (rootful) / 14.5:15.0 (rootless); %ctor @available groups iOS 8, 9.3.4, 10, 11, 12.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0-or-later: reuse only in GPL tweaks; all hooks are simple return-value overrides.",
+    "reuse_value": 3,
+    "prefs": "CFPreferences domain com.tomaszpoliszuk.keyboardcontroller (fallback plist file); Darwin com.tomaszpoliszuk.keyboardcontroller.settingschanged.",
+    "disable_method": "Settings > Keyboard Controller > enableTweak off (checked per hook); uninstall.",
+    "test_method": "Set appearance Dark and numberPad->default: open Phone dialer search / any number field -> full dark keyboard.",
+    "known_issues": "Injected into all UIKit processes but %init only for SpringBoard and /Application paths (excludes /var/containers apps? path check uses '/Application' substring which also matches /var/containers/Bundle/Application).",
+    "id": "IOS-KEYBOARD-KBCTRL-TRACKPAD-001",
+    "name_ko": "키보드 트랙패드 모드(스페이스바 길게/3D 터치) 제어 및 스크롤 시 키보드 닫기 방식",
+    "name_en": "Control keyboard trackpad mode (space long-press / 3D Touch) and scroll keyboard-dismiss mode",
+    "category": "keyboard",
+    "subcategories": [
+      "gestures"
+    ],
+    "keywords": [
+      "keyboard trackpad",
+      "키보드 트랙패드",
+      "스페이스바 커서",
+      "_UIKeyboardTextSelectionInteraction",
+      "forceTouchGestureRecognizerShouldBegin:",
+      "gestureRecognizerShouldBegin:",
+      "keyboardDismissMode",
+      "UIScrollViewKeyboardDismissModeInteractive"
+    ],
+    "summary": "iOS 12+: _UIKeyboardTextSelectionInteraction -forceTouchGestureRecognizerShouldBegin: and -gestureRecognizerShouldBegin: return NO/YES per mode (disable trackpad entirely, long-press only, or both). UIScrollView -keyboardDismissMode returns a forced mode (none/on-drag/interactive) except inside keyboard-owned view controllers (UICompatibilityInputViewController, UICandidateViewController, UIInputViewController) found via _viewControllerForAncestor.",
+    "call_flow": "space long-press / force touch -> _UIKeyboardTextSelectionInteraction gestureRecognizerShouldBegin: (hooked) ; scroll -> UIScrollView keyboardDismissMode (hooked)",
+    "files": [
+      {
+        "path": "KeyboardController.xm",
+        "lines": "248-264,437-464",
+        "role": "scroll dismiss + trackpad gate"
+      }
+    ],
+    "classes": [
+      "_UIKeyboardTextSelectionInteraction",
+      "UIScrollView"
+    ],
+    "methods": [
+      "-forceTouchGestureRecognizerShouldBegin:",
+      "-gestureRecognizerShouldBegin:",
+      "-keyboardDismissMode",
+      "-_viewControllerForAncestor"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "apps under /Application(s)"
+    ],
+    "functions": [],
+    "alternatives": []
+  }
+]

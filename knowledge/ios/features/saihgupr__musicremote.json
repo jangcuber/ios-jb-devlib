@@ -1,0 +1,189 @@
+[
+  {
+    "id": "IOS-MUSIC-MUSICREMOTE-QUEUE-001",
+    "name_ko": "CLI에서 음악 앱 큐 제어 (앨범/아티스트/스토어ID 큐잉, 재생, 탐색) — 파일+Darwin 알림 브리지",
+    "name_en": "Drive the Music app queue from a CLI (queue album/artist/store IDs, play, seek) via a file + Darwin-notify bridge",
+    "category": "music",
+    "subcategories": [
+      "audio_media",
+      "actions_automation"
+    ],
+    "keywords": [
+      "음악 큐 제어",
+      "music queue CLI",
+      "MPMusicPlayerController systemMusicPlayer",
+      "MPMusicPlayerStoreQueueDescriptor",
+      "MPMusicPlayerMediaItemQueueDescriptor",
+      "setQueueWithDescriptor:",
+      "appendQueueDescriptor:",
+      "MPMediaQuery songsQuery",
+      "prepareToPlayWithCompletionHandler:",
+      "Darwin notification IPC",
+      "JSON bridge"
+    ],
+    "summary": "MRBridge (started in %ctor) registers a Darwin observer 'com.saihgupr.musicremote.req' (re-armed on UIApplicationDidBecomeActive because suspended apps drop Darwin notifications). A request is read from req.json, unlinked before acting (no replay), dispatched by action, and the response is written atomically (tmp + rename) to res.json followed by a 'res' notification. Actions use public MediaPlayer API on +[MPMusicPlayerController systemMusicPlayer]: queue by album/artist/song via MPMediaQuery songsQuery + MPMusicPlayerMediaItemQueueDescriptor, by store IDs via MPMusicPlayerStoreQueueDescriptor, replace (setQueueWithDescriptor: + prepareToPlayWithCompletionHandler: + play) or append (appendQueueDescriptor:), re-applying shuffle/repeat after prepare, seek via currentPlaybackTime, snapshot of now playing. The CLI (cli/main.c) writes requests.",
+    "call_flow": "cli writes req.json -> notify_post req -> Music MRBridge processRequest -> dispatchAction -> systemMusicPlayer setQueueWithDescriptor: -> play -> res.json -> notify res -> cli prints",
+    "project": "saihgupr/musicremote",
+    "commit": "94353c8603f77a7e423e4a20cac9c859c106c007",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-22",
+        "role": "design + paths"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "494-600",
+        "role": "IPC: observer, request/response"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "755-860",
+        "role": "queue building"
+      },
+      {
+        "path": "cli/main.c",
+        "lines": "1-120",
+        "role": "CLI client"
+      }
+    ],
+    "classes": [
+      "MPMusicPlayerController",
+      "MPMediaQuery",
+      "MPMusicPlayerStoreQueueDescriptor",
+      "MPMusicPlayerMediaItemQueueDescriptor",
+      "MPMediaItemCollection"
+    ],
+    "methods": [
+      "+systemMusicPlayer",
+      "-setQueueWithDescriptor:",
+      "-appendQueueDescriptor:",
+      "-prepareToPlayWithCompletionHandler:",
+      "-play",
+      "-pause",
+      "-setCurrentPlaybackTime:",
+      "+songsQuery",
+      "-initWithStoreIDs:",
+      "-initWithItemCollection:"
+    ],
+    "functions": [
+      "CFNotificationCenterAddObserver",
+      "notify_post",
+      "rename",
+      "unlink"
+    ],
+    "frameworks": [
+      "MediaPlayer"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.Music (per source header)"
+    ],
+    "prefs": "none; wire protocol = JSON files in /var/mobile/Media/.musicremote + Darwin notifications.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware>=15.0; Makefile TARGET iphone:clang:latest:15.0, rootless. Source comments mention iOS 15 vs 17 differences for MPMediaLibrary setValues:. Note: MusicRemote.plist filter lists com.apple.SpringBoard while the header says it is injected into Music.app — check before reuse."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 4,
+    "disable_method": "Uninstall (Music is killed on install).",
+    "test_method": "Run the CLI 'queue album <name>' then 'now': Music plays the album and reports the track.",
+    "known_issues": "'next' (play next) mode unsupported in 0.1.",
+    "alternatives": [
+      "IOS-MUSIC-NEXTUP3-QUEUE-001"
+    ],
+    "comparison": "NextUp3 reads the upcoming queue for display; MusicRemote writes the queue with public MPMusicPlayerController descriptors.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-MUSIC-MUSICREMOTE-LOVE-002",
+    "name_ko": "현재 곡 '좋아요(Love)' 설정 — MPMediaLibrary setValues:forProperties:forItemPersistentIDs:",
+    "name_en": "Set 'Love' on the current song via MPMediaLibrary setValues:forProperties:forItemPersistentIDs:",
+    "category": "music",
+    "keywords": [
+      "좋아요 설정",
+      "love song",
+      "likedState",
+      "MPMediaLibrary",
+      "setValues:forProperties:forItemPersistentIDs:",
+      "MPMediaItemPropertyPersistentID",
+      "iCloud 라이브러리 동기화",
+      "nowPlayingItem"
+    ],
+    "summary": "The only private call: [MPMediaLibrary defaultMediaLibrary] -setValues:forProperties:forItemPersistentIDs: with properties likedState (2 loved / 0 clear), likedStateChanged=1 (so iCloud Music Library sync picks it up) and likedStateChangedDate (seconds since 2001 as integer on iOS 15; iOS 17 requires NSDate, so it retries on exception). Goes through the library object owned by medialibraryd rather than writing the database directly.",
+    "call_flow": "love action -> systemMusicPlayer.nowPlayingItem -> persistentID -> MPMediaLibrary setValues:forProperties:forItemPersistentIDs: (retry with NSDate)",
+    "project": "saihgupr/musicremote",
+    "commit": "94353c8603f77a7e423e4a20cac9c859c106c007",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "862-896",
+        "role": "love action"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "23-35",
+        "role": "private interface"
+      }
+    ],
+    "classes": [
+      "MPMediaLibrary",
+      "MPMediaItem",
+      "MPMusicPlayerController"
+    ],
+    "methods": [
+      "+defaultMediaLibrary",
+      "-setValues:forProperties:forItemPersistentIDs:",
+      "-nowPlayingItem",
+      "-valueForProperty:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "MediaPlayer"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.Music (per source header)"
+    ],
+    "prefs": "none; wire protocol = JSON files in /var/mobile/Media/.musicremote + Darwin notifications.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware>=15.0; Makefile TARGET iphone:clang:latest:15.0, rootless. Source comments mention iOS 15 vs 17 differences for MPMediaLibrary setValues:. Note: MusicRemote.plist filter lists com.apple.SpringBoard while the header says it is injected into Music.app — check before reuse."
+    },
+    "version_differences": "Date argument: integer (iOS 15) vs NSDate (iOS 17).",
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall (Music is killed on install).",
+    "test_method": "Play a library song, run 'love', check the heart in Music.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "IOS-BATTERY-LOWPOWERSLEEP-LOCKLPM-001",
+    "name_ko": "잠금 버튼으로 잠글 때 저전력 모드 켜고 잠금 해제 시 복원",
+    "name_en": "Enable Low Power Mode when locked with the side button, restore on unlock",
+    "category": "battery_charging",
+    "subcategories": [
+      "hardware_buttons",
+      "lockscreen",
+      "actions_automation"
+    ],
+    "keywords": [
+      "low power mode on lock",
+      "잠금 시 저전력 모드",
+      "SBSleepWakeHardwareButtonInteraction _playLockSound",
+      "_CDBatterySaver setPowerMode",
+      "SBCoverSheetPrimarySlidingViewController viewWillDisappear",
+      "hasBeenDismissedSinceKeybagLock",
+      "isLowPowerModeEnabled",
+      "lock event hook"
+    ],
+    "summary": "Hooks -[SBSleepWakeHardwareButtonInteraction _playLockSound] (fires when the side button locks the device): if not already UI-locked and LPM is off, -[_CDBatterySaver batterySaver] setPowerMode:1 and remembers the previous state. -[SBCoverSheetPrimarySlidingViewController viewWillDisappear:] (cover sheet dismissed) turns LPM off again unless it was on before, checking SBCoverSheetPresentationManager hasBeenDismissedSinceKeybagLock.",
+    "project": "Hoangdus/LowPowerSleep",
+    "commit": "302782155b4f912dcfbdc1f5caa1a66b5b81b2c5",
+    "files": [
+      {
+        "path": "LowPowerSleep/LowPowerSleep.x",
+        "lines": "1-52",
+        "role": "whole tweak"
+      },
+      {
+        "path": "LowPowerSleep/LowPowerSleep.h",
+        "lines": "1-21",
+        "role": "interfaces"
+      }
+    ],
+    "classes": [
+      "SBSleepWakeHardwareButtonInteraction",
+      "SBCoverSheetPrimarySlidingViewController",
+      "SBLockScreenManager",
+      "SBCoverSheetPresentationManager",
+      "_CDBatterySaver"
+    ],
+    "methods": [
+      "-_playLockSound",
+      "-viewWillDisappear:",
+      "-isUILocked",
+      "-hasBeenDismissedSinceKeybagLock",
+      "-batterySaver",
+      "-setPowerMode:error:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "CoreDuet"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults domain + Darwin notification.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "No firmware constraint in control/Makefile; _CDBatterySaver API used (iOS 13-era)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: code reused must be released under GPL-3.0 with source; re-implement the idea if you want another licence.",
+    "reuse_value": 3,
+    "disable_method": "enabled pref.",
+    "test_method": "Lock with side button: LPM on (yellow battery); unlock: off.",
+    "known_issues": "Auto-lock (timeout) does not play the lock sound path, so LPM is not enabled then.",
+    "alternatives": [
+      "IOS-HWBTN-LOCKBUTTONX-LONGPRESS-001",
+      "IOS-HWBTN-TRIGGR-LOCK-017",
+      "IOS-HAPTICS-HAPTIX-SYSTEMEVENTS-002"
+    ],
+    "comparison": "Lock/side button hook sites: SBLockHardwareButtonActions -performLongPressActions (LockButtonX: replace Siri with power menu, smallest change), SBLockHardwareButton singlePress/doublePress/longPress (Triggr, HaptiX: event-level, lets you add new triggers), SBSleepWakeHardwareButtonInteraction -_playLockSound (LowPowerSleep, HaptiX: fires after a real lock, good for 'on lock' automation), raw -[SpringBoard _handlePhysicalButtonEvent:] UIPress type 104 (Triggr combos). For new multi-press triggers use SBLockHardwareButton / physical events (Triggr); for 'device locked' side effects _playLockSound is simple but also fires for auto-lock? (only button path - lockUIFromSource is the general one).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "id": "Cryptiiiic/xcode_logos_tweak",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Demo of building a Logos tweak from an Xcode project.",
+    "summary_ko": "Xcode에서 Logos 트윅 빌드 데모",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "dev_runtime"
+    ],
+    "license_verified": "MIT (LICENSE.md)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Cryptiiiic/xcode_logos_tweak",
+      "owner": "Cryptiiiic",
+      "description": "xcode logos tweak demo",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 15,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-01-31T04:49:49Z",
+      "created_at": "2025-01-31T04:43:03Z",
+      "default_branch": "main",
+      "size_kb": 710,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "8b3669be909f7a351403710fec755a8966befbf5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 59,
+      "Objective-C": 59,
+      "Header": 535
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "tweak"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CydiaSubstrate",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "ViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "dev_runtime",
+      "app_dev"
+    ],
+    "category_scores": {
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

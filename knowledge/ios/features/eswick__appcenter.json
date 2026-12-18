@@ -1,0 +1,114 @@
+[
+  {
+    "id": "IOS-CONTROLCENTER-APPCENTER-APPPAGE-001",
+    "name_ko": "제어 센터 페이지에 실행 중인 앱을 라이브 호스팅 (FBSceneHostManager)",
+    "name_en": "Host a live running app as a Control Center page (FBSceneHostManager host view)",
+    "category": "controlcenter",
+    "subcategories": [
+      "floating_windows",
+      "multitasking"
+    ],
+    "keywords": [
+      "제어센터 앱 페이지",
+      "app in control center",
+      "FBSceneHostManager",
+      "hostViewForRequester:enableAndOrderFront:",
+      "contextHostManager",
+      "FBSSceneSettings setBackgrounded:",
+      "FBSSystemService openApplication",
+      "CCUIControlCenterViewController",
+      "앱 미니 창",
+      "scene hosting"
+    ],
+    "summary": "iOS 10 paged Control Center: CCUIControlCenterViewController gains app pages (ACAppPageViewController). Selecting an app launches it suspended if needed (FBSSystemService -openApplication:options:{ActivateSuspended} withResult:), then un-backgrounds its scene by copying FBSSceneSettings to FBSMutableSceneSettings, setBackgrounded:NO, building FBSSceneSettingsDiff and calling -[FBSceneClient host:didUpdateSettings:withDiff:transitionContext:completion:] inside a clientProvider transaction. The live UI is shown with [[app mainScene] contextHostManager] -hostViewForRequester:enableAndOrderFront:, scaled and rotated to the app's statusBarOrientation; touches are toggled during CC scrolling/transitions; pages persist; the app switcher model hides helper entries.",
+    "call_flow": "select app -> SBApplication appcenter_startBackgroundingWithCompletion -> FBSSystemService openApplication (suspended) -> setBackgrounded:NO (scene settings diff) -> contextHostManager hostViewForRequester -> page view ; CC dismiss -> setBackgrounded:YES",
+    "project": "eswick/appcenter",
+    "commit": "8a696e3a9a38806a41a3fe254571f0478130f35e",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "90-135",
+        "role": "scene backgrounding control"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "160-475",
+        "role": "CC page management + animation"
+      },
+      {
+        "path": "AppPage.xm",
+        "lines": "1-272",
+        "role": "app page host view"
+      }
+    ],
+    "classes": [
+      "SBApplication",
+      "FBSceneManager",
+      "FBScene",
+      "FBSSceneSettings",
+      "FBSMutableSceneSettings",
+      "FBSSceneSettingsDiff",
+      "FBSSystemService",
+      "FBSceneHostManager",
+      "FBSceneHostWrapperView",
+      "CCUIControlCenterViewController",
+      "CCUIControlCenterPagePlatterView",
+      "SBAppSwitcherModel"
+    ],
+    "methods": [
+      "-sceneWithIdentifier:",
+      "-clientProvider",
+      "-host:didUpdateSettings:withDiff:transitionContext:completion:",
+      "+diffFromSettings:toSettings:",
+      "-setBackgrounded:",
+      "-openApplication:options:withResult:",
+      "-mainScene",
+      "-contextHostManager",
+      "-hostViewForRequester:enableAndOrderFront:",
+      "-pagePlatterViewsForContainerView:",
+      "-recentAppIdentifiers"
+    ],
+    "functions": [
+      "MSHookIvar"
+    ],
+    "frameworks": [
+      "FrontBoard",
+      "FrontBoardServices",
+      "ControlCenterUI",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "appcenterprefs bundle; saved page list.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": "10.x",
+      "evidence": "source_analysis",
+      "notes": "Hooks iOS 10 paged Control Center classes (CCUIControlCenterViewController pages, CCUIControlCenterPagePlatterView, CCUIFirstUsePanelViewController) and FBSceneHostManager; Makefile TARGET iphone:latest only."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "LicenseRef-appcenter-CC-BY-4.0-NoBinaryRedistribution",
+    "reuse": "reference-only",
+    "reuse_notes": "Custom License.md (authors' terms + CC-BY 4.0 for code, but forbids redistributing compiled forms; artwork all rights reserved). Treat as reference-only.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "iOS 10: open CC, swipe to the add page, pick an app: it appears live as a CC page.",
+    "known_issues": "iOS 10 only (paged CC removed in iOS 11). Scene hosting APIs changed in iOS 13+ (FBSceneLayerManager / _UISceneLayerHostContainerView).",
+    "alternatives": [
+      "IOS-CONTROLCENTER-CCPAGE-ADDPAGE-001"
+    ],
+    "comparison": "CCPage adds pages to iOS 10 CC with static content; AppCenter hosts live app scenes.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

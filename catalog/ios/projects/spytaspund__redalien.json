@@ -1,0 +1,149 @@
+{
+  "id": "spytaspund/redalien",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/spytaspund/redalien",
+      "owner": "spytaspund",
+      "description": "Various fixes for Alien Blue and other Reddit clients",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 6,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-18T17:50:14Z",
+      "created_at": "2026-09-21T18:52:52Z",
+      "default_branch": "main",
+      "size_kb": 1463,
+      "topics": [
+        "ios",
+        "objective-c",
+        "reddit",
+        "reddit-api",
+        "theos",
+        "theos-tweak",
+        "tweak",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "ba9da472c739ffa3eb9d5d22b8d89571bebee145",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 501,
+      "Objective-C": 5358,
+      "Logos": 101
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.spytaspund.redalien"
+      ],
+      "theos_targets": [
+        "iphone:clang:5.1:3.0"
+      ],
+      "min_ios_from_target": [
+        "3.0"
+      ],
+      "sdk_from_target": [
+        "5.1"
+      ],
+      "archs": [
+        "armv6",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "dev.spytaspund.ffmpeg",
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.albertogh.RedditTV",
+        "com.andreizubarev.redditviewer",
+        "com.apple.WebKit.Networking",
+        "com.chishingfung.redditphotoclock",
+        "com.chris-kesav.AE8Z83S9WU",
+        "com.condenet.reddit",
+        "com.designshed.alienblue",
+        "com.designshed.alienbluehd",
+        "com.funpokesinc.adviceanimalcomics",
+        "com.funpokesinc.hotpics",
+        "com.funpokesinc.reactiongifs",
+        "com.funpokesinc.redditpics",
+        "com.funpokesinc.wtfpics",
+        "com.nateparrott.r4",
+        "com.nlanasa.wormhole",
+        "com.onelouder.BaconReader",
+        "com.reddit.Reddit",
+        "com.reddit.alienblue",
+        "com.reddit.alienbluehd",
+        "com.rickharrison.narwhal",
+        "com.simplicitysoftware.KarmaHD",
+        "com.tyanya.reddit",
+        "com.wiseindy.alientv",
+        "com.zackprice.ReadOnce",
+        "de.nicolo-stanciu.Neo",
+        "mobi.workaholic.redreader",
+        "reddit.pics.pro",
+        "xyz.livealien.www"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "MediaPlayer",
+      "UIKit",
+      "arpa",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "NSURLSessionConfiguration"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "homescreen",
+      "notifications",
+      "photos",
+      "files_packages",
+      "app_tweaks_social",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "notifications": 1,
+      "photos": 1,
+      "files_packages": 1,
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

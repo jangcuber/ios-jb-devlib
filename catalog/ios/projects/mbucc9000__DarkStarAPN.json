@@ -1,0 +1,108 @@
+{
+  "id": "mbucc9000/DarkStarAPN",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/DarkStarAPN",
+      "owner": "mbucc9000",
+      "description": "Automatic US Mobile Dark Star (AT&T network) setup for iOS 6: cellular data and MMS work with nothing to type in. Uninstall to put the old settings back.",
+      "language": "C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:52:51Z",
+      "created_at": "2026-10-23T00:52:41Z",
+      "default_branch": "main",
+      "size_kb": 39,
+      "topics": [
+        "apn",
+        "cellular",
+        "cydia",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "mms",
+        "theos",
+        "us-mobile"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "b2d0eeff017af7f7ec271c426a1de69f5cf604fe",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 605
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.darkstarapn"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "homescreen",
+      "theming",
+      "settings_app",
+      "system_utility",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "theming": 1,
+      "settings_app": 1,
+      "files_packages": 2,
+      "system_utility": 1,
+      "phone_messages": 1,
+      "connectivity": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

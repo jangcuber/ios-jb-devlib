@@ -1,0 +1,101 @@
+{
+  "id": "GeoSn0w/iOS-Jailbreak-Development",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "iOS-Jailbreak-Development",
+    "summary": "Jailbreak development materials",
+    "summary_ko": "탈옥 개발 자료.",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "system_utility"
+    ],
+    "notes": "RESTRICTED reference (jailbreak development material (research reference)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "GPL-3.0",
+    "exclusion_reason": "Policy: exploit development material.",
+    "restricted": "jailbreak development material (research reference)",
+    "policy_history": "Policy: exploit development material."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/GeoSn0w/iOS-Jailbreak-Development",
+      "owner": "GeoSn0w",
+      "description": "GeoSn0w's majestic knowledge base for iOS 12 / iOS 13 Jailbreak Development.",
+      "language": null,
+      "license": "GPL-3.0",
+      "stars": 98,
+      "forks": 11,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-07T11:01:09Z",
+      "created_at": "2020-03-24T01:11:04Z",
+      "default_branch": "master",
+      "size_kb": 36,
+      "topics": [
+        "amfi",
+        "hacking",
+        "ios",
+        "ios-hacking",
+        "ios12",
+        "ios13",
+        "jailbreak",
+        "kernel",
+        "tfp0",
+        "xnu"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "2d7e6e1cc7721312e8fc2285a4b2dbab378efe05",
+    "remote_status": "ok",
+    "languages_loc": {},
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "app_tweaks_social",
+      "files_packages",
+      "system_utility"
+    ],
+    "category_scores": {
+      "files_packages": 1,
+      "system_utility": 1,
+      "app_tweaks_social": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

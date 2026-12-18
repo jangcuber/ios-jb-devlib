@@ -1,0 +1,143 @@
+{
+  "id": "burc334/DPIBypass",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "DPIBypass",
+    "summary": "Per-app DPI circumvention (MIT)",
+    "summary_ko": "앱별 DPI(검열) 우회(MIT).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "connectivity"
+    ],
+    "notes": "Network censorship circumvention on own device; not a device security bypass.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/burc334/DPIBypass",
+      "owner": "burc334",
+      "description": "Per-app DPI bypass for selected apps without a VPN.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-10T19:38:51Z",
+      "created_at": "2026-11-10T19:38:25Z",
+      "default_branch": "main",
+      "size_kb": 137,
+      "topics": [
+        "discord",
+        "dopamine",
+        "dpi",
+        "ios",
+        "ios18",
+        "jailbreak",
+        "networking",
+        "objective-c",
+        "roothide",
+        "rootless",
+        "sileo",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "8f445bb9d496c16e1a177620270b6a7a6fa851ea",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2389,
+      "Logos": 20,
+      "Header": 187,
+      "C": 89
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.burc334.dpibypass"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:18.0"
+      ],
+      "min_ios_from_target": [
+        "18.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "mobilesubstrate",
+        "preferenceloader",
+        "substrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "Network",
+      "Preferences",
+      "UIKit",
+      "arpa",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "safari",
+      "homescreen",
+      "app_settings",
+      "system_utility",
+      "siri_search"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "app_settings": 1,
+      "safari": 2,
+      "system_utility": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

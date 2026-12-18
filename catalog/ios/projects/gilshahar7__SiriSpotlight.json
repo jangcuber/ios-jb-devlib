@@ -1,0 +1,114 @@
+{
+  "id": "gilshahar7/SiriSpotlight",
+  "platform": "ios",
+  "curated": {
+    "name": "SiriSpotlight",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "low",
+    "summary": "Type-to-Siri from Spotlight via setNextAssistantRecognitionStrings: and simulated Siri button events (iOS 10 era).",
+    "summary_ko": "Spotlight에서 'siri ...' 입력 후 취소 → Siri에 텍스트 전달 (setNextAssistantRecognitionStrings:).",
+    "categories": [
+      "siri_search"
+    ],
+    "rootful": true,
+    "package_ids": [
+      "com.gilshahar7.sirispotlight"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-SIRI_SEARCH-SIRISPOTLIGHT-HANDOFF-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "7bed4082e1672ba91a8e34bac3d9980c6ef2c79e"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/gilshahar7/SiriSpotlight",
+      "owner": "gilshahar7",
+      "description": "Jailbreak tweak: Use Siri by prefixing Spotlight searches with \"Siri\" and pressing cancel.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 7,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-07-08T08:03:11Z",
+      "created_at": "2017-02-18T10:10:32Z",
+      "default_branch": "master",
+      "size_kb": 27,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "7bed4082e1672ba91a8e34bac3d9980c6ef2c79e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 55
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.gilshahar7.sirispotlight"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SPUISearchViewController",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "siri_search",
+      "springboard",
+      "files_packages"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "files_packages": 2,
+      "siri_search": 5
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

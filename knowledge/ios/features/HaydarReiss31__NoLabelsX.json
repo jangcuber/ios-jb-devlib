@@ -1,0 +1,76 @@
+[
+  {
+    "project": "HaydarReiss31/NoLabelsX",
+    "commit": "6c5209fbe832d14de0b532b7ca6d6118dc426ded",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [],
+    "alternatives": [
+      "IOS-HOMESCREEN-NEONBOARD-LABELS-004",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003",
+      "IOS-HOMESCREEN-COZYBADGES-LABELBADGE-001",
+      "IOS-THEMING-MATCHLABELS-AVGCOLOR-001",
+      "IOS-THEMING-COZYBADGES-DOMINANT-002"
+    ],
+    "comparison": "Icon labels: _labelImageParameters/SBIconLabelImageParameters hooks (CozyBadges subclass, MatchingIconLabels textColor, NeonBoard rendering) are the clean way to restyle labels; setLabelHidden:/iconLabelAlpha hooks (Springlicious, RemoveWidgetBackground for widgets) are the clean way to hide them; NoLabelsX's recursive class-name walk works across versions but is brute-force. MatchingIconLabels (MIT, 1x1 bitmap average) is the smallest reusable color sampler; CozyBadges adds dominant-color + cache.",
+    "id": "IOS-HOMESCREEN-NOLABELSX-HIDE-001",
+    "name_ko": "아이콘 이름(라벨) 숨기기 - 서브뷰 클래스명 탐색 방식",
+    "name_en": "Hide icon labels by walking SBIconView subviews by class name",
+    "category": "homescreen",
+    "keywords": [
+      "hide icon labels",
+      "no labels",
+      "아이콘 이름 숨기기",
+      "라벨 제거",
+      "SBIconView",
+      "layoutSubviews",
+      "Label subview"
+    ],
+    "summary": "After -[SBIconView layoutSubviews], recursively hides every subview whose class name contains 'Label' (skipping names containing 'Badge'), setting hidden=YES and alpha=0. Version-agnostic but brute-force.",
+    "call_flow": "SBIconView -layoutSubviews (hook) -> hideLabelViews(self) recursive",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-26",
+        "role": "hook"
+      }
+    ],
+    "classes": [
+      "SBIconView"
+    ],
+    "methods": [
+      "-layoutSubviews"
+    ],
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 15.0); Makefile rootless TARGET 15.0."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; idea is trivial.",
+    "reuse_value": 1,
+    "disable_method": "Uninstall com.haydareiss.nolabelsx.",
+    "test_method": "Respring: no icon names on Home Screen, dock, folders, App Library.",
+    "known_issues": "Runs a recursive walk on every icon layout; hides labels everywhere (no scope)."
+  }
+]

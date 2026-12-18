@@ -1,0 +1,114 @@
+{
+  "id": "GeoSn0w/iSecureOS",
+  "platform": "ios",
+  "curated": {
+    "name": "iSecureOS",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Security checker app for jailbroken devices: untrusted repos, root/mobile password change, vulnerability info.",
+    "summary_ko": "탈옥 기기 보안 점검 앱 (저장소 검사, root 암호 변경).",
+    "categories": [
+      "privacy_security_ux",
+      "system_utility"
+    ],
+    "code_quality": "low",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "GPL-2.0; app (not a tweak); off-area.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "8bcc6e2c0377471b0e908c08d1a9ef521a3c541e"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/GeoSn0w/iSecureOS",
+      "owner": "GeoSn0w",
+      "description": "An iOS Security assessment app for jailbroken iOS Devices.",
+      "language": "Objective-C",
+      "license": "GPL-2.0",
+      "stars": 165,
+      "forks": 19,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-03-17T23:58:48Z",
+      "created_at": "2021-03-13T01:57:49Z",
+      "default_branch": "main",
+      "size_kb": 3725,
+      "topics": [
+        "hacktoberfest",
+        "ios",
+        "jailbreak",
+        "scanning",
+        "security",
+        "vulnerabilities"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-2.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "8bcc6e2c0377471b0e908c08d1a9ef521a3c541e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 444,
+      "Objective-C": 2269,
+      "C": 45
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "CommonCrypto",
+      "CoreFoundation",
+      "CoreLocation",
+      "CoreTelephony",
+      "QuartzCore",
+      "Security",
+      "SystemConfiguration",
+      "UIKit",
+      "XCTest",
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "lockscreen",
+      "files_packages",
+      "location_time"
+    ],
+    "category_scores": {
+      "lockscreen": 1,
+      "files_packages": 1,
+      "location_time": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

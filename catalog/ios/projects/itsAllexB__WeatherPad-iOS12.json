@@ -1,0 +1,143 @@
+{
+  "id": "itsAllexB/WeatherPad-iOS12",
+  "platform": "ios",
+  "curated": {
+    "name": "WeatherPad",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Makes a ported iPhone Weather app behave natively on iPad iOS 12 (layout, Split View).",
+    "summary_ko": "iOS 12 iPad에서 아이폰 날씨 앱 네이티브 레이아웃.",
+    "categories": [
+      "ipados",
+      "location_time"
+    ],
+    "code_quality": "medium",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "ios_min": "12.0",
+    "ios_max": "12.5",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "a944800444c1ec9bb4bb6a84b6aeef3c20538382"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/itsAllexB/WeatherPad-iOS12",
+      "owner": "itsAllexB",
+      "description": "Apple's iPhone Weather app as a native iPad app on iOS 12: iPad layout, Split View, Slide Over, animated backgrounds.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-07T03:25:57Z",
+      "created_at": "2026-10-27T10:24:15Z",
+      "default_branch": "main",
+      "size_kb": 573,
+      "topics": [
+        "ios12",
+        "ipad",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "a944800444c1ec9bb4bb6a84b6aeef3c20538382",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 431,
+      "Objective-C": 43
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.itsallexb.weatherpad"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard",
+        "com.apple.weather",
+        "com.apple.weather.WeatherAppTodayWidget"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "SBApplicationInfo",
+      "WAContainerViewController",
+      "WAWeatherCityView",
+      "WAWeatherCityViewLayoutOptions",
+      "WFURLComponents",
+      "WUIAsynchronousAssetLoader",
+      "WUIWeatherCondition"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 10,
+    "categories_auto": [
+      "location_time",
+      "ipados",
+      "multitasking",
+      "shortcuts",
+      "homescreen",
+      "settings_app"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "multitasking": 2,
+      "settings_app": 1,
+      "files_packages": 1,
+      "ipados": 3,
+      "shortcuts": 2,
+      "location_time": 7
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

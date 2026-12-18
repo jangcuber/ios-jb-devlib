@@ -1,0 +1,910 @@
+[
+  {
+    "id": "IOS-TWEAKPREFS-CEPHEI-HBPREFS-001",
+    "name_ko": "HBPreferences: 변수 포인터 등록으로 프로세스 간 실시간 설정 반영",
+    "name_en": "HBPreferences registerBool:default:forKey: live-updating prefs across processes",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "keywords": [
+      "HBPreferences",
+      "registerBool:default:forKey:",
+      "registerPreferenceChangeBlock",
+      "실시간 설정 반영",
+      "트윅 설정 읽기",
+      "preferences live reload",
+      "Cephei",
+      "ReloadPrefs darwin notification",
+      "notify_register_dispatch",
+      "설정 변경 감지",
+      "tweak preferences library"
+    ],
+    "summary": "HBPreferencesCore keeps one shared instance per identifier (KnownIdentifiers) and registers a Darwin notification '<identifier>/ReloadPrefs' via notify_register_dispatch on the main queue. register<Type>:default:forKey: stores a raw pointer + type tag in _pointers and immediately writes the current value into the tweak's static variable; on each notification _preferencesChanged re-reads every registered key into its pointer, posts HBPreferencesDidChangeNotification, fires KVO + per-key blocks only for keys whose (deep, array/dictionary-aware) hash changed, then global blocks. registerPreferenceChangeBlock: runs the block once immediately. The Settings side (HBListController / PSListController with PostNotification) posts the same notify name after a write.",
+    "call_flow": "%ctor: [HBPreferences preferencesForIdentifier:id] -> registerBool:&enabled default:YES forKey:@\"Enabled\" -> _updateRegisteredObjects writes *pointer; Settings writes value -> notify_post(\"<id>/ReloadPrefs\") -> notify_register_dispatch handler -> _preferencesChanged -> _updateRegisteredObjects + HBPreferencesDidChangeNotification + changed-key blocks",
+    "project": "hbang/libcephei",
+    "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "files": [
+      {
+        "path": "main/HBPreferencesCore.m",
+        "lines": "39-101",
+        "role": "shared instance + Darwin notify registration + change diffing"
+      },
+      {
+        "path": "main/HBPreferencesCore.m",
+        "lines": "107-190",
+        "role": "pointer update + deep hash"
+      },
+      {
+        "path": "main/HBPreferencesCore.m",
+        "lines": "222-288",
+        "role": "register*/block registration"
+      },
+      {
+        "path": "main/HBPreferences.h",
+        "lines": "380-478",
+        "role": "public API docs"
+      }
+    ],
+    "classes": [
+      "HBPreferences",
+      "HBPreferencesCore"
+    ],
+    "methods": [
+      "+preferencesForIdentifier:",
+      "-registerBool:default:forKey:",
+      "-registerObject:default:forKey:",
+      "-registerInteger:default:forKey:",
+      "-registerDouble:default:forKey:",
+      "-registerPreferenceChangeBlock:",
+      "-registerPreferenceChangeBlockForKey:block:",
+      "-registerDefaults:",
+      "-boolForKey:default:"
+    ],
+    "functions": [
+      "notify_register_dispatch"
+    ],
+    "frameworks": [
+      "Foundation",
+      "Cephei"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "any process the tweak is injected into (SpringBoard, apps)",
+      "com.apple.Preferences"
+    ],
+    "prefs": "Identifier = CFPreferences domain (user 'mobile'); change notification name '<identifier>/ReloadPrefs' (Darwin).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0) and Makefile TARGET iphone:latest:15.0 at this commit (Cephei 2.0). Older Cephei 1.x releases supported older iOS/rootful but are not this commit.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ws.hbang.common (Cephei)"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "Apache-2.0: copying/adapting allowed with NOTICE/license retention and change notes. Most tweaks simply link the framework (Depends: ws.hbang.common) instead of copying.",
+    "reuse_value": 5,
+    "disable_method": "Tweak-side: gate hooks on the registered BOOL (e.g. Enabled); uninstalling Cephei breaks dependent tweaks (dyld load failure) so remove dependents first.",
+    "test_method": "Register a BOOL in SpringBoard, toggle it in Settings and confirm the static var flips without respring (log in the change block); `hbprefs read <id>` shows stored values.",
+    "known_issues": "Pointers registered must outlive the instance (use static/global storage). Callbacks run on the main queue. Types are coerced (integerForKey etc.) so a wrong type in the plist silently becomes 0/NO.",
+    "alternatives": [
+      "IOS-TWEAKPREFS-TWEAKGUIDE-NSUD-001"
+    ],
+    "comparison": "vs. hand-rolled NSUserDefaults(-objectForKey:inDomain:)+CFNotificationCenter observer (TweakGuide ch.10): Cephei adds per-key change diffing, typed defaults, container-aware CFPreferences access and a cfprefsd sandbox exception, so it also works inside sandboxed App Store apps; the hand-rolled version is dependency-free but must re-read every value manually.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-TWEAKPREFS-CEPHEI-CONTAINER-002",
+    "name_ko": "샌드박스 앱 안에서 트윅 설정 도메인 읽기/쓰기 (컨테이너 우회 CFPreferences)",
+    "name_en": "Container-aware CFPreferences access for tweak domains from sandboxed apps",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "app_settings"
+    ],
+    "keywords": [
+      "_CFPreferencesCopyValueWithContainer",
+      "kCFPreferencesNoContainer",
+      "sandboxed app preferences",
+      "앱 샌드박스 설정 읽기",
+      "CFPreferencesCopyValue mobile",
+      "컨테이너 설정",
+      "tweak prefs in app",
+      "cfprefsd"
+    ],
+    "summary": "+initialize dlsym()s the private _CFPreferences*WithContainer functions from CoreFoundation. initWithIdentifier: chooses container kCFPreferencesNoContainer when the process is not root and the identifier is not the app's own bundle id prefix, so a tweak injected into an App Store app reads /var/mobile/Library/Preferences/<id>.plist (user 'mobile', any host) instead of the app container. Reads/writes/dictionaryRepresentation go through the container variants; otherwise plain CFPreferencesCopyValue/SetValue/CopyKeyList/CopyMultiple. Every read stores a hash for change diffing.",
+    "call_flow": "HBPreferences +initialize -> dlsym(_CFPreferencesCopyValueWithContainer...) ; -initWithIdentifier: -> getuid()!=0 && id not app prefix -> _container=kCFPreferencesNoContainer ; -_objectForKey: -> _CFPreferencesCopyValueWithContainer(key,id,\"mobile\",AnyHost,container)",
+    "project": "hbang/libcephei",
+    "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "files": [
+      {
+        "path": "main/HBPreferences.m",
+        "lines": "1-76",
+        "role": "dlsym private CF functions + container selection"
+      },
+      {
+        "path": "main/HBPreferences.m",
+        "lines": "80-140",
+        "role": "dictionaryRepresentation / get / set"
+      }
+    ],
+    "classes": [
+      "HBPreferences"
+    ],
+    "methods": [
+      "+initialize",
+      "-initWithIdentifier:",
+      "-_objectForKey:",
+      "-_setObject:forKey:",
+      "-dictionaryRepresentation"
+    ],
+    "functions": [
+      "_CFPreferencesCopyValueWithContainer",
+      "_CFPreferencesSetValueWithContainer",
+      "_CFPreferencesCopyKeyListWithContainer",
+      "_CFPreferencesCopyMultipleWithContainer",
+      "CFPreferencesCopyValue",
+      "dlsym"
+    ],
+    "frameworks": [
+      "CoreFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "sandboxed third-party apps",
+      "SpringBoard"
+    ],
+    "prefs": "CFPreferences user 'mobile', kCFPreferencesAnyHost.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0) and Makefile TARGET iphone:latest:15.0 at this commit (Cephei 2.0). Older Cephei 1.x releases supported older iOS/rootful but are not this commit.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ws.hbang.common"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "Apache-2.0: copying/adapting allowed with NOTICE/license retention and change notes. Most tweaks simply link the framework (Depends: ws.hbang.common) instead of copying.",
+    "reuse_value": 4,
+    "disable_method": "Not a toggle; CEPHEI_EMBEDDED/simulator builds force nil container.",
+    "test_method": "Inject a tweak into an App Store app, read a key from your domain, compare with value written from Settings.",
+    "known_issues": "Reading only works if cfprefsd allows the sandboxed client (see IOS-TWEAKPREFS-CEPHEI-CFPREFSD-003). Heuristic container choice can misfire for identifiers sharing the app's bundle id prefix.",
+    "alternatives": [
+      "IOS-TWEAKPREFS-CEPHEI-CFPREFSD-003"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-TWEAKPREFS-CEPHEI-CFPREFSD-003",
+    "name_ko": "cfprefsd sandbox_check 훅으로 샌드박스 앱에 트윅 설정 도메인 허용",
+    "name_en": "cfprefsd sandbox_check_by_audit_token hook allowing tweak preference domains",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "system_utility"
+    ],
+    "keywords": [
+      "cfprefsd",
+      "sandbox_check_by_audit_token",
+      "user-preference-read",
+      "user-preference-write",
+      "샌드박스 설정 접근 허용",
+      "CepheiCfprefsd",
+      "isIdentifierPermitted",
+      "preference domain sandbox exception",
+      "%hookf"
+    ],
+    "summary": "A tiny tweak (Filter Executables=cfprefsd) %hookf's sandbox_check_by_audit_token. For operations user-preference-read/-write on a preference-domain filter it extracts the domain from varargs; if the domain is not kCFPreferencesAnyApplication and passes isIdentifierPermitted (rejects com.apple.*, paths with '/', and a deny-list of system daemons/.GlobalPreferences; strips group./systemgroup. prefix and .plist), it calls the original with SANDBOX_CHECK_NO_REPORT for logging and returns 0 (allowed). postinst kills cfprefsd so the dylib is injected.",
+    "call_flow": "sandboxed app CFPreferencesCopyValue(tweak.domain) -> XPC to cfprefsd -> sandbox_check_by_audit_token(token,\"user-preference-read\",PREFERENCE_DOMAIN,domain) (hooked) -> isIdentifierPermitted(domain) -> return 0",
+    "project": "hbang/libcephei",
+    "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "files": [
+      {
+        "path": "cfprefsd/Tweak.x",
+        "lines": "1-23",
+        "role": "sandbox_check_by_audit_token hook"
+      },
+      {
+        "path": "main/HBPreferencesCommon.h",
+        "lines": "1-23",
+        "role": "domain allow/deny logic"
+      },
+      {
+        "path": "cfprefsd/CepheiCfprefsd.plist",
+        "lines": "1-14",
+        "role": "filter executable cfprefsd"
+      },
+      {
+        "path": "postinst",
+        "lines": "1-23",
+        "role": "killall cfprefsd + defaults alternative"
+      }
+    ],
+    "classes": [
+      "HBPreferences (client benefiting; hook itself is C)"
+    ],
+    "methods": [
+      "%hookf sandbox_check_by_audit_token"
+    ],
+    "functions": [
+      "sandbox_check_by_audit_token",
+      "audit_token_to_pid",
+      "isIdentifierPermitted"
+    ],
+    "frameworks": [
+      "libsystem_sandbox"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "cfprefsd"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0) and Makefile TARGET iphone:latest:15.0 at this commit (Cephei 2.0). Older Cephei 1.x releases supported older iOS/rootful but are not this commit.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ws.hbang.common",
+      "ElleKit/Substrate"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "Apache-2.0: copying/adapting allowed with NOTICE/license retention and change notes. Most tweaks simply link the framework (Depends: ws.hbang.common) instead of copying.",
+    "reuse_value": 4,
+    "disable_method": "Remove Cephei (or the CepheiCfprefsd dylib) and killall cfprefsd; a misbehaving hook in cfprefsd affects all preference reads, so ElleKit safe mode / removing the dylib is the recovery path.",
+    "test_method": "In an App Store app, CFPreferencesCopyValue on your domain returns a value; `log stream` shows 'Allowing user-preference-read for identifier'.",
+    "known_issues": "Loosens the sandbox only for non-Apple, non-deny-listed domains (logic borrowed from Dopamine rootlesshooks per source comment). Varargs extraction assumes ≤10 extra args.",
+    "alternatives": [],
+    "comparison": "Same idea as Dopamine's own cfprefsd hook; a tweak that needs prefs in sandboxed apps either depends on Cephei or ships an equivalent hook.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-TWEAKPREFS-CEPHEI-HBLIST-004",
+    "name_ko": "HBListController: specifierPlist 자동 로드, iOS 버전 필터, SF Symbol 아이콘",
+    "name_en": "HBListController specifierPlist loading with CoreFoundation-version filter and SF Symbol icons",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "settings_app"
+    ],
+    "keywords": [
+      "HBListController",
+      "HBRootListController",
+      "specifierPlist",
+      "hb_specifierPlist",
+      "pl_filter CoreFoundationVersion",
+      "iconImageSystem",
+      "PSListController",
+      "설정 화면 plist",
+      "환경설정 번들",
+      "preference bundle"
+    ],
+    "summary": "CepheiPrefs' ListController (HBListController) overrides `specifiers` to lazily load the plist named by +hb_specifierPlist, and post-processes loadSpecifiersFromPlistName: results: removes specifiers whose pl_filter.CoreFoundationVersion [min,max) excludes the running kCFCoreFoundationVersionNumber, rewires cells of HBLinkTableCell subclasses to its openURL/openPackage/openMastodon actions, and renders iconImageSystem/leftImageSystem/rightImageSystem dictionaries into SF Symbol images. realNavigationController returns the outer nav controller.",
+    "call_flow": "Settings opens bundle -> HBListController.specifiers -> loadSpecifiers(fromPlistName: hb_specifierPlist) -> configureSpecifiers: pl_filter check / cell action rewiring / SymbolRenderer.symbolImage",
+    "project": "hbang/libcephei",
+    "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "files": [
+      {
+        "path": "prefs/ListController.swift",
+        "lines": "1-148",
+        "role": "specifier loading + filtering + SF Symbols"
+      },
+      {
+        "path": "prefs/HBListController.h",
+        "lines": "1-40",
+        "role": "ObjC interface"
+      }
+    ],
+    "classes": [
+      "HBListController",
+      "HBRootListController",
+      "PSListController",
+      "PSSpecifier"
+    ],
+    "methods": [
+      "+hb_specifierPlist",
+      "-specifiers",
+      "-loadSpecifiersFromPlistName:target:",
+      "-realNavigationController"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": "Specifier plists in the preference bundle; Settings entry via PreferenceLoader entry.plist.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0) and Makefile TARGET iphone:latest:15.0 at this commit (Cephei 2.0). Older Cephei 1.x releases supported older iOS/rootful but are not this commit.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ws.hbang.common",
+      "preferenceloader"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "Apache-2.0: copying/adapting allowed with NOTICE/license retention and change notes. Most tweaks simply link the framework (Depends: ws.hbang.common) instead of copying.",
+    "reuse_value": 4,
+    "disable_method": "Pure UI; remove the preference bundle.",
+    "test_method": "Add a specifier with pl_filter CoreFoundationVersion [1854] and confirm it hides on older iOS; add iconImageSystem {name: gear}.",
+    "known_issues": "Uses KVC on private _specifiers ivar. Swift-based CepheiPrefs requires Swift runtime in /usr/lib/swift (iOS 12.2+).",
+    "alternatives": [
+      "IOS-TWEAKPREFS-TWEAKGUIDE-PREFBUNDLE-002"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SYSUTIL-CEPHEI-RESPRING-005",
+    "name_ko": "HBRespringController: FBSSystemService로 리스프링 후 설정 화면 복귀",
+    "name_en": "HBRespringController respring via SBSRelaunchAction and return to Settings page",
+    "category": "system_utility",
+    "subcategories": [
+      "springboard",
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "respring",
+      "리스프링",
+      "SBSRelaunchAction",
+      "FBSSystemService sendActions",
+      "RestartRenderServer",
+      "hb_respringAndReturn:",
+      "respring button",
+      "설정 복귀",
+      "kPreferencePositionKey",
+      "HBRespringController"
+    ],
+    "summary": "respringAndReturnTo: loads FrontBoardServices/SpringBoardServices, builds SBSRelaunchAction actionWithReason:@\"RestartRenderServer\" options:FadeToBlackTransition targetURL:returnURL and sends it through [FBSSystemService sharedService] sendActions:withResult:. _preferencesReturnURL asks PreferencesAppController to generateURL and reads kPreferencePositionKey from the Settings app prefs so SpringBoard reopens Settings at the same pane. Exposed to specifiers as action hb_respring: / hb_respringAndReturn: (disables the cell first).",
+    "call_flow": "PSButtonCell action hb_respringAndReturn: -> RespringController._preferencesReturnURL (generateURL + kPreferencePositionKey) -> SBSRelaunchAction(RestartRenderServer, fade, url) -> FBSSystemService sendActions",
+    "project": "hbang/libcephei",
+    "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "files": [
+      {
+        "path": "main/HBRespringController.m",
+        "lines": "1-39",
+        "role": "relaunch action"
+      },
+      {
+        "path": "prefs/ListController+Actions.swift",
+        "lines": "31-62",
+        "role": "specifier actions"
+      }
+    ],
+    "classes": [
+      "SBSRelaunchAction",
+      "FBSSystemService",
+      "PreferencesAppController",
+      "HBRespringController"
+    ],
+    "methods": [
+      "+actionWithReason:options:targetURL:",
+      "-sendActions:withResult:",
+      "-generateURL",
+      "+respringAndReturnTo:",
+      "-hb_respring:",
+      "-hb_respringAndReturn:"
+    ],
+    "functions": [
+      "CFPreferencesCopyAppValue"
+    ],
+    "frameworks": [
+      "FrontBoardServices",
+      "SpringBoardServices",
+      "Preferences"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences",
+      "any app (FBSSystemService client)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0) and Makefile TARGET iphone:latest:15.0 at this commit (Cephei 2.0). Older Cephei 1.x releases supported older iOS/rootful but are not this commit.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ws.hbang.common"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "Apache-2.0: copying/adapting allowed with NOTICE/license retention and change notes. Most tweaks simply link the framework (Depends: ws.hbang.common) instead of copying.",
+    "reuse_value": 5,
+    "disable_method": "Only runs when the user taps the button.",
+    "test_method": "Add a PSButtonCell with action hb_respringAndReturn:, tap it; SpringBoard fades to black and Settings reopens on the same pane.",
+    "known_issues": "Private API; caller must be allowed to talk to FBSSystemService (Settings/apps are). Cephei docs recommend live-reloading prefs instead of respringing.",
+    "alternatives": [
+      "IOS-SYSUTIL-ZEBRA-RESPRING-004"
+    ],
+    "comparison": "FBSSystemService relaunch is in-process and works without root, unlike Zebra's sbreload/launchctl/killall fallback chain which spawns binaries as root; Zebra's chain is more robust when FrontBoard APIs change.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-THEMING-CEPHEI-APPEARANCE-006",
+    "name_ko": "HBAppearanceSettings로 설정 화면 틴트/내비바/셀 색상 일괄 지정",
+    "name_en": "HBAppearanceSettings tinting of preference pages (nav bar, table, cells)",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "theming",
+      "settings_app"
+    ],
+    "keywords": [
+      "HBAppearanceSettings",
+      "hb_appearanceSettings",
+      "tintColor",
+      "navigationBarBackgroundColor",
+      "설정 화면 색상",
+      "틴트 색",
+      "preference theming",
+      "largeTitleStyle",
+      "PSListController tint"
+    ],
+    "summary": "CepheiPrefs hooks PSListController (-viewDidLoad, -viewWillAppear:, -preferredStatusBarStyle, -tableView:cellForRowAtIndexPath:) and UINavigationBar/UINavigationController to apply an HBAppearanceSettings model attached via hb_appearanceSettings: tint (with dark variant), table/cell background, separator, selection and text colors, nav bar title/background via UINavigationBarAppearance, large title policy and userInterfaceStyle override. Child controllers inherit the settings from the previous controller in the nav stack (_hb_getAppearance).",
+    "call_flow": "init: self.hb_appearanceSettings = settings -> %hook PSListController -viewWillAppear: -> apply tint/table colors; -tableView:cellForRowAtIndexPath: -> cell colors; %hook UINavigationBar -_titleTextColor",
+    "project": "hbang/libcephei",
+    "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "files": [
+      {
+        "path": "prefs/PSListController+HBTintAdditions.x",
+        "lines": "1-221",
+        "role": "PSListController/UINavigationController hooks"
+      },
+      {
+        "path": "prefs/Tint.x",
+        "lines": "1-55",
+        "role": "UINavigationBar hooks"
+      },
+      {
+        "path": "prefs/AppearanceSettings.swift",
+        "lines": "1-175",
+        "role": "model"
+      }
+    ],
+    "classes": [
+      "PSListController",
+      "UINavigationBar",
+      "UINavigationController",
+      "HBAppearanceSettings"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-viewWillAppear:",
+      "-preferredStatusBarStyle",
+      "-tableView:cellForRowAtIndexPath:",
+      "-_pushNavigationItem:transition:",
+      "-_titleTextColor"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0) and Makefile TARGET iphone:latest:15.0 at this commit (Cephei 2.0). Older Cephei 1.x releases supported older iOS/rootful but are not this commit.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ws.hbang.common"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "Apache-2.0: copying/adapting allowed with NOTICE/license retention and change notes. Most tweaks simply link the framework (Depends: ws.hbang.common) instead of copying.",
+    "reuse_value": 3,
+    "disable_method": "Leave hb_appearanceSettings nil (no modification).",
+    "test_method": "Set tintColor on a root controller and open subpages; colors persist and reset when leaving.",
+    "known_issues": "Hooks every PSListController in Settings (only acts when settings non-nil).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-CEPHEI-PKGCELL-007",
+    "name_ko": "HBPackageTableCell: 패키지 셀에서 Sileo/Zebra로 패키지 페이지 열기",
+    "name_en": "Open a package in Sileo/Zebra from a preference cell (sileo:// zbra:// URL schemes)",
+    "category": "files_packages",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "HBPackageTableCell",
+      "hb_openPackage:",
+      "sileo://package/",
+      "zbra://package/",
+      "패키지 매니저 열기",
+      "packageIdentifier",
+      "packageRepository",
+      "LSApplicationWorkspace applicationsAvailableForOpeningURL",
+      "URL scheme"
+    ],
+    "summary": "For specifiers with cellClass HBPackageTableCell, ListController sets buttonAction hb_openPackage:. It builds sileo://package/<id> and zbra://package/<id>?source=<repo>, asks LSApplicationWorkspace which apps can open each URL, opens directly if only one is installed, otherwise shows an action sheet with the apps' icons (UIImage _applicationIconImageForBundleIdentifier). HBPackageTableCell itself shows the package name/icon read from dpkg (HBPackageUtils).",
+    "call_flow": "tap HBPackageTableCell -> hb_openPackage: -> [sileo://, zbra://] -> LSApplicationWorkspace.applicationsAvailable(forOpening:) -> single app: open / multiple: UIAlertController action sheet",
+    "project": "hbang/libcephei",
+    "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "files": [
+      {
+        "path": "prefs/ListController+Actions.swift",
+        "lines": "98-166",
+        "role": "URL choice prompt + package URLs"
+      },
+      {
+        "path": "prefs/HBPackageTableCell.m",
+        "lines": "1-51",
+        "role": "cell"
+      },
+      {
+        "path": "prefs/PackageUtils.swift",
+        "lines": "1-55",
+        "role": "dpkg field lookup"
+      }
+    ],
+    "classes": [
+      "LSApplicationWorkspace",
+      "HBPackageTableCell",
+      "UIAlertController"
+    ],
+    "methods": [
+      "-applicationsAvailableForOpeningURL:",
+      "-hb_openPackage:",
+      "+_applicationIconImageForBundleIdentifier:format:scale:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "MobileCoreServices",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0) and Makefile TARGET iphone:latest:15.0 at this commit (Cephei 2.0). Older Cephei 1.x releases supported older iOS/rootful but are not this commit.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ws.hbang.common"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "Apache-2.0: copying/adapting allowed with NOTICE/license retention and change notes. Most tweaks simply link the framework (Depends: ws.hbang.common) instead of copying.",
+    "reuse_value": 3,
+    "disable_method": "UI only.",
+    "test_method": "Add HBPackageTableCell with packageIdentifier; tap -> Sileo/Zebra opens the depiction.",
+    "known_issues": "Only Sileo and Zebra schemes are offered (no Cydia/Installer).",
+    "alternatives": [
+      "IOS-FILESPKG-SILEO-URLSCHEME-008"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-TWEAKPREFS-CEPHEI-SUPPORT-008",
+    "name_ko": "지원 메일 작성기: 기기 정보와 설정 plist 첨부",
+    "name_en": "Support email composer with device info and preferences plist attachment",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "debugging"
+    ],
+    "keywords": [
+      "HBSupportController",
+      "supportViewControllerForBundle",
+      "support email",
+      "지원 메일",
+      "MGCopyAnswer ProductType",
+      "설정 plist 첨부",
+      "bug report",
+      "CFPropertyListCreateData"
+    ],
+    "summary": "supportViewControllerForBundle:preferencesIdentifier:sendToEmail: resolves the package (Info.plist HBPackageIdentifier or dpkg -S of the bundle executable via HBPackageUtils), reads Name/Author/Maintainer/Version from dpkg, builds a mail compose controller to the Author email with device model/iOS/build via MGCopyAnswer, and attaches the tweak's preferences serialized as XML plist (HBPreferences.dictionaryRepresentation -> CFPropertyListCreateData).",
+    "call_flow": "button -> HBSupportController supportViewControllerForBundle: -> HBPackageUtils getFields -> MGCopyAnswer(ProductType/ProductVersion/BuildVersion) -> _xmlPlistForPreferencesIdentifier -> HBContactViewController",
+    "project": "hbang/libcephei",
+    "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "files": [
+      {
+        "path": "prefs/HBSupportController.m",
+        "lines": "1-88",
+        "role": "support controller"
+      },
+      {
+        "path": "prefs/ContactViewController.swift",
+        "lines": "1-91",
+        "role": "mail composer"
+      }
+    ],
+    "classes": [
+      "HBSupportController",
+      "HBContactViewController",
+      "MFMailComposeViewController"
+    ],
+    "methods": [
+      "+supportViewControllerForBundle:preferencesIdentifier:sendToEmail:",
+      "+_xmlPlistForPreferencesIdentifier:"
+    ],
+    "functions": [
+      "MGCopyAnswer",
+      "CFPropertyListCreateData"
+    ],
+    "frameworks": [
+      "MessageUI",
+      "MobileGestalt"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0) and Makefile TARGET iphone:latest:15.0 at this commit (Cephei 2.0). Older Cephei 1.x releases supported older iOS/rootful but are not this commit.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ws.hbang.common"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "Apache-2.0: copying/adapting allowed with NOTICE/license retention and change notes. Most tweaks simply link the framework (Depends: ws.hbang.common) instead of copying.",
+    "reuse_value": 2,
+    "disable_method": "UI only.",
+    "test_method": "Open the support controller; Mail compose shows device info and an attached plist.",
+    "known_issues": "Asserts if package/author email can't be resolved (crash in debug).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-TWEAKPREFS-CEPHEI-SLIDER-009",
+    "name_ko": "PSSliderCell 값 탭 시 숫자 직접 입력 팝업",
+    "name_en": "Tap slider value label to type an exact value (UISlider hook)",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "settings_app"
+    ],
+    "keywords": [
+      "UISlider showValue",
+      "slider value entry",
+      "슬라이더 값 직접 입력",
+      "PSSliderCell",
+      "touchesEnded",
+      "UIAlertController text field",
+      "_hb_showValueEntryPopup",
+      "monospacedDigitSystemFont"
+    ],
+    "summary": "%hook UISlider: setShowValue: widens the value label (tag 0x76616C75) and uses monospaced digits tinted with the slider tint; touchesEnded:withEvent: checks if the touch fell in the value label (inset rect) and presents a UIAlertController with a decimal-pad text field prefilled with the current value; OK sets value and sends UIControlEventValueChanged so PSSliderCell saves it.",
+    "call_flow": "touch on value label -> -[UISlider touchesEnded:withEvent:] (hook) -> _hb_showValueEntryPopup -> alert OK -> setValue + sendActionsForControlEvents:ValueChanged",
+    "project": "hbang/libcephei",
+    "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "files": [
+      {
+        "path": "prefs/Slider.x",
+        "lines": "1-79",
+        "role": "UISlider hooks"
+      }
+    ],
+    "classes": [
+      "UISlider"
+    ],
+    "methods": [
+      "-setShowValue:",
+      "-tintColorDidChange",
+      "-touchesEnded:withEvent:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0) and Makefile TARGET iphone:latest:15.0 at this commit (Cephei 2.0). Older Cephei 1.x releases supported older iOS/rootful but are not this commit.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ws.hbang.common"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "Apache-2.0: copying/adapting allowed with NOTICE/license retention and change notes. Most tweaks simply link the framework (Depends: ws.hbang.common) instead of copying.",
+    "reuse_value": 3,
+    "disable_method": "Only active for sliders with showValue.",
+    "test_method": "PSSliderCell with showValue=true; tap the number -> prompt.",
+    "known_issues": "Relies on private setShowValue: and label tag.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEBUG-CEPHEI-HBPREFSCLI-010",
+    "name_ko": "hbprefs CLI 및 HBOutputForShellCommand (posix_spawn 셸 실행)",
+    "name_en": "hbprefs defaults-like CLI and HBOutputForShellCommand posix_spawn helper",
+    "category": "debugging",
+    "subcategories": [
+      "tweak_prefs",
+      "system_utility"
+    ],
+    "keywords": [
+      "hbprefs",
+      "defaults read write",
+      "HBOutputForShellCommand",
+      "posix_spawn",
+      "셸 명령 실행",
+      "설정 값 터미널",
+      "update-alternatives defaults",
+      "HBCommand executeSync"
+    ],
+    "summary": "defaults/main.m implements `hbprefs read <id> [key]` / `write <id> <key> [-int|-float|-bool|-string] <value>` on top of HBPreferences (so it respects containers); postinst registers it as a lower-priority alternative for /var/jb/usr/bin/defaults. HBOutputForShellCommand runs `<prefix>/bin/sh -c cmd` through Swift HBCommand.executeSync, which posix_spawns with a stdout pipe read by a DispatchSource and returns output + exit status.",
+    "call_flow": "hbprefs write id key -bool YES -> HBPreferences setObject:forKey: (posts ReloadPrefs); HBOutputForShellCommand(cmd) -> HBCommand.executeSync(INSTALL_PREFIX/bin/sh, [-c, cmd]) -> posix_spawn + pipe",
+    "project": "hbang/libcephei",
+    "commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "files": [
+      {
+        "path": "defaults/main.m",
+        "lines": "1-60",
+        "role": "CLI usage/read"
+      },
+      {
+        "path": "main/HBOutputForShellCommand.m",
+        "lines": "1-17",
+        "role": "shell helper"
+      },
+      {
+        "path": "main/Command.swift",
+        "lines": "1-80",
+        "role": "posix_spawn implementation"
+      },
+      {
+        "path": "postinst",
+        "lines": "1-24",
+        "role": "update-alternatives"
+      }
+    ],
+    "classes": [
+      "HBCommand",
+      "HBPreferences"
+    ],
+    "methods": [
+      "+executeSync:arguments:status:"
+    ],
+    "functions": [
+      "HBOutputForShellCommand",
+      "HBOutputForShellCommandWithReturnCode",
+      "posix_spawn"
+    ],
+    "frameworks": [
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "command line",
+      "any"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 15.0) and Makefile TARGET iphone:latest:15.0 at this commit (Cephei 2.0). Older Cephei 1.x releases supported older iOS/rootful but are not this commit.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ws.hbang.common"
+    ],
+    "license": "Apache-2.0",
+    "reuse": "adapt",
+    "reuse_notes": "Apache-2.0: copying/adapting allowed with NOTICE/license retention and change notes. Most tweaks simply link the framework (Depends: ws.hbang.common) instead of copying.",
+    "reuse_value": 3,
+    "disable_method": "n/a",
+    "test_method": "`hbprefs read com.apple.springboard`; HBOutputForShellCommand(@\"echo hi\") returns @\"hi\\n\".",
+    "known_issues": "HBOutputForShellCommand returns nil on non-zero exit; runs as the calling process user (no root).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

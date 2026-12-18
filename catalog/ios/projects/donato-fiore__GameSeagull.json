@@ -1,0 +1,122 @@
+{
+  "id": "donato-fiore/GameSeagull",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/donato-fiore/GameSeagull",
+      "owner": "donato-fiore",
+      "description": "A Tweak for GamerDelights' GamePigeon",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 347,
+      "forks": 72,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-02-01T16:21:47Z",
+      "created_at": "2021-05-08T15:17:29Z",
+      "default_branch": "main",
+      "size_kb": 83,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "jailbreak-tweak",
+        "objective-c"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "40543762420adf6a6607c6dc1c804396db21ba34",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 128,
+      "Logos": 616,
+      "Objective-C": 287
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.fiore.gameseagull"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "firmware",
+        "mobilesubstrate",
+        "substrate",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.gamerdelights.gamepigeon.ext"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CepheiPrefs"
+    ],
+    "hooked_classes": [
+      "AnagramsScene",
+      "ArcheryScene",
+      "ArcheryView",
+      "BeerScene",
+      "BeerView",
+      "DartsDart",
+      "DartsScene",
+      "GameIcon",
+      "GolfBall",
+      "HuntScene",
+      "PoolBall",
+      "PoolScene",
+      "PoolScene2",
+      "PoolScene3",
+      "SeaScene",
+      "TanksWind"
+    ],
+    "hooked_class_count": 16,
+    "hook_method_count": 33,
+    "categories_auto": [
+      "tweak_prefs",
+      "homescreen",
+      "files_packages",
+      "location_time"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "tweak_prefs": 2,
+      "files_packages": 1,
+      "location_time": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

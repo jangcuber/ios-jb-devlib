@@ -1,0 +1,78 @@
+[
+  {
+    "project": "NepetaDev/IconState",
+    "commit": "db48f1d50cd1d977733b5a2f84bbc0ee4ebbb878",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "backup_restore"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-SBTWEAKER-ICONBACKUP-022",
+      "IOS-HOMESCREEN-ICONORDER-PRESERVE-001"
+    ],
+    "comparison": "Icon layout preservation: IconState (MIT, 21 lines) and IconOrder (AGPL, roothide-aware, toggle + Gridiculous fix) both shadow SBDefaultIconModelStore save/load and always return the shadow copy (can mask legit external changes). SBTweaker (MIT) instead offers explicit backup and guarded restore of IconState.plist - safer for users, while IconState is the minimal reusable pattern.",
+    "id": "IOS-HOMESCREEN-ICONSTATE-PRESERVE-001",
+    "name_ko": "아이콘 배치를 SpringBoard NSUserDefaults에 보존",
+    "name_en": "Preserve icon layout in SpringBoard NSUserDefaults",
+    "category": "homescreen",
+    "keywords": [
+      "icon state",
+      "layout reset fix",
+      "아이콘 배치 보존",
+      "아이콘 초기화 방지",
+      "SBDefaultIconModelStore",
+      "loadCurrentIconState:",
+      "saveCurrentIconState:error:",
+      "NSUserDefaults"
+    ],
+    "summary": "Minimal 21-line version of the same idea: saveCurrentIconState:error: also stores the state in SpringBoard's standardUserDefaults key _NepetaIconState; loadCurrentIconState: returns that stored copy whenever present (seeding it from %orig otherwise).",
+    "call_flow": "SBDefaultIconModelStore -loadCurrentIconState: (hook) -> defaults[_NepetaIconState] ?: %orig",
+    "files": [
+      {
+        "path": "Tweak/Tweak.xm",
+        "lines": "1-22",
+        "role": "hooks"
+      }
+    ],
+    "classes": [
+      "SBDefaultIconModelStore",
+      "NSUserDefaults"
+    ],
+    "methods": [
+      "-loadCurrentIconState:",
+      "-saveCurrentIconState:error:"
+    ],
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "None (always on).",
+    "ios_versions": {
+      "min": "9.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 9.0); SBDefaultIconModelStore existence per version not verified."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright 2019 Eva / Nepeta).",
+    "reuse_value": 3,
+    "disable_method": "Uninstall me.nepeta.iconstate (key remains in com.apple.springboard defaults).",
+    "test_method": "Rearrange icons, respring: layout identical.",
+    "known_issues": "No toggle; restoring a backup or changing layout via other tools is overridden by the stored copy."
+  }
+]

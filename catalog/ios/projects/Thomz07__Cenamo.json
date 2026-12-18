@@ -1,0 +1,133 @@
+{
+  "id": "Thomz07/Cenamo",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Shows battery level on the dock / tints dock by battery state.",
+    "summary_ko": "독에 배터리 잔량 표시/배터리 상태로 독 색칠.",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "dock",
+      "battery_charging"
+    ],
+    "verification": "metadata_only",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Thomz07/Cenamo",
+      "owner": "Thomz07",
+      "description": "Know your battery by looking at your dock",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 12,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-08-31T07:53:05Z",
+      "created_at": "2020-05-28T17:30:08Z",
+      "default_branch": "master",
+      "size_kb": 714,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "c19342aa877afd0ec46b2ec59b58712983066b37",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 461,
+      "Logos": 2249,
+      "Objective-C": 1885
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.thomz.cenamo"
+      ],
+      "theos_targets": [
+        "::11.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "11.0"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "appearancecell",
+        "me.conorthedev.libappearancecell",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "LocalAuthentication",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "APEPlaceholder",
+      "BCBatteryDevice",
+      "SBDockView",
+      "SBFloatingDockPlatterView",
+      "UITraitCollection"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 38,
+    "categories_auto": [
+      "dock",
+      "battery_charging",
+      "floating_windows",
+      "theming",
+      "ipados",
+      "display"
+    ],
+    "category_scores": {
+      "dock": 5,
+      "floating_windows": 2,
+      "battery_charging": 3,
+      "display": 1,
+      "theming": 2,
+      "ipados": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

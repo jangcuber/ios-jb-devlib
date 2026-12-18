@@ -1,0 +1,116 @@
+{
+  "id": "iosrxwy/fanqiehehe",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Ad removal + membership (paid feature) unlock for Fanqie novel/audio apps.",
+    "summary_ko": "소설/오디오 앱 광고 제거·회원 기능 해제",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "license_verified": "MIT (GitHub)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "paid-feature unlock",
+    "notes": "Policy: excluded from the library (no feature records). GitHub description states membership unlock.",
+    "features": [],
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iosrxwy/fanqiehehe",
+      "owner": "iosrxwy",
+      "description": "iOS端番茄小说、畅听、短剧，去广告解锁会员。",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 99,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-11-01T20:43:12Z",
+      "created_at": "2024-11-01T17:33:53Z",
+      "default_branch": "main",
+      "size_kb": 10,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "df5cfca7a51ce2e252f90c3c939f7f6f869a583e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 55
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.iosrxwy.fanqiehehe"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.dragon.read",
+        "com.fq.music",
+        "com.phoenix.read",
+        "com.phoenix.video",
+        "com.sina.weibo",
+        "com.xs.fm"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "BDReaderViewController",
+      "BUSplashAdView",
+      "SSAccountInfo",
+      "SSAdReaderCommonEntranceView",
+      "SSUser",
+      "SSVipInfo"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 8,
+    "categories_auto": [],
+    "category_scores": {},
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

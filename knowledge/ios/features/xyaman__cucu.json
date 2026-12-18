@@ -1,0 +1,272 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-CUCU-BANNER-001",
+    "name_ko": "알림 배너 표시 시간 변경 및 남은 시간 타이머/채움 애니메이션",
+    "name_en": "Change banner dismiss delay and show a countdown ring / fill progress on banners",
+    "category": "notifications",
+    "subcategories": [
+      "theming",
+      "animations"
+    ],
+    "keywords": [
+      "배너 표시 시간",
+      "알림 배너 시간",
+      "banner dismiss delay",
+      "banner timer",
+      "SBNotificationBannerDestination",
+      "_startTimerWithDelay:eventHandler:",
+      "NCNotificationShortLookView",
+      "CAShapeLayer strokeEnd",
+      "배너 카운트다운"
+    ],
+    "summary": "-[SBNotificationBannerDestination _startTimerWithDelay:eventHandler:] is called with the user's delay instead of the default 6 s. NCNotificationShortLookView -didMoveToWindow checks that its ancestor controller's delegate is SBNotificationBannerDestination (i.e. a banner, not a list cell), rounds corners and adds either a CucuTimerView (CAShapeLayer strokeEnd animation + 1 s NSTimer countdown label) or a fill view whose width animates over the delay. -didAddSubview: re-attaches to Liddell's/other tweaks' replacement views for compatibility.",
+    "call_flow": "Banner presented -> SBNotificationBannerDestination -_startTimerWithDelay:(pref) -> NCNotificationShortLookView -didMoveToWindow -> delegate is banner destination -> createTimerView / createFillView",
+    "project": "xyaman/cucu",
+    "commit": "e134c4ea09d97e5acce316f150e8a3a5417df982",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "76-135",
+        "role": "CucuTimerView"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "136-146",
+        "role": "dismiss delay hook"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "168-292",
+        "role": "short look view hooks"
+      }
+    ],
+    "classes": [
+      "SBNotificationBannerDestination",
+      "NCNotificationShortLookView"
+    ],
+    "methods": [
+      "-_startTimerWithDelay:eventHandler:",
+      "-didMoveToWindow",
+      "-didAddSubview:",
+      "-_viewControllerForAncestor"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "BulletinBoard",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences com.xyaman.cucupreferences (registerObject live vars). Darwin com.xyaman.cucupreferences/TestBanner fires a test banner.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "14.x",
+      "notes": "TARGET iphone:clang:14.5:13.0; code branches on SYSTEM_VERSION_LESS_THAN(14.0). Not checked on 15+ (SBNotificationBannerDestination still exists on 15-16 per other tweaks, unverified here).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.xyaman.libkuro",
+      "com.mrgcgamer.libgcuniversal",
+      "ws.hbang.common"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT. Depends on Cephei, libkuro (icon colour) and libgcuniversal (colour picker); replace those for a lean build.",
+    "reuse_value": 4,
+    "disable_method": "isEnabled off (checked in %ctor, respring); uninstall deb.",
+    "test_method": "Set delay to 10 s, trigger test banner from prefs: banner stays 10 s and the ring fills.",
+    "known_issues": "Fill width hard-coded to 359pt; assumes self.icons[0] exists for colour.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-VELVET3-BANNER-001"
+    ],
+    "comparison": "cucu changes timing/progress UI; Velvet3 changes appearance. The delegate-class check is a reusable way to distinguish banners from list cells.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-CUCU-TAPGUARD-002",
+    "name_ko": "배너 표시 직후 실수 탭 방지",
+    "name_en": "Ignore taps on a banner for N seconds after it appears",
+    "category": "notifications",
+    "subcategories": [
+      "gestures"
+    ],
+    "keywords": [
+      "배너 실수 터치 방지",
+      "알림 오터치",
+      "accidental banner tap",
+      "presentableWillAppearAsBanner:",
+      "notificationViewController:executeAction:withParameters:completion:",
+      "SBNotificationBannerDestination",
+      "tap guard"
+    ],
+    "summary": "A %property canExecuteAction on SBNotificationBannerDestination is set NO in -presentableWillAppearAsBanner: and re-enabled by an NSTimer after preventActionTime; -notificationViewController:executeAction:withParameters:completion: only calls %orig when allowed (always on iOS < 14).",
+    "call_flow": "-presentableWillAppearAsBanner: -> canExecuteAction=NO -> NSTimer -> YES; executeAction -> %orig only if canExecuteAction",
+    "project": "xyaman/cucu",
+    "commit": "e134c4ea09d97e5acce316f150e8a3a5417df982",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "139-166",
+        "role": "hooks"
+      }
+    ],
+    "classes": [
+      "SBNotificationBannerDestination"
+    ],
+    "methods": [
+      "-presentableWillAppearAsBanner:",
+      "-notificationViewController:executeAction:withParameters:completion:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "BulletinBoard",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences com.xyaman.cucupreferences (registerObject live vars). Darwin com.xyaman.cucupreferences/TestBanner fires a test banner.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "14.x",
+      "notes": "TARGET iphone:clang:14.5:13.0; code branches on SYSTEM_VERSION_LESS_THAN(14.0). Not checked on 15+ (SBNotificationBannerDestination still exists on 15-16 per other tweaks, unverified here).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.xyaman.libkuro",
+      "com.mrgcgamer.libgcuniversal",
+      "ws.hbang.common"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT. Depends on Cephei, libkuro (icon colour) and libgcuniversal (colour picker); replace those for a lean build.",
+    "reuse_value": 3,
+    "disable_method": "isEnabled off (checked in %ctor, respring); uninstall deb.",
+    "test_method": "Set 1.5 s, tap a banner immediately after it appears: nothing happens; tap after 2 s opens the app.",
+    "known_issues": null,
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-CUCU-TESTBULLETIN-003",
+    "name_ko": "BBServer로 테스트 알림(불리틴) 직접 발행",
+    "name_en": "Publish a test bulletin through BBServer",
+    "category": "notifications",
+    "subcategories": [
+      "debugging"
+    ],
+    "keywords": [
+      "테스트 알림 보내기",
+      "가짜 알림",
+      "test notification",
+      "BBServer publishBulletin:destinations:",
+      "BBBulletin",
+      "__BBServerQueue",
+      "BBAction",
+      "bulletin"
+    ],
+    "summary": "BBServer -initWithQueue: (and the long iOS 13/14 initializer) is hooked to capture the server instance. A Darwin notification from the prefs triggers fakeBanner(): builds a BBBulletin (sectionID com.apple.MobileSMS, unique bulletin/record IDs, defaultAction BBAction actionWithLaunchBundleID:) and calls -publishBulletin:destinations:15 synchronously on the private __BBServerQueue obtained with dlsym (pattern credited to litten's Lisa).",
+    "call_flow": "Prefs button -> Darwin com.xyaman.cucupreferences/TestBanner -> fakeBanner -> dispatch_sync(__BBServerQueue) -> [bbServer publishBulletin:destinations:15]",
+    "project": "xyaman/cucu",
+    "commit": "e134c4ea09d97e5acce316f150e8a3a5417df982",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "11-74",
+        "role": "BBServer capture, queue lookup, fakeBanner"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "294-296",
+        "role": "Darwin observer"
+      }
+    ],
+    "classes": [
+      "BBServer",
+      "BBBulletin",
+      "BBAction"
+    ],
+    "methods": [
+      "-initWithQueue:",
+      "-initWithQueue:dataProviderManager:syncService:dismissalSyncCache:observerListener:utilitiesListener:conduitListener:systemStateListener:settingsListener:",
+      "-publishBulletin:destinations:",
+      "+actionWithLaunchBundleID:callblock:"
+    ],
+    "functions": [
+      "dlsym",
+      "CFNotificationCenterAddObserver"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "BulletinBoard",
+      "UserNotificationsUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences com.xyaman.cucupreferences (registerObject live vars). Darwin com.xyaman.cucupreferences/TestBanner fires a test banner.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "14.x",
+      "notes": "TARGET iphone:clang:14.5:13.0; code branches on SYSTEM_VERSION_LESS_THAN(14.0). Not checked on 15+ (SBNotificationBannerDestination still exists on 15-16 per other tweaks, unverified here).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.xyaman.libkuro",
+      "com.mrgcgamer.libgcuniversal",
+      "ws.hbang.common"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT. Depends on Cephei, libkuro (icon colour) and libgcuniversal (colour picker); replace those for a lean build.",
+    "reuse_value": 4,
+    "disable_method": "isEnabled off (checked in %ctor, respring); uninstall deb.",
+    "test_method": "Tap 'Test banner' in prefs: a Messages-looking banner 'Cucu' appears.",
+    "known_issues": "destinations bitmask 15 and initializer signatures vary per iOS version.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-BULLETINH4X-CRAFT-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

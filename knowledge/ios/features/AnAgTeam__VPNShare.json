@@ -1,0 +1,83 @@
+[
+  {
+    "id": "IOS-CONNECTIVITY-VPNSHARE-PFRULES-001",
+    "name_ko": "개인용 핫스팟으로 VPN 공유: misd의 PF 규칙 설치 차단",
+    "name_en": "Share VPN over Personal Hotspot by blocking misd's packet-filter rules",
+    "category": "connectivity",
+    "keywords": [
+      "핫스팟 VPN 공유",
+      "share VPN hotspot",
+      "Personal Hotspot",
+      "misd",
+      "PFUserBeginRules",
+      "PFUserAddRule",
+      "PFUserCommitRules",
+      "packet filter",
+      "pdp_ip0",
+      "bridge100",
+      "%hookf"
+    ],
+    "summary": "Injected into misd (MobileInternetSharing daemon). misd normally installs pf rules that route bridge100 (hotspot clients over Wi-Fi/USB) straight to pdp_ip0 (cellular), bypassing the VPN tunnel. %hookf stubs PFUserBeginRules, PFUserAddRule and PFUserCommitRules to return 1 without applying anything, so hotspot traffic follows the normal routing table and goes through the active VPN. Author notes it may break non-VPN hotspot setups.",
+    "call_flow": "hotspot enabled -> misd PFUserBeginRules/AddRule/CommitRules (hookf) -> return 1 (no rules) -> clients routed via default route (VPN utun)",
+    "project": "AnAgTeam/VPNShare",
+    "commit": "f6ab5eaa9f6d010eeb98be285d2c070e33e3617c",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-24",
+        "role": "entire tweak"
+      },
+      {
+        "path": "VPNShare.plist",
+        "lines": "1-1",
+        "role": "misd filter"
+      }
+    ],
+    "classes": [
+      "misd (C API: pf rule xpc objects)"
+    ],
+    "methods": [
+      "PFUserBeginRules() [C function hook]",
+      "PFUserAddRule() [C function hook]",
+      "PFUserCommitRules() [C function hook]"
+    ],
+    "functions": [
+      "PFUserBeginRules",
+      "PFUserAddRule",
+      "PFUserCommitRules"
+    ],
+    "frameworks": [
+      "MobileInternetSharing (private)"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "misd"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0, THEOS_PACKAGE_SCHEME rootless, filter Executables misd."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall and restart misd (or respring/reboot).",
+    "test_method": "Connect VPN, enable Hotspot, check a client's public IP equals the VPN's.",
+    "known_issues": "Hotspot without VPN may stop working (no NAT rules); function prototypes are guessed int64 signatures.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

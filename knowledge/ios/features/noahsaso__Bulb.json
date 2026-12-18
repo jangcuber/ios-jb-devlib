@@ -1,0 +1,92 @@
+[
+  {
+    "id": "IOS-CAMERA-BULB-TORCHSTATE-001",
+    "name_ko": "손전등 켜짐 감지 후 상태바 아이콘 표시 (AVFlashlight/AVCaptureDevice 토치 훅)",
+    "name_en": "Detect flashlight on and show a status bar icon (AVFlashlight / AVCaptureDevice torch hooks)",
+    "category": "camera",
+    "subcategories": [
+      "statusbar",
+      "controlcenter"
+    ],
+    "keywords": [
+      "손전등 상태",
+      "flashlight status",
+      "torch on",
+      "AVFlashlight",
+      "setFlashlightLevel:withError:",
+      "AVCaptureDevice setTorchMode:",
+      "setTorchModeOnWithLevel:error:",
+      "SBCCQuickLaunchSectionController",
+      "_enableTorch:",
+      "libstatusbar",
+      "LSStatusBarItem"
+    ],
+    "summary": "Detects torch state at every entry point (legacy iOS 7-10 era): -[AVFlashlight setFlashlightLevel:withError:] (level>0 = on) and -turnPowerOff (the private flashlight object used by CC), AVCaptureDevice -setTorchMode:/-setFlashMode:/-setTorchModeOnWithLevel:error: (public camera API), the iOS 7-9 CC quick-launch controller -[SBCCQuickLaunchSectionController _enableTorch:] and the accessibility LED-flash controller. A libstatusbar LSStatusBarItem created in SpringBoard -applicationDidFinishLaunching: is made visible accordingly.",
+    "call_flow": "CC flashlight -> AVFlashlight -setFlashlightLevel:withError: (hook) -> sbItem.visible = level>0 ; app torch -> AVCaptureDevice -setTorchMode: -> visible",
+    "project": "noahsaso/Bulb",
+    "commit": "a4a8b398f13ee767b47b86c1dcf9c7b90c7062da",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-85",
+        "role": "entire tweak"
+      }
+    ],
+    "classes": [
+      "AVFlashlight",
+      "AVCaptureDevice",
+      "SBCCQuickLaunchSectionController",
+      "AXVisualAlertSBCCQuickLaunchSectionController",
+      "LSStatusBarItem",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-setFlashlightLevel:withError:",
+      "-turnPowerOff",
+      "-setTorchMode:",
+      "-setFlashMode:",
+      "-setTorchModeOnWithLevel:error:",
+      "-_enableTorch:",
+      "-setFlashlightOn:",
+      "-applicationDidFinishLaunching:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "AVFoundation",
+      "SpringBoard",
+      "libstatusbar"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "10.x",
+      "evidence": "source_analysis",
+      "notes": "SBCCQuickLaunchSectionController is the iOS 7-9 CC; libstatusbar dependency is pre-iOS 11 era. No Makefile TARGET evidence. AVFlashlight still exists on later iOS (used by SBUIFlashlightController) but not verified here."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "libstatusbar"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall com.sassoty.bulb.",
+    "test_method": "Turn on flashlight from CC: status bar shows bulb icon.",
+    "known_issues": "Hooks in SpringBoard only (filter), so app-driven torch changes are not seen unless the app runs in SpringBoard; setTorchMode: argument typed BOOL in hook (really AVCaptureTorchMode).",
+    "alternatives": [],
+    "comparison": "For modern iOS observe SBUIFlashlightController (flashlight level observers) instead of per-API hooks.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

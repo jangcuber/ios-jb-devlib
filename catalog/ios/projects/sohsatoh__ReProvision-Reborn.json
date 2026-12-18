@@ -1,0 +1,172 @@
+{
+  "id": "sohsatoh/ReProvision-Reborn",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "On-device app re-signing for jailbroken devices.",
+    "summary_ko": "탈옥 기기 온디바이스 앱 재서명",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "app_dev"
+    ],
+    "license_verified": "AGPL-3.0 (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/sohsatoh/ReProvision-Reborn",
+      "owner": "sohsatoh",
+      "description": "On-device iOS app re-signing utility for jailbroken devices",
+      "language": "C",
+      "license": "AGPL-3.0",
+      "stars": 131,
+      "forks": 26,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-06-04T19:02:41Z",
+      "created_at": "2021-08-16T04:09:11Z",
+      "default_branch": "master",
+      "size_kb": 46071,
+      "topics": [
+        "code-signing",
+        "ios",
+        "ipa",
+        "jailbreak",
+        "objective-c",
+        "provisioning",
+        "reprovision",
+        "signing"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "d8ae294c1f47cfa6b23a1a2900a557aed75f9872",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 86870,
+      "Objective-C": 22312,
+      "Logos": 602,
+      "Objective-C++": 2788,
+      "Swift": 52,
+      "C": 27673,
+      "C++": 7011
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.matchstic.Extender-Extensions",
+        "com.matchstic.Extender-Installer",
+        "com.matchstic.postinst",
+        "com.yourcompany.postinst",
+        "com.yourcompany.postrm",
+        "com.yourcompany.prerm",
+        "jp.soh.reprovision"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "appletvos-arm64",
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool"
+      ],
+      "dependencies": [
+        "Version: 0.0.1",
+        "firmware",
+        "ldid",
+        "mobilesubstrate",
+        "uikittools"
+      ],
+      "target_bundles": [
+        "com.apple.springboard",
+        "com.cydia.Extender"
+      ],
+      "target_executables": [
+        "installd"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cocoa",
+      "CommonCrypto",
+      "CoreFoundation",
+      "IOKit",
+      "Preferences",
+      "Security",
+      "Social",
+      "System",
+      "TORoundedTableView",
+      "UIKit",
+      "UserNotifications",
+      "WebKit",
+      "ZipArchive",
+      "corecrypto",
+      "device",
+      "i386",
+      "kern",
+      "libkern",
+      "mach",
+      "objc",
+      "openssl",
+      "pexpert",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CyextTabBarController",
+      "Extender",
+      "MIInstallableBundle",
+      "NETunnelProviderManager",
+      "NEVPNConnection",
+      "NEVPNManager",
+      "NSFileManager",
+      "NSURLSession",
+      "SBApplication",
+      "UIAlertController",
+      "UNUserNotificationCenter"
+    ],
+    "hooked_class_count": 11,
+    "hook_method_count": 32,
+    "categories_auto": [
+      "springboard",
+      "system_utility",
+      "homescreen",
+      "battery_charging",
+      "safari",
+      "settings_app"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "battery_charging": 1,
+      "safari": 1,
+      "settings_app": 1,
+      "system_utility": 2,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

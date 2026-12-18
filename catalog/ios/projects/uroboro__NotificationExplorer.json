@@ -1,0 +1,115 @@
+{
+  "id": "uroboro/NotificationExplorer",
+  "platform": "ios",
+  "curated": {
+    "summary": "Logs Darwin/CF/NS notifications seen at runtime for discovering trigger events.",
+    "summary_ko": "런타임 알림(Darwin/NS) 목록화 디버깅 트윅(GPL-3.0). 트리거 이벤트 찾기에 유용.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "categories": [
+      "debugging",
+      "notifications"
+    ],
+    "notes": "Useful when looking for event names (e.g. com.apple.springboard.* notify keys).",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/uroboro/NotificationExplorer",
+      "owner": "uroboro",
+      "description": "See what notifications exist at runtime",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 53,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-05-31T13:06:23Z",
+      "created_at": "2013-09-01T04:55:36Z",
+      "default_branch": "master",
+      "size_kb": 47,
+      "topics": [
+        "jailbreak",
+        "logos",
+        "notifications",
+        "reverse-engineering",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE.txt": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "8537490aa8e9fcca1e97f72cfd978803af96579a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 77,
+      "Logos": 276,
+      "Objective-C": 69
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.uroboro.notificationexplorer"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.Security"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "dispatch"
+    ],
+    "hooked_classes": [
+      "CPDistributedMessagingCenter",
+      "CPDistributedNotificationCenter",
+      "NSDistributedNotificationCenter",
+      "NSNotificationCenter"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 28,
+    "categories_auto": [
+      "statusbar",
+      "notifications",
+      "tweak_prefs",
+      "phone_messages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "statusbar": 1,
+      "notifications": 1,
+      "tweak_prefs": 1,
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

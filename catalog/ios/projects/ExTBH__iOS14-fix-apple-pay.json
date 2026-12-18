@@ -1,0 +1,101 @@
+{
+  "id": "ExTBH/iOS14-fix-apple-pay",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/ExTBH/iOS14-fix-apple-pay",
+      "owner": "ExTBH",
+      "description": "Making Apple Wallet work again on iOS 14",
+      "language": "Objective-C",
+      "license": "Unlicense",
+      "stars": 13,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-04-23T13:49:47Z",
+      "created_at": "2022-11-12T21:33:05Z",
+      "default_branch": "master",
+      "size_kb": 31,
+      "topics": [
+        "jailbreak",
+        "theos",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Unlicense",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "6906d7cbdc55bc73ddcc60b58d589368cd23ff3d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 385,
+      "Header": 22
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.extbh.fixpay14"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.PassKitCore"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [
+      "HBForceCepheiPrefs",
+      "PKPGSVSectionHeaderView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

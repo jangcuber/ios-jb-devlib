@@ -1,0 +1,92 @@
+{
+  "id": "jkhsjdhjs/kleinanzeigen-share-url-only",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/jkhsjdhjs/kleinanzeigen-share-url-only",
+      "owner": "jkhsjdhjs",
+      "description": "iOS tweak to remove any additional bullshit when sharing Kleinanzeigen items.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 2,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-01-27T18:06:25Z",
+      "created_at": "2024-01-27T17:22:36Z",
+      "default_branch": "main",
+      "size_kb": 14,
+      "topics": [
+        "ebay-kleinanzeigen",
+        "ios",
+        "ios-tweak",
+        "kleinanzeigen",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "658c3521ef56b87564734d4e5b8d1de36a38951a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 34
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.jkhsjdhjs.kleinanzeigen-share-url-only"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.ebaykleinanzeigen.ebc"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UIActivityViewController"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [],
+    "category_scores": {},
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

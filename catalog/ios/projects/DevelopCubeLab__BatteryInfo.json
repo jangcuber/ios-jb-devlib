@@ -1,0 +1,109 @@
+{
+  "id": "DevelopCubeLab/BatteryInfo",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/DevelopCubeLab/BatteryInfo",
+      "owner": "DevelopCubeLab",
+      "description": "iOS Utils TrollStore App check and record battery information",
+      "language": "Swift",
+      "license": "Apache-2.0",
+      "stars": 422,
+      "forks": 16,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-07-09T05:28:05Z",
+      "created_at": "2024-12-26T08:50:13Z",
+      "default_branch": "main",
+      "size_kb": 430,
+      "topics": [
+        "ios",
+        "theos",
+        "trollstore-apps"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "ba48f11000d8bf514a5ffbe421cc920f9a7811c1",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 342,
+      "Header": 27,
+      "Swift": 5077
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.developlab.batteryinfo",
+        "com.developlab.batteryinfo.helper"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:12.0",
+        "iphone:clang:latest:12.2",
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "12.0",
+        "12.2",
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "library",
+        "tool",
+        "xcodeproj"
+      ],
+      "dependencies": [
+        "${LIBSWIFT}",
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "IOKit",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "app_dev",
+      "homescreen",
+      "battery_charging"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "battery_charging": 1,
+      "app_dev": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

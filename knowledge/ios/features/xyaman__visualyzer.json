@@ -1,0 +1,119 @@
+[
+  {
+    "id": "IOS-STATUSBAR-VISUALYZER-MUSICVIZ-001",
+    "name_ko": "음악 재생 중 상태바 시계/셀룰러 위치에 오디오 비주얼라이저 표시 (재생 상태·화면 꺼짐·앨범아트 색 연동)",
+    "name_en": "Audio visualizer in place of the status bar clock or cellular bars while music plays (play state, screen-off pause, artwork color)",
+    "category": "statusbar",
+    "subcategories": [
+      "audio_media",
+      "music",
+      "theming"
+    ],
+    "keywords": [
+      "status bar music visualizer",
+      "상태바 음악 비주얼라이저",
+      "재생 중 표시",
+      "_UIStatusBarStringView",
+      "_UIStatusBarCellularSignalView",
+      "SBMediaController _mediaRemoteNowPlayingApplicationIsPlayingDidChange",
+      "MRMediaRemoteGetNowPlayingInfo artwork",
+      "SBBacklightController setBacklightFactorPending",
+      "audiosnapshotserver",
+      "libsona"
+    ],
+    "summary": "SBMediaController -_mediaRemoteNowPlayingApplicationIsPlayingDidChange: posts start/stop NSNotifications; -setNowPlayingInfo: fetches MRMediaRemoteGetNowPlayingInfo artwork for color extraction (libkuro); SBBacklightController -setBacklightFactorPending: pauses/resumes when the screen turns off/on; CSCoverSheetViewController view appear/disappear can hide it on the lock screen. PlaceOnTime group: _UIStatusBarStringView gets %property sonaView, identifies the time view by ':' in setText:, and on play start adds the libsona view to its superview (tap = show time for 2 s, long-press = open now playing app with haptic); setTextColor: keeps the visualizer tinted like the status bar. Alternative group anchors on _UIStatusBarCellularSignalView; HideCarrier hides the carrier string while playing.",
+    "project": "xyaman/visualyzer",
+    "commit": "82f129e66195a41f5519a06c1ae2281d372ba614",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "7-75",
+        "role": "media state, artwork, backlight notifications"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "76-114",
+        "role": "hide carrier"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "115-224",
+        "role": "visualizer on time view"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "225-322",
+        "role": "visualizer on cellular bars"
+      },
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "323-385",
+        "role": "ctor + group selection"
+      }
+    ],
+    "classes": [
+      "SBMediaController",
+      "SBBacklightController",
+      "CSCoverSheetViewController",
+      "_UIStatusBarStringView",
+      "_UIStatusBarCellularSignalView"
+    ],
+    "methods": [
+      "-_mediaRemoteNowPlayingApplicationIsPlayingDidChange:",
+      "-setNowPlayingInfo:",
+      "-isPlaying",
+      "-setBacklightFactorPending:",
+      "-setText:",
+      "-setTextColor:",
+      "-initWithFrame:"
+    ],
+    "functions": [
+      "MRMediaRemoteGetNowPlayingInfo"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "MediaRemote",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei prefs.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:14.5:13.0."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.ryannair05.audiosnapshotserver",
+      "ws.hbang.common",
+      "com.xyaman.libsona",
+      "com.xyaman.libkuro",
+      "com.mrgcgamer.libgcuniversal"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (dependencies libsona/libkuro have their own licences).",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Play music: bars animate where the clock was.",
+    "known_issues": "Needs audiosnapshotserver for audio samples; status bar views in apps are not covered (SpringBoard only).",
+    "alternatives": [
+      "IOS-STATUSBAR-TAPPY-TIMETAP-001",
+      "IOS-AUDIO-TRIGGR-MEDIAVALUES-027"
+    ],
+    "comparison": "Like Tappy it targets the time _UIStatusBarStringView via ':' text; visualyzer adds a sibling view in the superview instead of rewriting text - safer with system layout. Media-state notification hooks are reusable for any 'while playing' trigger.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,408 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-HEARTLINES-TIMEDATE-001",
+    "name_ko": "잠금화면 시계·날짜를 커스텀 레이아웃(좌/중/우, 포맷·로케일)으로 교체",
+    "name_en": "Replace lock screen time/date with a custom styled stack (position, format, locale)",
+    "category": "lockscreen",
+    "subcategories": [
+      "theming",
+      "location_time"
+    ],
+    "keywords": [
+      "잠금화면 시계 커스텀",
+      "날짜 포맷",
+      "lock screen clock replacement",
+      "SBFLockScreenDateView",
+      "CSProminentDisplayView",
+      "SBFLockScreenDateSubtitleView setString:",
+      "SBBacklightController turnOnScreenFullyWithBacklightSource:",
+      "NSDateFormatter custom locale"
+    ],
+    "summary": "Stock labels are hidden in -didMoveToWindow of SBFLockScreenDateSubtitleView, SBFLockScreenDateSubtitleDateView (lunar), SBLockScreenTimerDialView and on iOS 16 CSProminentDisplayView; the Face ID padlock (SBUIProudLockIconView) is resized/recoloured. SBFLockScreenDateView -didMoveToWindow builds %property labels (time, date, alternate date, up-next, weather) with Auto Layout for 3 styles/positions. A 1 s NSTimer runs only while the cover sheet is visible: started in CSCoverSheetViewController -viewWillAppear: / SBBacklightController -turnOnScreenFullyWithBacklightSource:, stopped in -viewWillDisappear: and SBLockScreenManager -lockUIFromSource:withOptions:. -setString: on the stock subtitle is mirrored to show running Clock timers. CSCombinedListViewController -_minInsetsToPushDateOffScreen / -_listViewDefaultContentInsets push notifications down by style. SBUIController -ACPowerChanged shows battery % in the time label briefly.",
+    "call_flow": "CSCoverSheetViewController -viewWillAppear: -> NSTimer 1s -> SBFLockScreenDateView -updateHeartlinesTimeAndDate (NSDateFormatter) ; lockUIFromSource -> invalidate",
+    "project": "waruhachi/Heartlines",
+    "commit": "54f80ef3258e52330754bac0dc7972d3390160a0",
+    "files": [
+      {
+        "path": "Tweak/Heartlines.x",
+        "lines": "1-160",
+        "role": "stock label hiding, padlock"
+      },
+      {
+        "path": "Tweak/Heartlines.x",
+        "lines": "998-1032",
+        "role": "time/date update"
+      },
+      {
+        "path": "Tweak/Heartlines.x",
+        "lines": "1110-1196",
+        "role": "timer lifecycle + timer subtitle"
+      },
+      {
+        "path": "Tweak/Heartlines.x",
+        "lines": "1238-1362",
+        "role": "list insets, charging"
+      }
+    ],
+    "classes": [
+      "SBFLockScreenDateView",
+      "SBFLockScreenDateSubtitleView",
+      "SBFLockScreenDateSubtitleDateView",
+      "CSProminentDisplayView",
+      "SBLockScreenTimerDialView",
+      "SBUIProudLockIconView",
+      "CSCoverSheetViewController",
+      "SBLockScreenManager",
+      "SBBacklightController",
+      "CSCombinedListViewController",
+      "SBUIController"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-setString:",
+      "-viewWillAppear:",
+      "-viewWillDisappear:",
+      "-lockUIFromSource:withOptions:",
+      "-turnOnScreenFullyWithBacklightSource:",
+      "-_minInsetsToPushDateOffScreen",
+      "-_listViewDefaultContentInsets",
+      "-ACPowerChanged",
+      "-_transitionChargingViewToVisible:showBattery:animated:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "EventKit",
+      "MediaRemote",
+      "Weather (private)"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "HBPreferences (Cephei) + libgcuniversal colour pickers; localisation via HLSLocalization.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "control firmware (>= 13.0); TARGET iphone:16.5:14.0; adds CSProminentDisplayView hook for iOS 16 but core layout is SBFLockScreenDateView based. [crossval: Makefile TARGET iphone:16.5:14.0 -> min 14.0]",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true,
+      "evidence": "source_analysis",
+      "notes": ".github/workflows/build.yml matrix builds rootful, rootless, roothide (CI config, not build-verified here)"
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common (>= 1.14)",
+      "com.mrgcgamer.libgcuniversal"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright Alexandra/Traurige; waruhachi fork with iOS 16 SDK). Vendored libKitten (artwork colours) and libPDDokdo (weather) are small helper libs by the same community.",
+    "reuse_value": 4,
+    "disable_method": "Disable in Settings > Heartlines; uninstall.",
+    "test_method": "Lock: custom clock shows, seconds tick; start a timer in Clock: date line shows it.",
+    "known_issues": "Two near-duplicate layout branches (~450 lines each) per style; NSDateFormatter allocated every second.",
+    "alternatives": [
+      "IOS-LOCKSCREEN-LSRESTORE-CLOCK-001",
+      "IOS-LOCKSCREEN-SIMPLELOCKCLOCK-STYLE-001",
+      "IOS-LOCKSCREEN-DIARY-WIN10-001"
+    ],
+    "comparison": "Overlay + hide-stock approach (like Diary/SimpleLockClock) with explicit timer lifecycle tied to cover sheet visibility and backlight — a good battery-friendly reference.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-HEARTLINES-UPNEXT-002",
+    "name_ko": "잠금화면 '다음 일정' (캘린더·미리알림·다음 알람) + 인증 전 숨김",
+    "name_en": "Lock screen 'Up Next' (calendar, reminders, next alarm) hidden until authenticated",
+    "category": "lockscreen",
+    "subcategories": [
+      "widgets",
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "잠금화면 다음 일정",
+      "다음 알람 표시",
+      "인증 전 숨기기",
+      "up next lock screen",
+      "EKEventStore predicateForEventsWithStartDate",
+      "SBScheduledAlarmObserver nextAlarm",
+      "SBDashBoardLockScreenEnvironment setAuthenticated:",
+      "hide until authenticated"
+    ],
+    "summary": "-updateHeartlinesUpNext uses EKEventStore (events in N days, incomplete reminders via fetchRemindersMatchingPredicate:) and the next alarm from SBScheduledAlarmObserver's _alarmManager.cache.nextAlarm.nextFireDate, with priority switches. Privacy: with hideUntilAuthenticated the label stays hidden while locked; SBDashBoardLockScreenEnvironment -setAuthenticated:YES (Face ID/passcode success) reveals it with a cross-dissolve, and SBLockScreenManager -lockUIFromSource:withOptions:completion: hides it again.",
+    "call_flow": "refresh -> EKEventStore events/reminders + SBScheduledAlarmObserver -> label; setAuthenticated:YES -> label unhidden",
+    "project": "waruhachi/Heartlines",
+    "commit": "54f80ef3258e52330754bac0dc7972d3390160a0",
+    "files": [
+      {
+        "path": "Tweak/Heartlines.x",
+        "lines": "1033-1108",
+        "role": "up next data"
+      },
+      {
+        "path": "Tweak/Heartlines.x",
+        "lines": "1364-1402",
+        "role": "auth-gated visibility"
+      }
+    ],
+    "classes": [
+      "EKEventStore",
+      "SBScheduledAlarmObserver",
+      "SBDashBoardLockScreenEnvironment",
+      "SBLockScreenManager"
+    ],
+    "methods": [
+      "-predicateForEventsWithStartDate:endDate:calendars:",
+      "-eventsMatchingPredicate:",
+      "-predicateForIncompleteRemindersWithDueDateStarting:ending:calendars:",
+      "-fetchRemindersMatchingPredicate:completion:",
+      "-nextFireDate",
+      "-setAuthenticated:",
+      "-lockUIFromSource:withOptions:completion:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "EventKit",
+      "MediaRemote",
+      "Weather (private)"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "HBPreferences (Cephei) + libgcuniversal colour pickers; localisation via HLSLocalization.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "control firmware (>= 13.0); TARGET iphone:16.5:14.0; adds CSProminentDisplayView hook for iOS 16 but core layout is SBFLockScreenDateView based. [crossval: Makefile TARGET iphone:16.5:14.0 -> min 14.0]",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true,
+      "evidence": "source_analysis",
+      "notes": ".github/workflows/build.yml matrix builds rootful, rootless, roothide (CI config, not build-verified here)"
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common (>= 1.14)",
+      "com.mrgcgamer.libgcuniversal"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright Alexandra/Traurige; waruhachi fork with iOS 16 SDK). Vendored libKitten (artwork colours) and libPDDokdo (weather) are small helper libs by the same community.",
+    "reuse_value": 4,
+    "disable_method": "Disable in Settings > Heartlines; uninstall.",
+    "test_method": "Create an event today; lock: label hidden; Face ID unlock without swiping: label appears.",
+    "known_issues": "Invisible-ink view uses class name CKheartlinesInvisibleInkImageEffectView (likely a rename artefact; NSClassFromString returns nil). EventKit access from SpringBoard relies on its entitlements.",
+    "alternatives": [
+      "IOS-LOCKSCREEN-HOUDINI-HIDE-001"
+    ],
+    "comparison": "Authenticated-state reveal (Face ID success before swipe) is the right hook for 'show private info only to owner' UX.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-THEMING-HEARTLINES-ARTWORKCOLOR-003",
+    "name_ko": "재생 중인 앨범 아트 색상으로 잠금화면 텍스트 색 변경",
+    "name_en": "Tint lock screen labels with colours extracted from now-playing artwork",
+    "category": "theming",
+    "subcategories": [
+      "lockscreen",
+      "audio_media"
+    ],
+    "keywords": [
+      "앨범 아트 색상",
+      "잠금화면 색상 자동",
+      "artwork colors",
+      "MRMediaRemoteGetNowPlayingInfo",
+      "kMRMediaRemoteNowPlayingInfoArtworkData",
+      "SBMediaController setNowPlayingInfo:",
+      "libKitten",
+      "dominant color"
+    ],
+    "summary": "SBMediaController -setNowPlayingInfo: calls MRMediaRemoteGetNowPlayingInfo; when artwork data changes, libKitten computes background/primary/secondary colours from the UIImage (CGImage pixel sampling) and the user picks which colour applies to each label; reverts when playback stops.",
+    "call_flow": "SBMediaController -setNowPlayingInfo: -> MRMediaRemoteGetNowPlayingInfo -> libKitten colors -> label textColor",
+    "project": "waruhachi/Heartlines",
+    "commit": "54f80ef3258e52330754bac0dc7972d3390160a0",
+    "files": [
+      {
+        "path": "Tweak/Heartlines.x",
+        "lines": "1404-1563",
+        "role": "artwork colours"
+      },
+      {
+        "path": "Vendor/libKitten/libKitten.m",
+        "lines": "1-174",
+        "role": "colour extraction"
+      }
+    ],
+    "classes": [
+      "SBMediaController",
+      "libKitten"
+    ],
+    "methods": [
+      "-setNowPlayingInfo:",
+      "+backgroundColor:",
+      "+primaryColor:",
+      "+secondaryColor:"
+    ],
+    "functions": [
+      "MRMediaRemoteGetNowPlayingInfo",
+      "CGDataProviderCopyData"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "EventKit",
+      "MediaRemote",
+      "Weather (private)"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "HBPreferences (Cephei) + libgcuniversal colour pickers; localisation via HLSLocalization.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control firmware (>= 13.0); TARGET iphone:16.5:14.0; adds CSProminentDisplayView hook for iOS 16 but core layout is SBFLockScreenDateView based.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common (>= 1.14)",
+      "com.mrgcgamer.libgcuniversal"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright Alexandra/Traurige; waruhachi fork with iOS 16 SDK). Vendored libKitten (artwork colours) and libPDDokdo (weather) are small helper libs by the same community.",
+    "reuse_value": 4,
+    "disable_method": "Disable in Settings > Heartlines; uninstall.",
+    "test_method": "Play a song with colourful artwork: clock/date colours change.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-AUDIO_MEDIA-LSRESTORE-NOWPLAYING-007"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCATION_TIME-HEARTLINES-WEATHER-004",
+    "name_ko": "잠금화면 날씨 텍스트 (비공개 Weather 위젯 모델 사용)",
+    "name_en": "Weather text on the lock screen via the private Weather lock screen widget model (libPDDokdo)",
+    "category": "location_time",
+    "subcategories": [
+      "lockscreen",
+      "widgets"
+    ],
+    "keywords": [
+      "잠금화면 날씨",
+      "현재 기온",
+      "lock screen weather",
+      "WALockscreenWidgetViewController",
+      "WAForecastModel",
+      "libPDDokdo",
+      "_temperature",
+      "_conditionsLine"
+    ],
+    "summary": "libPDDokdo instantiates WALockscreenWidgetViewController (private Weather framework) and reads currentForecastModel / -_temperature / -_conditionsLine / -_locationName, refreshing with -_updateTodayView / -updateWeather; Heartlines shows 'Currently it's X' and conditions.",
+    "call_flow": "PDDokdo refreshWeatherData -> WALockscreenWidgetViewController -updateWeather -> _temperature/_conditionsLine -> labels",
+    "project": "waruhachi/Heartlines",
+    "commit": "54f80ef3258e52330754bac0dc7972d3390160a0",
+    "files": [
+      {
+        "path": "Vendor/libPDDokdo/libPDDokdo.m",
+        "lines": "1-142",
+        "role": "weather wrapper"
+      },
+      {
+        "path": "Tweak/Heartlines.x",
+        "lines": "395-445",
+        "role": "usage"
+      }
+    ],
+    "classes": [
+      "WALockscreenWidgetViewController",
+      "WAForecastModel",
+      "WeatherImageLoader",
+      "PDDokdo"
+    ],
+    "methods": [
+      "-currentForecastModel",
+      "-_temperature",
+      "-_conditionsLine",
+      "-_locationName",
+      "-_updateTodayView",
+      "-updateWeather",
+      "+conditionImageWithConditionIndex:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "EventKit",
+      "MediaRemote",
+      "Weather (private)"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "HBPreferences (Cephei) + libgcuniversal colour pickers; localisation via HLSLocalization.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control firmware (>= 13.0); TARGET iphone:16.5:14.0; adds CSProminentDisplayView hook for iOS 16 but core layout is SBFLockScreenDateView based.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common (>= 1.14)",
+      "com.mrgcgamer.libgcuniversal"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright Alexandra/Traurige; waruhachi fork with iOS 16 SDK). Vendored libKitten (artwork colours) and libPDDokdo (weather) are small helper libs by the same community.",
+    "reuse_value": 3,
+    "disable_method": "Disable in Settings > Heartlines; uninstall.",
+    "test_method": "Enable weather with Weather app location set; lock and check text.",
+    "known_issues": "Depends on Weather.framework private widget classes that changed in iOS 16+ (WeatherKit).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

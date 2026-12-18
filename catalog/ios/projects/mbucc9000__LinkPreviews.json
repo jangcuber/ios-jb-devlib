@@ -1,0 +1,128 @@
+{
+  "id": "mbucc9000/LinkPreviews",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/LinkPreviews",
+      "owner": "mbucc9000",
+      "description": "iOS 10-style link previews for iOS 6 Messages: a link becomes a card with the page's picture, title and site. Everything loads on the phone.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:53:17Z",
+      "created_at": "2026-10-23T00:53:07Z",
+      "default_branch": "main",
+      "size_kb": 105,
+      "topics": [
+        "cydia",
+        "imessage",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "link-preview",
+        "messages",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "598f8bef834f7538da55467a0d3d7275a49cb7b6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 5015,
+      "Logos": 67,
+      "Header": 164
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.linkpreviews"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.MobileSMS"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CFNetwork",
+      "CommonCrypto",
+      "ImageIO",
+      "QuartzCore",
+      "SystemConfiguration",
+      "UIKit",
+      "arpa",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CKMessageCell",
+      "CKTranscriptController"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "phone_messages",
+      "settings_app",
+      "homescreen",
+      "multitasking",
+      "safari",
+      "tweak_prefs"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "multitasking": 1,
+      "safari": 1,
+      "settings_app": 2,
+      "tweak_prefs": 1,
+      "files_packages": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 5,
+      "connectivity": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

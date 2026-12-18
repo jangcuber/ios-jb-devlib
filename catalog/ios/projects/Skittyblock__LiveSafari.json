@@ -1,0 +1,105 @@
+{
+  "id": "Skittyblock/LiveSafari",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Skittyblock/LiveSafari",
+      "owner": "Skittyblock",
+      "description": "Turn MobileSafari's icon into a real compass",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 19,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-11-04T18:51:34Z",
+      "created_at": "2019-07-21T21:54:03Z",
+      "default_branch": "master",
+      "size_kb": 68,
+      "topics": [
+        "cydia",
+        "ios",
+        "ios-tweak",
+        "logos",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "85b93ab980e50e5bede45449f8f3ad8f4631bc40",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 105,
+      "Header": 31
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.skitty.livesafari"
+      ],
+      "theos_targets": [
+        "iphone:clang::7.0"
+      ],
+      "min_ios_from_target": [
+        "7.0"
+      ],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreLocation"
+    ],
+    "hooked_classes": [
+      "SBIcon",
+      "SBSafariIconImageView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "homescreen",
+      "safari",
+      "files_packages"
+    ],
+    "category_scores": {
+      "homescreen": 3,
+      "safari": 2,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "id": "Chenlin8023/LSTimeSeconds-iOS17",
+  "platform": "ios",
+  "curated": {
+    "name": "LSTimeSeconds (iOS 17 fix)",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "Lock screen clock with live seconds for iOS 16/17 poster clocks, plus clock scale/offset; separate rootless and RootHide packages.",
+    "summary_ko": "iOS 16/17 잠금화면 시계에 초 단위 표시, 글자 크기·위치 조절. rootless/RootHide 별도 패키지, 백라이트 상태로 타이머 제어.",
+    "categories": [
+      "lockscreen",
+      "aod"
+    ],
+    "ios_min": "16.0",
+    "ios_max": "17.2.1",
+    "ios_support": [
+      {
+        "range": "16.0.3, 17.2.1",
+        "evidence": "developer_claim",
+        "source": "README/control device-test notes"
+      }
+    ],
+    "rootful": null,
+    "rootless": true,
+    "roothide": true,
+    "package_ids": [
+      "com.sini921.lstimeseconds",
+      "com.sini921.lstimeseconds.roothide"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 16.5 SDK"
+    ],
+    "buildable": "unknown",
+    "notes": "README documents an arm64e PAC issue with clang19/ld64 class metadata crashing the prefs bundle (useful porting note).",
+    "features": [
+      "IOS-LOCKSCREEN-LSTIMESEC-SECONDS-001",
+      "IOS-LOCKSCREEN-LSTIMESEC-SCALE-002",
+      "IOS-AOD-LSTIMESEC-BACKLIGHT-003"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "c0de3e22ebb20b642e97bfa8cbdd1786eb3ba0eb"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Chenlin8023/LSTimeSeconds-iOS17",
+      "owner": "Chenlin8023",
+      "description": "LSTimeSeconds iOS 17 修复版：修复原版在 iOS 17 完全不生效的问题，新增锁屏时钟字号缩放与上下位置调节（RootHide 原生 arm64e）",
+      "language": "Logos",
+      "license": "NOASSERTION",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-06T09:56:28Z",
+      "created_at": "2026-11-01T19:17:19Z",
+      "default_branch": "master",
+      "size_kb": 175,
+      "topics": [
+        "arm64e",
+        "clock",
+        "deb",
+        "ios",
+        "ios17",
+        "jailbreak",
+        "lockscreen",
+        "roothide",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "c0de3e22ebb20b642e97bfa8cbdd1786eb3ba0eb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 1471,
+      "Objective-C": 177,
+      "Header": 10
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.sini921.lstimeseconds",
+        "com.sini921.lstimeseconds.roothide"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64",
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CSProminentDisplayViewController",
+      "CSProminentTimeView",
+      "SBBacklightController",
+      "SBFLockScreenDateView"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 28,
+    "categories_auto": [
+      "lockscreen",
+      "tweak_prefs",
+      "aod",
+      "files_packages"
+    ],
+    "category_scores": {
+      "lockscreen": 6,
+      "aod": 2,
+      "tweak_prefs": 3,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

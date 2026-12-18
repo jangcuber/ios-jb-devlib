@@ -1,0 +1,139 @@
+{
+  "id": "itsAllexB/FilesRoot-iOS12",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "FilesRoot-iOS12",
+    "summary": "Root filesystem location in Files app (GPL, iOS 12)",
+    "summary_ko": "파일 앱에 루트(/) 위치 추가(GPL, iOS 12).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "files_packages",
+      "ipados"
+    ],
+    "notes": "",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "GPL-3.0"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/itsAllexB/FilesRoot-iOS12",
+      "owner": "itsAllexB",
+      "description": "iOS 12 jailbreak tweak: a \"System\" location in the Files app that browses the whole filesystem. Read-only by default, system folders always protected.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-07T03:24:58Z",
+      "created_at": "2026-10-27T16:10:45Z",
+      "default_branch": "main",
+      "size_kb": 899,
+      "topics": [
+        "ios12",
+        "ipad",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "738ed4af059265bcd5a161dab25a36151e0a4f0a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 1092,
+      "Logos": 77,
+      "C": 362,
+      "Header": 140
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.itsallexb.filesroot"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "appex",
+        "application",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.DocumentManagerUICore.Service",
+        "com.apple.DocumentsApp"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreServices",
+      "FileProvider",
+      "ImageIO",
+      "Preferences",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [
+      "FPProvider"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "ipados",
+      "homescreen",
+      "folders",
+      "settings_app",
+      "files_packages",
+      "location_time"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "folders": 1,
+      "settings_app": 1,
+      "files_packages": 1,
+      "ipados": 2,
+      "location_time": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

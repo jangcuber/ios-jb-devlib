@@ -1,0 +1,121 @@
+{
+  "id": "PoomSmart/AppColorClose",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Tints the icon close/delete box in edit mode with the app icon's color (iOS 12+).",
+    "summary_ko": "편집 모드 아이콘 삭제 버튼을 앱 아이콘 색으로 틴트(iOS 12+).",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "categories": [
+      "homescreen",
+      "theming"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "12.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT; small, clean PoomSmart code."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/PoomSmart/AppColorClose",
+      "owner": "PoomSmart",
+      "description": "Close box color based on app icon.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 13,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-18T06:59:02Z",
+      "created_at": "2014-08-17T14:37:16Z",
+      "default_branch": "master",
+      "size_kb": 578,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a475fb6ddf25298468f8d0da720820d434bf9992",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 256
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ps.appcolorclose"
+      ],
+      "theos_targets": [
+        "simulator:clang:latest:12.0 iphone:clang:16.5:15.0 iphone:clang:14.5:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "x86_64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "PSHeader",
+      "SpringBoard",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBIconColorSettings",
+      "SBIconView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "homescreen",
+      "display",
+      "theming"
+    ],
+    "category_scores": {
+      "homescreen": 5,
+      "display": 1,
+      "theming": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

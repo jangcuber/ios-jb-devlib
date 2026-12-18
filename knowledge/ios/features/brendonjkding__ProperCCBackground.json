@@ -1,0 +1,86 @@
+[
+  {
+    "id": "IOS-CONTROLCENTER-PROPERCC-IPADBG-001",
+    "name_ko": "iPad 제어 센터 배경 블러를 모듈 영역으로만 제한",
+    "name_en": "Limit iPad Control Center background blur to the module area",
+    "category": "controlcenter",
+    "subcategories": [
+      "ipados",
+      "theming"
+    ],
+    "keywords": [
+      "아이패드 제어센터 배경",
+      "iPad control center blur",
+      "CCUIModularControlCenterOverlayViewController",
+      "overlayBackgroundView",
+      "CCUIOverlayStatusBarPresentationProvider",
+      "layoutViews",
+      "MTMaterialView materialViewWithRecipe",
+      "제어센터 블러"
+    ],
+    "summary": "iPad only (%ctor checks UIDevice model). -[CCUIOverlayStatusBarPresentationProvider layoutViews] resizes the overlay VC's overlayBackgroundView (MTMaterialView) to the container+header frame with 25pt rounded corners, so the rest of the screen is not blurred. A transparent full-screen UILabel added in -viewDidLoad and shown/hidden in -presentAnimated:/-dismissAnimated: keeps taps outside from reaching apps. Expanded modules (CCUIContentModuleContainerViewController presented) get their own MTMaterialView (+materialViewWithRecipe:configuration:initialWeighting: on iOS 13+, ...options: on iOS 12) inserted behind.",
+    "call_flow": "CC present on iPad -> CCUIOverlayStatusBarPresentationProvider -layoutViews -> resize overlayBackgroundView ; module expand -> CCUIContentModuleContainerViewController -viewWillAppear: -> insert MTMaterialView",
+    "project": "brendonjkding/ProperCCBackground",
+    "commit": "8b2d6b491007e10c1bdbf146d141ac8568967ea0",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-97",
+        "role": "entire tweak"
+      }
+    ],
+    "classes": [
+      "CCUIModularControlCenterOverlayViewController",
+      "CCUIOverlayStatusBarPresentationProvider",
+      "CCUIContentModuleContainerViewController",
+      "MTMaterialView"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-presentAnimated:withCompletionHandler:",
+      "-dismissAnimated:withCompletionHandler:",
+      "-layoutViews",
+      "-viewWillAppear:",
+      "-viewWillDisappear:",
+      "+materialViewWithRecipe:configuration:initialWeighting:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterUI",
+      "MaterialKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "@available(iOS 13) branch with iOS 12 fallback for MTMaterialView factory; Makefile TARGET 7.0 is not meaningful. Upper bound unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall com.brend0n.properccbackgroundipad.",
+    "test_method": "On iPad open CC: only the module panel is blurred.",
+    "known_issues": "Touch-blocker is a UILabel with text '1'; NSLog left in.",
+    "alternatives": [
+      "IOS-CONTROLCENTER-MAGMAEVO-BACKGROUND-003"
+    ],
+    "comparison": "Narrow, iPad-specific; MagmaEvo recolors instead of resizing.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

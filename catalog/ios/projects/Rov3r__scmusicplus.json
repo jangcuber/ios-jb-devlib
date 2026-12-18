@@ -1,0 +1,124 @@
+{
+  "id": "Rov3r/scmusicplus",
+  "platform": "ios",
+  "curated": {
+    "name": "scmusicplus",
+    "tier": "reference-only",
+    "reuse_value": 1,
+    "summary": "SoundCloud app: removes ads/promoted playlists/upsell buttons (isMonetizable NO, shouldUpsell NO).",
+    "summary_ko": "SoundCloud 앱 광고·프로모션·업셀 버튼 제거.",
+    "categories": [
+      "app_tweaks_social",
+      "audio_media"
+    ],
+    "notes": "Policy note: ad/upsell removal in a third-party streaming app (no paid-tier unlock seen in Tweak.x 1-78, but monetization flags are altered). Kept reference-only, no feature records.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Rov3r/scmusicplus",
+      "owner": "Rov3r",
+      "description": "Enhance your iOS SoundCloud experience",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 228,
+      "forks": 187,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-11T16:18:34Z",
+      "created_at": "2022-09-30T21:06:20Z",
+      "default_branch": "main",
+      "size_kb": 46,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "606f487591824c3458d3b80a23a0f3134897034e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 79
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.rov3r.scmusicplus"
+      ],
+      "theos_targets": [
+        "iphone:clang:15.5:15.0 iphone:clang:14.2:7.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "15.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7",
+        "armv7s"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.soundcloud.TouchApp"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AdPlayQueueManager",
+      "PlayQueueTrack",
+      "SoundCloudPatchedSwiftClassNameAudioAdPlayerEventController",
+      "SoundCloudPatchedSwiftClassNamePlayQueueItemTrackEntity",
+      "SoundCloudPatchedSwiftClassNameUpsellManager",
+      "SoundCloudPatchedSwiftClassNameUserFeaturesService"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 14,
+    "categories_auto": [
+      "audio_media",
+      "homescreen",
+      "actions_automation",
+      "files_packages",
+      "system_utility"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "audio_media": 2,
+      "files_packages": 1,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

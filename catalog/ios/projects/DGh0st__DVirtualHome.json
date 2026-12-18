@@ -1,0 +1,136 @@
+{
+  "id": "DGh0st/DVirtualHome",
+  "platform": "ios",
+  "curated": {
+    "name": "DVirtualHome",
+    "summary": "Touch ID as virtual home button with configurable gestures and actions.",
+    "summary_ko": "Touch ID 센서를 가상 홈버튼으로(탭/더블/길게) + 동작 디스패처. 라이선스 없음.",
+    "tier": "reference-only",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "10.0",
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "com.dgh0st.dvirtualhome"
+    ],
+    "categories": [
+      "hardware_buttons",
+      "actions_automation",
+      "haptics"
+    ],
+    "features": [
+      "IOS-HWBTN-DVIRTUALHOME-TOUCHID-001",
+      "IOS-ACTIONS-DVIRTUALHOME-PERFORMACTION-002"
+    ],
+    "notes": "No LICENSE file.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/DGh0st/DVirtualHome",
+      "owner": "DGh0st",
+      "description": "My attempt at making VirtualHome on iOS 10.",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 26,
+      "forks": 15,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-02-27T01:58:32Z",
+      "created_at": "2017-02-06T00:46:47Z",
+      "default_branch": "master",
+      "size_kb": 65,
+      "topics": [
+        "cydia-tweak",
+        "ios",
+        "jailbreak",
+        "logos",
+        "mobilesubstrate",
+        "objective-c",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "feacb38268e7b888b7c6867761c48b10e926f925",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 522,
+      "Header": 243,
+      "Objective-C": 50
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.dgh0st.dvirtualhome"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "MessageUI",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBDashBoardViewController",
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonGestureRecognizerConfiguration",
+      "SBReachabilityManager",
+      "SpringBoard",
+      "_SBTransientOverlayPresentedEntity"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 20,
+    "categories_auto": [
+      "hardware_buttons",
+      "springboard",
+      "lockscreen",
+      "gestures"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "lockscreen": 2,
+      "gestures": 2,
+      "hardware_buttons": 4
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "dayanch96/ShowMyTouches",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-DISPLAY-SHOWMYTOUCHES-INDICATOR-001"
+    ],
+    "categories": [
+      "display",
+      "animations"
+    ],
+    "ios_min": "14.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "14.0-?",
+        "evidence": "source_analysis",
+        "source": "Makefile TARGET 16.5:14.0; README claims rootful/rootless/roothide."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": true,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "com.dvntm.showmytouches"
+    ],
+    "archs": [],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "ShowMyTouches",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "maintenance": "active (last push 2026-10)",
+    "code_quality": "high",
+    "summary": "Touch indicators with record-only mode and effects. No license.",
+    "summary_ko": "터치 표시(화면 녹화 중에만 옵션, 효과). 라이선스 없음 → 참고 전용.",
+    "related": [
+      "p-x9/ShowTouch"
+    ],
+    "alternatives": [
+      "p-x9/ShowTouch"
+    ],
+    "notes": "",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/dayanch96/ShowMyTouches",
+      "owner": "dayanch96",
+      "description": "The tweak that displays visual indicators for touch interactions on the screen.",
+      "language": "Objective-C",
+      "license": "NONE",
+      "stars": 112,
+      "forks": 16,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-28T23:17:43Z",
+      "created_at": "2024-07-14T04:35:27Z",
+      "default_branch": "main",
+      "size_kb": 7584,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "aaaae9fbc6ef610a497894dabe6c0cfad9a9ba45",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 38,
+      "Objective-C": 1811,
+      "Header": 224
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.dvntm.showmytouches"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "PhotosUI",
+      "Preferences",
+      "Private",
+      "QuartzCore",
+      "SMTTouchSettings",
+      "SMTUserDefaults",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "UIApplication"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "keyboard",
+      "display",
+      "animations",
+      "springboard",
+      "actions_automation",
+      "theming"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "actions_automation": 1,
+      "keyboard": 2,
+      "display": 2,
+      "animations": 2,
+      "theming": 1,
+      "photos": 1,
+      "settings_app": 1,
+      "tweak_prefs": 1,
+      "system_utility": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

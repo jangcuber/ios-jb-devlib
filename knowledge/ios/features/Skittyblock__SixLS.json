@@ -1,0 +1,319 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-SIXLS-SLIDER-001",
+    "name_ko": "iOS 6 스타일 잠금화면 + '밀어서 잠금해제' 슬라이더 (시스템 잠금해제 요청)",
+    "name_en": "iOS 6 style lock screen with slide-to-unlock that requests a normal system unlock",
+    "category": "lockscreen",
+    "subcategories": [
+      "gestures",
+      "theming"
+    ],
+    "keywords": [
+      "밀어서 잠금해제",
+      "iOS 6 잠금화면",
+      "slide to unlock",
+      "_UIGlintyStringView",
+      "lockScreenViewControllerRequestsUnlock",
+      "CSMainPageContentViewController",
+      "SBCoverSheetScreenEdgePanGestureRecognizer",
+      "retro lock screen"
+    ],
+    "summary": "A Swift LockScreenView is added to CSMainPageContentViewController -viewDidLoad (constraints to full size, %property sixView) and shown only while locked. GlintySlider = UISlider with track/thumb images + private _UIGlintyStringView shimmer text (alpha fades with slider value). Completing the slide calls SixLSManager -unlock -> [SBLockScreenManager sharedInstance] -lockScreenViewControllerRequestsUnlock (passcode still requested by SpringBoard). Native swipe-up is disabled via SBCoverSheetScreenEdgePanGestureRecognizer -isEnabled NO and SBCoverSheetSlidingViewController -_handleDismissGesture:; optional disableHome blocks home-button dismissal until slid (unlockAllowed flag).",
+    "call_flow": "CSMainPageContentViewController -viewDidLoad -> LockScreenView; slider == 1 -> SixLSManager unlock -> SBLockScreenManager -lockScreenViewControllerRequestsUnlock (hooked: unlockAllowed=YES, unlock sound) -> passcode UI",
+    "project": "Skittyblock/SixLS",
+    "commit": "674562e132beaba474efd5f82acef5e16afa6696",
+    "files": [
+      {
+        "path": "tweak/Tweak.x",
+        "lines": "93-136",
+        "role": "inject view"
+      },
+      {
+        "path": "tweak/Tweak.x",
+        "lines": "197-227",
+        "role": "passcode/unlock hooks"
+      },
+      {
+        "path": "tweak/Tweak.x",
+        "lines": "305-350",
+        "role": "sliding VC presentation gating"
+      },
+      {
+        "path": "tweak/Tweak.x",
+        "lines": "511-537",
+        "role": "disable native swipe"
+      },
+      {
+        "path": "tweak/Tweak.x",
+        "lines": "554-582",
+        "role": "%ctor class-name swap"
+      },
+      {
+        "path": "tweak/GlintySlider.swift",
+        "lines": "11-123",
+        "role": "slider"
+      },
+      {
+        "path": "tweak/LockScreenView.swift",
+        "lines": "319-335",
+        "role": "slider delegate"
+      },
+      {
+        "path": "tweak/SixLSManager.m",
+        "lines": "20-22",
+        "role": "unlock request"
+      }
+    ],
+    "classes": [
+      "CSMainPageContentViewController",
+      "SBLockScreenManager",
+      "CSPasscodeViewController",
+      "SBCoverSheetScreenEdgePanGestureRecognizer",
+      "SBCoverSheetSlidingViewController",
+      "_UIGlintyStringView"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-lockScreenViewControllerRequestsUnlock",
+      "-isEnabled",
+      "-_handleDismissGesture:",
+      "-setPresented:animated:withCompletion:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "UserNotificationsKit",
+      "AudioToolbox",
+      "Swift"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Settings dict; Darwin xyz.skitty.sixls.prefschanged; com.apple.iokit.hid.displayStatus sets isLocked.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "notes": "control firmware (>= 11.0) (+ libswift for <12.2). %ctor swaps SBDashBoard*/CS* class names for < 13 vs >= 13. Notched group for Face ID glyphs.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "org.swift.libswift (iOS < 12.2)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; Swift + Logos hybrid. Bundled iOS 6 artwork/sounds in layout are Apple-derived assets.",
+    "reuse_value": 4,
+    "disable_method": "Toggle 'enabled' (views hidden, hooks fall through); uninstall.",
+    "test_method": "Lock, slide the knob fully: passcode/Face ID proceeds normally; partial slide snaps back.",
+    "known_issues": "Pre-iOS 16 cover sheet only (no CSProminent* hooks).",
+    "alternatives": [
+      "IOS-LOCKSCREEN-DIARY-SLIDEUNLOCK-002"
+    ],
+    "comparison": "SixLS triggers SpringBoard's own unlock request (auth stays with the system); Diary also slides to unlock but on a Windows-10 overlay; both keep passcode verification in SpringBoard.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO_MEDIA-SIXLS-SOUNDS-002",
+    "name_ko": "잠금·잠금해제·충전 연결 사운드 교체",
+    "name_en": "Replace lock / unlock / charger-connected sounds",
+    "category": "audio_media",
+    "subcategories": [
+      "lockscreen",
+      "battery_charging"
+    ],
+    "keywords": [
+      "잠금 소리 변경",
+      "충전 소리 변경",
+      "lock sound",
+      "charging chime",
+      "_playLockSound",
+      "playChargingChimeIfAppropriate",
+      "playConnectedToPowerSoundIfNecessary",
+      "AudioServicesPlaySystemSound"
+    ],
+    "summary": "SBSleepWakeHardwareButtonInteraction -_playLockSound plays a custom .caf instead of %orig; SBUIController -playConnectedToPowerSoundIfNecessary (iOS 10-12) / -playChargingChimeIfAppropriate (13-14, checks -_powerSourceWantsToPlayChime) replace the chime; unlock sound on SBCoverSheetPrimarySlidingViewController -viewWillDisappear: and SBLockScreenManager -lockScreenViewControllerRequestsUnlock. Files resolved via ROOT_PATH_NS (rootless-aware macro).",
+    "call_flow": "side button lock -> SBSleepWakeHardwareButtonInteraction -_playLockSound -> AudioServicesCreateSystemSoundID + PlaySystemSound",
+    "project": "Skittyblock/SixLS",
+    "commit": "674562e132beaba474efd5f82acef5e16afa6696",
+    "files": [
+      {
+        "path": "tweak/Tweak.x",
+        "lines": "137-195",
+        "role": "sound hooks"
+      }
+    ],
+    "classes": [
+      "SBSleepWakeHardwareButtonInteraction",
+      "SBUIController",
+      "SBCoverSheetPrimarySlidingViewController"
+    ],
+    "methods": [
+      "-_playLockSound",
+      "-playConnectedToPowerSoundIfNecessary",
+      "-playChargingChimeIfAppropriate",
+      "-_powerSourceWantsToPlayChime",
+      "-viewWillDisappear:"
+    ],
+    "functions": [
+      "AudioServicesCreateSystemSoundID",
+      "AudioServicesPlaySystemSound"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "UserNotificationsKit",
+      "AudioToolbox",
+      "Swift"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Settings dict; Darwin xyz.skitty.sixls.prefschanged; com.apple.iokit.hid.displayStatus sets isLocked.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "notes": "control firmware (>= 11.0) (+ libswift for <12.2). %ctor swaps SBDashBoard*/CS* class names for < 13 vs >= 13. Notched group for Face ID glyphs.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "org.swift.libswift (iOS < 12.2)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; Swift + Logos hybrid. Bundled iOS 6 artwork/sounds in layout are Apple-derived assets.",
+    "reuse_value": 4,
+    "disable_method": "Toggle 'enabled' (views hidden, hooks fall through); uninstall.",
+    "test_method": "Enable lock sound, press side button; plug in charger.",
+    "known_issues": "AudioServicesDisposeSystemSoundID(0) before create is a no-op; sound IDs leak per play.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-NOTIFICATIONS-SIXLS-LISTMIRROR-003",
+    "name_ko": "잠금화면 알림 목록을 커스텀 뷰로 미러링",
+    "name_en": "Mirror lock screen notification requests into a custom view",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "커스텀 알림 목록",
+      "잠금화면 알림 표시",
+      "custom notification list",
+      "NCNotificationMasterList insertNotificationRequest:",
+      "incomingSectionList",
+      "allNotificationRequests",
+      "executeAction:forNotificationRequest:",
+      "defaultAction actionRunner"
+    ],
+    "summary": "NCNotificationMasterList (NCNotificationPriorityList < 13) -insertNotificationRequest: hands its incomingSectionList (NCNotificationStructuredSectionList) to the Swift view, which reads allNotificationRequests to render one alert or a table. NCNotificationDispatcher -destination:executeAction:forNotificationRequest:requestAuthentication:withParameters:completion: removes acted-on requests. Opening uses request.defaultAction.actionRunner -executeAction:fromOrigin:(endpoint:)withParameters:completion:.",
+    "call_flow": "NCNotificationMasterList -insertNotificationRequest: -> sixView.notificationList -> allNotificationRequests -> table; slide on cell -> unlockAllowed -> SixLSManager openNotification:",
+    "project": "Skittyblock/SixLS",
+    "commit": "674562e132beaba474efd5f82acef5e16afa6696",
+    "files": [
+      {
+        "path": "tweak/Tweak.x",
+        "lines": "352-421",
+        "role": "list hooks"
+      },
+      {
+        "path": "tweak/LockScreenView.swift",
+        "lines": "25-60",
+        "role": "list binding"
+      },
+      {
+        "path": "tweak/LockScreenView.swift",
+        "lines": "290-317",
+        "role": "reload/remove"
+      },
+      {
+        "path": "tweak/SixLSManager.m",
+        "lines": "24-30",
+        "role": "open notification"
+      }
+    ],
+    "classes": [
+      "NCNotificationMasterList",
+      "NCNotificationStructuredSectionList",
+      "NCNotificationDispatcher",
+      "NCNotificationRequest",
+      "NCNotificationStructuredListViewController"
+    ],
+    "methods": [
+      "-insertNotificationRequest:",
+      "-incomingSectionList",
+      "-allNotificationRequests",
+      "-destination:executeAction:forNotificationRequest:requestAuthentication:withParameters:completion:",
+      "-executeAction:fromOrigin:endpoint:withParameters:completion:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "UserNotificationsKit",
+      "AudioToolbox",
+      "Swift"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Settings dict; Darwin xyz.skitty.sixls.prefschanged; com.apple.iokit.hid.displayStatus sets isLocked.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "notes": "control firmware (>= 11.0) (+ libswift for <12.2). %ctor swaps SBDashBoard*/CS* class names for < 13 vs >= 13. Notched group for Face ID glyphs.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "org.swift.libswift (iOS < 12.2)"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; Swift + Logos hybrid. Bundled iOS 6 artwork/sounds in layout are Apple-derived assets.",
+    "reuse_value": 3,
+    "disable_method": "Toggle 'enabled' (views hidden, hooks fall through); uninstall.",
+    "test_method": "Receive two notifications while locked: classic table appears; act on one and it is removed.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-LOCKSCREEN-DIARY-WIN10-001",
+      "IOS-NOTIFICATIONS-AXON16-GROUPING-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,166 @@
+{
+  "id": "kissalexandra/Kayoko",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-SYSUTIL-KAYOKO-CLIPHISTORY-001"
+    ],
+    "categories": [
+      "system_utility",
+      "keyboard",
+      "springboard"
+    ],
+    "ios_min": "14.0",
+    "ios_max": "15.x",
+    "ios_support": [
+      {
+        "range": "14.0-15.x",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 14.0), firmware (<< 16); TARGET 14.4:14.0; README iOS/iPadOS 14-15 (iPad partial)."
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy"
+    ],
+    "package_ids": [
+      "codes.aurora.kayoko"
+    ],
+    "archs": [],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "Kayoko",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "archived (last push 2025-04; iOS 14-15)",
+    "code_quality": "high",
+    "summary": "Clipboard history manager: pasteboard-notify daemon, SpringBoard overlay, keyboard prediction-bar actions, libSandy. GPL-3.0.",
+    "summary_ko": "클립보드 기록 관리자: 데몬 감시, SpringBoard 오버레이, 키보드 예측바 버튼. GPL-3.0.",
+    "risk": "Stores clipboard history on disk.",
+    "related": [
+      "muzikeji/keyboardX"
+    ],
+    "alternatives": [],
+    "notes": "muzikeji/keyboardX embeds Kayoko (GPL) code.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/kissalexandra/Kayoko",
+      "owner": "kissalexandra",
+      "description": "Clipboard manager for iOS.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 160,
+      "forks": 44,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2025-04-08T11:48:51Z",
+      "created_at": "2022-10-20T20:23:06Z",
+      "default_branch": "main",
+      "size_kb": 4810,
+      "topics": [
+        "clipboard-manager",
+        "ios",
+        "jailbreak-tweak",
+        "keyboard",
+        "objective-c"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "COPYING": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "74534d9af63b565d0a574e323fb4ed2d4235460d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 475,
+      "Objective-C": 2153
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "codes.aurora.kayoko"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "Sandy",
+        "com.opa334.libsandy",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "WebKit"
+    ],
+    "hooked_classes": [
+      "UIKeyboardAutocorrectionController",
+      "UIKeyboardImpl",
+      "UIKeyboardLayoutStar",
+      "UIPredictionViewController",
+      "UIStatusBarWindow",
+      "UISystemKeyboardDockController"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "keyboard",
+      "ipados",
+      "dock",
+      "statusbar",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "dock": 2,
+      "statusbar": 2,
+      "keyboard": 8,
+      "ipados": 3,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

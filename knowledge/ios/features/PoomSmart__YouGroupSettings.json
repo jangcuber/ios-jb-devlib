@@ -1,0 +1,82 @@
+[
+  {
+    "project": "PoomSmart/YouGroupSettings",
+    "commit": "4697fb3e277303e0d611362982d9ddaea0424485",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 11.0); Makefile TARGET latest:11.0 (rootful) / 15.0 (rootless, roothide). Depends on YouTube app version (private YT classes), not iOS.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": true
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "YouTube app (private classes)"
+    ],
+    "target_processes": [
+      "com.google.ios.youtube"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: template code intended to be copied into YouTube tweaks.",
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "id": "IOS-APPTWEAK-YOUGROUP-GROUP-001",
+    "name_ko": "호스트 앱 설정에 '트윅' 그룹 추가해 여러 트윅 설정 모으기",
+    "name_en": "Add a shared 'Tweaks' group to a host app's grouped settings",
+    "category": "app_tweaks_social",
+    "subcategories": [
+      "app_settings",
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "settings group",
+      "설정 그룹",
+      "트윅 모음",
+      "YTAppSettingsGroupPresentationData",
+      "orderedGroups",
+      "YTSettingsGroupData",
+      "orderedCategoriesForGroupType:",
+      "titleForSettingGroupType:",
+      "YTIIcon"
+    ],
+    "summary": "For YouTube's grouped settings UI, +[YTAppSettingsGroupPresentationData orderedGroups] gets a new YTSettingsGroupData initWithGroupType:'psyt' at index 0; -titleForSettingGroupType: returns a localized 'Tweaks' title and -orderedCategoriesForGroupType: returns a %new class-level mutable registry (+tweaks) of known tweak category ids (YouPiP 200, RYD 1080, etc.), which other tweaks can append to. -[YTSettingsViewController setSectionItems:forCategory:title:icon:...] supplies a default settings icon for registered tweaks without one.",
+    "call_flow": "YouTube settings -> orderedGroups (+Tweaks group) -> orderedCategoriesForGroupType:'psyt' -> [YTSettingsGroupData tweaks] -> each tweak's section via updateSectionForCategory:",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-101",
+        "role": "group injection + registry"
+      }
+    ],
+    "classes": [
+      "YTAppSettingsGroupPresentationData",
+      "YTSettingsGroupData",
+      "YTSettingsViewController",
+      "YTIIcon"
+    ],
+    "methods": [
+      "+orderedGroups",
+      "-initWithGroupType:",
+      "+tweaks",
+      "-titleForSettingGroupType:",
+      "-orderedCategoriesForGroupType:",
+      "-setSectionItems:forCategory:title:icon:titleDescription:headerHidden:"
+    ],
+    "prefs": "none (UI aggregator)",
+    "disable_method": "Uninstall com.ps.yougroupsettings (tweaks fall back to inline sections).",
+    "test_method": "With YTSettingsExamples-based tweaks installed, YouTube Settings shows a 'Tweaks' group listing each tweak.",
+    "known_issues": "Category ids are hard-coded; a new tweak must add itself to +tweaks.",
+    "reuse_value": 4,
+    "functions": [],
+    "alternatives": []
+  }
+]

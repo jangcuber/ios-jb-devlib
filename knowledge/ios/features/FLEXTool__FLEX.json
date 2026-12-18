@@ -1,0 +1,593 @@
+[
+  {
+    "id": "IOS-DEBUG-FLEX-ACTIVATE-001",
+    "name_ko": "FLEX 탐색기 활성화: 오버레이 UIWindow와 toggleExplorer",
+    "name_en": "FLEX runtime explorer activation (FLEXManager toggleExplorer + overlay FLEXWindow)",
+    "category": "debugging",
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "keywords": [
+      "FLEX",
+      "FLEXManager",
+      "toggleExplorer",
+      "showExplorer",
+      "FLEXWindow",
+      "런타임 디버깅",
+      "인앱 디버거",
+      "in-app debugger",
+      "오버레이 윈도우",
+      "UIWindowLevelAlert",
+      "_canAffectStatusBarAppearance"
+    ],
+    "summary": "[FLEXManager sharedManager] lazily creates a FLEXWindow (windowLevel UIWindowLevelAlert-1) rooted at FLEXExplorerViewController; showExplorer unhides it and attaches the key window's windowScene (iOS 13+). FLEXWindow passes touches through unless the explorer wants them (pointInside -> eventDelegate shouldHandleTouchAtPoint:) and, in +initialize, adds private _canAffectStatusBarAppearance/_canBecomeKeyWindow implementations (obfuscated selector strings) so the overlay doesn't steal status bar/key-window behaviour. A loader tweak just calls toggleExplorer from a gesture (e.g. status bar long-press).",
+    "call_flow": "gesture in loader tweak -> [[FLEXManager sharedManager] toggleExplorer] -> explorerWindow (FLEXWindow) -> windowScene = appKeyWindow.windowScene -> hidden = NO -> FLEXExplorerViewController toolbar",
+    "project": "FLEXTool/FLEX",
+    "commit": "dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff",
+    "files": [
+      {
+        "path": "Classes/Manager/FLEXManager.m",
+        "lines": "33-140",
+        "role": "shared manager, window, show/hide/toggle"
+      },
+      {
+        "path": "Classes/ExplorerInterface/FLEXWindow.m",
+        "lines": "1-67",
+        "role": "overlay window + private selector additions"
+      },
+      {
+        "path": "Classes/Manager/FLEXManager.h",
+        "lines": "1-55",
+        "role": "public API"
+      }
+    ],
+    "classes": [
+      "FLEXManager",
+      "FLEXWindow",
+      "FLEXExplorerViewController",
+      "UIWindow"
+    ],
+    "methods": [
+      "+sharedManager",
+      "-toggleExplorer",
+      "-showExplorer",
+      "-hideExplorer",
+      "-showExplorerFromScene:",
+      "-presentObjectExplorer:completion:",
+      "-_canAffectStatusBarAppearance"
+    ],
+    "functions": [
+      "class_addMethod"
+    ],
+    "frameworks": [
+      "UIKit",
+      "Foundation"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "the app/SpringBoard FLEX is loaded into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Package.swift platforms .iOS(.v12) for newest Swift tools (v11/v10 for older tools). FLEX is an embeddable library, not a tweak; jailbreak loaders (FLEXing, FLEXall — other groups) inject it.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "FLEX.framework / libFLEX (embedded or injected via a loader tweak)"
+    ],
+    "license": "LicenseRef-FLEX-BSD-3-Clause-NoAppStore",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-3-Clause text plus an extra clause forbidding inclusion in App Store apps (private APIs). Fine for personal jailbreak tweaks/loaders with notice retained. Some subcomponents carry their own licenses (PonyDebugger LICENSE, SSKeychain, LLVM).",
+    "reuse_value": 5,
+    "disable_method": "hideExplorer; uninstall the loader tweak.",
+    "test_method": "Embed FLEX in a test app or use a loader in SpringBoard; call toggleExplorer.",
+    "known_issues": "Must be used on the main thread (asserted). Window level below alerts by design.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEBUG-FLEX-VIEWPICK-002",
+    "name_ko": "탭 위치의 뷰 계층 선택 (숨김/비활성 뷰 포함)",
+    "name_en": "Select views under a tap point across windows (FLEX view picker)",
+    "category": "debugging",
+    "subcategories": [
+      "app_dev"
+    ],
+    "keywords": [
+      "viewsAtPoint",
+      "recursiveSubviewsAtPoint",
+      "hitTest",
+      "뷰 선택",
+      "view hierarchy",
+      "어떤 클래스인지 찾기",
+      "find view class to hook",
+      "FLEXExplorerViewController"
+    ],
+    "summary": "In select mode FLEXExplorerViewController converts the tap into window coordinates, finds the topmost window whose hitTest: is non-nil, then recursively collects subviews whose frame contains the point (optionally skipping hidden views) — not using hitTest so views with userInteractionEnabled=NO are still selectable. The list feeds the hierarchy/object explorer to identify classes worth hooking.",
+    "call_flow": "tap in select mode -> viewsAtPoint:skipHiddenViews: -> windows hitTest -> recursiveSubviewsAtPoint:inView:skipHiddenViews: -> selectedView -> object explorer",
+    "project": "FLEXTool/FLEX",
+    "commit": "dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff",
+    "files": [
+      {
+        "path": "Classes/ExplorerInterface/FLEXExplorerViewController.m",
+        "lines": "715-882",
+        "role": "selection logic"
+      }
+    ],
+    "classes": [
+      "FLEXExplorerViewController",
+      "UIView",
+      "UIWindow"
+    ],
+    "methods": [
+      "-viewsAtPoint:skipHiddenViews:",
+      "-recursiveSubviewsAtPoint:inView:skipHiddenViews:",
+      "-hitTest:withEvent:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "the app/SpringBoard FLEX is loaded into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Package.swift platforms .iOS(.v12) for newest Swift tools (v11/v10 for older tools). FLEX is an embeddable library, not a tweak; jailbreak loaders (FLEXing, FLEXall — other groups) inject it.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "FLEX.framework / libFLEX (embedded or injected via a loader tweak)"
+    ],
+    "license": "LicenseRef-FLEX-BSD-3-Clause-NoAppStore",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-3-Clause text plus an extra clause forbidding inclusion in App Store apps (private APIs). Fine for personal jailbreak tweaks/loaders with notice retained. Some subcomponents carry their own licenses (PonyDebugger LICENSE, SSKeychain, LLVM).",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Select an icon on SpringBoard via a FLEX loader; inspect class (e.g. SBIconView).",
+    "known_issues": "Large hierarchies are slow.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEBUG-FLEX-HEAP-003",
+    "name_ko": "힙의 살아있는 객체 열거 (malloc zone 순회)",
+    "name_en": "Enumerate live Objective-C objects on the heap via malloc zone introspection",
+    "category": "debugging",
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "keywords": [
+      "FLEXHeapEnumerator",
+      "malloc_get_all_zones",
+      "enumerateLiveObjectsUsingBlock",
+      "live objects",
+      "인스턴스 찾기",
+      "objc_debug_isa_class_mask",
+      "heap snapshot",
+      "instancesOfClassWithName"
+    ],
+    "summary": "enumerateLiveObjectsUsingBlock: snapshots registered classes into a CFSet, calls malloc_get_all_zones(TASK_NULL, reader,...) and for each zone force_locks it and runs introspect->enumerator(MALLOC_PTR_IN_USE_RANGE_TYPE); range_callback masks the isa with objc_debug_isa_class_mask (arm64 non-pointer isa) and reports ranges whose class is in the set. Zone lock validity is checked with FLEXPointerIsReadable; the callback unlocks the zone while user code runs. Used for 'instances of class X' and 'objects referencing Y'.",
+    "call_flow": "FLEXHeapEnumerator +instancesOfClassWithName: -> updateRegisteredClasses -> malloc_get_all_zones -> zone->introspect->enumerator -> range_callback (isa & mask in registeredClasses) -> block",
+    "project": "FLEXTool/FLEX",
+    "commit": "dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff",
+    "files": [
+      {
+        "path": "Classes/Utility/FLEXHeapEnumerator.m",
+        "lines": "18-238",
+        "role": "zone enumeration"
+      }
+    ],
+    "classes": [
+      "FLEXHeapEnumerator",
+      "FLEXObjectRef"
+    ],
+    "methods": [
+      "+enumerateLiveObjectsUsingBlock:",
+      "+instancesOfClassWithName:retained:",
+      "+objectsWithReferencesToObject:retained:",
+      "+generateHeapSnapshot"
+    ],
+    "functions": [
+      "malloc_get_all_zones",
+      "objc_debug_isa_class_mask",
+      "malloc_size",
+      "objc_copyClassList"
+    ],
+    "frameworks": [
+      "UIKit",
+      "Foundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "the app/SpringBoard FLEX is loaded into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Package.swift platforms .iOS(.v12) for newest Swift tools (v11/v10 for older tools). FLEX is an embeddable library, not a tweak; jailbreak loaders (FLEXing, FLEXall — other groups) inject it.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "FLEX.framework / libFLEX (embedded or injected via a loader tweak)"
+    ],
+    "license": "LicenseRef-FLEX-BSD-3-Clause-NoAppStore",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-3-Clause text plus an extra clause forbidding inclusion in App Store apps (private APIs). Fine for personal jailbreak tweaks/loaders with notice retained. Some subcomponents carry their own licenses (PonyDebugger LICENSE, SSKeychain, LLVM).",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Find all SBIconView instances from a SpringBoard loader.",
+    "known_issues": "Can crash on exotic zones; racing allocations; heavy on large heaps.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEBUG-FLEX-NETWORK-004",
+    "name_ko": "NSURLSession/NSURLConnection 네트워크 요청 기록 (델리게이트 스위즐링)",
+    "name_en": "Network request recording by swizzling NSURLSession/NSURLConnection delegates",
+    "category": "debugging",
+    "subcategories": [
+      "connectivity"
+    ],
+    "keywords": [
+      "FLEXNetworkObserver",
+      "injectIntoAllNSURLThings",
+      "NSURLSession delegate swizzle",
+      "네트워크 로그",
+      "network inspector",
+      "resume swizzle",
+      "class_replaceMethod",
+      "objc_copyClassList"
+    ],
+    "summary": "When enabled, FLEXNetworkObserver walks objc_copyClassList (skipping metaclasses, iterating method lists to avoid +initialize) and for every class implementing NSURLConnection/NSURLSession delegate selectors injects block IMPs that record request/response/data then forward to the original (sniffWithoutDuplicationForObject guards superclass double-calls). It also swizzles -[NSURLSessionTask resume] (incl. AFNetworking af_resume variants), NSURLConnection cancel and the async/sync class send methods, plus websocket tasks; FLEXNetworkRecorder stores transactions.",
+    "call_flow": "FLEXNetworkObserver setEnabled:YES -> injectIntoAllNSURLThings -> injectIntoDelegateClass: (class_replaceMethod with imp_implementationWithBlock) -> delegate callback -> FLEXNetworkRecorder -> original IMP",
+    "project": "FLEXTool/FLEX",
+    "commit": "dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff",
+    "files": [
+      {
+        "path": "Classes/Network/PonyDebugger/FLEXNetworkObserver.m",
+        "lines": "98-220",
+        "role": "enable + sniff guard + replace helper"
+      },
+      {
+        "path": "Classes/Network/PonyDebugger/FLEXNetworkObserver.m",
+        "lines": "468-720",
+        "role": "class scan + resume/cancel swizzles"
+      }
+    ],
+    "classes": [
+      "FLEXNetworkObserver",
+      "NSURLSessionTask",
+      "NSURLConnection",
+      "FLEXNetworkRecorder"
+    ],
+    "methods": [
+      "+setEnabled:",
+      "+injectIntoAllNSURLThings",
+      "+injectIntoDelegateClass:",
+      "-resume",
+      "+swizzleResumeSelector:forClass:"
+    ],
+    "functions": [
+      "objc_copyClassList",
+      "class_replaceMethod",
+      "imp_implementationWithBlock",
+      "class_addMethod"
+    ],
+    "frameworks": [
+      "UIKit",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "the app/SpringBoard FLEX is loaded into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Package.swift platforms .iOS(.v12) for newest Swift tools (v11/v10 for older tools). FLEX is an embeddable library, not a tweak; jailbreak loaders (FLEXing, FLEXall — other groups) inject it.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "FLEX.framework / libFLEX (embedded or injected via a loader tweak)"
+    ],
+    "license": "LicenseRef-FLEX-BSD-3-Clause-NoAppStore",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-3-Clause text plus an extra clause forbidding inclusion in App Store apps (private APIs). Fine for personal jailbreak tweaks/loaders with notice retained. Some subcomponents carry their own licenses (PonyDebugger LICENSE, SSKeychain, LLVM).",
+    "reuse_value": 3,
+    "disable_method": "FLEXNetworkObserver setEnabled:NO (hooks stay installed but stop recording).",
+    "test_method": "Enable network debugging in FLEX settings, load a page in the target app.",
+    "known_issues": "Installs swizzles process-wide once; only for debugging your own apps/device. Subcomponent license: PonyDebugger LICENSE in that folder.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEBUG-FLEX-OSLOG-005",
+    "name_ko": "앱 내부에서 os_log 시스템 로그 스트리밍 (LoggingSupport SPI)",
+    "name_en": "In-process os_log streaming via LoggingSupport os_activity_stream SPI",
+    "category": "debugging",
+    "subcategories": [],
+    "keywords": [
+      "FLEXOSLogController",
+      "os_activity_stream_for_pid",
+      "LoggingSupport",
+      "시스템 로그 보기",
+      "os_log viewer",
+      "NSLog 보기",
+      "in-app console",
+      "dlsym"
+    ],
+    "summary": "lookupSPICalls dlopens /System/Library/PrivateFrameworks/LoggingSupport.framework and dlsyms os_activity_stream_for_pid/resume/cancel/set_event_handler and os_log_copy_formatted_message. startMonitoring creates a stream for the current pid with OS_ACTIVITY_STREAM_HISTORICAL|PROCESS_ONLY and converts entries to FLEXSystemLogMessage for the log viewer (ASL controller used before iOS 10).",
+    "call_flow": "FLEXSystemLogViewController -> FLEXOSLogController startMonitoring -> dlsym SPI -> os_activity_stream_for_pid(pid, flags, block) -> resume -> handleStreamEntry -> UI",
+    "project": "FLEXTool/FLEX",
+    "commit": "dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff",
+    "files": [
+      {
+        "path": "Classes/GlobalStateExplorers/SystemLog/FLEXOSLogController.m",
+        "lines": "1-160",
+        "role": "SPI lookup + stream"
+      },
+      {
+        "path": "Classes/GlobalStateExplorers/SystemLog/ActivityStreamAPI.h",
+        "lines": "1-80",
+        "role": "SPI declarations"
+      }
+    ],
+    "classes": [
+      "FLEXOSLogController",
+      "FLEXSystemLogMessage"
+    ],
+    "methods": [
+      "-startMonitoring",
+      "-lookupSPICalls"
+    ],
+    "functions": [
+      "os_activity_stream_for_pid",
+      "os_activity_stream_resume",
+      "os_log_copy_formatted_message",
+      "dlopen",
+      "dlsym"
+    ],
+    "frameworks": [
+      "UIKit",
+      "Foundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "the app/SpringBoard FLEX is loaded into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Package.swift platforms .iOS(.v12) for newest Swift tools (v11/v10 for older tools). FLEX is an embeddable library, not a tweak; jailbreak loaders (FLEXing, FLEXall — other groups) inject it.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "FLEX.framework / libFLEX (embedded or injected via a loader tweak)"
+    ],
+    "license": "LicenseRef-FLEX-BSD-3-Clause-NoAppStore",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-3-Clause text plus an extra clause forbidding inclusion in App Store apps (private APIs). Fine for personal jailbreak tweaks/loaders with notice retained. Some subcomponents carry their own licenses (PonyDebugger LICENSE, SSKeychain, LLVM).",
+    "reuse_value": 3,
+    "disable_method": "Cancel the stream (dealloc).",
+    "test_method": "Open System Log in FLEX in a target app; NSLog lines appear.",
+    "known_issues": "SPI may change across iOS versions; ActivityStreamAPI.h is LLVM-licensed (LLVM_LICENSE.TXT).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEBUG-FLEX-INVOKE-006",
+    "name_ko": "런타임에서 임의 메서드 호출·인자 파싱 (NSInvocation)",
+    "name_en": "Call arbitrary methods at runtime with parsed arguments (FLEXRuntimeUtility performSelector)",
+    "category": "debugging",
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "keywords": [
+      "FLEXRuntimeUtility",
+      "performSelector:onObject:withArguments:",
+      "NSInvocation",
+      "메서드 호출 테스트",
+      "runtime method call",
+      "type encoding",
+      "FLEXMethodCallingViewController",
+      "private method test"
+    ],
+    "summary": "performSelector:onObject:withArguments:allowForwarding:error: validates respondsToSelector safely, builds an NSInvocation from the method signature, converts NSString/NSNumber/NSValue inputs into the required type encodings (structs via enumerateTypesInStructEncoding, primitives via valueForNumberWithObjCType:fromInputString:), invokes, then boxes the return value (potentiallyUnwrapBoxedPointer). The method-calling UI uses this to try private methods live before writing a hook.",
+    "call_flow": "FLEXMethodCallingViewController -> FLEXRuntimeUtility performSelector:onObject:withArguments: -> NSInvocation setArgument per type -> invoke -> getReturnValue -> box",
+    "project": "FLEXTool/FLEX",
+    "commit": "dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff",
+    "files": [
+      {
+        "path": "Classes/Utility/Runtime/FLEXRuntimeUtility.m",
+        "lines": "300-489",
+        "role": "invocation"
+      },
+      {
+        "path": "Classes/Utility/Runtime/FLEXRuntimeUtility.m",
+        "lines": "557-620",
+        "role": "argument parsing"
+      }
+    ],
+    "classes": [
+      "FLEXRuntimeUtility",
+      "NSInvocation",
+      "FLEXMethodCallingViewController"
+    ],
+    "methods": [
+      "+performSelector:onObject:withArguments:allowForwarding:error:",
+      "+valueForNumberWithObjCType:fromInputString:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "the app/SpringBoard FLEX is loaded into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Package.swift platforms .iOS(.v12) for newest Swift tools (v11/v10 for older tools). FLEX is an embeddable library, not a tweak; jailbreak loaders (FLEXing, FLEXall — other groups) inject it.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "FLEX.framework / libFLEX (embedded or injected via a loader tweak)"
+    ],
+    "license": "LicenseRef-FLEX-BSD-3-Clause-NoAppStore",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-3-Clause text plus an extra clause forbidding inclusion in App Store apps (private APIs). Fine for personal jailbreak tweaks/loaders with notice retained. Some subcomponents carry their own licenses (PonyDebugger LICENSE, SSKeychain, LLVM).",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Call -[SBIconController ...] getters from FLEX in SpringBoard.",
+    "known_issues": "Calling methods with side effects in SpringBoard can respring/crash.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEBUG-FLEX-EXTEND-007",
+    "name_ko": "FLEX 확장: 전역 항목 등록, 키보드 단축키, 뷰 필터",
+    "name_en": "FLEX extensibility: registerGlobalEntry, simulator keyboard shortcuts, skipped view predicate",
+    "category": "debugging",
+    "subcategories": [],
+    "keywords": [
+      "registerGlobalEntryWithName",
+      "FLEXManager+Extensibility",
+      "registerSimulatorShortcutWithKey",
+      "전역 항목 추가",
+      "custom debug menu",
+      "setSkippedViewPredicate",
+      "registerFieldNames"
+    ],
+    "summary": "Tweaks embedding FLEX can add rows to the Globals menu (registerGlobalEntryWithName:objectFutureBlock: / viewControllerFutureBlock: / action:), register field names for struct type encodings, hide views from selection (setSkippedViewPredicate:) and register key commands (simulator/external keyboard) such as 'f' to toggle, arrow-key scrolling, back navigation.",
+    "call_flow": "tweak ctor -> [[FLEXManager sharedManager] registerGlobalEntryWithName:@\"My Prefs\" objectFutureBlock:^{ return prefs; }] -> FLEXGlobalsViewController shows the row",
+    "project": "FLEXTool/FLEX",
+    "commit": "dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff",
+    "files": [
+      {
+        "path": "Classes/Manager/FLEXManager+Extensibility.m",
+        "lines": "30-106",
+        "role": "entries + shortcuts"
+      },
+      {
+        "path": "Classes/Manager/FLEXManager+Extensibility.h",
+        "lines": "1-106",
+        "role": "API"
+      }
+    ],
+    "classes": [
+      "FLEXManager",
+      "FLEXGlobalsEntry",
+      "FLEXKeyboardShortcutManager"
+    ],
+    "methods": [
+      "-registerGlobalEntryWithName:objectFutureBlock:",
+      "-registerGlobalEntryWithName:action:",
+      "+setSkippedViewPredicate:",
+      "-registerSimulatorShortcutWithKey:modifiers:action:description:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "the app/SpringBoard FLEX is loaded into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.0",
+      "max": null,
+      "notes": "Package.swift platforms .iOS(.v12) for newest Swift tools (v11/v10 for older tools). FLEX is an embeddable library, not a tweak; jailbreak loaders (FLEXing, FLEXall — other groups) inject it.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "FLEX.framework / libFLEX (embedded or injected via a loader tweak)"
+    ],
+    "license": "LicenseRef-FLEX-BSD-3-Clause-NoAppStore",
+    "reuse": "adapt",
+    "reuse_notes": "BSD-3-Clause text plus an extra clause forbidding inclusion in App Store apps (private APIs). Fine for personal jailbreak tweaks/loaders with notice retained. Some subcomponents carry their own licenses (PonyDebugger LICENSE, SSKeychain, LLVM).",
+    "reuse_value": 3,
+    "disable_method": "clearGlobalEntries",
+    "test_method": "Register an entry and open FLEX Globals.",
+    "known_issues": "Must run on main thread.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

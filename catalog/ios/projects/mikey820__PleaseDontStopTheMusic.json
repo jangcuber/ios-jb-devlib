@@ -1,0 +1,130 @@
+{
+  "id": "mikey820/PleaseDontStopTheMusic",
+  "platform": "ios",
+  "curated": {
+    "name": "PleaseDontStopTheMusic",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Prevents apps from pausing background music by forcing MixWithOthers when other audio is playing; TikTok PiP special case.",
+    "summary_ko": "다른 오디오가 재생 중일 때 앱 세션에 MixWithOthers를 강제해 배경 음악이 멈추지 않게 함 (TikTok PiP 예외 처리).",
+    "ios_min": "14.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "categories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "mix with others",
+      "음악 끊김 방지"
+    ],
+    "related": [
+      "repos1tory/SoundDeck"
+    ],
+    "notes": "No license → reference-only.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-AUDIO-PDSTM-NOPAUSE-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/mikey820/PleaseDontStopTheMusic",
+      "owner": "mikey820",
+      "description": "Prevents apps (e.g. Roblox) from pausing your background music",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 70,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-06-12T21:32:44Z",
+      "created_at": "2026-05-26T22:48:05Z",
+      "default_branch": "master",
+      "size_kb": 2771,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "85b34128a921ef665c0bac980f5f6cd891e775a8",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 149
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mikey820.pleasedontstopthemusic"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm",
+        "iphoneos-arm64",
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [
+        "roothide",
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation"
+    ],
+    "hooked_classes": [
+      "AVAudioSession"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "audio_media",
+      "actions_automation",
+      "phone_messages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "audio_media": 5,
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

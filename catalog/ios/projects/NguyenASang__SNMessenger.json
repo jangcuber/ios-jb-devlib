@@ -1,0 +1,133 @@
+{
+  "id": "NguyenASang/SNMessenger",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/NguyenASang/SNMessenger",
+      "owner": "NguyenASang",
+      "description": "A full-featured tweak for Messenger.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 61,
+      "forks": 21,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-07-31T07:09:27Z",
+      "created_at": "2024-05-28T04:23:50Z",
+      "default_branch": "main",
+      "size_kb": 1518,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "391769737abe8dc7581923b923d1feed760073e5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 643,
+      "Logos": 898,
+      "Objective-C++": 817,
+      "C": 298
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nguyenasang.snmessenger"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0 iphone:clang:latest:12.4"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.facebook.Messenger"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVKit",
+      "UIKit",
+      "mach",
+      "sys"
+    ],
+    "hooked_classes": [
+      "FBKeychainItemController",
+      "FXAccountKeychainQuery",
+      "FXDeviceKeychainQuery",
+      "LSContactListViewController",
+      "LSKeychainItemController",
+      "LSKeychainMultiItemController",
+      "LSMediaPickerViewController",
+      "LSMediaViewerViewController",
+      "LSStoryBucketViewController",
+      "LSStoryOverlayProfileView",
+      "LSStoryViewerContentController",
+      "LSTabBarDataSource",
+      "MDSNavigationController",
+      "MDSTabBarController",
+      "MSGCQLResultSetList",
+      "MSGCommunityListViewController",
+      "MSGInboxAdsUserScopedPlugin",
+      "MSGMessageListViewModelGenerator",
+      "MSGMetaAIFloatingActionButtonViewController",
+      "MSGModel",
+      "MSGNavigationCoordinator_LSNavigationCoordinatorProxy",
+      "MSGThreadListDataSource",
+      "MSGThreadRowCell",
+      "MSGThreadViewController",
+      "MSGUniversalSearchNullStateViewController",
+      "NSFileManager"
+    ],
+    "hooked_class_count": 26,
+    "hook_method_count": 36,
+    "categories_auto": [
+      "homescreen",
+      "settings_app",
+      "files_packages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "settings_app": 1,
+      "files_packages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

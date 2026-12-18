@@ -1,0 +1,123 @@
+[
+  {
+    "id": "IOS-STATUSBAR-SINGLEMUTE-MUTEICON-001",
+    "name_ko": "무음 스위치 상태를 상태바에 종 아이콘으로 표시 (집중모드 슬롯 재사용, iOS 15-17+)",
+    "name_en": "Show ringer-mute as a bell.slash icon in the status bar by reusing the Focus (quiet mode) slot, iOS 15-17+",
+    "category": "statusbar",
+    "subcategories": [
+      "hardware_buttons",
+      "audio_media"
+    ],
+    "keywords": [
+      "silent mode status bar icon",
+      "무음 모드 상태바 아이콘",
+      "링거 스위치",
+      "ringer muted",
+      "SBRingerControl",
+      "setRingerMuted",
+      "_UIStatusBarDataQuietModeEntry",
+      "STUIStatusBar _updateWithAggregatedData",
+      "STStatusBarDataQuietModeEntry entryWithFocusName",
+      "dataByReplacingEntry:forKey:",
+      "bell.slash.fill",
+      "집중 모드 슬롯",
+      "UIStatusBarServer getStatusBarData"
+    ],
+    "summary": "Tracks the live SBRingerControl (iOS 15 initWithHUDController:, iOS 16 initWithBannerManager:, completeSetupWithRingerMuted:, setRingerMuted:, iOS 17 setRingerMuted:withFeedback:reason:clientType:) and reads isRingerMuted/_accessibilityIsRingerMuted. iOS<=16: hooks _UIStatusBarDataQuietModeEntry initFromData:... to substitute a fake '!Mute' focus entry from a private calloc'd raw data buffer, and _UIStatusBarIndicatorQuietModeItem systemImageNameForUpdate: to return bell.slash.fill; optionally zeros the location byte (data[21]) to drop the location icon. iOS 17+: hooks STUIStatusBar _updateWithAggregatedData: and _updateWithData:completionHandler: and swaps in STStatusBarDataQuietModeEntry entryWithFocusName:@\"!Mute\" imageNamed:@\"bell.slash.fill\" via dataByReplacingEntry:forKey:, optionally dataByRemovingEntriesForKeys:@[@\"locationEntry\"]. On mute change it refreshes every UIStatusBar_Base (weak set) by replaying UIStatusBarServer getStatusBarData into statusBarServer:didReceiveStatusBarData:withActions:.",
+    "call_flow": "-[SBRingerControl setRingerMuted:] -> for each UIStatusBar_Base reloadSingleMute -> statusBarServer:didReceiveStatusBarData: -> (iOS17) -[STUIStatusBar _updateWithAggregatedData:] replace quietModeEntry",
+    "project": "owngoal-dev/SingleMute",
+    "commit": "526d9e3cce578c1d9c395147b86f8bae089c9a5e",
+    "files": [
+      {
+        "path": "SingleMute.x",
+        "lines": "9-22",
+        "role": "mute state helper"
+      },
+      {
+        "path": "SingleMute.x",
+        "lines": "98-174",
+        "role": "ringer tracking + status bar refresh"
+      },
+      {
+        "path": "SingleMute.x",
+        "lines": "178-291",
+        "role": "iOS 16 / iOS 17 data replacement"
+      },
+      {
+        "path": "SingleMute.x",
+        "lines": "293-311",
+        "role": "ctor version gating"
+      }
+    ],
+    "classes": [
+      "SBRingerControl",
+      "UIStatusBar_Base",
+      "UIStatusBarServer",
+      "_UIStatusBarDataQuietModeEntry",
+      "_UIStatusBarIndicatorQuietModeItem",
+      "_UIStatusBarDataLocationEntry",
+      "STUIStatusBar",
+      "STStatusBarData",
+      "STStatusBarDataQuietModeEntry"
+    ],
+    "methods": [
+      "-initWithHUDController:soundController:",
+      "-initWithBannerManager:soundController:",
+      "-setRingerMuted:",
+      "-setRingerMuted:withFeedback:reason:clientType:",
+      "-isRingerMuted",
+      "-_initWithFrame:showForegroundView:wantsServer:inProcessStateProvider:",
+      "+getStatusBarData",
+      "-statusBarServer:didReceiveStatusBarData:withActions:",
+      "-systemImageNameForUpdate:",
+      "-initFromData:type:focusName:maxFocusLength:imageName:maxImageLength:boolValue:",
+      "-_updateWithAggregatedData:",
+      "-_updateWithData:completionHandler:",
+      "+entryWithFocusName:imageNamed:boolValue:",
+      "-dataByReplacingEntry:forKey:",
+      "-dataByRemovingEntriesForKeys:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "SystemStatusUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite com.82flex.singlemuteprefs (IsEnabled, LowerPriorityForLocationIcon); read once at ctor.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 14.0; explicit code paths for iOS 15, 16, 17 (@available(iOS 17))."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 5,
+    "disable_method": "IsEnabled=false then respring; uninstall.",
+    "test_method": "Flip ringer switch (or Action button mute) with Focus off: bell.slash appears in status bar within ~0.5 s.",
+    "known_issues": "Only shown when no real Focus is active (shares the slot). Raw legacy data buffer offsets (2, 21) are version-specific.",
+    "alternatives": [
+      "IOS-STATUSBAR-SINGLEVPN-TINT-001",
+      "IOS-BATTERY-QUANTA-CASEPCT-001",
+      "IOS-STATUSBAR-CATE-CARRIERDATE-001",
+      "IOS-HWBTN-TRIGGR-MUTE-018"
+    ],
+    "comparison": "Status bar content customization approaches: (1) data layer - rewrite the data model before views render: SingleMute (_UIStatusBarData*Entry initFromData: on iOS<=16, STUIStatusBar _updateWithAggregatedData:/_updateWithData: + STStatusBarData dataByReplacingEntry:forKey: on iOS 17+), Quanta (_UIStatusBarData setMainBatteryEntry:), cate (SBStatusBarStateAggregator _sbCarrierNameForOperator:, legacy). (2) item/view layer - hook _UIStatusBar*Item applyUpdate:toDisplayItem: or view setters (SingleVPN, Kattery, CompactStatusBar). Data-layer edits are more robust: every status bar (SpringBoard, apps, lock screen) re-renders consistently and system animations keep working; view-layer edits are simpler for colors/glows but must be redone for STUIStatusBar* classes on iOS 17+ (SystemStatusUI). SingleMute/SingleVPN are the best references for iOS 15-17+ dual paths.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

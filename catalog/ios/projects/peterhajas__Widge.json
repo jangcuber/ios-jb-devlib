@@ -1,0 +1,121 @@
+{
+  "id": "peterhajas/Widge",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Early (pre-iOS 8) widgets framework for iOS with demo widget.",
+    "summary_ko": "초기(iOS 8 이전) iOS 위젯 프레임워크와 데모 위젯.",
+    "tier": "candidate",
+    "reuse_value": 1,
+    "categories": [
+      "widgets"
+    ],
+    "verification": "metadata_only",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). GPL-3.0; historical only."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/peterhajas/Widge",
+      "owner": "peterhajas",
+      "description": "Widgets on the iOS homescreen!",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 33,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2011-05-24T17:35:41Z",
+      "created_at": "2010-11-17T04:16:09Z",
+      "default_branch": "master",
+      "size_kb": 405,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "License": "GPL-3.0",
+      "framework/License": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "e66299bba1cb3a3c879752a0b9841dc45e5892d4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 116,
+      "Logos": 200,
+      "Objective-C": 238
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.peterhajas-dustinhowett.demowidget",
+        "com.peterhajas-dustinhowett.widge",
+        "com.peterhajas-dustinhowett.widgekit"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "framework"
+      ],
+      "dependencies": [
+        "Version: 0.0.1",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "SpringBoard",
+      "UIKit",
+      "WidgeKit"
+    ],
+    "hooked_classes": [
+      "ClassName",
+      "SBIconController",
+      "SBIconListPageControl",
+      "SBIconScrollView",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "homescreen",
+      "springboard",
+      "widgets",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 7,
+      "widgets": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

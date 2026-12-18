@@ -1,0 +1,171 @@
+{
+  "id": "FLEXTool/FLEX",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "FLEX",
+    "summary": "In-app debugging/exploration library: overlay explorer, view picker, object/heap/runtime browsers, network recorder, system log, file browser, method invocation. Injected into SpringBoard/apps by loader tweaks.",
+    "summary_ko": "인앱 디버깅 도구 라이브러리. 오버레이 탐색기, 뷰 선택, 객체/힙/런타임 브라우저, 네트워크 기록, 시스템 로그, 파일 브라우저, 메서드 호출. 로더 트윅(FLEXing 등)으로 주입해 사용.",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "active",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "build_notes": "Xcode project / SPM / CocoaPods; jailbreak use via loader tweaks.",
+    "verification": "source_analysis",
+    "ios_min": "12.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "12.0+ (SPM manifest)",
+        "evidence": "source_analysis",
+        "source": "Package.swift"
+      }
+    ],
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "devices": "iPhone, iPad",
+    "archs": null,
+    "package_ids": [],
+    "dependencies": [],
+    "toolchain": [
+      "Xcode",
+      "SPM"
+    ],
+    "categories": [
+      "debugging",
+      "dev_runtime"
+    ],
+    "features": [
+      "IOS-DEBUG-FLEX-ACTIVATE-001",
+      "IOS-DEBUG-FLEX-VIEWPICK-002",
+      "IOS-DEBUG-FLEX-HEAP-003",
+      "IOS-DEBUG-FLEX-NETWORK-004",
+      "IOS-DEBUG-FLEX-OSLOG-005",
+      "IOS-DEBUG-FLEX-INVOKE-006",
+      "IOS-DEBUG-FLEX-EXTEND-007"
+    ],
+    "keywords": [
+      "FLEX",
+      "FLEXing",
+      "인앱 디버거",
+      "runtime browser",
+      "view hierarchy"
+    ],
+    "license_verified": "BSD-3-Clause-style (Flipboard) with an added 4th clause: must NOT be included in App Store apps. GitHub shows NOASSERTION due to the extra clause. Subfolders have own licenses (PonyDebugger, SSKeychain, LLVM ActivityStreamAPI, DatabaseBrowser).",
+    "risk": "Keychain/cookies/file viewers expose app data — use only on own device/apps.",
+    "related": [
+      "NSExceptional/FLEXing",
+      "DGh0st/FLEXall",
+      "pwnless/AutoFLEX",
+      "ipadkid358/FLEXit"
+    ],
+    "alternatives": [
+      "creantan/LookinLoader"
+    ],
+    "notes": "Feature records skip keychain/cookie viewers deliberately (data exposure)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/FLEXTool/FLEX",
+      "owner": "FLEXTool",
+      "description": "An in-app debugging and exploration tool for iOS",
+      "language": "Objective-C",
+      "license": "NOASSERTION",
+      "stars": 14665,
+      "forks": 1796,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-18T02:08:47Z",
+      "created_at": "2014-05-29T00:58:29Z",
+      "default_branch": "master",
+      "size_kb": 31171,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "BSD-3-Clause",
+      "Classes/Network/PonyDebugger/LICENSE": "Apache-2.0",
+      "Classes/GlobalStateExplorers/DatabaseBrowser/LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 352,
+      "Objective-C": 35976,
+      "Header": 11900,
+      "Objective-C++": 591,
+      "C": 291
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "swiftpm"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "ImageIO",
+      "QuartzCore",
+      "Realm",
+      "SceneKit",
+      "Security",
+      "UIKit",
+      "UserNotifications",
+      "WebKit",
+      "XCTest",
+      "dispatch",
+      "mach",
+      "malloc",
+      "objc",
+      "sys",
+      "xpc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "debugging",
+      "phone_messages",
+      "homescreen",
+      "floating_windows",
+      "keyboard",
+      "battery_charging"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "floating_windows": 1,
+      "keyboard": 1,
+      "battery_charging": 1,
+      "shortcuts": 1,
+      "system_utility": 1,
+      "debugging": 2,
+      "app_tweaks_social": 1,
+      "phone_messages": 2
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 1,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

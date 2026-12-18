@@ -1,0 +1,149 @@
+{
+  "id": "procuroroff/AcidVision",
+  "platform": "ios",
+  "curated": {
+    "name": "AcidVision",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Metal psychedelic overlay on SpringBoard, live camera preview effect, warped photo saving.",
+    "summary_ko": "SpringBoard Metal 사이키델릭 오버레이 + 카메라 프리뷰 효과 + 왜곡 사진 저장.",
+    "categories": [
+      "theming",
+      "camera"
+    ],
+    "notes": "Camera preview processing (AcidCameraProcessor.m) could be a reference for live camera filters; not deep-analysed. MIT, iOS 15+.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/procuroroff/AcidVision",
+      "owner": "procuroroff",
+      "description": "Psychedelic Metal overlay for SpringBoard + live Camera effect + permanently warped photos (iOS 15 rootless)",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-15T10:20:02Z",
+      "created_at": "2026-11-15T00:43:54Z",
+      "default_branch": "main",
+      "size_kb": 156,
+      "topics": [
+        "camera",
+        "coreimage",
+        "ios",
+        "ios15",
+        "jailbreak",
+        "metal",
+        "rootless",
+        "springboard",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "6cb6ade576752a46ec9e7f63344fb407938fcfd6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 429,
+      "Logos": 149,
+      "Objective-C": 1203
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.procuroroff.acidvision"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.camera",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CommonCrypto",
+      "CoreGraphics",
+      "CoreImage",
+      "ImageIO",
+      "MetalKit",
+      "Photos",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "AVCapturePhoto",
+      "AVCaptureVideoPreviewLayer",
+      "PHAssetCreationRequest",
+      "SpringBoard",
+      "UIView"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "camera",
+      "photos",
+      "springboard",
+      "phone_messages",
+      "homescreen",
+      "actions_automation"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "homescreen": 1,
+      "actions_automation": 1,
+      "floating_windows": 1,
+      "animations": 1,
+      "camera": 5,
+      "photos": 4,
+      "shortcuts": 1,
+      "phone_messages": 2
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

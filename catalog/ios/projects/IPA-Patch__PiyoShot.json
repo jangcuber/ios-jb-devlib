@@ -1,0 +1,136 @@
+{
+  "id": "IPA-Patch/PiyoShot",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Automation tweak driving a shogi app to snapshot boards from SFEN records (Dobby hooks).",
+    "summary_ko": "쇼기 앱 보드 자동 캡처 트윅.",
+    "tier": "candidate",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "verification": "metadata_only",
+    "ios_min": null,
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). MIT; off-topic."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/IPA-Patch/PiyoShot",
+      "owner": "IPA-Patch",
+      "description": "iOS tweak for PiyoShogi that batch-captures shogi board screenshots from a JSONL of SFEN records — autonomous, client-side, ~24 min per 10,000 records.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-06T20:57:08Z",
+      "created_at": "2026-07-09T08:43:27Z",
+      "default_branch": "master",
+      "size_kb": 1145,
+      "topics": [
+        "dataset",
+        "dobby",
+        "ios",
+        "ios-tweak",
+        "jailbreak",
+        "mobile-substrate",
+        "objective-c",
+        "piyoshogi",
+        "rootless",
+        "shogi",
+        "sideloadly",
+        "theos",
+        "trollstore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "c40a700107ee479a3f4799729c0da5e7b74de2d6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 2190,
+      "Header": 529
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "work.tkgstrator.piyoshot"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "net.studioki.PiyoShogi"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CommonCrypto",
+      "CoreGraphics",
+      "QuartzCore",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "system_utility",
+      "siri_search"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "system_utility": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

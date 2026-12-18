@@ -1,0 +1,103 @@
+{
+  "id": "seemoo-lab/satellite-messenger",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/seemoo-lab/satellite-messenger",
+      "owner": "seemoo-lab",
+      "description": "A free satellite messenger for iPhone 14 ",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 79,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-07-24T14:02:20Z",
+      "created_at": "2024-06-26T14:47:36Z",
+      "default_branch": "main",
+      "size_kb": 182,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "516a91af15b0ff681f3d8cefb8f531c4de7f9af2",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 57,
+      "Header": 285,
+      "Swift": 1145,
+      "Objective-C": 78
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "de.tudarmstadt.seemoo.sendstewiemessage"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "searchpartyd"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "CTStewieDataClient"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "files_packages",
+      "phone_messages",
+      "connectivity",
+      "app_dev",
+      "homescreen",
+      "location_time"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "files_packages": 3,
+      "phone_messages": 2,
+      "connectivity": 2,
+      "location_time": 1,
+      "dev_runtime": 1,
+      "app_dev": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

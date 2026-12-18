@@ -1,0 +1,91 @@
+{
+  "id": "Andrushika/light-container",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Andrushika/light-container",
+      "owner": "Andrushika",
+      "description": "A small rootless Linux container runtime in C: namespaces, overlay rootfs, cgroups, seccomp and slirp4netns networking.",
+      "language": "C",
+      "license": "MIT",
+      "stars": 4,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-09T13:49:32Z",
+      "created_at": "2025-06-17T09:20:52Z",
+      "default_branch": "main",
+      "size_kb": 407,
+      "topics": [
+        "c",
+        "cgroups",
+        "container",
+        "linux",
+        "namespaces",
+        "rootless",
+        "seccomp"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "f2a04ebba74b35ab424ab936eb4648ba9d533b2a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 397,
+      "C": 7117
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "linux",
+      "net",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "display",
+      "theming",
+      "phone_messages",
+      "privacy_security_ux"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "display": 1,
+      "theming": 1,
+      "phone_messages": 1,
+      "privacy_security_ux": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

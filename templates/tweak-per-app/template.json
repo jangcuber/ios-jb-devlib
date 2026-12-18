@@ -1,0 +1,48 @@
+{
+  "id": "tweak-per-app",
+  "platform": "ios",
+  "summary": "Tweak injected into UIKit apps (Filter com.apple.UIKit, bails out unless a selected .app) with global + per-app profiles chosen through AltList (dlopen at runtime, not linked; Depends com.opa334.altlist)",
+  "summary_ko": "UIKit 앱 주입 트윅 + AltList 앱 선택 + 앱별 프로필(전역 fallback). AltList 는 런타임 dlopen, control Depends 로 선언",
+  "keywords": [
+    "per-app",
+    "앱별 설정",
+    "AltList",
+    "app picker",
+    "앱 선택",
+    "com.apple.UIKit",
+    "bundleIdentifier",
+    "ATLApplicationListMultiSelectionController",
+    "ATLApplicationListSubcontrollerController",
+    "sandbox prefs",
+    "cfprefsd"
+  ],
+  "language": "Logos/Objective-C",
+  "package_scheme": "rootless",
+  "theos_target": "iphone:clang:16.5:15.0",
+  "archs": "arm64 arm64e",
+  "based_on": "theos NIC iphone/tweak_with_simple_preferences + iphone/preference_bundle (CC0); AltList specifier usage from opa334/AltList (MIT) README",
+  "components": [
+    "jb-paths",
+    "prefs-manager",
+    "prefs-ui",
+    "app-picker",
+    "safe-mode"
+  ],
+  "runtime_dependencies": [
+    "com.opa334.altlist",
+    "optional: ws.hbang.common (Cephei cfprefsd hook) for prefs reads in sandboxed apps"
+  ],
+  "license": "MIT",
+  "build_status": "build_verified",
+  "build_log": "==> Signing ProbePerAppPrefs…\n> Making stage for tweak ProbePerApp…\n> Making stage for bundle ProbePerAppPrefs…\ndm.pl: building package `com.devlib.probeperapp:iphoneos-arm64' in `./packages/com.devlib.probeperapp_0.0.1_iphoneos-arm64.deb'\n.deb files: ., var, var/jb, var/jb/Library, var/jb/Library/MobileSubstrate, var/jb/Library/MobileSubstrate/DynamicLibraries, var/jb/Library/MobileSubstrate/DynamicLibraries/ProbePerApp.dylib, var/jb/Library/MobileSubstrate/DynamicLibraries/ProbePerApp.plist, var/jb/Library/PreferenceBundles, var/jb/Library/PreferenceBundles/ProbePerAppPrefs.bundle, var/jb/Library/PreferenceBundles/ProbePerAppPrefs.bundle/AppProfile.plist, var/jb/Library/PreferenceBundles/ProbePerAppPrefs.bundle/Info.plist, var/jb/Library/PreferenceBundles/ProbePerAppPrefs.bundle/ProbePerAppPrefs, var/jb/Library/PreferenceBundles/ProbePerAppPrefs.bundle/Root.plist, var/jb/Library/PreferenceBundles/ProbePerAppPrefs.bundle/icon.png, var/jb/Library/PreferenceBundles/ProbePerAppPrefs.bundle/icon@2x.png, var/jb/Library/PreferenceBundles/ProbePerAppPrefs.bundle/icon@3x.png, var/jb/Library/PreferenceLoader, var/jb/Library/PreferenceLoader/Preferences, var/jb/Library/PreferenceLoader/Preferences/ProbePerApp.plist",
+  "build_check": "python3 -I tools/new_project.py tweak-per-app /private/tmp/claude-501/s/728566954520/scratchpad/t2/tweak-per-app --name ProbePerApp && THEOS=~/theos make package FINALPACKAGE=1 -> .deb produced (-Werror, arm64+arm64e). Not installed on a device.",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "clang": "Apple clang 21.0.0 (clang-2100.5.3.3)"
+  },
+  "date": "2026-12-18",
+  "instantiate": "python3 -I tools/new_project.py tweak-per-app <dest> --name MyName [--bundle-id com.me.myname] [--author Me]",
+  "next_steps": "cd <dest> && make package FINALPACKAGE=1 (THEOS must be set); see README.md (Korean) incl. 안전한 비활성화/제거"
+}

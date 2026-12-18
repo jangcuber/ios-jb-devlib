@@ -1,0 +1,133 @@
+{
+  "id": "SlashNephy/PushSlacker",
+  "platform": "ios",
+  "curated": {
+    "name": "PushSlacker",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "summary": "Forwards every notification to a Slack webhook (iOS 11-12) from BBServer.",
+    "summary_ko": "모든 알림을 Slack 웹훅으로 전달 (iOS 11-12, BBServer 훅).",
+    "categories": [
+      "notifications",
+      "connectivity"
+    ],
+    "ios_min": "11.0",
+    "ios_max": "12.4",
+    "rootful": true,
+    "package_ids": [
+      "jp.nephy.pushslacker"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "buildable": "unknown",
+    "notes": "Privacy: forwards notification content to a user-configured third-party endpoint.",
+    "features": [
+      "IOS-NOTIFICATIONS-PUSHSLACKER-WEBHOOK-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "9820b0152554b78ef7a88eb95a76de2b05430e38"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/SlashNephy/PushSlacker",
+      "owner": "SlashNephy",
+      "description": "[iOS 11-13] A CydiaSubstrate tweak that forwards notifications to your Slack channel.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2022-04-29T14:41:26Z",
+      "created_at": "2017-10-10T10:40:29Z",
+      "default_branch": "master",
+      "size_kb": 28,
+      "topics": [
+        "cydia-tweak",
+        "forwarding",
+        "ios",
+        "push-notifications",
+        "slack"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "9820b0152554b78ef7a88eb95a76de2b05430e38",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 147,
+      "Header": 5,
+      "Objective-C": 11
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "jp.nephy.pushslacker"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "BulletinBoard",
+      "Preferences",
+      "SpringBoard"
+    ],
+    "hooked_classes": [
+      "BBServer"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "notifications",
+      "files_packages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "notifications": 3,
+      "files_packages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "liamschwie/OffTheSpectrum",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Alters a streaming app's local VPN/proxy/jailbreak compatibility checks (detection bypass).",
+    "summary_ko": "스트리밍 앱의 VPN/프록시/탈옥 검사 결과 변경(감지 우회).",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules (no jailbreak exploits, detection/auth bypass, piracy/paid unlock, data/secret extraction).",
+    "notes": "RESTRICTED reference (VPN/proxy/jailbreak-check hiding for a streaming app). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "restricted": "VPN/proxy/jailbreak-check hiding for a streaming app",
+    "policy_history": "Policy-flagged at triage; no feature records written; code not reused."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/liamschwie/OffTheSpectrum",
+      "owner": "liamschwie",
+      "description": "A jailbreak tweak that lets Spectrum TV run on iOS devices where local VPN, proxy, or jailbreak checks would otherwise block the app.",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-30T19:30:31Z",
+      "created_at": "2026-11-29T20:58:46Z",
+      "default_branch": "main",
+      "size_kb": 151,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "jailbreak-tweak",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "fe1b8e791c55cff8ad4ab7e91cc807c8c5837a57",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 148,
+      "C": 265,
+      "Objective-C": 335
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.liamschwie.offthespectrum"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.timewarnercable.simulcast"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "mach",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "display",
+      "theming",
+      "location_time"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "display": 1,
+      "theming": 1,
+      "location_time": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

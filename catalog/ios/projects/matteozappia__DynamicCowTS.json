@@ -1,0 +1,87 @@
+{
+  "id": "matteozappia/DynamicCowTS",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/matteozappia/DynamicCowTS",
+      "owner": "matteozappia",
+      "description": "Enable Dynamic Island on every device that is running iOS 16.0 - 16.6.1 / 17.0 using TrollStore.",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 160,
+      "forks": 14,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-12-11T12:17:29Z",
+      "created_at": "2023-12-05T17:36:36Z",
+      "default_branch": "main",
+      "size_kb": 4012,
+      "topics": [
+        "dynamiccow",
+        "ios",
+        "jailbreak",
+        "trollstore"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "372fed4738b576a190a78325203d8e48fe16fa03",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 7,
+      "Swift": 851,
+      "Objective-C": 229
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "backup_restore",
+      "homescreen",
+      "actions_automation",
+      "tweak_prefs",
+      "dynamic_island"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "tweak_prefs": 1,
+      "backup_restore": 2,
+      "dynamic_island": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

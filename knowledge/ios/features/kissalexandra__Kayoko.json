@@ -1,0 +1,125 @@
+[
+  {
+    "project": "kissalexandra/Kayoko",
+    "commit": "74534d9af63b565d0a574e323fb4ed2d4235460d",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-SYSUTIL-KAYOKO-CLIPHISTORY-001",
+    "name_ko": "클립보드 기록 관리자 (데몬 감시 + SpringBoard 오버레이 + 키보드 예측바 버튼)",
+    "name_en": "Clipboard history manager: pasteboard daemon + SpringBoard overlay + keyboard prediction-bar actions",
+    "category": "system_utility",
+    "subcategories": [
+      "keyboard",
+      "springboard"
+    ],
+    "keywords": [
+      "clipboard manager",
+      "클립보드 기록",
+      "붙여넣기 기록",
+      "com.apple.pasteboard.notify.changed",
+      "UIPasteboard changeCount",
+      "TIAutocorrectionList",
+      "TIZephyrCandidate",
+      "UIPredictionViewController",
+      "UIStatusBarWindow",
+      "libSandy",
+      "LaunchDaemon"
+    ],
+    "summary": "Three-part architecture: (1) LaunchDaemon codes.aurora.kayokod registers notify 'com.apple.pasteboard.notify.changed' and re-posts a Darwin notification; (2) KayokoCore in SpringBoard (has file-system write) hooks UIStatusBarWindow -initWithFrame: to add a KayokoView bottom sheet, PasteboardManager pulls changes (changeCount, strings/images) into history/favourites files; show/hide/reload/prefs via Darwin notifications; (3) KayokoHelper in every UIKit app (libSandy profile for prefs access) replaces the keyboard prediction bar with History/Copy/Paste candidates (UIKeyboardAutocorrectionController setTextSuggestionList:/setAutocorrectionList: -> TIAutocorrectionList listWithAutocorrection:predictions:emojiList: of TIZephyrCandidate), handles their selection in UIPredictionViewController predictionView:didSelectCandidate:, can trigger from a key (UIKeyboardLayoutStar keyHitTest:) or the dictation dock button, and pastes by restoring the item to UIPasteboard then sendAction:@selector(paste:).",
+    "call_flow": "copy -> pasteboard notify -> kayokod -> Darwin -> SpringBoard PasteboardManager pullPasteboardChanges; app keyboard -> prediction bar 'History' -> Darwin show -> KayokoView in SpringBoard -> select -> helper paste()",
+    "files": [
+      {
+        "path": "Daemon/KayokoDaemon.m",
+        "lines": "1-45",
+        "role": "pasteboard change relay"
+      },
+      {
+        "path": "Tweak/Core/KayokoCore.m",
+        "lines": "1-126",
+        "role": "SpringBoard overlay + notifications"
+      },
+      {
+        "path": "Tweak/Helper/KayokoHelper.m",
+        "lines": "1-344",
+        "role": "keyboard hooks, paste, libSandy"
+      },
+      {
+        "path": "Manager/PasteboardManager.m",
+        "lines": "1-265",
+        "role": "history storage"
+      },
+      {
+        "path": "layout/Library/LaunchDaemons/codes.aurora.kayokod.plist",
+        "lines": "1-16",
+        "role": "daemon job"
+      }
+    ],
+    "classes": [
+      "UIStatusBarWindow",
+      "UIKeyboardAutocorrectionController",
+      "UIPredictionViewController",
+      "TIAutocorrectionList",
+      "TIZephyrCandidate",
+      "UIKeyboardLayoutStar",
+      "UIKeyboardImpl",
+      "UISystemKeyboardDockController",
+      "UIPasteboard"
+    ],
+    "methods": [
+      "-initWithFrame:",
+      "-setTextSuggestionList:",
+      "-setAutocorrectionList:",
+      "+listWithAutocorrection:predictions:emojiList:",
+      "-predictionView:didSelectCandidate:",
+      "-isVisibleForInputDelegate:inputViews:",
+      "-keyHitTest:",
+      "-setKeyplaneName:",
+      "-dictationItemButtonWasPressed:withEvent:",
+      "-changeCount",
+      "-sendAction:to:from:forEvent:"
+    ],
+    "functions": [
+      "notify_register_dispatch",
+      "CFNotificationCenterPostNotification",
+      "libSandy_applyProfile",
+      "MSHookMessageEx"
+    ],
+    "frameworks": [
+      "UIKit",
+      "TextInput (private)",
+      "libSandy"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "all UIKit apps",
+      "kayokod daemon"
+    ],
+    "prefs": "Preferences bundle + Darwin notifications; helper reads prefs through libSandy profile 'Kayoko'.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "15.x",
+      "notes": "control Depends firmware (>= 14.0), firmware (<< 16); TARGET 14.4:14.0; README iOS/iPadOS 14-15 (iPad partial).",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0.",
+    "reuse_value": 4,
+    "disable_method": "Prefs enable off; uninstall (removes daemon).",
+    "test_method": "Copy several texts; tap 'History' in prediction bar: overlay lists them; select -> pasted.",
+    "known_issues": "Stores clipboard contents (incl. sensitive copies) on disk in plain files — user's own device only; no secure-field exclusion observed in core.",
+    "alternatives": []
+  }
+]

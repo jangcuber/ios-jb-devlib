@@ -1,0 +1,134 @@
+{
+  "id": "ichitaso/NonceSet143",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Set/read the APNonce generator on jailbroken iOS 12-14 (for SHSH/futurerestore).",
+    "summary_ko": "iOS 12-14 APNonce 생성기 설정/확인",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "system_utility"
+    ],
+    "license_verified": "GPL-3.0 (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "Boot nonce modification",
+    "notes": "Own-device restore preparation; touches boot nonce (risky).",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/ichitaso/NonceSet143",
+      "owner": "ichitaso",
+      "description": "Set the APNonce generator and read the APNonce on jailbroken iOS 12 - 14.",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 4,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-15T00:49:50Z",
+      "created_at": "2021-04-02T07:30:19Z",
+      "default_branch": "main",
+      "size_kb": 207,
+      "topics": [
+        "apnonce",
+        "futurerestore",
+        "ios",
+        "jailbreak",
+        "nonce-setter",
+        "shsh",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "exploit/LICENSE": "GPL-3.0",
+      "fishhook/LICENSE": "BSD-3-Clause",
+      "dimentio/LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "3c862c76eb706352d7f48128b9bdbaafb5c904f9",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 2404,
+      "C": 6349,
+      "Objective-C": 1485
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ichitaso.nonceset143"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:11.0"
+      ],
+      "min_ios_from_target": [
+        "11.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "QuartzCore",
+      "SafariServices",
+      "Social",
+      "UIKit",
+      "arpa",
+      "mach",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "dev_runtime",
+      "files_packages",
+      "debugging",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "files_packages": 2,
+      "debugging": 1,
+      "phone_messages": 1,
+      "dev_runtime": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

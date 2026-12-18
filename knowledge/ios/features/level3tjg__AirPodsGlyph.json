@@ -1,0 +1,94 @@
+[
+  {
+    "id": "IOS-STATUSBAR-AIRPODSGLYPH-BTGLYPH-001",
+    "name_ko": "상태바 블루투스 아이콘을 연결된 AirPods 모델 아이콘으로 교체 (_UIStatusBarBluetoothItem imageForUpdate:)",
+    "name_en": "Replace the status bar Bluetooth glyph with the connected AirPods model glyph (_UIStatusBarBluetoothItem imageForUpdate:)",
+    "category": "statusbar",
+    "subcategories": [
+      "audio_media",
+      "connectivity"
+    ],
+    "keywords": [
+      "AirPods status bar icon",
+      "에어팟 상태바 아이콘",
+      "블루투스 아이콘 변경",
+      "_UIStatusBarBluetoothItem imageForUpdate",
+      "MPAVOutputDeviceRoute",
+      "MRAVOutputContext sharedSystemAudioContext",
+      "isB298Route",
+      "BatteryCenter glyphs",
+      "airpods.gen3 SF Symbol"
+    ],
+    "summary": "%new +[MPAVOutputDeviceRoute systemAudioRoute] builds the current output route from MRAVOutputContext sharedSystemAudioContext -> avOutputContext.outputDevice -> MRAVConcreteOutputDevice. -[_UIStatusBarBluetoothItem imageForUpdate:] checks route isB688Route (AirPods 3) / isB515Route (Max) / isB298Route (Pro) / isAirpodsRoute and returns the matching BatteryCenter(UI) bundle glyph or SF Symbol as a template image. Optional 'force' prefs make any headphones route report as a given model (MPAVRoute hooks).",
+    "project": "level3tjg/AirPodsGlyph",
+    "commit": "95dbd0ec2696eac6b8bf938bbc2355dc884ffe8d",
+    "files": [
+      {
+        "path": "Tweak/Tweak.x",
+        "lines": "1-116",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "_UIStatusBarBluetoothItem",
+      "MPAVRoute",
+      "MPAVOutputDeviceRoute",
+      "MRAVOutputContext",
+      "MRAVConcreteOutputDevice",
+      "MediaControlsVolumeViewController"
+    ],
+    "methods": [
+      "-imageForUpdate:",
+      "+sharedSystemAudioContext",
+      "-initWithAVOutputDevice:sourceInfo:",
+      "-initWithOutputDevices:",
+      "-isAirpodsRoute",
+      "-isB298Route",
+      "-isB515Route",
+      "-isB688Route",
+      "-_updateGlyphPackageDescription"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "MediaPlayer",
+      "MediaRemote",
+      "BatteryCenter"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "plist /var/mobile/Library/Preferences/com.level3tjg.airpodsglyph.plist + Darwin notify.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 13.0."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: keep copyright notice.",
+    "reuse_value": 4,
+    "disable_method": "Uninstall.",
+    "test_method": "Connect AirPods Pro: status bar shows AirPods Pro glyph.",
+    "known_issues": "Builds a route on every imageForUpdate:.",
+    "alternatives": [
+      "IOS-STATUSBAR-BBI-OVERLAY-001",
+      "IOS-STATUSBAR-SINGLEMUTE-MUTEICON-001"
+    ],
+    "comparison": "Status bar overlays: separate secure UIWindow placed in the status bar area (BluetoothBatteryInfo; simple, but must track orientation, lock screen and blacklisted apps itself) vs. replacing the item image inside the real status bar (AirPodsGlyph _UIStatusBarBluetoothItem imageForUpdate:; inherits layout, tint and all processes) vs. data-entry replacement (SingleMute). Prefer in-bar item/data hooks for glyphs; use an overlay window only for rich content.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

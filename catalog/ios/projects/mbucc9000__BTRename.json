@@ -1,0 +1,121 @@
+{
+  "id": "mbucc9000/BTRename",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/BTRename",
+      "owner": "mbucc9000",
+      "description": "Give Bluetooth devices nicknames on iOS 6, shown in Settings, the audio pickers and the call screen. The device keeps its real name.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:51:58Z",
+      "created_at": "2026-10-23T00:51:48Z",
+      "default_branch": "main",
+      "size_kb": 32,
+      "topics": [
+        "bluetooth",
+        "cydia",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "84185ea07190e351def7f0c8d0a3bb009148e559",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 465
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.btrename"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "libkern",
+      "objc"
+    ],
+    "hooked_classes": [
+      "BTSDeviceConfigController",
+      "BluetoothDevice",
+      "MPAVRoute",
+      "MPAudioRoutingPicker",
+      "TPAudioDeviceView"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 7,
+    "categories_auto": [
+      "multitasking",
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "lockscreen",
+      "display"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "lockscreen": 1,
+      "multitasking": 2,
+      "display": 1,
+      "audio_media": 1,
+      "settings_app": 1,
+      "files_packages": 2,
+      "phone_messages": 1,
+      "connectivity": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

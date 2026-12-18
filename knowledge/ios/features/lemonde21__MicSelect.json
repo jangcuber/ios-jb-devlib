@@ -1,0 +1,104 @@
+[
+  {
+    "id": "IOS-AUDIO-MICSELECT-INPUTROUTE-001",
+    "name_ko": "앱 마이크 입력 강제 선택 (내장 마이크/헤드셋) — AVAudioSession setPreferredInput",
+    "name_en": "Force the microphone input apps use (built-in vs headset) via AVAudioSession setPreferredInput",
+    "category": "audio_media",
+    "subcategories": [
+      "connectivity"
+    ],
+    "keywords": [
+      "마이크 선택",
+      "microphone input select",
+      "내장 마이크",
+      "headset mic",
+      "AVAudioSession setPreferredInput:error:",
+      "availableInputs",
+      "AVAudioSessionPortBuiltInMic",
+      "AVAudioSessionRouteChangeNotification",
+      "notify_set_state",
+      "오디오 라우팅"
+    ],
+    "summary": "Injected into every UIKit app. The wanted mode (default/built-in/headset) is a Darwin notify state (notify_get_state) seeded by SpringBoard from CFPreferences at launch and persisted back on change (notify_register_dispatch). In apps, AVAudioSession -setPreferredInput:error: is overridden to substitute the wanted port (so WebRTC/Discord picks cannot undo it), and after -setActive:..., -setCategory:... and -setMode:error: the tweak applies the port from session.availableInputs (only for PlayAndRecord/Record/MultiRoute categories). AVAudioSessionRouteChangeNotification (new/old device, category/config change) re-applies. A thread-local guard avoids recursion. Public AVFoundation API only.",
+    "call_flow": "app -setActive:YES (hook) -> MSApply -> availableInputs where portType == wanted -> -setPreferredInput: ; mode change (prefs/CLI micselctl) -> notify -> MSModeChanged",
+    "project": "lemonde21/MicSelect",
+    "commit": "2d0f763a672fe154429e18fcb403485ae51b2566",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-137",
+        "role": "helpers + AVAudioSession hooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "139-205",
+        "role": "%ctor: SpringBoard persistence vs app listeners"
+      },
+      {
+        "path": "micselctl/main.m",
+        "lines": "1-46",
+        "role": "CLI that sets notify state"
+      }
+    ],
+    "classes": [
+      "AVAudioSession",
+      "AVAudioSessionPortDescription"
+    ],
+    "methods": [
+      "-setPreferredInput:error:",
+      "-setActive:withOptions:error:",
+      "-setActive:error:",
+      "-setCategory:mode:options:error:",
+      "-setCategory:withOptions:error:",
+      "-setCategory:error:",
+      "-setMode:error:",
+      "-availableInputs",
+      "-currentRoute"
+    ],
+    "functions": [
+      "notify_register_check",
+      "notify_get_state",
+      "notify_set_state",
+      "notify_register_dispatch",
+      "CFPreferencesCopyAppValue"
+    ],
+    "frameworks": [
+      "AVFoundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard",
+      "UIKit apps"
+    ],
+    "prefs": "CFPreferences domain (kMSDomain in Shared.h) owned by SpringBoard; live value via notify state kMSNotifyName.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:15.0, THEOS_PACKAGE_SCHEME rootless; header comment 'Target: iOS 15, rootless (Dopamine)'. Only public API hooked, so likely portable, unverified."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 4,
+    "disable_method": "Set mode Default (clears preferred input) or uninstall.",
+    "test_method": "Plug wired earphones, set Built-in, record in Voice Memos and check the input port.",
+    "known_issues": "Bluetooth HFP mics not offered (only BuiltInMic/HeadsetMic). Apps using AudioUnit directly still follow session route.",
+    "alternatives": [
+      "IOS-CONTROLCENTER-BEGONECIA-TOGGLE-003"
+    ],
+    "comparison": "Both MicSelect and BegoneCIA publish a live setting with notify_set_state from SpringBoard so sandboxed apps can read it on rootless.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

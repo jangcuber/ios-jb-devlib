@@ -1,0 +1,159 @@
+{
+  "id": "the-casle/nine",
+  "platform": "ios",
+  "curated": {
+    "name": "nine",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "summary": "iOS 9-styled Notification Center and lock screen for iOS 11/12 (separate Tweak11/Tweak12 sources, colour picker prefs).",
+    "summary_ko": "iOS 11/12에서 iOS 9 스타일 알림센터·잠금화면.",
+    "categories": [
+      "notifications",
+      "lockscreen",
+      "theming"
+    ],
+    "code_quality": "medium",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Per-version source split (iOS11/, iOS12/) is a useful pattern; GPL-3.0.",
+    "ios_min": "11.1",
+    "rootful": true,
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "133944f13676b923035f5c5b157c140420aa15d8"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/the-casle/nine",
+      "owner": "the-casle",
+      "description": "Open source for my tweak - nine",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 9,
+      "forks": 9,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-07-19T16:44:52Z",
+      "created_at": "2018-07-16T05:24:57Z",
+      "default_branch": "master",
+      "size_kb": 1540,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "133944f13676b923035f5c5b157c140420aa15d8",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C++": 300,
+      "Header": 456,
+      "Logos": 1451,
+      "Objective-C": 291
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.thecasle.nine"
+      ],
+      "theos_targets": [
+        "simulator:clang:12.1:11.1 iphone:clang:11.2:11.1"
+      ],
+      "min_ios_from_target": [
+        "11.1 iphone"
+      ],
+      "sdk_from_target": [
+        "12.1"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "x86_64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "colorpicker",
+        "mobilesubstrate",
+        "org.thebigboss.libcolorpicker",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "Preferences",
+      "objc"
+    ],
+    "hooked_classes": [
+      "MTPlatterHeaderContentView",
+      "NCNotificationCombinedListViewController",
+      "NCNotificationListCellActionButton",
+      "NCNotificationListCollectionView",
+      "NCNotificationListSectionHeaderView",
+      "NCNotificationListSectionRevealHintView",
+      "NCNotificationShortLookView",
+      "NCNotificationViewControllerView",
+      "PLPlatterHeaderContentView",
+      "PLPlatterView",
+      "SBCoverSheetPanelBackgroundContainerView",
+      "SBCoverSheetSlidingViewController",
+      "SBCoverSheetUnlockedEnvironmentHostingViewController",
+      "SBCoverSheetUnlockedEnvironmentHostingWindow",
+      "SBDashBoardQuickActionsViewController",
+      "SBDashBoardViewController",
+      "SBDashBoardWallpaperEffectView",
+      "SBFLockScreenDateView",
+      "SBWallpaperController",
+      "XENHWidgetLayerContainerView",
+      "_NCNotificationViewControllerView",
+      "_SBWallpaperWindow"
+    ],
+    "hooked_class_count": 22,
+    "hook_method_count": 59,
+    "categories_auto": [
+      "notifications",
+      "lockscreen",
+      "theming",
+      "photos",
+      "widgets",
+      "files_packages"
+    ],
+    "category_scores": {
+      "lockscreen": 8,
+      "notifications": 18,
+      "theming": 6,
+      "photos": 4,
+      "files_packages": 1,
+      "widgets": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

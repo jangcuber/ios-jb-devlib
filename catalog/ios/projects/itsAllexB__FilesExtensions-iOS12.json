@@ -1,0 +1,112 @@
+{
+  "id": "itsAllexB/FilesExtensions-iOS12",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/itsAllexB/FilesExtensions-iOS12",
+      "owner": "itsAllexB",
+      "description": "iOS 12 jailbreak tweak: show or hide file name extensions in the Files app.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-07T03:24:55Z",
+      "created_at": "2026-10-27T16:10:54Z",
+      "default_branch": "main",
+      "size_kb": 341,
+      "topics": [
+        "ios12",
+        "ipad",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "d2127827c348388db95b72d3db0f08b3d1b56105",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 232,
+      "Objective-C": 39
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.itsallexb.filesextensions"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:12.0"
+      ],
+      "min_ios_from_target": [
+        "12.0"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.DocumentManagerUICore.RecentsAppPopover",
+        "com.apple.DocumentManagerUICore.Service",
+        "com.apple.DocumentsApp"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreServices",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "DOCItemInfoViewController",
+      "FPItem",
+      "FPRenameOperation"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "homescreen",
+      "settings_app"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "settings_app": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

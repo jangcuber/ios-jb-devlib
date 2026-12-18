@@ -1,0 +1,95 @@
+{
+  "id": "itaybre/WiFi-List",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/itaybre/WiFi-List",
+      "owner": "itaybre",
+      "description": "📶 List networks on device and share them using QRs",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 49,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-10-16T19:37:52Z",
+      "created_at": "2020-08-14T22:44:59Z",
+      "default_branch": "master",
+      "size_kb": 974,
+      "topics": [
+        "jailbreak",
+        "logos",
+        "objective-c",
+        "reverse-engineering",
+        "wifi"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "845dc5eb56090f7e5faec78682a16e67f9dc609d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 112,
+      "Objective-C": 752
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.itaysoft.wifilist"
+      ],
+      "theos_targets": [
+        "iphone:13.3:12.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "12.0"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application"
+      ],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "MessageUI",
+      "UIKit"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "connectivity"
+    ],
+    "category_scores": {
+      "files_packages": 2,
+      "connectivity": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

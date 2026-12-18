@@ -1,0 +1,144 @@
+{
+  "id": "mbucc9000/TickLock",
+  "platform": "ios",
+  "curated": {
+    "name": "TickLock",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "summary": "iOS 6: haptic tick on unlock/lock using the lockstate Darwin notification with transition tracking.",
+    "summary_ko": "iOS 6: 잠금/해제 시 진동 틱, lockstate Darwin 알림으로 상태 전환 추적.",
+    "categories": [
+      "haptics",
+      "lockscreen"
+    ],
+    "ios_min": "6.0",
+    "ios_max": "6.1",
+    "rootful": true,
+    "rootless": false,
+    "roothide": false,
+    "package_ids": [
+      "com.mbucc9000.unlocktick"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-HAPTICS-TICKLOCK-LOCKSTATE-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "18556c84f41dd0d37e5736659cb363c8f3ef69e3"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/TickLock",
+      "owner": "mbucc9000",
+      "description": "A light iOS 12-style tick when your iOS 6 iPhone unlocks, and optionally when it locks, matching KeyTick's feel.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:55:48Z",
+      "created_at": "2026-10-23T00:55:38Z",
+      "default_branch": "main",
+      "size_kb": 40,
+      "topics": [
+        "cydia",
+        "haptics",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "lock-screen",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "18556c84f41dd0d37e5736659cb363c8f3ef69e3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 122,
+      "Header": 96,
+      "Objective-C": 83
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.unlocktick"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "lockscreen",
+      "settings_app",
+      "files_packages",
+      "dev_runtime",
+      "homescreen",
+      "notifications"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "lockscreen": 2,
+      "notifications": 1,
+      "settings_app": 2,
+      "tweak_prefs": 1,
+      "files_packages": 2,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

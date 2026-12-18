@@ -1,0 +1,70 @@
+{
+  "id": "app-picker",
+  "platform": "ios",
+  "name": "App picker + per-app profiles",
+  "name_ko": "앱 선택 화면 + 앱별 프로필",
+  "summary": "Tweak side: DLAppProfileStore (Foundation only) - effective per-app profile (defaults <- global <- appProfiles[bundleID] when useCustomProfile), AltList multi-selection semantics (defaultApplicationSwitchValue inversion). Prefs side: DLAltListLoad() dlopens AltList at runtime (no link, Theos has no AltList.framework), DLAltListSanitizeSpecifiers() degrades gracefully when AltList is missing, DLAltListRegisterProfileListController() creates a runtime subclass of ATLApplicationListSubcontrollerController showing 'Custom', DLAppProfileListController stores AppProfile.plist values in appProfiles[bundleID].",
+  "keywords": [
+    "AltList",
+    "app picker",
+    "앱 선택",
+    "per-app",
+    "앱별 설정",
+    "ATLApplicationListMultiSelectionController",
+    "ATLApplicationListSubcontrollerController",
+    "applicationIdentifier",
+    "selectedApps",
+    "appProfiles",
+    "bundleIdentifier",
+    "NSBundle mainBundle",
+    "dlopen",
+    "com.opa334.altlist"
+  ],
+  "language": "Objective-C",
+  "files": [
+    "src/DLAppProfiles.h",
+    "src/DLAppProfiles.m",
+    "src/prefs/DLAltListSupport.h",
+    "src/prefs/DLAltListSupport.m",
+    "src/prefs/DLAppProfileListController.h",
+    "src/prefs/DLAppProfileListController.m"
+  ],
+  "depends_on": [
+    "prefs-manager",
+    "jb-paths (optional)",
+    "runtime: com.opa334.altlist (prefs side)",
+    "Preferences.framework (prefs side)"
+  ],
+  "license": "MIT",
+  "provenance": [
+    {
+      "project": "opa334/AltList",
+      "commit": "9db09f92eff0404ae7fa9c2fe6c25ba13d5e02d7",
+      "path": "README.md, ATLApplicationListSubcontroller.m, ATLApplicationListSubcontrollerController.m, AltListTestPreferences/Resources/Root.plist",
+      "relation": "inspired-by",
+      "license": "MIT",
+      "notes": "specifier keys (sections, useSearchBar, defaultApplicationSwitchValue, subcontrollerClass, applicationIdentifier) and the reload-on-pop idea; re-implemented without subclassing/linking AltList"
+    }
+  ],
+  "provenance_note": "original code written for devlib (MIT). GPL/AGPL projects listed are studied for mechanism/facts only; nothing copied.",
+  "private_api": [
+    {
+      "symbol": "AltList ATL* classes (third-party, MIT) resolved with NSClassFromString after dlopen",
+      "kind": "runtime dependency",
+      "evidence": "source_analysis",
+      "source": "opa334/AltList Makefile: install /Library/Frameworks, rootless install_name @rpath/AltList.framework/AltList; Theos rootless rpath /var/jb/Library/Frameworks verified with otool -l on the built bundle",
+      "ios": "AltList Makefile rootless target 15.0+"
+    }
+  ],
+  "build_status": "build_verified",
+  "build_check": "compiled (-Werror, arm64+arm64e, rootless, TARGET iphone:clang:16.5:15.0) inside templates tweak-per-app, common-library (DLAppProfiles only); .deb produced on 2026-12-18; not run on a device",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "archs": "arm64 arm64e",
+    "scheme": "rootless"
+  },
+  "date": "2026-12-18",
+  "usage": "tweak: DLAppProfileStore *s=[[DLAppProfileStore alloc] initWithPreferences:prefs.storedValues defaults:d]; [s isAppSelected:bid listKey:DLSelectedAppsKey defaultSwitchValue:NO]; prefs: DLAltListLoad() before loadSpecifiersFromPlistName"
+}

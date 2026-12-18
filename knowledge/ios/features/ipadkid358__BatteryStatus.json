@@ -1,0 +1,87 @@
+[
+  {
+    "id": "IOS-BATTERY-BATTERYSTATUS-BTLEVEL-001",
+    "name_ko": "블루투스 헤드폰 배터리를 BatteryCenter 값으로 상태바에 표시",
+    "name_en": "Show Bluetooth headphone battery in status bar using BatteryCenter data",
+    "category": "battery_charging",
+    "subcategories": [
+      "connectivity",
+      "statusbar"
+    ],
+    "keywords": [
+      "블루투스 배터리",
+      "bluetooth headphone battery",
+      "BCBatteryDeviceController",
+      "connectedDevices",
+      "BCBatteryDevice",
+      "percentCharge",
+      "BluetoothDevice batteryLevel",
+      "SBBluetoothController updateBattery",
+      "에어팟 배터리"
+    ],
+    "summary": "-[BluetoothDevice batteryLevel] (BluetoothManager) is hooked to look up the matching BCBatteryDevice in +[BCBatteryDeviceController sharedInstance].connectedDevices by matchIdentifier == device address and return its percentCharge; -supportsBatteryLevel returns YES whenever a level is known. -[BCBatteryDevice setPercentCharge:] is hooked to call -[SBBluetoothController updateBattery] on the main queue so the status bar refreshes immediately. Useful pattern for reading accessory batteries (AirPods, BT headsets) via BatteryCenter.",
+    "call_flow": "BCBatteryDevice -setPercentCharge: -> dispatch main -> SBBluetoothController -updateBattery -> BluetoothDevice -batteryLevel (hook) -> BCBatteryDeviceController.connectedDevices match address -> percentCharge",
+    "project": "ipadkid358/BatteryStatus",
+    "commit": "a4844ebea04f2facc6694c31735abaa61af22d46",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-57",
+        "role": "entire tweak"
+      }
+    ],
+    "classes": [
+      "BluetoothDevice",
+      "BCBatteryDevice",
+      "BCBatteryDeviceController",
+      "SBBluetoothController"
+    ],
+    "methods": [
+      "-batteryLevel",
+      "-supportsBatteryLevel",
+      "-setPercentCharge:",
+      "+sharedInstance",
+      "-connectedDevices",
+      "-matchIdentifier",
+      "-percentCharge",
+      "-updateBattery"
+    ],
+    "functions": [],
+    "frameworks": [
+      "BatteryCenter",
+      "BluetoothManager",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "9.0",
+      "max": "11.x",
+      "evidence": "source_analysis",
+      "notes": "Header comments in Tweak.x state BCBatteryDevice/BCBatteryDeviceController iOS 9-11, SBBluetoothController iOS 3-11. No Makefile TARGET. Later iOS renamed status bar BT battery (not verified)."
+    },
+    "version_differences": "BCBatteryDeviceController still exists on iOS 13-17 (connectedDevices), but SBBluetoothController -updateBattery path is iOS <=11 per author comments.",
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "CC-BY-4.0",
+    "reuse": "adapt",
+    "reuse_notes": "CC-BY-4.0: reuse allowed with attribution. Tiny code — reimplementing is trivial.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall com.ipadkid.batterystatus.",
+    "test_method": "Connect BT headphones that report battery via HFP/AAP; status bar should show their battery level.",
+    "known_issues": "Legacy (iOS 9-11). Filter plist not inspected; Makefile kills SpringBoard after install.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

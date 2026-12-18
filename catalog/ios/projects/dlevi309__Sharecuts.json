@@ -1,0 +1,121 @@
+{
+  "id": "dlevi309/Sharecuts",
+  "platform": "ios",
+  "curated": {
+    "name": "Sharecuts",
+    "summary": "Shortcuts file sharing / old format / hide banners.",
+    "summary_ko": "단축어 파일 공유, 진행 배너 숨김. 라이선스 없음.",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "low",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "daniel.sharecuts"
+    ],
+    "categories": [
+      "shortcuts"
+    ],
+    "features": [
+      "IOS-SHORTCUTS-SHARECUTS-SHARING-001"
+    ],
+    "notes": "No LICENSE.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/dlevi309/Sharecuts",
+      "owner": "dlevi309",
+      "description": "shortcuts tweak",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 17,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-07-10T03:03:58Z",
+      "created_at": "2020-07-26T03:35:05Z",
+      "default_branch": "main",
+      "size_kb": 3,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "scandalous",
+        "shortcuts",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "c1147def11d0c7759e63d6ddf42d2ec7083dc790",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 22
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "daniel.sharecuts"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.WorkflowKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "WFSharingSettings",
+      "WFShortcutExtractor",
+      "WFWorkflowRunRequest"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "shortcuts"
+    ],
+    "category_scores": {
+      "shortcuts": 7
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

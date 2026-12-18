@@ -1,0 +1,98 @@
+[
+  {
+    "id": "IOS-SYSUTIL-QUICKREFRESH-NOTIFY-001",
+    "name_ko": "Darwin 알림으로 리스프링/userspace 재부팅/재시작/종료 실행 (SpringBoard 헬퍼)",
+    "name_en": "Respring / userspace reboot / restart / shutdown triggered by Darwin notifications (SpringBoard helper)",
+    "category": "system_utility",
+    "subcategories": [
+      "springboard",
+      "actions_automation"
+    ],
+    "keywords": [
+      "notify_register_dispatch",
+      "notifyutil -p",
+      "리스프링 단축",
+      "userspace reboot",
+      "launchctl reboot userspace",
+      "launchctl halt",
+      "killall SpringBoard",
+      "재부팅 알림",
+      "QuickRefresh"
+    ],
+    "summary": "Injected into SpringBoard, %ctor registers four notify_register_dispatch handlers (net.checkm8ra1n.quickrefresh.respring / .userspaceReboot / .restart / .shutdown) on the main queue; each posix_spawns a hardcoded rootless binary: /var/jb/usr/bin/killall -9 SpringBoard, /var/jb/usr/bin/launchctl reboot userspace | reboot system | halt. A companion app (or `notifyutil -p <name>`) posts the notification; since SpringBoard runs as mobile, launchctl reboot works through the jailbreak's launchd privileges.",
+    "call_flow": "companion app / notifyutil -p net.checkm8ra1n.quickrefresh.respring -> SpringBoard notify block -> posix_spawn(/var/jb/usr/bin/killall -9 SpringBoard)",
+    "project": "Checkm8ra1n/QuickRefresh-Helper",
+    "commit": "bd0cde5a84489a51c83247a912815627619e58a8",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-56",
+        "role": "notify handlers + spawn"
+      },
+      {
+        "path": "QuickRefresh.plist",
+        "lines": "1-1",
+        "role": "filter SpringBoard"
+      },
+      {
+        "path": "Makefile",
+        "lines": "1-12",
+        "role": "rootless build"
+      },
+      {
+        "path": "control",
+        "lines": "1-9",
+        "role": "deps"
+      }
+    ],
+    "classes": [
+      "SpringBoard (host process)"
+    ],
+    "methods": [
+      "%ctor notify_register_dispatch handlers"
+    ],
+    "functions": [
+      "notify_register_dispatch",
+      "posix_spawn"
+    ],
+    "frameworks": [
+      "libnotify"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:latest:15.0, THEOS_PACKAGE_SCHEME=rootless, iphoneos-arm64.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "notifyutil"
+    ],
+    "license": "LicenseRef-QuickRefresh-MIT-like",
+    "reuse": "adapt",
+    "reuse_notes": "Custom permissive notice ('MIT License – QuickRefresh': free to use/modify/redistribute incl. commercially if the notice is kept; no warranty) — not the standard MIT text; keep notice.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall (respring).",
+    "test_method": "With approval only: `notifyutil -p net.checkm8ra1n.quickrefresh.respring` on device.",
+    "known_issues": "Darwin notifications are unauthenticated — any app/process on the device can post them and reboot/shut down the device (DoS). Hardcoded /var/jb paths (no roothide/rootful support; use ROOT_PATH/jbroot). Single shared `token` variable for four registrations.",
+    "alternatives": [
+      "IOS-SYSUTIL-ZEBRA-RESPRING-004",
+      "IOS-SYSUTIL-CEPHEI-RESPRING-005"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

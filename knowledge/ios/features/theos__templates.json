@@ -1,0 +1,107 @@
+[
+  {
+    "id": "IOS-CONTROLCENTER-THEOSTPL-CCMODULE-001",
+    "name_ko": "제어 센터 토글 모듈 번들 템플릿 (CCUIToggleModule + CCSupport Info.plist 키)",
+    "name_en": "Control Center toggle module bundle template (CCUIToggleModule + CCSupport Info.plist keys)",
+    "category": "controlcenter",
+    "subcategories": [
+      "app_dev",
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "제어센터 모듈 만들기",
+      "CC 모듈 템플릿",
+      "control center module template",
+      "CCUIToggleModule",
+      "iconGlyph",
+      "selectedIconGlyph",
+      "glyphPackageDescription",
+      "CCUICAPackageDescription",
+      "CCSModuleSize",
+      "NIC template",
+      "/Library/ControlCenter/Bundles"
+    ],
+    "summary": "Theos NIC template ios/control_center_module-11up: a bundle (bundle.mk, BUNDLE_EXTENSION bundle, INSTALL_PATH /Library/ControlCenter/Bundles/, private framework ControlCenterUIKit) whose NSPrincipalClass subclasses CCUIToggleModule. The subclass implements either the CAML approach (-glyphPackageDescription returning +[CCUICAPackageDescription descriptionForPackageNamed:inBundle:]) or the image approach (-iconGlyph, -selectedIconGlyph, -selectedColor), plus -isSelected/-setSelected: for state and action. Info.plist carries CCSupport keys CCSGetModuleSizeAtRuntime and CCSModuleSize {Portrait,Landscape}{Width,Height}; control depends on com.opa334.ccsupport. This is the minimal skeleton for any custom CC toggle (flashlight, Wi-Fi, rotation lock, etc.).",
+    "call_flow": "CCSupport loads bundle from /Library/ControlCenter/Bundles -> CCUIModuleInstanceManager instantiates NSPrincipalClass (CCUIToggleModule subclass) -> CC asks -iconGlyph/-isSelected -> tap -> -setSelected: -> your action",
+    "project": "theos/templates",
+    "commit": "6c3944e281c4726f1383755d0fbb642840312d28",
+    "files": [
+      {
+        "path": "ios/control_center_module-11up/@@PROJECTNAME@@.m",
+        "lines": "1-51",
+        "role": "CCUIToggleModule subclass skeleton"
+      },
+      {
+        "path": "ios/control_center_module-11up/@@PROJECTNAME@@.h",
+        "lines": "1-5",
+        "role": "header"
+      },
+      {
+        "path": "ios/control_center_module-11up/Resources/Info.plist",
+        "lines": "1-54",
+        "role": "bundle Info.plist with CCSModuleSize"
+      },
+      {
+        "path": "ios/control_center_module-11up/Makefile",
+        "lines": "1-14",
+        "role": "bundle build"
+      },
+      {
+        "path": "ios/control_center_module-11up/control",
+        "lines": "1-9",
+        "role": "Depends com.opa334.ccsupport"
+      }
+    ],
+    "classes": [
+      "CCUIToggleModule",
+      "CCUICAPackageDescription"
+    ],
+    "methods": [
+      "-glyphPackageDescription",
+      "-iconGlyph",
+      "-selectedIconGlyph",
+      "-selectedColor",
+      "-isSelected",
+      "-setSelected:",
+      "+descriptionForPackageNamed:inBundle:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterUIKit",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none in template (module can add CCSPreferencesRootListController key, see CCSupport).",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET 11.0 and Info.plist MinimumOSVersion 11.0; template name '11up'. Upper bound depends on CCSupport (17.x in analysed code)."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "com.opa334.ccsupport"
+    ],
+    "license": "CC0-1.0",
+    "reuse": "full",
+    "reuse_notes": "CC0 public domain: copy freely.",
+    "reuse_value": 5,
+    "disable_method": "Uninstall the module package or remove it from Settings > Control Center.",
+    "test_method": "nic.pl -> iphone/control_center_module, build, install; add the module in Settings > Control Center.",
+    "known_issues": "control Architecture iphoneos-arm (rootful) by default; set THEOS_PACKAGE_SCHEME=rootless for rootless builds.",
+    "alternatives": [
+      "IOS-CONTROLCENTER-CCSUPPORT-LOADBUNDLES-001"
+    ],
+    "comparison": "The template is the module side; CCSupport is the loader side.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

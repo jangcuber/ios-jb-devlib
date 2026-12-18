@@ -1,0 +1,147 @@
+{
+  "id": "PlayDay-iOS/LegacyWiFiFix",
+  "platform": "ios",
+  "curated": {
+    "name": "Legacy WiFi Fix",
+    "summary": "Fixes joining WPA2/WPA3 transitional Wi-Fi on iOS 3-12 by filtering unsupported AKMs in wifid's RSN IE parser (located by binary pattern search).",
+    "summary_ko": "iOS 3~12에서 WPA2/WPA3 혼합 Wi-Fi 연결 실패 수정(wifid RSN IE 파서 훅). MIT.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "3.0",
+    "ios_support": [
+      {
+        "range": "3.x-12.x",
+        "evidence": "developer_claim",
+        "source": "control/README"
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "dev.playday3008.legacywififix"
+    ],
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "categories": [
+      "connectivity",
+      "system_utility"
+    ],
+    "features": [
+      "IOS-CONNECTIVITY-LEGACYWIFIFIX-RSNAKM-001"
+    ],
+    "notes": "Good reference for hooking unexported C functions via __cfstring xrefs (src/finder.h, macho.h, disasm.h).",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/PlayDay-iOS/LegacyWiFiFix",
+      "owner": "PlayDay-iOS",
+      "description": "Substrate tweak that fixes WPA2/WPA3 transitional WiFi on iOS 3.x-12.x by stripping unsupported AKM suites from the RSN IE parser",
+      "language": "C",
+      "license": "MIT",
+      "stars": 24,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-13T13:44:05Z",
+      "created_at": "2026-04-09T21:11:40Z",
+      "default_branch": "master",
+      "size_kb": 79,
+      "topics": [
+        "arm64",
+        "armv7",
+        "cydia",
+        "ios",
+        "jailbreak",
+        "mobilesubstrate",
+        "objective-c",
+        "reverse-engineering",
+        "theos",
+        "tweak",
+        "wifi",
+        "wpa2",
+        "wpa3"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "UNKNOWN"
+    },
+    "source_available": true,
+    "analyzed_commit": "d8efe1f32a760f87be255d658088327335d9c433",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 131,
+      "Header": 683,
+      "Logos": 196
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.playday3008.legacywififix"
+      ],
+      "theos_targets": [
+        "iphone:12.4:3.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "3.0"
+      ],
+      "archs": [
+        "arm64",
+        "armv6",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "configd",
+        "wifid"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "animations",
+      "connectivity",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "animations": 1,
+      "connectivity": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

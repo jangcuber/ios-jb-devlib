@@ -1,0 +1,163 @@
+{
+  "id": "dinhno12313/CCShortcutLauncher",
+  "platform": "ios",
+  "curated": {
+    "name": "CCShortcutLauncher",
+    "tier": "core",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Runs cached Shortcuts in the background from multiple CC modules (iOS 16-17.3): CCSupport provider with dynamic slots + WFSpringBoardWorkflowRunnerClient.",
+    "summary_ko": "여러 CC 모듈에서 단축어를 백그라운드 실행 (iOS 16~17.3): 동적 슬롯 CCSupport 프로바이더 + WFSpringBoardWorkflowRunnerClient.",
+    "ios_min": "16.0",
+    "ios_max": "17.3",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "com.opa334.ccsupport",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 16.5 SDK"
+    ],
+    "categories": [
+      "controlcenter",
+      "shortcuts"
+    ],
+    "keywords": [
+      "shortcuts CC",
+      "단축어 제어센터",
+      "CCSupport provider"
+    ],
+    "related": [
+      "opa334/CCSupport"
+    ],
+    "notes": "Best example of CCSupport provider API usage.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CONTROLCENTER-CCSHORTCUT-PROVIDER-001",
+      "IOS-SHORTCUTS-CCSHORTCUT-BGRUN-002"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/dinhno12313/CCShortcutLauncher",
+      "owner": "dinhno12313",
+      "description": "Control Center Shortcut launcher for iOS 16 Dopamine/rootless",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 5,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-26T06:19:32Z",
+      "created_at": "2026-08-22T10:23:32Z",
+      "default_branch": "main",
+      "size_kb": 1831,
+      "topics": [
+        "ccsupport",
+        "dopamine",
+        "ios",
+        "jailbreak",
+        "shortcuts",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "c00293ac38ab1b6c3a3fac71234959f940acc988",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 231,
+      "Objective-C": 4060,
+      "Swift": 279
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.dinhnguyenx.ccshortcutlauncher"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:16.0"
+      ],
+      "min_ios_from_target": [
+        "16.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool"
+      ],
+      "dependencies": [
+        "com.opa334.ccsupport",
+        "firmware",
+        "preferenceloader",
+        "sqlite3"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "ControlCenterUIKit",
+      "CoreFoundation",
+      "CoreText",
+      "Preferences",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "controlcenter",
+      "files_packages",
+      "shortcuts",
+      "homescreen",
+      "theming",
+      "settings_app"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "controlcenter": 2,
+      "theming": 1,
+      "settings_app": 1,
+      "files_packages": 2,
+      "shortcuts": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "DHowett/preferenceloader",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-PREFS-PRELOADER-ENTRY-001"
+    ],
+    "categories": [
+      "tweak_prefs",
+      "settings_app"
+    ],
+    "ios_min": "2.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "2.0-?",
+        "evidence": "source_analysis",
+        "source": "Makefile TARGET iphone:2.0:2.0 (this upstream DHowett repo is the legacy rootful version; modern rootless forks exist e.g. ElleKit/Procursus packages). Hooks PrefsListController (pre-iOS 11 name)."
+      }
+    ],
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "preferenceloader"
+    ],
+    "archs": [],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "PreferenceLoader",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "abandoned (last push 2015-08; forks maintained)",
+    "code_quality": "high",
+    "summary": "Infrastructure that loads tweak preference entries into Settings from /Library/PreferenceLoader/Preferences. LGPL-3.0.",
+    "summary_ko": "트윅 설정 항목을 설정 앱에 로드하는 기반 라이브러리. LGPL-3.0 → 패키지 의존으로 사용.",
+    "related": [
+      "AnthoPakPak/QuickPrefs"
+    ],
+    "alternatives": [],
+    "notes": "Depend on it; don't copy.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/DHowett/preferenceloader",
+      "owner": "DHowett",
+      "description": "Drop-in replacement for preferenceloader.",
+      "language": "C",
+      "license": "LGPL-3.0",
+      "stars": 146,
+      "forks": 75,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2015-08-08T18:52:51Z",
+      "created_at": "2010-04-08T10:49:30Z",
+      "default_branch": "master",
+      "size_kb": 235,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "LGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "LGPL"
+    },
+    "source_available": true,
+    "analyzed_commit": "c491bfaea2a73368f1b670b7114738e9762b34bd",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 34,
+      "Logos": 551
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "preferenceloader"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "library",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "prefs"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "NSBundle",
+      "PSListController",
+      "PrefsListController",
+      "PrefsRootController"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "settings_app",
+      "tweak_prefs",
+      "homescreen",
+      "ipados",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "settings_app": 7,
+      "tweak_prefs": 6,
+      "ipados": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

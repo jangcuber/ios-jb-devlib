@@ -1,0 +1,75 @@
+{
+  "id": "avltree9798/isJailbroken",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/avltree9798/isJailbroken",
+      "owner": "avltree9798",
+      "description": "Detect whether iOS device is jailbroken or not | Jailbreak detection for iOS",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 88,
+      "forks": 23,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-04-15T13:55:29Z",
+      "created_at": "2019-08-21T14:49:50Z",
+      "default_branch": "master",
+      "size_kb": 48,
+      "topics": [
+        "jailbreak",
+        "jailbreak-detection",
+        "jailbroken"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "60a5f55965c7e44ab74d0414652ff4df55045c1f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 76,
+      "Objective-C": 659
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [],
+    "category_scores": {},
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

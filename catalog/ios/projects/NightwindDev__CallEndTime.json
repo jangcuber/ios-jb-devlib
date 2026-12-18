@@ -1,0 +1,152 @@
+{
+  "id": "NightwindDev/CallEndTime",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-PHONE-CALLENDTIME-LABEL-001"
+    ],
+    "categories": [
+      "phone_messages",
+      "location_time"
+    ],
+    "ios_min": "14.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "14.0-?",
+        "evidence": "source_analysis",
+        "source": "Makefile TARGET latest:14.0; no firmware constraint in control."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "com.nightwind.callendtime"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "CallEndTime",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "recent (last push 2025-07)",
+    "code_quality": "high",
+    "summary": "Shows call end time in Phone recents details (Swift tweak with @objc protocol bridging). MIT.",
+    "summary_ko": "최근 통화 상세에 통화 종료 시각 표시(Swift). MIT.",
+    "related": [
+      "gilshahar7/ExactTime"
+    ],
+    "alternatives": [],
+    "notes": "",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/CallEndTime",
+      "owner": "NightwindDev",
+      "description": "Adds an end time to recent calls in the Phone app.",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-07-15T03:55:01Z",
+      "created_at": "2025-07-15T03:50:09Z",
+      "default_branch": "main",
+      "size_kb": 988,
+      "topics": [
+        "ios",
+        "ios15",
+        "ios16",
+        "jailbreak",
+        "phone",
+        "recents",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ed07ddf403fbfc4dbf3c3e7c174b692ea74281b7",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 83
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.callendtime"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.mobilephone"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "phone_messages",
+      "files_packages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "files_packages": 1,
+      "phone_messages": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

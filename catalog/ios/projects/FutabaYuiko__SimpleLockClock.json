@@ -1,0 +1,148 @@
+{
+  "id": "FutabaYuiko/SimpleLockClock",
+  "platform": "ios",
+  "curated": {
+    "name": "SimpleLockClock",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "summary": "Minimal iOS 16 tweak: hides SBFLockScreenDateView and draws a custom date/time label pair on CSCoverSheetViewController.",
+    "summary_ko": "iOS 16 기본 잠금화면 시계를 숨기고 커스텀 날짜/시간 라벨을 추가하는 최소 예제 (타이머 없음).",
+    "categories": [
+      "lockscreen"
+    ],
+    "ios_min": "16.1.1",
+    "ios_max": "16.1.1",
+    "ios_support": [
+      {
+        "range": "16.1.1",
+        "evidence": "developer_claim",
+        "source": "control"
+      }
+    ],
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.yuiko.simplelockclock"
+    ],
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "buildable": "unknown",
+    "notes": "Good minimal template for adding views to CoverSheet.",
+    "features": [
+      "IOS-LOCKSCREEN-SIMPLELOCKCLOCK-STYLE-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "3264339ced2f3e67e48f8c3e16cdb9e63d614e4b"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/FutabaYuiko/SimpleLockClock",
+      "owner": "FutabaYuiko",
+      "description": "a simple lightweight jailbreak tweak for ios 16 to change LS time style",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-05-30T15:24:42Z",
+      "created_at": "2026-05-30T14:57:34Z",
+      "default_branch": "main",
+      "size_kb": 6,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "3264339ced2f3e67e48f8c3e16cdb9e63d614e4b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 222
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.yuiko.simplelockclock"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetViewController",
+      "SBFLockScreenDateView",
+      "SBFLockScreenDateViewController"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "lockscreen",
+      "dev_runtime",
+      "floating_windows",
+      "battery_charging",
+      "settings_app",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "lockscreen": 8,
+      "floating_windows": 1,
+      "battery_charging": 1,
+      "settings_app": 1,
+      "phone_messages": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

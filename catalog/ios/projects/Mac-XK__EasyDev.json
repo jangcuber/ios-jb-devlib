@@ -1,0 +1,95 @@
+{
+  "id": "Mac-XK/EasyDev",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "macOS GUI tool for Theos-based tweak development.",
+    "summary_ko": "macOS용 Theos 기반 트윅 개발 GUI 도구",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "dev_runtime"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "",
+    "notes": "Host-side tool; not reviewed for safety.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Mac-XK/EasyDev",
+      "owner": "Mac-XK",
+      "description": "macOS 上的 iOS Tweak 开发工具，基于 Theos",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 8,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-24T14:33:54Z",
+      "created_at": "2026-10-24T14:23:08Z",
+      "default_branch": "main",
+      "size_kb": 2746,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "98f88b9dce8cbff227b2b6b1c81ad9cc0f1c477f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 3682
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "cls"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "dev_runtime",
+      "homescreen",
+      "files_packages"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "files_packages": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

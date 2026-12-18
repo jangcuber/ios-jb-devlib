@@ -1,0 +1,106 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-FORWARDNOTIFIER-FORWARD-001",
+    "name_ko": "아이폰 알림을 PC/다른 기기로 전달 (SSH 또는 HTTP 서버)",
+    "name_en": "Forward iPhone notifications to a PC or another device (SSH or HTTP receiver)",
+    "category": "notifications",
+    "subcategories": [
+      "connectivity",
+      "controlcenter"
+    ],
+    "keywords": [
+      "알림 PC 전달",
+      "알림 포워딩",
+      "forward notifications to pc",
+      "BBServer publishBulletin:destinations:",
+      "NSTask sshpass",
+      "SBLockStateAggregator lockState",
+      "terminal-notifier notify-send",
+      "NSDistributedNotificationCenter"
+    ],
+    "summary": "BBServer -publishBulletin:destinations: (sender group) takes content.title/message/sectionID, skips bulletins older than 2 s (respring replay) and blacklisted apps, optionally only when locked (SBLockStateAggregator -lockState). Method 0: NSTask runs /usr/bin/ssh (key) or /usr/bin/sshpass + ssh to run notify-send / terminal-notifier / ForwardNotifierReceiver on the target with backslash-escaped text. Method 1: base64 title/message + app icon PNG (SBIconController model expectedIconForDisplayIdentifier: -> generateIconImageWithInfo:) POSTed with /usr/bin/curl to <ip>:8000 (bundled cross-platform Python server). Receiver mode: SpringBoard listens on NSDistributedNotificationCenter and publishes a local BBBulletin via the captured BBServer queue. A CC module toggles forwarding.",
+    "call_flow": "BBServer -publishBulletin:destinations: -> pushnotif -> NSTask ssh/sshpass/curl; receiver: distributed notification -> testnotif -> BBServer publishBulletin:destinations:14",
+    "project": "Greg0109/ForwardNotifier",
+    "commit": "39dfa98e78c7d7580ae4f6b88fe59b1ad6556d8a",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "40-110",
+        "role": "prefs, BBServer capture, local bulletin"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "111-249",
+        "role": "sanitise + transports"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "250-320",
+        "role": "hooks + ctor"
+      }
+    ],
+    "classes": [
+      "BBServer",
+      "BBBulletin",
+      "BBAction",
+      "SBLockStateAggregator",
+      "SBApplicationController",
+      "SBIconController",
+      "NSTask",
+      "NSDistributedNotificationCenter"
+    ],
+    "methods": [
+      "-publishBulletin:destinations:",
+      "-initWithQueue:",
+      "-lockState",
+      "-expectedIconForDisplayIdentifier:",
+      "-generateIconImageWithInfo:",
+      "+actionWithLaunchBundleID:callblock:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "BulletinBoard",
+      "Foundation",
+      "SpringBoardHome"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Prefs dict (user, ip, port, password/key path, method, pc OS, lockstate-only, error log); per-app blacklist plist com.greg0109.forwardnotifierblacklist; status toggle in NSUserDefaults 'ForwardNotifier-Status' (CC module).",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "notes": "No firmware constraint; uses BBServer initWithQueue:… (iOS 13+ signature also hooked) and SBLockStateAggregator.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "sshpass",
+      "openssh",
+      "applist",
+      "preferenceloader",
+      "curl"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; also security concerns (plaintext SSH password, StrictHostKeyChecking=no, shell command built from notification text).",
+    "reuse_value": 3,
+    "disable_method": "CC module toggle / prefs; uninstall.",
+    "test_method": "Point at a Linux PC with notify-send over SSH key auth; lock phone; receive a notification.",
+    "known_issues": "SSH password stored in plaintext prefs and passed on the sshpass command line; host key checking disabled; cross-platform mode uses plain HTTP; remote shell command built from notification text (escaping is ad hoc).",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-PUSHSLACKER-WEBHOOK-001"
+    ],
+    "comparison": "Helper-binary transport (ssh/curl via NSTask) works on any LAN target but is heavy and less safe than an in-process HTTPS request (PushSlacker).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

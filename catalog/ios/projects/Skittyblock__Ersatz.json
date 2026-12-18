@@ -1,0 +1,103 @@
+{
+  "id": "Skittyblock/Ersatz",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Skittyblock/Ersatz",
+      "owner": "Skittyblock",
+      "description": "Replace any text on iOS, system-wide",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 51,
+      "forks": 9,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-05-27T17:52:28Z",
+      "created_at": "2020-05-25T21:42:29Z",
+      "default_branch": "master",
+      "size_kb": 35,
+      "topics": [
+        "cydia",
+        "ios",
+        "ios-tweak",
+        "logos",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "51c342ad4ad5fc97b6cf1764db3055edfcf66b0a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 167,
+      "Objective-C": 353,
+      "Header": 44
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.skitty.ersatz"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreData",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBApplication",
+      "SBFolder",
+      "UILabel",
+      "UITextView"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "springboard",
+      "folders"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "folders": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

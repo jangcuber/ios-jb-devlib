@@ -1,0 +1,278 @@
+[
+  {
+    "project": "NoisyFlake/CozyBadges",
+    "commit": "c07c63baec39b02c1b168d7620db26166f64271b",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "notifications",
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-NEONBOARD-LABELS-004",
+      "IOS-HOMESCREEN-NOLABELSX-HIDE-001",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003",
+      "IOS-THEMING-MATCHLABELS-AVGCOLOR-001",
+      "IOS-THEMING-COZYBADGES-DOMINANT-002",
+      "IOS-HOMESCREEN-NEONBOARD-BADGES-005"
+    ],
+    "comparison": "Icon labels: _labelImageParameters/SBIconLabelImageParameters hooks (CozyBadges subclass, MatchingIconLabels textColor, NeonBoard rendering) are the clean way to restyle labels; setLabelHidden:/iconLabelAlpha hooks (Springlicious, RemoveWidgetBackground for widgets) are the clean way to hide them; NoLabelsX's recursive class-name walk works across versions but is brute-force. MatchingIconLabels (MIT, 1x1 bitmap average) is the smallest reusable color sampler; CozyBadges adds dominant-color + cache. | Badges: NeonBoard themes the badge image (<=14, GPL); CozyBadges (iOS 13+, MIT) removes the badge accessory (allowsLabelAccessoryView NO) and moves the count into the label. See also w1tu/ntfy (triaged, MIT) for dot-style badges.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CozyPrefs sharedInstance (source/CozyPrefs.m) with per-app keys nameSingular_<bundleID>/namePlural_<bundleID>; enabled checked once in %ctor (respring to toggle).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 13.0); SYSTEM_VERSION 14.0 branch in -allowsLabelArea. Max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.alderis"
+    ],
+    "reuse": "full",
+    "reuse_notes": "LICENSE is MIT (Copyright 2023 NoisyFlake) but the CozyBadges.x header says 'All Rights Reserved' (2021); LICENSE file governs, keep notice and mention the conflict.",
+    "disable_method": "Disable in prefs + respring; uninstall com.noisyflake.cozybadges.",
+    "id": "IOS-HOMESCREEN-COZYBADGES-LABELBADGE-001",
+    "name_ko": "알림 배지를 아이콘 이름 라벨로 대체 (라벨 배경 색칠·'3 Messages' 텍스트)",
+    "name_en": "Replace notification badges with colored icon labels ('3 Messages')",
+    "category": "homescreen",
+    "keywords": [
+      "badge as label",
+      "label badge",
+      "배지 라벨 대체",
+      "알림 배지 숨김",
+      "아이콘 이름 색상",
+      "SBIconLabelImageParameters",
+      "_labelImageParameters",
+      "focusHighlightColor",
+      "allowsLabelAccessoryView",
+      "badgeValue"
+    ],
+    "summary": "Subclasses SBIconLabelImageParameters (%subclass CBIconLabelImageParameters) and returns it from -[SBIconView _labelImageParameters]; overrides -text (badge count templating '@ Messages', per-app strings), -focusHighlightColor (pill background) and -textColor (contrast from background). -allowsLabelAccessoryView returns NO to remove the red badge. In -layoutSubviews it rebuilds SBIconLabelImage imageWithParameters:, disables legibility shadow for badged labels and resizes the label image view. Folder icons use the child with the highest badge.",
+    "call_flow": "SBIconView -layoutSubviews (hook) -> _labelImageParameters -> CBIconLabelImageParameters(text/colors) -> SBIconLabelImage imageWithParameters: -> labelView imageView setImage:",
+    "files": [
+      {
+        "path": "source/CozyBadges.x",
+        "lines": "39-122",
+        "role": "SBIconView hooks"
+      },
+      {
+        "path": "source/CozyBadges.x",
+        "lines": "152-291",
+        "role": "label parameter subclass"
+      },
+      {
+        "path": "source/CozyBadges.x",
+        "lines": "293-306",
+        "role": "%ctor + SBIconImageInfo setup"
+      }
+    ],
+    "classes": [
+      "SBIconView",
+      "SBIconLabelImageParameters",
+      "SBIconLabelImage",
+      "SBIconLegibilityLabelView",
+      "SBIconController",
+      "SBFolderIcon"
+    ],
+    "methods": [
+      "-_labelImageParameters",
+      "-layoutSubviews",
+      "-allowsLabelAccessoryView",
+      "-text",
+      "-textColor",
+      "-focusHighlightColor",
+      "-isColorspaceGrayscale",
+      "-allowsBadgingForIcon:",
+      "-badgeValue",
+      "+imageWithParameters:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Receive a message: Messages icon label turns into colored '1 Message' pill, no red badge.",
+    "known_issues": "Rebuilds label image on every layoutSubviews."
+  },
+  {
+    "project": "NoisyFlake/CozyBadges",
+    "commit": "c07c63baec39b02c1b168d7620db26166f64271b",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-NEONBOARD-LABELS-004",
+      "IOS-HOMESCREEN-NOLABELSX-HIDE-001",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003",
+      "IOS-HOMESCREEN-COZYBADGES-LABELBADGE-001",
+      "IOS-THEMING-MATCHLABELS-AVGCOLOR-001"
+    ],
+    "comparison": "Icon labels: _labelImageParameters/SBIconLabelImageParameters hooks (CozyBadges subclass, MatchingIconLabels textColor, NeonBoard rendering) are the clean way to restyle labels; setLabelHidden:/iconLabelAlpha hooks (Springlicious, RemoveWidgetBackground for widgets) are the clean way to hide them; NoLabelsX's recursive class-name walk works across versions but is brute-force. MatchingIconLabels (MIT, 1x1 bitmap average) is the smallest reusable color sampler; CozyBadges adds dominant-color + cache.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CozyPrefs sharedInstance (source/CozyPrefs.m) with per-app keys nameSingular_<bundleID>/namePlural_<bundleID>; enabled checked once in %ctor (respring to toggle).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 13.0); SYSTEM_VERSION 14.0 branch in -allowsLabelArea. Max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.alderis"
+    ],
+    "reuse": "full",
+    "reuse_notes": "LICENSE is MIT (Copyright 2023 NoisyFlake) but the CozyBadges.x header says 'All Rights Reserved' (2021); LICENSE file governs, keep notice and mention the conflict.",
+    "disable_method": "Disable in prefs + respring; uninstall com.noisyflake.cozybadges.",
+    "id": "IOS-THEMING-COZYBADGES-DOMINANT-002",
+    "name_ko": "아이콘 대표색(주색) 추출해 라벨 색칠",
+    "name_en": "Dominant icon color extraction for label tint",
+    "category": "theming",
+    "keywords": [
+      "dominant color",
+      "icon color",
+      "아이콘 대표색",
+      "주색 추출",
+      "라벨 색상 자동",
+      "unmaskedIconImageWithInfo:",
+      "SBIconImageInfo",
+      "cozyDominantColor"
+    ],
+    "summary": "Gets the unmasked icon image via -[SBIcon unmaskedIconImageWithInfo:] (SBIconImageInfo size 30x30, options 2/0), computes a dominant color (UIImage category in source/CBColors.m) and caches it keyed by the base64 PNG of the image.",
+    "call_flow": "cozyColorFor: -> unmaskedIconImageWithInfo: -> cozyDominantColor -> colorCache",
+    "files": [
+      {
+        "path": "source/CozyBadges.x",
+        "lines": "197-233",
+        "role": "color selection + cache"
+      },
+      {
+        "path": "source/CBColors.m",
+        "lines": "1-155",
+        "role": "dominant color / hex helpers"
+      }
+    ],
+    "classes": [
+      "SBIcon",
+      "UIImage"
+    ],
+    "methods": [
+      "-unmaskedIconImageWithInfo:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Auto color on: label colors match app icons.",
+    "known_issues": "Cache key is a full base64 PNG string (memory heavy)."
+  },
+  {
+    "project": "NoisyFlake/CozyBadges",
+    "commit": "c07c63baec39b02c1b168d7620db26166f64271b",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CozyPrefs sharedInstance (source/CozyPrefs.m) with per-app keys nameSingular_<bundleID>/namePlural_<bundleID>; enabled checked once in %ctor (respring to toggle).",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 13.0); SYSTEM_VERSION 14.0 branch in -allowsLabelArea. Max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.alderis"
+    ],
+    "reuse": "full",
+    "reuse_notes": "LICENSE is MIT (Copyright 2023 NoisyFlake) but the CozyBadges.x header says 'All Rights Reserved' (2021); LICENSE file governs, keep notice and mention the conflict.",
+    "disable_method": "Disable in prefs + respring; uninstall com.noisyflake.cozybadges.",
+    "id": "IOS-DOCK-COZYBADGES-DOCKLABELS-003",
+    "name_ko": "독 아이콘 라벨 표시 및 아이콘 위로 올리기 / 라벨 위치 오프셋",
+    "name_en": "Show labels in the dock, raise dock icons, label vertical offset",
+    "category": "dock",
+    "keywords": [
+      "dock labels",
+      "label offset",
+      "독 라벨 표시",
+      "라벨 위치 조정",
+      "독 아이콘 올리기",
+      "allowsLabelArea",
+      "originForIconAtCoordinate:metrics:",
+      "SBDockIconListView",
+      "SBIconLegibilityLabelView setFrame:"
+    ],
+    "summary": "-[SBIconView allowsLabelArea] returns YES in the dock (iOS 14+ only for root/floating dock controllers), -[SBDockIconListView originForIconAtCoordinate:metrics:] raises an icon by 8pt when it has a badge/label, and setIconsNeedLayout is triggered from layoutSubviews. SBIconSimpleLabelView / SBIconLegibilityLabelView -setFrame: add labelOffset/labelOffsetDock to origin.y (location SBIconLocationDock/FloatingDock).",
+    "call_flow": "dock layout -> SBDockIconListView -originForIconAtCoordinate:metrics: (y-8) ; label -setFrame: (+offset)",
+    "files": [
+      {
+        "path": "source/CozyBadges.x",
+        "lines": "21-37",
+        "role": "label frame offsets"
+      },
+      {
+        "path": "source/CozyBadges.x",
+        "lines": "104-150",
+        "role": "dock label area + icon origin"
+      }
+    ],
+    "classes": [
+      "SBIconSimpleLabelView",
+      "SBIconLegibilityLabelView",
+      "SBDockIconListView",
+      "SBRootFolderController",
+      "SBFloatingDockViewController"
+    ],
+    "methods": [
+      "-setFrame:",
+      "-allowsLabelArea",
+      "-originForIconAtCoordinate:metrics:",
+      "-_createAccessoryViewIfNecessary",
+      "-setIconsNeedLayout"
+    ],
+    "reuse_value": 3,
+    "test_method": "Dock enabled: badged dock icon raises and shows label.",
+    "known_issues": "Comment: floating dock uses SBIconSimpleLabelView duplicates which are hidden."
+  }
+]

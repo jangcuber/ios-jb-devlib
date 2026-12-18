@@ -1,0 +1,163 @@
+{
+  "id": "dayanch96/CallMeMaybe",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-PHONE-CALLMEMAYBE-CONFIRM-001",
+      "IOS-APPSET-CALLMEMAYBE-TABMENU-001"
+    ],
+    "categories": [
+      "phone_messages",
+      "app_settings",
+      "tweak_prefs"
+    ],
+    "ios_min": "14.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "14.0-?",
+        "evidence": "source_analysis",
+        "source": "Makefile TARGET latest:14.0; README: rootful/rootless/roothide."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": true,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "package_ids": [
+      "com.dvntm.cmm"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "CallMeMaybe",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "stale (last push 2024-11)",
+    "code_quality": "high",
+    "summary": "Phone app enhancer: call confirmation, tab hiding, recents filters, in-app settings via tab bar long-press. GPL-3.0.",
+    "summary_ko": "전화 앱: 통화 전 확인, 탭 숨기기, 최근 통화 필터, 탭바 길게 눌러 앱 내 설정. GPL-3.0.",
+    "related": [
+      "PoomSmart/YTSettingsExamples"
+    ],
+    "alternatives": [],
+    "notes": "",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/dayanch96/CallMeMaybe",
+      "owner": "dayanch96",
+      "description": "Enhancer for the system Phone app",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 53,
+      "forks": 12,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-11-01T18:06:50Z",
+      "created_at": "2024-10-29T18:28:14Z",
+      "default_branch": "main",
+      "size_kb": 3495,
+      "topics": [
+        "call",
+        "ios",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "608de912c5491af4e0e3cfd1130daa2423cfa097",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 124,
+      "Objective-C": 339,
+      "Header": 109
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.dvntm.cmm"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.mobilephone"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "MPFavoritesTableViewController",
+      "MPRecentsTableViewController",
+      "MobilePhoneApplication",
+      "PhoneTabBarController",
+      "UITabBar"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 10,
+    "categories_auto": [
+      "phone_messages",
+      "gestures",
+      "settings_app"
+    ],
+    "category_scores": {
+      "gestures": 1,
+      "settings_app": 1,
+      "phone_messages": 4
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

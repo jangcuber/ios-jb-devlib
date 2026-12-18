@@ -1,0 +1,204 @@
+{
+  "id": "EolnMsuk/HaptiX",
+  "platform": "ios",
+  "curated": {
+    "name": "HaptiX",
+    "summary": "System-wide haptic feedback for ~30 UIKit and SpringBoard events.",
+    "summary_ko": "키보드·버튼·시스템 이벤트 전역 햅틱(GPL-3.0). SpringBoard 이벤트 훅 지점 목록으로도 유용.",
+    "tier": "core",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.eolnmsuk.haptix"
+    ],
+    "categories": [
+      "haptics",
+      "actions_automation"
+    ],
+    "features": [
+      "IOS-HAPTICS-HAPTIX-ENGINE-001",
+      "IOS-HAPTICS-HAPTIX-SYSTEMEVENTS-002"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/EolnMsuk/HaptiX",
+      "owner": "EolnMsuk",
+      "description": "An iOS jailbreak tweak for system-wide haptic feedback.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 4,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-24T17:22:44Z",
+      "created_at": "2026-04-03T11:01:26Z",
+      "default_branch": "main",
+      "size_kb": 19637,
+      "topics": [
+        "dopamine",
+        "eolnmsuk",
+        "haptic",
+        "haptic-feedback",
+        "haptix",
+        "ios",
+        "ios13",
+        "ios14",
+        "ios15",
+        "ios16",
+        "ios17",
+        "jailbreak",
+        "rootful",
+        "roothide",
+        "rootless",
+        "rose",
+        "tweak",
+        "tweaks",
+        "vibrate",
+        "vibration"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "b4c0ca8354c48d4df586ac15642d01aeb53781f6",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 506,
+      "Objective-C": 826,
+      "Header": 736
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.eolnmsuk.haptix"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "roothide",
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "AltList",
+        "com.opa334.altlist",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "MobileCoreServices",
+      "Preferences",
+      "UIKit",
+      "dispatch"
+    ],
+    "hooked_classes": [
+      "CCUIButtonModuleView",
+      "CCUILabeledRoundButton",
+      "SBApplication",
+      "SBBacklightController",
+      "SBControlCenterController",
+      "SBDashBoardLockScreenEnvironment",
+      "SBFluidSwitcherGestureManager",
+      "SBFluidSwitcherViewController",
+      "SBFolderController",
+      "SBHomeGesturePanGestureRecognizer",
+      "SBIconView",
+      "SBLockHardwareButton",
+      "SBLockScreenManager",
+      "SBPowerDownViewController",
+      "SBSearchScrollView",
+      "SBSleepWakeHardwareButtonInteraction",
+      "SBUIController",
+      "SBUIPasscodeLockViewBase",
+      "SBVolumeControl",
+      "SSScreenCapturer",
+      "SiriUISiriStatusView",
+      "SpringBoard",
+      "TUCall",
+      "UIAlertController",
+      "UICalloutBar",
+      "UIControl",
+      "UIKeyboardImpl",
+      "UIScrollView",
+      "UISwitch",
+      "UITableViewCell"
+    ],
+    "hooked_class_count": 30,
+    "hook_method_count": 35,
+    "categories_auto": [
+      "hardware_buttons",
+      "lockscreen",
+      "controlcenter",
+      "gestures",
+      "multitasking",
+      "springboard"
+    ],
+    "category_scores": {
+      "springboard": 5,
+      "homescreen": 4,
+      "folders": 2,
+      "lockscreen": 7,
+      "aod": 2,
+      "controlcenter": 7,
+      "notifications": 1,
+      "gestures": 6,
+      "hardware_buttons": 8,
+      "actions_automation": 1,
+      "multitasking": 6,
+      "keyboard": 3,
+      "battery_charging": 1,
+      "animations": 1,
+      "audio_media": 4,
+      "settings_app": 1,
+      "files_packages": 2,
+      "app_tweaks_social": 1,
+      "phone_messages": 2,
+      "siri_search": 4,
+      "haptics": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

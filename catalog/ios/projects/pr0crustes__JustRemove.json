@@ -1,0 +1,114 @@
+{
+  "id": "pr0crustes/JustRemove",
+  "platform": "ios",
+  "curated": {
+    "name": "JustRemove",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Single swipe clears a notification (no Clear button tap) via NCNotificationListCell.",
+    "summary_ko": "알림 한 번 스와이프로 삭제.",
+    "categories": [
+      "notifications",
+      "gestures"
+    ],
+    "code_quality": "low",
+    "verification": "static_analysis",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Similar to PerfectNotifications easy swiping.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "5003c36a1d0c298518e464cea81f6f73f83379ca"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/pr0crustes/JustRemove",
+      "owner": "pr0crustes",
+      "description": "Just a simple mobile substrate tweak.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 4,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-10-01T09:09:04Z",
+      "created_at": "2018-09-20T15:29:35Z",
+      "default_branch": "master",
+      "size_kb": 4,
+      "topics": [
+        "cydia-tweak",
+        "jailbreak-tweak",
+        "jailbreak-tweaks",
+        "theos",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "5003c36a1d0c298518e464cea81f6f73f83379ca",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 18
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.pr0crustes.justremove"
+      ],
+      "theos_targets": [
+        "iphone:11.2:10.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "10.0"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "NCNotificationListCell"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "notifications",
+      "dev_runtime",
+      "gestures"
+    ],
+    "category_scores": {
+      "notifications": 3,
+      "gestures": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "zbrateam/Zebra",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "Zebra",
+    "summary": "Objective-C APT/dpkg package manager: ZBCommand root spawn (persona/supersling), staged apt/dpkg queue, Parsel C→SQLite repo parser, respring/reboot fallback chains, sources list import/export.",
+    "summary_ko": "Objective-C 패키지 매니저. root 명령 실행(persona/supersling), 단계별 apt/dpkg 대기열, C 파서→SQLite, 리스프링/재부팅 폴백, 저장소 목록 가져오기/내보내기.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "active",
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "build_notes": "Theos + xcodeproj; rootless (iphoneos-arm64) and rootful (armv7 arm64) builds via Makefile.",
+    "verification": "source_analysis",
+    "ios_min": "9.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "9.0-26.0",
+        "evidence": "developer_claim",
+        "source": "control Tag compatible::9.0-26.0"
+      },
+      {
+        "range": "9.0+",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 9.0)"
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "devices": "iPhone, iPad",
+    "archs": [
+      "armv7",
+      "arm64"
+    ],
+    "package_ids": [
+      "xyz.willy.zebra"
+    ],
+    "dependencies": [
+      "dpkg",
+      "uikittools",
+      "firmware (>= 9.0)"
+    ],
+    "toolchain": [
+      "theos",
+      "Xcode"
+    ],
+    "categories": [
+      "files_packages",
+      "system_utility",
+      "backup_restore"
+    ],
+    "features": [
+      "IOS-SYSUTIL-ZEBRA-ROOTCMD-001",
+      "IOS-FILESPKG-ZEBRA-QUEUE-002",
+      "IOS-FILESPKG-ZEBRA-PARSEL-003",
+      "IOS-SYSUTIL-ZEBRA-RESPRING-004",
+      "IOS-BACKUP-ZEBRA-SOURCES-005",
+      "IOS-SYSUTIL-ZEBRA-ENV-006"
+    ],
+    "keywords": [
+      "Zebra",
+      "package manager",
+      "패키지 매니저",
+      "apt",
+      "dpkg",
+      "supersling"
+    ],
+    "license_verified": "GPL-3.0 (LICENSE.md)",
+    "risk": "GPL-3.0: code reuse forces GPL on derived tweaks.",
+    "related": [
+      "Sileo/Sileo",
+      "iKilledAppl3/NoBigTitlesZebra"
+    ],
+    "alternatives": [
+      "Sileo/Sileo"
+    ],
+    "notes": "Payments/keychain/Canister ingest not recorded."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/zbrateam/Zebra",
+      "owner": "zbrateam",
+      "description": "🦓 A Useful Package Manager for iOS",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 1294,
+      "forks": 205,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-15T02:20:24Z",
+      "created_at": "2018-10-26T14:37:19Z",
+      "default_branch": "v1",
+      "size_kb": 136278,
+      "topics": [
+        "apt",
+        "debian",
+        "ios",
+        "jailbreak",
+        "package-manager",
+        "xcode",
+        "zebra"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "e2f3c2725db8f98989ffd892c5913a58fb34fa70",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 4148,
+      "Objective-C": 25592,
+      "C": 1049
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.willy.zebra"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "tool",
+        "xcodeproj"
+      ],
+      "dependencies": [
+        "dpkg",
+        "firmware",
+        "uikittools"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "MessageUI",
+      "MobileCoreServices",
+      "SDWebImage",
+      "SafariServices",
+      "UIKit",
+      "UserNotifications",
+      "WebKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "actions_automation",
+      "homescreen",
+      "display",
+      "theming",
+      "ipados"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 2,
+      "display": 1,
+      "theming": 1,
+      "files_packages": 3,
+      "ipados": 1,
+      "shortcuts": 1,
+      "dev_runtime": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

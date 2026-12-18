@@ -1,0 +1,136 @@
+{
+  "id": "regulad/VPNHide",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "VPNHide",
+    "summary": "Hide VPN interface from apps (AGPL)",
+    "summary_ko": "앱별로 VPN 인터페이스 감지 숨기기(AGPL).",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "connectivity"
+    ],
+    "notes": "RESTRICTED reference (hide VPN from apps (privacy)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "AGPL-3.0",
+    "exclusion_reason": "Policy: defeats apps' VPN detection (detection bypass).",
+    "restricted": "hide VPN from apps (privacy)",
+    "policy_history": "Policy: defeats apps' VPN detection (detection bypass)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/regulad/VPNHide",
+      "owner": "regulad",
+      "description": "Hides an on-device VPN interface from chosen iOS apps, while their traffic keeps routing through the VPN",
+      "language": "Logos",
+      "license": "AGPL-3.0",
+      "stars": 2,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-12T03:08:13Z",
+      "created_at": "2026-08-29T16:02:00Z",
+      "default_branch": "master",
+      "size_kb": 36,
+      "topics": [
+        "altlist",
+        "anti-detection",
+        "arm64e",
+        "dopamine",
+        "ellekit",
+        "ios",
+        "ios15",
+        "jailbreak",
+        "libsandy",
+        "roothide",
+        "theos",
+        "tweak",
+        "vpn",
+        "vpn-detection"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "291826ca88b9f0619606dba5743fd2e1ee49f258",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 195,
+      "Header": 5,
+      "Objective-C": 20
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "xyz.regulad.vpnhide"
+      ],
+      "theos_targets": [
+        "iphone:latest:15.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "15.0"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64e"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "AltList",
+        "com.opa334.altlist",
+        "com.opa334.libsandy",
+        "ellekit",
+        "preferenceloader",
+        "sandy"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CFNetwork",
+      "Network",
+      "Preferences"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "app_settings",
+      "settings_app",
+      "connectivity",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "app_settings": 1,
+      "settings_app": 1,
+      "connectivity": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "TouchFriend/DoubanMApp",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "DoubanMApp",
+    "summary": "Ad-free Douban client patch (MIT)",
+    "summary_ko": "광고 제거 더우반 클라이언트(MIT).",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "RESTRICTED reference (ad removal). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT",
+    "exclusion_reason": "Policy: ad-free modification.",
+    "restricted": "ad removal",
+    "policy_history": "Policy: ad-free modification."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/TouchFriend/DoubanMApp",
+      "owner": "TouchFriend",
+      "description": "一个通过 iOS 逆向分析实现的 无广告版豆瓣 客户端，感谢使用，欢迎Star。",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 127,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-24T08:03:11Z",
+      "created_at": "2025-07-17T01:42:25Z",
+      "default_branch": "main",
+      "size_kb": 166,
+      "topics": [
+        "arm64",
+        "douban",
+        "hook",
+        "ios",
+        "ios-reverse",
+        "ios-tweak",
+        "mach-o",
+        "objective-c",
+        "reverse-engineering"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "f9b548960128131aa658139c8845a90ff7075c28",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 4314,
+      "Header": 964,
+      "Objective-C++": 1610,
+      "C": 265,
+      "Logos": 578
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "CaptainHook",
+      "Cocoa",
+      "CoreGraphics",
+      "Cycript",
+      "JavaScriptCore",
+      "SSLKillSwitch",
+      "Security",
+      "UIKit",
+      "WebKit",
+      "arm",
+      "arpa",
+      "mach",
+      "malloc",
+      "net",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "AFHTTPSessionManager",
+      "CustomViewController",
+      "DOUAdvertiseCenter",
+      "DOUBaseTabBarController",
+      "DOUFrodoAdInfo",
+      "DOUSharedUDID",
+      "FRDBirthdayDoodleViewController",
+      "FRDDoodleManager",
+      "FRDNormalDoodleViewController",
+      "FRDRXRSubjectModuleViewController",
+      "NSBundle",
+      "URLSessionAdapter"
+    ],
+    "hooked_class_count": 12,
+    "hook_method_count": 22,
+    "categories_auto": [
+      "ipados",
+      "homescreen",
+      "display",
+      "theming",
+      "app_dev"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "display": 1,
+      "theming": 1,
+      "ipados": 3,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

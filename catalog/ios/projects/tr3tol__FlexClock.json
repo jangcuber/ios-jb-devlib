@@ -1,0 +1,181 @@
+{
+  "id": "tr3tol/FlexClock",
+  "platform": "ios",
+  "curated": {
+    "name": "FlexClock",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "summary": "iOS 18 image/GIF digit-pack lock screen clock drawn as an overlay sibling to the vibrancy container; blanks system time via _timeString.",
+    "summary_ko": "iOS 18 이미지/GIF 숫자팩 잠금화면 시계. 비브런시 컨테이너 옆에 오버레이, _timeString 비워 기본 시계 숨김. 툴체인 PAC 문제 우회 메모 포함.",
+    "categories": [
+      "lockscreen",
+      "theming",
+      "tweak_prefs"
+    ],
+    "ios_min": "18.0",
+    "ios_max": "18.9",
+    "ios_support": [
+      {
+        "range": "18.0-18.x",
+        "evidence": "developer_claim",
+        "source": "control"
+      }
+    ],
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.tr3tol.flexclock"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "Procursus clang-16"
+    ],
+    "buildable": "unknown",
+    "notes": "GPL-3.0. Well-commented iOS 18 CoverSheetKit notes.",
+    "features": [
+      "IOS-LOCKSCREEN-FLEXCLOCK-DIGITS-001",
+      "IOS-LOCKSCREEN-FLEXCLOCK-BLANK-002",
+      "IOS-TWEAK_PREFS-FLEXCLOCK-RUNTIMEPREFS-003"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "d83bab703d5ea2b99c4cbbc574a1ad53b43e4d55"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tr3tol/FlexClock",
+      "owner": "tr3tol",
+      "description": "Image based lock screen clock for iOS 18, with installable digit packs",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 8,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-04T01:40:08Z",
+      "created_at": "2026-08-10T14:23:21Z",
+      "default_branch": "main",
+      "size_kb": 6672,
+      "topics": [
+        "ios",
+        "ios18",
+        "jailbreak",
+        "lockscreen",
+        "logos",
+        "rootless",
+        "sileo",
+        "springboard",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "d83bab703d5ea2b99c4cbbc574a1ad53b43e4d55",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 637,
+      "Header": 26,
+      "C": 702
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tr3tol.flexclock"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "SpringBoard"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "ImageIO",
+      "QuartzCore",
+      "UIKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "CSProminentDisplayView",
+      "CSProminentSubtitleDateView",
+      "CSProminentTimeView"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 4,
+    "categories_auto": [
+      "lockscreen",
+      "settings_app",
+      "files_packages",
+      "springboard",
+      "battery_charging",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "folders": 1,
+      "lockscreen": 9,
+      "battery_charging": 2,
+      "animations": 2,
+      "theming": 1,
+      "settings_app": 3,
+      "tweak_prefs": 1,
+      "files_packages": 3,
+      "system_utility": 1,
+      "debugging": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

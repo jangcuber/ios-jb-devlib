@@ -1,0 +1,172 @@
+{
+  "id": "tomaszpoliszuk/KeyboardController",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-KEYBOARD-KBCTRL-TRAITS-001",
+      "IOS-KEYBOARD-KBCTRL-LAYOUT-001",
+      "IOS-KEYBOARD-KBCTRL-TRACKPAD-001"
+    ],
+    "categories": [
+      "keyboard",
+      "theming",
+      "gestures"
+    ],
+    "ios_min": "8.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "8.0-?",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 8.0); Makefile TARGET 14.5:8.0 (rootful) / 14.5:15.0 (rootless); %ctor @available groups iOS 8, 9.3.4, 10, 11, 12."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "package_ids": [
+      "com.tomaszpoliszuk.keyboardcontroller"
+    ],
+    "archs": [],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "Keyboard Controller",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "stale (last push 2023-06; iOS 8-15+, rootless build)",
+    "code_quality": "high",
+    "summary": "System-wide keyboard tweaks: force type/return key/appearance via UITextInputTraits, one-handed bias, dictation/globe keys, trackpad mode, scroll dismiss mode. GPL-3.0.",
+    "summary_ko": "키보드 종류/리턴키/다크 강제, 한 손 키보드, 받아쓰기·지구본 키, 트랙패드 모드, 스크롤 시 키보드 닫기 제어. GPL-3.0.",
+    "related": [
+      "burc334/AlwaysShowEmojiKey"
+    ],
+    "alternatives": [],
+    "notes": "Clean per-iOS-version %group layout.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/tomaszpoliszuk/KeyboardController",
+      "owner": "tomaszpoliszuk",
+      "description": "Keyboard Controller - Control your Keyboard",
+      "language": "Objective-C++",
+      "license": "GPL-3.0",
+      "stars": 23,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-06-01T21:15:55Z",
+      "created_at": "2020-08-27T22:19:46Z",
+      "default_branch": "master",
+      "size_kb": 1918,
+      "topics": [
+        "ios",
+        "ipad",
+        "iphone",
+        "jailbreak",
+        "keyboard",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "0e93c19a43e72b239963cf44838d974eb95b5574",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 84,
+      "Logos": 570,
+      "Objective-C++": 817
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.tomaszpoliszuk.keyboardcontroller"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "UIInputSwitcherView",
+      "UIKBRenderFactory",
+      "UIKeyboardEmojiCollectionInputView",
+      "UIKeyboardEmojiPreferences",
+      "UIKeyboardImpl",
+      "UIKeyboardLayoutStar",
+      "UIKeyboardSplitTransitionView",
+      "UIPeripheralHost",
+      "UIScrollView",
+      "UITextInputTraits",
+      "_UIKeyboardTextSelectionInteraction"
+    ],
+    "hooked_class_count": 11,
+    "hook_method_count": 21,
+    "categories_auto": [
+      "keyboard",
+      "animations",
+      "gestures",
+      "theming",
+      "audio_media",
+      "settings_app"
+    ],
+    "category_scores": {
+      "gestures": 1,
+      "keyboard": 15,
+      "animations": 2,
+      "theming": 1,
+      "audio_media": 1,
+      "settings_app": 1,
+      "external_input": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 1,
+      "siri_search": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

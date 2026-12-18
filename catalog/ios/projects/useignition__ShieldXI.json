@@ -1,0 +1,181 @@
+{
+  "id": "useignition/ShieldXI",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-PRIV-SHIELDXI-APPLOCK-001",
+      "IOS-MULTI-SHIELDXI-SNAPBLUR-001"
+    ],
+    "categories": [
+      "privacy_security_ux",
+      "springboard",
+      "multitasking"
+    ],
+    "ios_min": null,
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "?-?",
+        "evidence": "source_analysis",
+        "source": "No TARGET or firmware dependency; uses SBUIController activateApplication:fromIcon:... (iOS 11-era signature, README calls it an iOS 11 BioProtect X alternative) — newer iOS launch paths (SBIconView/ SBMainWorkspace) are not hooked."
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.spark.libsparkapplist",
+      "ws.hbang.common"
+    ],
+    "package_ids": [
+      "fun.ignition.shieldxi"
+    ],
+    "archs": [
+      "arm64"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "ShieldXI",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "maintenance": "abandoned (last push 2018-11, iOS 11 era)",
+    "code_quality": "medium",
+    "summary": "Per-app lock with Touch ID/Face ID on launch and blurred app-switcher snapshots. MIT.",
+    "summary_ko": "앱 실행 시 생체인증 잠금 + 앱 전환기 스냅샷 블러. MIT.",
+    "risk": "Also contains an 'intruder photo' feature that covertly captures the front camera on failed unlock — deliberately NOT recorded; do not reuse that part.",
+    "related": [
+      "opa334/SafariPlus"
+    ],
+    "alternatives": [],
+    "notes": "Only applock + snapshot blur recorded.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/useignition/ShieldXI",
+      "owner": "useignition",
+      "description": "Free and Open Source BioProtect X alternative with Guest Mode and Intruder Photo.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 23,
+      "forks": 14,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-11-14T04:14:36Z",
+      "created_at": "2018-07-16T06:09:45Z",
+      "default_branch": "master",
+      "size_kb": 523,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "4479fafbc8ba00481a11271ae0dd7e4cefcf328d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 23,
+      "Logos": 1760,
+      "Objective-C": 679
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "fun.ignition.shieldxi"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "com.spark.libsparkapplist",
+        "mobilesubstrate",
+        "preferenceloader",
+        "sparkapplist",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "Cephei",
+      "CepheiPrefs",
+      "LocalAuthentication",
+      "Preferences",
+      "QuartzCore",
+      "SpringBoard",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SBAppSwitcherController",
+      "SBAppSwitcherSnapshotView",
+      "SBApplicationIcon",
+      "SBDashBoardPageViewBase",
+      "SBFluidSwitcherItemContainerHeaderView",
+      "SBFolderIcon",
+      "SBHomeScreenViewController",
+      "SBIconView",
+      "SBReusableSnapshotItemContainer",
+      "SBUIController"
+    ],
+    "hooked_class_count": 10,
+    "hook_method_count": 24,
+    "categories_auto": [
+      "multitasking",
+      "homescreen",
+      "folders",
+      "lockscreen",
+      "app_settings",
+      "tweak_prefs"
+    ],
+    "category_scores": {
+      "homescreen": 4,
+      "folders": 2,
+      "lockscreen": 2,
+      "app_settings": 1,
+      "multitasking": 6,
+      "tweak_prefs": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

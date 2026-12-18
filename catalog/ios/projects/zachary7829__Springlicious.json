@@ -1,0 +1,199 @@
+{
+  "id": "zachary7829/Springlicious",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "Springlicious",
+    "summary": "All-in-one SpringBoard cosmetics (iOS 13+): dock bg/hide, folder grid & bg alpha, labels/page dots hide, badge colors, battery/status bar tweaks.",
+    "summary_ko": "SpringBoard 종합 꾸미기(iOS 13+): 독 배경/숨김, 폴더 그리드·배경 투명도, 라벨/페이지 점 숨김, 배지 색, 배터리/상태바.",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "maintenance": "abandoned",
+    "code_quality": "low",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "13.0+ (comments target 13/14)",
+        "evidence": "developer_claim",
+        "source": "control"
+      }
+    ],
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.zachary7829.springlicious"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "dock",
+      "folders",
+      "homescreen",
+      "statusbar",
+      "battery_charging"
+    ],
+    "features": [
+      "IOS-DOCK-SPRINGLICIOUS-DOCKBG-001",
+      "IOS-FOLDERS-SPRINGLICIOUS-GRID-002",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003"
+    ],
+    "keywords": [
+      "Springlicious"
+    ],
+    "related": [],
+    "alternatives": [
+      "kolbicz/SBTweaker",
+      "tomaszpoliszuk/DockController",
+      "NightwindDev/BoldersReborn"
+    ],
+    "notes": "MIT, simple but uses getter side effects and unscoped grid hook; good as a selector list, not as code base."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/zachary7829/Springlicious",
+      "owner": "zachary7829",
+      "description": "An attempt at a FOSS SpringBoard customization tweak",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 12,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-04-08T02:54:17Z",
+      "created_at": "2022-03-01T05:13:05Z",
+      "default_branch": "main",
+      "size_kb": 617,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "03730c71bdcf836a8538fc76ceeb9671ac061f34",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 522,
+      "Header": 13,
+      "Objective-C": 41
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.zachary7829.springlicious"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.8.1:13.0"
+      ],
+      "min_ios_from_target": [
+        "13.0"
+      ],
+      "sdk_from_target": [
+        "14.8.1"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "DNDNotificationsService",
+      "NCNotificationStructuredListViewController",
+      "SBControlCenterWindow",
+      "SBDarkeningImageView",
+      "SBDockView",
+      "SBFDeviceBlockTimer",
+      "SBFLockScreenDateView",
+      "SBFloatingDockPlatterView",
+      "SBFloatingDockView",
+      "SBFloatyFolderView",
+      "SBFolderTitleTextField",
+      "SBIconBadgeView",
+      "SBIconBetaLabelAccessoryView",
+      "SBIconCloudLabelAccessoryView",
+      "SBIconListGridLayoutConfiguration",
+      "SBIconListPageControl",
+      "SBIconListView",
+      "SBIconRecentlyUpdatedLabelAccessoryView",
+      "SBIconView",
+      "SBTelephonyManager",
+      "SBVolumeHUDViewController",
+      "_UIBatteryView",
+      "_UIStatusBar",
+      "_UIStatusBarStringView",
+      "_UIStatusBarWifiSignalView"
+    ],
+    "hooked_class_count": 25,
+    "hook_method_count": 40,
+    "categories_auto": [
+      "homescreen",
+      "dock",
+      "statusbar",
+      "floating_windows",
+      "ipados",
+      "folders"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 16,
+      "dock": 6,
+      "folders": 2,
+      "lockscreen": 2,
+      "statusbar": 6,
+      "controlcenter": 2,
+      "notifications": 2,
+      "hardware_buttons": 2,
+      "floating_windows": 4,
+      "battery_charging": 2,
+      "animations": 1,
+      "audio_media": 2,
+      "ipados": 4,
+      "connectivity": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

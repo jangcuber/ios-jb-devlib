@@ -1,0 +1,641 @@
+{
+ "features": [
+  {
+   "id": "IOS-MULTI-CARPLAYCAST-KEEPALIVE-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "Verified FBScene/SBSuspendedUnderLockManager hooks, BAIL_IF_UNSUPPORTED_IOS (common.h), README open-source request."
+  },
+  {
+   "id": "IOS-AUDIO-SOUNDDECK-NATIVEVOL-002",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "MSHookMessageEx registrations at NativeAdapters.inc.mm:128-135 (in range); AVAudioSession setActive hook install is at Runtime.mm:251, just outside cited 190-215."
+  },
+  {
+   "id": "IOS-ACTIONS-TRIGGR-FLASHLIGHT-007",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "ios_versions.evidence 'source_analysis+developer_claim' merges evidence levels (CLAUDE.md: never merged)"
+  },
+  {
+   "id": "IOS-PHONE-TRANSMSG-TRANSLUCENT-001",
+   "location": "minor issue",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "CKBalloonView (Tweak.xm:255) and CKConversationListCell (:341) hooks and the Reduce Transparency prompt (:416) named in summary/classes lie outside the cited ranges."
+  },
+  {
+   "id": "IOS-DEVRUNTIME-ORION-FUNCHOOK-002",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "Internal backend rejection (InternalBackend.swift:56-58) and Fishhook raw-address rejection (:135-137) verified."
+  },
+  {
+   "id": "IOS-DEBUG-FLEX-OSLOG-005",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "LoggingSupport dlopen/dlsym (:134-141) and HISTORICAL|PROCESS_ONLY flags (:116-117) verified; LICENSE has the extra no-App-Store clause."
+  },
+  {
+   "id": "IOS-CONTROLCENTER-MAGMAEVO-LAYERCOLOR-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "ios_versions.max '14.x' is asserted although notes admit no upper bound was verified (no version gate, no README) - should be null."
+  },
+  {
+   "id": "IOS-AUDIO_MEDIA-LSRESTORE-NOWPLAYING-007",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "MediaRemoteUI filter, CoverSheet context checks and NCNotificationListSupplementaryHostingView hook (:2568) verified; control firmware >=16 <<17."
+  },
+  {
+   "id": "IOS-PHONE-CALLENDTIME-LABEL-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "Rootless claim backed by README build line; reuse_notes is null (documentation gap only)."
+  },
+  {
+   "id": "IOS-AUDIO-MICSELECT-INPUTROUTE-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": ""
+  },
+  {
+   "id": "IOS-NOTIFICATIONS-BADGESYNC-COUNT-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "Rootless claim backed by .github/workflows/build.yml (THEOS_PACKAGE_SCHEME=rootless)."
+  },
+  {
+   "id": "IOS-THEMING-ANEMONE-BUNDLEREDIRECT-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": ""
+  },
+  {
+   "id": "IOS-IPADOS-TROLLPAD-IDIOM-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "schemes.rootless is null although .github/workflows/build.yml builds THEOS_PACKAGE_SCHEME=rootless (roothide line commented out). External-display traitCollection patch (:85-97) verified."
+  },
+  {
+   "id": "IOS-APPTWEAK-DEMC-SAFEAREA-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "Rootless from CI workflow; OK."
+  },
+  {
+   "id": "IOS-LOCKSCREEN-HEARTLINES-UPNEXT-002",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "ios min 13.0 contradicts Makefile TARGET iphone:16.5:14.0 (deployment 14.0); rootless/roothide null although .github/workflows/build.yml matrix builds rootful, rootless and roothide."
+  },
+  {
+   "id": "IOS-GESTURES-HOMEDOCKX-REGION-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "Region logic verified (HomeGesture.xm:105-140). reuse_notes says VitaTaf's code is GPL - not verifiable from this repo (README only links it)."
+  },
+  {
+   "id": "IOS-ACTIONS-TRIGGR-RESPRING-009",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "ios_versions.evidence 'source_analysis+developer_claim' merges evidence levels (CLAUDE.md: never merged)"
+  },
+  {
+   "id": "IOS-ACTIONS-TRIGGR-PROXIMITY-025",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "ios_versions.evidence 'source_analysis+developer_claim' merges evidence levels (CLAUDE.md: never merged)"
+  },
+  {
+   "id": "IOS-AUDIO-AL4MUSIC-MEDIACMDS-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "23 registerListener calls and MR command numbers 8/9/10/11 verified; call_flow null."
+  },
+  {
+   "id": "IOS-CONTROLCENTER-CCSUPPORT-SIZE-004",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "ios_versions.max '17.x' is inferred from the newest code branch (iOS 17.1 comment); there is no explicit upper gate or README claim."
+  },
+  {
+   "id": "IOS-DEBUG-CEPHEI-HBPREFSCLI-010",
+   "location": "minor issue",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "postinst cited as 1-25 but the file has 24 lines (range past EOF)."
+  },
+  {
+   "id": "IOS-HOMESCREEN-SBTWEAKER-PAGEDOTS-011",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": ""
+  },
+  {
+   "id": "IOS-LOCKSCREEN-LSRESTORE-DATE-002",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": ""
+  },
+  {
+   "id": "IOS-ACTIONS-TRIGGR-MENU-026",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "ios_versions.evidence 'source_analysis+developer_claim' merges evidence levels (CLAUDE.md: never merged)"
+  },
+  {
+   "id": "IOS-KEYBOARD-SBTWEAKER-FASTKB-016",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": ""
+  },
+  {
+   "id": "IOS-CONTROLCENTER-APPCENTER-APPPAGE-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "minor issue",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "license 'NOASSERTION' is the GitHub API placeholder; License.md is a custom licence (CC-BY-4.0 plus a ban on redistributing compiled forms). reuse_notes describe it correctly, and reference-only is right."
+  },
+  {
+   "id": "IOS-NOTIFICATIONS-SELENIUM-QUIETMEDIA-002",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": ""
+  },
+  {
+   "id": "IOS-MULTI-SHIELDXI-SNAPBLUR-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": ""
+  },
+  {
+   "id": "IOS-NOTIFICATIONS-NOTIFILTER-INTERCEPT-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "ios_versions.evidence is 'developer_claim' although the values come from control/Makefile (packaging/static evidence): wrong evidence level."
+  },
+  {
+   "id": "IOS-GESTURES-HGFULL-ENABLE-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "8-arg SBVolumeHardwareButton init and SYSTEM_VERSION>=12 + setup-file ctor gate verified."
+  },
+  {
+   "id": "IOS-CONTROLCENTER-LYRICATION-CCMODULE-002",
+   "location": "minor issue",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "'classes' lists CCUIContentModule / CCUIContentModuleContentViewController, which are protocols from vendored headers, not hooked or declared classes in the cited files. ios min 10.0 comes from the non-rootless deployment target, but the CC module API is iOS 11+ and the package depends on CCSupport; notes are copied from the project level (they mention LS artwork hooks)."
+  },
+  {
+   "id": "IOS-HAPTICS-AHFL-LISTENERS-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": ""
+  },
+  {
+   "id": "IOS-LOCKSCREEN-HEARTLINES-TIMEDATE-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "Same as UPNEXT-002: min 13.0 vs deployment target 14.0; rootless/roothide null despite CI building all three schemes."
+  },
+  {
+   "id": "IOS-DEVRUNTIME-ORION-PROPERTY-005",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": ""
+  },
+  {
+   "id": "IOS-SIRI-DUODOCK-SPOTLIGHT-001",
+   "location": "minor issue",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "'classes' includes SBHIconManager, which the code never names (iconManager is read through KVC), so the class is inferred rather than cited."
+  },
+  {
+   "id": "IOS-SYSUTIL-IAMLAZY-SETUIDHELPER-003",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "Bundled Reachability LICENSE.txt present, as noted."
+  },
+  {
+   "id": "IOS-ACTIONS-DVIRTUALHOME-PERFORMACTION-002",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "No LICENSE file or licence text in README: reference-only is correct."
+  },
+  {
+   "id": "IOS-SAFARI-FLOATSAFARI-CAPSULE-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": "Constants (20pt, 54, 0.2s, 1519) verified; reuse_notes null."
+  },
+  {
+   "id": "IOS-SHORTCUTS-TRIGGR-RUNSHORTCUT-011",
+   "location": "minor issue",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "minor issue",
+   "notes": "TGOpenURL body (the UIApplication openURL:options:completionHandler: call listed in classes/methods) is not in the cited ranges. ios_versions.evidence 'source_analysis+developer_claim' merges evidence levels (CLAUDE.md: never merged)"
+  },
+  {
+   "id": "IOS-BATTERY-QUANTA-CASEPCT-001",
+   "location": "ok",
+   "commit": "ok",
+   "mechanism": "ok",
+   "license": "ok",
+   "reuse": "ok",
+   "compat": "ok",
+   "notes": ""
+  }
+ ],
+ "queries": [
+  {
+   "id": "Q045",
+   "query": "아이패드 스플릿 뷰 / 슬라이드 오버 개선",
+   "score": 2,
+   "reason": "All 5 are Medusa/Split View/Stage Manager capability hooks (SplitViewEnabler, MilkyWay isMedusaCapable, TrollPad).",
+   "better_match": null
+  },
+  {
+   "id": "Q028",
+   "query": "keyboard swipe to move cursor",
+   "score": 2,
+   "reason": "#1 SwipeSelectionReborn and #3 SwipeShiftCaret are exact implementations. #2, #4 and #5 (emoji key, KeyboardController, HomeDockX) are noise.",
+   "better_match": null
+  },
+  {
+   "id": "Q022",
+   "query": "상태 표시줄에 네트워크 속도 표시",
+   "score": 1,
+   "reason": "No network-speed result. Hits are only generic status-bar glyph and slot patterns (mute icon, gauge, VPN tint), useful as scaffolding.",
+   "better_match": "Hoangnguyennaaa/CompactStatusBar Tweak/Tweak.m:181-300 implements network speed (getifaddrs + if_data ibytes, showNetworkSpeed pref), but its feature record IOS-STATUSBAR-COMPACTSB-GAUGE-001 does not mention it. oryanfang/xrkit Modules/XRKNetSpeedModule is also cloned. Coverage gap."
+  },
+  {
+   "id": "Q018",
+   "query": "알림 그룹화 강제 / 알림 숨기기",
+   "score": 2,
+   "reason": "Axon16 and PriorityHub per-app grouping plus Houdini hide-until-tap directly answer both halves.",
+   "better_match": null
+  },
+  {
+   "id": "Q010",
+   "query": "상태 표시줄 두 번 탭하면 손전등 켜기",
+   "score": 2,
+   "reason": "#3 triggr flashlight toggle and #4 triggr status-bar gesture detection together cover the request. #1 Bulb only detects torch state.",
+   "better_match": "IOS-STATUSBAR-TRIGGR-TAPTIMING-002 (single vs double tap) is the most direct status-bar half, but it ranks only for 'status bar double tap' and is missing here."
+  },
+  {
+   "id": "Q014",
+   "query": "폴더 열 때 블러 배경 변경",
+   "score": 1,
+   "reason": "Only NeonBoard FOLDERBG-008 (opened-folder background) and Bolders FULLSCREEN-002 (platter removal) are relevant. Two App Library results are noise, and nothing covers the folder backdrop blur itself.",
+   "better_match": "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003 (folder background alpha). singhofmarco/DarkFolders7 is cataloged but has no feature record."
+  },
+  {
+   "id": "Q049",
+   "query": "리스프링 버튼 / 리스프링 하는 방법",
+   "score": 2,
+   "reason": "All five are respring implementations (FBSystemService exitAndRelaunch, sbreload/launchctl fallbacks, Darwin-notify helper, Settings relay).",
+   "better_match": null
+  },
+  {
+   "id": "Q061",
+   "query": "액티베이터 같은 트리거/액션 시스템",
+   "score": 2,
+   "reason": "The libactivator listener and event-source contracts are directly useful. AHFL and WOL are just example listeners.",
+   "better_match": "Jond-ie/triggr (an 'Activator-lite' trigger/action engine, e.g. IOS-ACTIONS-TRIGGR-ACTIONTABLE-005) is the closest modern rootless analogue and is absent from the top 5."
+  },
+  {
+   "id": "Q007",
+   "query": "화면 가장자리에서 스와이프해 앱 런처 열기",
+   "score": 2,
+   "reason": "triggr EDGE-020 (system edge gesture) and pulloverpro EDGE-HANDLE-003 (an edge drawer app launcher) are exact matches. Bolders folder is noise.",
+   "better_match": null
+  },
+  {
+   "id": "Q006",
+   "query": "잠금 화면에 커스텀 위젯 표시",
+   "score": 1,
+   "reason": "The hits move the widget row or put text in the date line or inline widget. None injects a custom widget view.",
+   "better_match": "IOS-LOCKSCREEN-HEARTLINES-TIMEDATE-001 (custom views in SBFLockScreenDateView) or IOS-AUDIO_MEDIA-DIARY-PLAYER-004 (custom LS view) are better patterns for adding a view."
+  },
+  {
+   "id": "Q025",
+   "query": "app switcher card scale and corner radius",
+   "score": 2,
+   "reason": "#1 iPadSwitcher STYLE-001 (card scale, spacing, corner radius) and #5 TrollPad grid switcher are direct. #2 and #3 are noise.",
+   "better_match": null
+  },
+  {
+   "id": "Q055",
+   "query": "와이파이/블루투스 빠른 토글",
+   "score": 1,
+   "reason": "Only the generic CC toggle-module template and begonecia toggle are useful (scaffolding). No result toggles Wi-Fi or Bluetooth. ShowTouch and confirmrotate are noise.",
+   "better_match": "IOS-ACTIONS-TRIGGR-TOGGLES-006 (Wi-Fi/Bluetooth/airplane toggles) and IOS-HWBTN-DING-SWITCHACTION-001 are the real answers. TOGGLES-006 instead ranks #1 for the unrelated safe-mode query Q051."
+  },
+  {
+   "id": "Q023",
+   "query": "carrier text 변경",
+   "score": 2,
+   "reason": "#2 Whiz custom carrier string (_UIStatusBarDataCellularEntry setString:) and #1 cate carrier->date (legacy) are direct. #5 SwipeSelection is noise.",
+   "better_match": null
+  },
+  {
+   "id": "Q051",
+   "query": "크래시 시 트윅 자동 비활성화 (safe mode)",
+   "score": 1,
+   "reason": "#2 Velvet3 crash-loop watchdog and kill-switch is directly relevant. #1 triggr system toggles, SafariPlus lifecycle, MagmaEvo background and DVirtualHome TouchID are irrelevant.",
+   "better_match": "IOS-DEBUGGING-VELVET3-WATCHDOG-004 should be #1. Also IOS-CONTROLCENTER-CCSUPPORT-SAFETY-007 and IOS-ACTIONS-TRIGGR-RESPRING-009 (ElleKit .eksafemode)."
+  },
+  {
+   "id": "Q039",
+   "query": "음악 앱 가사/플레이어 UI 변경",
+   "score": 1,
+   "reason": "Top 4 are queue/CLI/like controls with no UI. Only #5 Kumquat (lock-screen player layout) is partially relevant, and nothing touches the Music app UI or lyrics.",
+   "better_match": "IOS-MUSIC-LYRICATION-SYNCLYRICS-001, IOS-LOCKSCREEN-LYRICATION-ARTWORKPRESS-003, IOS-CONTROLCENTER-LYRICATION-CCMODULE-002. The KB has no record hooking com.apple.Music UI."
+  },
+  {
+   "id": "Q017",
+   "query": "알림 배너 디자인 변경",
+   "score": 1,
+   "reason": "Only #5 Pokebox (dialogue-box banners) and #2 cucu (countdown ring) change banner appearance. QuietDown and Selenium suppress banners, which is not design.",
+   "better_match": "IOS-NOTIFICATIONS-VELVET3-BANNER-001 (per-app banner colour, corners, border, shadow) is the exact match and is missing. Also IOS-NOTIFICATIONS-PERFECTNOTIF-COLORIZE-001."
+  }
+ ],
+ "compat": [
+  {
+   "id": "IOS-API-SCENE-005",
+   "verdict": "supported",
+   "notes": "pulloverpro ContextHostManager.h:7 states the 15-16 uiPresentationManager/_UIScenePresenter path, and ContextHostManager.mm:42 uses __ActivateSuspended. The original PullOver-Pro ContextHostManager.mm uses FBSceneLayer/layerManager ('hostManager' itself not seen). SHAs match local HEAD."
+  },
+  {
+   "id": "IOS-CLASS-NOTIF-002",
+   "verdict": "supported",
+   "notes": "SixLS Tweak.x:571 maps NCNotificationPriorityList (<13) to NCNotificationMasterList, and the nst iOS-Runtime-Headers file exists."
+  },
+  {
+   "id": "IOS-API-SB-002",
+   "verdict": "supported (minor)",
+   "notes": "The cited lines say exactly this, but they are the porter's code comments (the record's own details say so) while evidence is labelled source_analysis. The 'to: 27.x' bound rests on that developer claim. The original PullOverPro.xm:52 hooks noteInterfaceOrientationChanged as stated."
+  },
+  {
+   "id": "IOS-CLASS-LOCK-003",
+   "verdict": "supported",
+   "notes": "SixLS Tweak.x:562/565 isLegacy (<13.0) mapping verified."
+  },
+  {
+   "id": "IOS-CLASS-LOCK-006",
+   "verdict": "supported",
+   "notes": "SixLS Tweak.x:569 verified."
+  },
+  {
+   "id": "IOS-CLASS-LOCK-007",
+   "verdict": "supported",
+   "notes": "SixLS Tweak.x:568 verified. SBFLockScreenDateView.h is in SpringBoardFoundation in the nst dump."
+  },
+  {
+   "id": "IOS-API-RINGER-001",
+   "verdict": "supported",
+   "notes": "TabMute.x:383-385 comment plus :417 respondsToSelector-gated %init(Ringer17). :362 SBVolumeControl initWithHUDController:ringerControl:... handover. triggr Tweak.x:1779 _ringerChanged / _updateRingerState comment. The iPadOS 17.5.1/18.5 type encodings come from developer comments."
+  },
+  {
+   "id": "IOS-CLASS-LOCK-004",
+   "verdict": "supported",
+   "notes": "SixLS Tweak.x:566 verified."
+  },
+  {
+   "id": "IOS-API-ICON-002",
+   "verdict": "supported",
+   "notes": "theos/headers SBIconListView.h:8-9 API_AVAILABLE(ios(13.0)) / API_DEPRECATED_WITH_REPLACEMENT(ios(4.0,13.0)). Cylinder-Reborn CylinderPageContext.m:383-387 @available(iOS 13) branch."
+  },
+  {
+   "id": "IOS-CLASS-STATUSBAR-003",
+   "verdict": "supported",
+   "notes": "triggr Tweak.x:1941-1945 comment plus %hook UIStatusBar_Base -didMoveToWindow. The superclass relationship is the developer's comment, not independently checked."
+  }
+ ],
+ "summary": {
+  "scope": "40 sampled feature records, 16 sampled queries, 10 compat records (random.seed(7); random.sample(springboard_classes+packaging, 10) - all 10 drawn from springboard_classes.json, none from packaging.json, none URL-only).",
+  "features": {
+   "location": {
+    "ok": 35,
+    "minor": 5,
+    "wrong": 0,
+    "ok_rate": 0.875,
+    "ok_or_minor_rate": 1.0
+   },
+   "commit": {
+    "ok": 40,
+    "minor": 0,
+    "wrong": 0,
+    "ok_rate": 1.0,
+    "ok_or_minor_rate": 1.0
+   },
+   "mechanism": {
+    "ok": 40,
+    "minor": 0,
+    "wrong": 0,
+    "ok_rate": 1.0,
+    "ok_or_minor_rate": 1.0
+   },
+   "license": {
+    "ok": 39,
+    "minor": 1,
+    "wrong": 0,
+    "ok_rate": 0.975,
+    "ok_or_minor_rate": 1.0
+   },
+   "reuse": {
+    "ok": 40,
+    "minor": 0,
+    "wrong": 0,
+    "ok_rate": 1.0,
+    "ok_or_minor_rate": 1.0
+   },
+   "compat": {
+    "ok": 28,
+    "minor": 12,
+    "wrong": 0,
+    "ok_rate": 0.7,
+    "ok_or_minor_rate": 1.0
+   }
+  },
+  "features_fully_ok": 24,
+  "queries": {
+   "mean_score": 1.562,
+   "normalized": 0.781,
+   "score_2": 9,
+   "score_1": 7,
+   "score_0": 0,
+   "queries_with_better_match_in_kb": 9
+  },
+  "compat": {
+   "supported": 9,
+   "supported_minor": 1,
+   "unsupported": 0,
+   "sha_matches_local_clone": "10/10"
+  },
+  "top_problems": [
+   "Merged evidence levels: 35 of 494 feature records (5/40 sampled, all Jond-ie/triggr) have ios_versions.evidence='source_analysis+developer_claim', which violates the never-merge rule. Some levels are also mislabelled: NotiFilter uses developer_claim for control/Makefile data, and IOS-API-SB-002 uses source_analysis for code comments.",
+   "Compatibility fields are partly inferred rather than evidenced (12/40 minor). Max bounds are guessed (MagmaEvo 14.x, CCSupport 17.x). Min is not reconciled with the Makefile deployment target or API availability (Heartlines 13.0 vs TARGET 14.0, Lyrication CC module 10.0 although the API is iOS 11+). Schemes are left null even though .github/workflows build rootless/roothide (TrollPad, Heartlines), because analyzers read control/Makefile/README but not CI workflows. Project-level notes are copied into feature records.",
+   "Search ranking: keyword expansion on generic tokens (표시/show, 변경, 토글) lets loosely related records outrank exact ones. Wi-Fi/BT toggle query misses IOS-ACTIONS-TRIGGR-TOGGLES-006, which instead ranks #1 for the safe-mode query. Banner-design query misses IOS-NOTIFICATIONS-VELVET3-BANNER-001. Music lyrics/UI query misses all lyrication features. Status-bar double-tap misses TRIGGR-TAPTIMING-002. 9/16 queries had a better-matching KB record than the top 5 showed (all 7 queries that scored 1, plus Q010 and Q061).",
+   "Coverage gaps: features in cloned source but missing from records. CompactStatusBar's network-speed code (getifaddrs/if_data) is not in its record and xrkit's NetSpeed module is uncatalogued, so the network-speed query (Q022) found no implementation. Nothing hooks the Music app UI.",
+   "Location precision (5/40 minor): cited ranges omit key code or run past EOF (Cephei postinst 1-25 of 24 lines). 'classes' sometimes holds protocols or inferred names that never appear in the code (Lyrication CCUIContentModule*, DuoDock SBHIconManager), which degrades `kb.py sym` accuracy. No wrong citation, no commit mismatch.",
+   "License/reuse metadata: one custom licence is stored as GitHub's 'NOASSERTION' placeholder (eswick/appcenter). GPL records are inconsistently 'adapt' (triggr, AL4Music, AHFL, HG-Full) or 'reference-only' (BadgeSync, Anemone, Selenium), both policy-legal but not uniform. reuse_notes is null in 6 records (e.g., CallEndTime, FloatingSafari). LICENSE files matched the record in 40/40."
+  ],
+  "method_notes": "Commits were checked with git rev-parse HEAD. Cited lines were read and symbols were checked inside cited ranges by script, then mechanisms were checked manually against the code. LICENSE files and Makefile TARGET/control/README/.github workflows were read. Nothing in sources/ was executed, and no kb.py write commands were run."
+ }
+}

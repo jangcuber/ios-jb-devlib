@@ -1,0 +1,239 @@
+[
+  {
+    "id": "IOS-HAPTICS-HAPTIX-ENGINE-001",
+    "name_ko": "햅틱 엔진 헬퍼: 50ms 디바운스 + 트리거별 강도 + UIKit 전역 훅(키보드/버튼/스위치/셀/스크롤 경계)",
+    "name_en": "Haptic helper with 50 ms debounce and per-trigger style + system-wide UIKit hooks (keyboard, controls, switches, cells, scroll bounds)",
+    "category": "haptics",
+    "subcategories": [
+      "keyboard",
+      "app_tweaks_social"
+    ],
+    "keywords": [
+      "haptic feedback everywhere",
+      "햅틱 피드백",
+      "진동 피드백",
+      "UIImpactFeedbackGenerator",
+      "debounce haptic",
+      "UIKeyboardImpl playKeyClickSound",
+      "UIControl sendAction:to:forEvent:",
+      "UISwitch setOn",
+      "UIScrollView setContentOffset bounds",
+      "UICalloutBar buttonPressed",
+      "CFPreferencesCopyAppValue sandbox"
+    ],
+    "summary": "triggerHapticWithOverride(): returns if disabled/blacklisted, 50 ms debounce via timestamp, maps style 0-4 to Light/Medium/Heavy/Soft/Rigid (per-trigger override shifted by 1), creates UIImpactFeedbackGenerator on the main queue, prepare + impactOccurred. UIKitHooks group (all apps): UIKeyboardImpl playKeyClickSound/autoDelete, UIControl sendAction:to:forEvent: only on touch-up, UISwitch setOn:animated:, UITableViewCell setSelected:, UIScrollView setContentOffset: when crossing top/bottom bound while dragging, UICalloutBar buttonPressed:, UIAlertController viewDidAppear:. Prefs read with CFPreferencesCopyAppValue so sandboxed apps see them.",
+    "project": "EolnMsuk/HaptiX",
+    "commit": "b4c0ca8354c48d4df586ac15642d01aeb53781f6",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "82-213",
+        "role": "prefs + haptic engine"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "218-291",
+        "role": "UIKit hooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "495-505",
+        "role": "ctor"
+      }
+    ],
+    "classes": [
+      "UIImpactFeedbackGenerator",
+      "UIKeyboardImpl",
+      "UIControl",
+      "UISwitch",
+      "UITableViewCell",
+      "UIScrollView",
+      "UICalloutBar",
+      "UIAlertController"
+    ],
+    "methods": [
+      "-playKeyClickSound",
+      "-autoDelete",
+      "-sendAction:to:forEvent:",
+      "-setOn:animated:",
+      "-setSelected:animated:",
+      "-setContentOffset:",
+      "-buttonPressed:",
+      "-impactOccurred"
+    ],
+    "functions": [
+      "CFPreferencesCopyAppValue"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "all UIKit apps",
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyAppValue com.eolnmsuk.haptix (works in sandboxed apps), Darwin com.eolnmsuk.haptix/ReloadPrefs, per-app blacklist via AltList.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: code reused must be released under GPL-3.0 with source; re-implement the idea if you want another licence.",
+    "reuse_value": 4,
+    "disable_method": "enabled pref (default NO); per-app blacklist.",
+    "test_method": "Type on keyboard / toggle switches: taps felt.",
+    "known_issues": "New generator per event (no reuse); global hooks in every app.",
+    "alternatives": [
+      "IOS-HAPTICS-AHFL-LISTENERS-001",
+      "IOS-HWBTN-DVIRTUALHOME-TOUCHID-001",
+      "IOS-MULTITASK-WITCHER-KILLAPPS-002"
+    ],
+    "comparison": "Haptic implementations: UIImpactFeedbackGenerator / UINotificationFeedbackGenerator / UISelectionFeedbackGenerator (public; HaptiX with 50 ms debounce and per-trigger style, Activator listener, Witcher, ding) vs. private AudioServicesPlaySystemSoundWithVibration(kSystemSoundID_Vibrate, nil, {VibePattern, Intensity}) (DVirtualHome: custom duration/intensity, also works on non-Taptic devices, but private and deprecated behaviour). Prefer UIFeedbackGenerator on the main queue; create once and call prepare ahead for latency-sensitive triggers; add a debounce like HaptiX when hooking high-frequency events.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HAPTICS-HAPTIX-SYSTEMEVENTS-002",
+    "name_ko": "SpringBoard 시스템 이벤트 훅 지도: 볼륨/전원/잠금/아이콘/홈바/제어센터/Face ID/스크린샷/충전/링거/리스프링 등",
+    "name_en": "Map of SpringBoard system-event hook sites (volume, power, lock, icons, home bar, CC, biometrics, screenshot, charger, ringer, respring...)",
+    "category": "actions_automation",
+    "subcategories": [
+      "haptics",
+      "hardware_buttons",
+      "gestures"
+    ],
+    "keywords": [
+      "system event hooks",
+      "시스템 이벤트 훅 목록",
+      "SBVolumeControl increaseVolume",
+      "SBLockHardwareButton singlePress",
+      "SBLockScreenManager lockUIFromSource",
+      "SBHomeGesturePanGestureRecognizer setState",
+      "SBFluidSwitcherGestureManager _handleGestureBeganWithGestureRecognizer",
+      "SSScreenCapturer captureScreenshot",
+      "SBBacklightController turnOnScreenFullyWithBacklightSource",
+      "SBUIController ACPowerChanged",
+      "handleWillBeginReachabilityAnimation",
+      "SpringBoard _ringerChanged",
+      "SBDashBoardLockScreenEnvironment setAuthenticated",
+      "TUCall _handleStatusChange",
+      "SBControlCenterController _willPresent",
+      "SBApplication _didExitWithContext"
+    ],
+    "summary": "SpringBoardHooks group attaches a haptic to ~25 system events; useful as an event-trigger catalogue: SBVolumeControl increaseVolume/decreaseVolume, SBLockHardwareButton singlePress, SBLockScreenManager lockUIFromSource:withOptions:, SBIconView setHighlighted:, SBHomeGesturePanGestureRecognizer setState:(1=began), SBFluidSwitcherViewController layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:, SSScreenCapturer captureScreenshot, SBBacklightController turnOnScreenFullyWithBacklightSource:, SBUIController handleWillBeginReachabilityAnimation / ACPowerChanged, SpringBoard _ringerChanged / applicationDidFinishLaunching:, SBFolderController openFolder/closeFolder, SBSearchScrollView setSearchVisible:animated:, SiriUISiriStatusView didMoveToWindow, SBControlCenterController _willPresent, CCUILabeledRoundButton/CCUIButtonModuleView setHighlighted:, SBPowerDownViewController viewDidAppear:, SBFluidSwitcherGestureManager _handleGestureBeganWithGestureRecognizer:, SBDashBoardLockScreenEnvironment setAuthenticated:, SBSleepWakeHardwareButtonInteraction _playLockSound, SBUIPasscodeLockViewBase _sendDelegateKeypadKeyDown, SBApplication _didExitWithContext:, TUCall _handleStatusChange.",
+    "project": "EolnMsuk/HaptiX",
+    "commit": "b4c0ca8354c48d4df586ac15642d01aeb53781f6",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "296-490",
+        "role": "SpringBoard event hooks"
+      }
+    ],
+    "classes": [
+      "SBVolumeControl",
+      "SBLockHardwareButton",
+      "SBLockScreenManager",
+      "SBIconView",
+      "SBHomeGesturePanGestureRecognizer",
+      "SBFluidSwitcherViewController",
+      "SSScreenCapturer",
+      "SBBacklightController",
+      "SBUIController",
+      "SpringBoard",
+      "SBFolderController",
+      "SBSearchScrollView",
+      "SiriUISiriStatusView",
+      "SBControlCenterController",
+      "CCUILabeledRoundButton",
+      "CCUIButtonModuleView",
+      "SBPowerDownViewController",
+      "SBFluidSwitcherGestureManager",
+      "SBDashBoardLockScreenEnvironment",
+      "SBSleepWakeHardwareButtonInteraction",
+      "SBUIPasscodeLockViewBase",
+      "SBApplication",
+      "TUCall"
+    ],
+    "methods": [
+      "-increaseVolume",
+      "-decreaseVolume",
+      "-singlePress",
+      "-lockUIFromSource:withOptions:",
+      "-setHighlighted:",
+      "-setState:",
+      "-captureScreenshot",
+      "-turnOnScreenFullyWithBacklightSource:",
+      "-handleWillBeginReachabilityAnimation",
+      "-ACPowerChanged",
+      "-_ringerChanged",
+      "-openFolder",
+      "-closeFolder",
+      "-_willPresent",
+      "-_handleGestureBeganWithGestureRecognizer:",
+      "-setAuthenticated:",
+      "-_playLockSound",
+      "-_sendDelegateKeypadKeyDown",
+      "-_didExitWithContext:",
+      "-_handleStatusChange"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "ControlCenterUI",
+      "TelephonyUtilities"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps",
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyAppValue com.eolnmsuk.haptix (works in sandboxed apps), Darwin com.eolnmsuk.haptix/ReloadPrefs, per-app blacklist via AltList.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:16.5:15.0."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "adapt",
+    "reuse_notes": "GPL-3.0: code reused must be released under GPL-3.0 with source; re-implement the idea if you want another licence.",
+    "reuse_value": 4,
+    "disable_method": "enabled pref (default NO); per-app blacklist.",
+    "test_method": "Enable each trigger and perform the event.",
+    "known_issues": "Several selectors are version-specific (e.g. SBSearchScrollView, SBDashBoard* renamed CS* on iOS 13+); no respondsToSelector guards needed for Logos but hooks silently no-op if class missing.",
+    "alternatives": [
+      "IOS-ACTIONS-TRIGGR-EVENTS-024",
+      "IOS-HWBTN-TRIGGR-VOLUME-015",
+      "IOS-HWBTN-TRIGGR-LOCK-017"
+    ],
+    "comparison": "HaptiX hooks high-level SpringBoard methods per event (easy, broad, version-fragile); Triggr centralizes on fewer low-level sites (physical button events, notify gates) and only installs hooks for assigned triggers - lighter and more robust across iOS 15-18.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

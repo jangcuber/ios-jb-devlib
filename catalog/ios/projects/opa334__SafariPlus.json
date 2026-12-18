@@ -1,0 +1,267 @@
+{
+  "id": "opa334/SafariPlus",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "Safari Plus",
+    "summary": "Large, well-structured MobileSafari tweak (MIT): locked tabs with biometric gate, force HTTPS, new-tab policy, toolbar reordering via SFBarRegistration, custom search engine, download manager with background NSURLSession, WebContent C++ hooks, libundirect rebinding of iOS 14 objc_direct methods and libSandy prefs.",
+    "summary_ko": "Safari 기능 대량 확장 트윅(MIT). 탭 잠금+생체인증, 강제 HTTPS, 링크 새 탭, 툴바 버튼 재배치(SFBarRegistration), 검색엔진 추가, 백그라운드 다운로드 매니저, WebContent C++ 후킹, iOS14 objc_direct 재바인딩(libundirect), libSandy 설정 접근 등 Safari 후킹 레퍼런스로 최상급.",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "stale (last supports iOS 14.8.1)",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "build_notes": "Theos aggregate (MobileSafari, WebContent, SpringBoard, Preferences); TARGET iphone:clang:13.7:8.0; needs libSandy, libundirect, Cephei, libcscolorpicker/Alderis headers; ROOTLESS=1 Makefile flag exists.",
+    "verification": "source_analysis",
+    "ios_min": "8.0",
+    "ios_max": "14.8.1",
+    "ios_support": [
+      {
+        "range": "8.0-14.8.1",
+        "evidence": "developer_claim",
+        "source": "README Compatibility"
+      },
+      {
+        "range": "8.0-14.x",
+        "evidence": "source_analysis",
+        "source": "kCFCoreFoundationVersionNumber gates, control Depends firmware (>=8.0)"
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "devices": "iPhone, iPad",
+    "archs": [
+      "armv7",
+      "armv7s",
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "com.opa334.safariplus"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.libsandy",
+      "com.opa334.libundirect",
+      "ws.hbang.common",
+      "libcscolorpicker | ws.hbang.alderis"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 13.7 SDK"
+    ],
+    "categories": [
+      "safari",
+      "dev_runtime",
+      "tweak_prefs",
+      "notifications"
+    ],
+    "features": [
+      "IOS-SAFARI-SAFARIPLUS-LOCKTAB-001",
+      "IOS-SAFARI-SAFARIPLUS-BIOAUTH-001",
+      "IOS-SAFARI-SAFARIPLUS-HTTPS-001",
+      "IOS-SAFARI-SAFARIPLUS-NEWTAB-001",
+      "IOS-SAFARI-SAFARIPLUS-CTXMENU-001",
+      "IOS-SAFARI-SAFARIPLUS-URLSWIPE-001",
+      "IOS-SAFARI-SAFARIPLUS-TOOLBAR-001",
+      "IOS-SAFARI-SAFARIPLUS-SEARCHENGINE-001",
+      "IOS-SAFARI-SAFARIPLUS-UPLOAD-001",
+      "IOS-SAFARI-SAFARIPLUS-DOWNLOAD-001",
+      "IOS-NOTIF-SAFARIPLUS-ENTSPOOF-001",
+      "IOS-DEVRUNTIME-SAFARIPLUS-UNDIRECT-001",
+      "IOS-PREFS-SAFARIPLUS-LIBSANDY-001",
+      "IOS-SAFARI-SAFARIPLUS-LIFECYCLE-001",
+      "IOS-SAFARI-SAFARIPLUS-DESKTOP-001",
+      "IOS-SAFARI-SAFARIPLUS-WCMEDIA-001"
+    ],
+    "keywords": [
+      "safari",
+      "사파리",
+      "탭 잠금",
+      "download manager",
+      "force https",
+      "libundirect",
+      "libSandy"
+    ],
+    "risk": "Hooks many private MobileSafari classes; unsupported on iOS 15+ (Safari redesign).",
+    "notes": "Best open reference for MobileSafari internals up to iOS 14 and for objc_direct work-arounds.",
+    "related": [
+      "NightwindDev/FloatingSafari",
+      "EamonTracey/SafariFind",
+      "Qusic/ContinuityBrowser"
+    ],
+    "alternatives": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/opa334/SafariPlus",
+      "owner": "opa334",
+      "description": "Tweak for iOS App \"Safari\" - Various enhancements",
+      "language": "Objective-C++",
+      "license": "MIT",
+      "stars": 534,
+      "forks": 99,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-04-03T07:51:59Z",
+      "created_at": "2017-06-03T15:50:40Z",
+      "default_branch": "master",
+      "size_kb": 2394,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "31f35b5d2379aabe44c59beb44137a332011c374",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 4343,
+      "Objective-C++": 12842,
+      "Logos": 12296
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.opa334.safariplus"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "CydiaSubstrate",
+        "com.creaturesurvive.libcscolorpicker",
+        "com.opa334.libsandy",
+        "com.opa334.libundirect",
+        "firmware",
+        "mobilesubstrate",
+        "objc",
+        "preferenceloader",
+        "sandy",
+        "ws.hbang.alderis",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.WebKit.WebContent",
+        "com.apple.mobilesafari",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AVKit",
+      "CSColorPicker",
+      "Cephei",
+      "LocalAuthentication",
+      "MobileCoreServices",
+      "Preferences",
+      "QuickLook",
+      "SystemConfiguration",
+      "UIKit",
+      "UserNotifications",
+      "WebCore",
+      "WebKit",
+      "arpa",
+      "libundirect",
+      "netinet",
+      "objc",
+      "rocketbootstrap",
+      "sys",
+      "wtf",
+      "xpc"
+    ],
+    "hooked_classes": [
+      "AVFullScreenPlaybackControlsViewController",
+      "AVPlaybackControlsView",
+      "Application",
+      "BookmarkFavoritesActionsView",
+      "BrowserController",
+      "BrowserRootViewController",
+      "BrowserToolbar",
+      "CatalogViewController",
+      "FeatureManager",
+      "LSBundleProxy",
+      "NSError",
+      "NSUserDefaults",
+      "NavigationBar",
+      "NavigationBarItem",
+      "SBApplication",
+      "SFBarRegistration",
+      "SPSearchEngineInfo",
+      "SPTabManagerBookmarkPicker",
+      "SafariWebView",
+      "SearchEngineController",
+      "SearchSuggestion",
+      "SearchSuggestionTableViewCell",
+      "TabBarItemLayoutInfo",
+      "TabBarItemView",
+      "TabBarStyle",
+      "TabController",
+      "TabDocument",
+      "TabExposeActionsController",
+      "TabOverview",
+      "TabOverviewItemLayoutInfo",
+      "TabThumbnailView",
+      "TiltedTabItemLayoutInfo",
+      "TiltedTabView",
+      "ToggleForceHTTPSUIActivity",
+      "WKFileUploadPanel",
+      "WKFullScreenViewController",
+      "_SFBarTheme",
+      "_SFDownloadManager",
+      "_SFLinkPreviewHelper",
+      "_SFNavigationBar",
+      "_SFNavigationBarItem",
+      "_WKElementAction"
+    ],
+    "hooked_class_count": 42,
+    "hook_method_count": 209,
+    "categories_auto": [
+      "safari",
+      "actions_automation",
+      "springboard",
+      "app_tweaks_social",
+      "privacy_security_ux",
+      "lockscreen"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "lockscreen": 1,
+      "controlcenter": 1,
+      "gestures": 1,
+      "actions_automation": 3,
+      "multitasking": 1,
+      "safari": 29,
+      "debugging": 1,
+      "app_tweaks_social": 2,
+      "siri_search": 1,
+      "privacy_security_ux": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

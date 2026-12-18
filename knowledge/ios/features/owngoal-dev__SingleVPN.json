@@ -1,0 +1,109 @@
+[
+  {
+    "id": "IOS-STATUSBAR-SINGLEVPN-TINT-001",
+    "name_ko": "VPN 연결 시 상태바 Wi-Fi/셀룰러 아이콘 색상 변경 (+ 5GA 텍스트, iOS 16/17)",
+    "name_en": "Tint the Wi-Fi / cellular status bar glyphs when VPN is on (plus 5GA text), iOS 16/17 paths",
+    "category": "statusbar",
+    "subcategories": [
+      "connectivity",
+      "theming"
+    ],
+    "keywords": [
+      "VPN status bar color",
+      "VPN 상태바 색상",
+      "VPN 아이콘 숨기고 색으로 표시",
+      "_UIStatusBarWifiItem applyUpdate:toDisplayItem:",
+      "_fillColorForUpdate",
+      "_UIStatusBarCellularItem",
+      "STUIStatusBar",
+      "STUIStatusBarCellularNetworkTypeView",
+      "vpnEntry",
+      "5GA",
+      "SystemStatusUI dlopen"
+    ],
+    "summary": "Instead of a separate VPN badge, recolors network glyphs. iOS <=16 group: hooks _UIStatusBarWifiItem / _UIStatusBarCellularItem -applyUpdate:toDisplayItem: reading update.data.vpnEntry.enabled, re-applies to each display item and tints _UIStatusBarImageView / network-type _UIStatusBarStringView; _fillColorForUpdate:entry: returns the custom color. iOS 17 group: dlopen SystemStatusUI, hook STUIStatusBar data updates to keep wifi/cellular entries (copying from currentData via dataByReplacingEntry:forKey:) when the VPN entry changes, and STUIStatusBarCellularNetworkTypeView/StringView/WifiSignalView for color and an optional condensed '5GA' attributed string with a replaced width constraint. Prefs reloaded via Darwin com.82flex.singlevpnprefs/saved.",
+    "call_flow": "-[_UIStatusBarWifiItem applyUpdate:toDisplayItem:] -> vpnEntry.enabled -> setTintColor on network icon view",
+    "project": "owngoal-dev/SingleVPN",
+    "commit": "37ab60fd4a6b8649cadf1d73b1298cd312d71a6c",
+    "files": [
+      {
+        "path": "SingleVPN.x",
+        "lines": "91-185",
+        "role": "iOS 16 item hooks"
+      },
+      {
+        "path": "SingleVPN.x",
+        "lines": "187-260",
+        "role": "iOS 17 STUIStatusBar data + network type view"
+      },
+      {
+        "path": "SingleVPN.x",
+        "lines": "370-386",
+        "role": "ctor: Darwin prefs, dlopen, version gating"
+      }
+    ],
+    "classes": [
+      "_UIStatusBarWifiItem",
+      "_UIStatusBarCellularItem",
+      "_UIStatusBarStringView",
+      "_UIStatusBarImageView",
+      "STUIStatusBar",
+      "STUIStatusBarCellularNetworkTypeView",
+      "STUIStatusBarStringView",
+      "STUIStatusBarWifiSignalView",
+      "STStatusBarData"
+    ],
+    "methods": [
+      "-applyUpdate:toDisplayItem:",
+      "-_fillColorForUpdate:entry:",
+      "-applyStyleAttributes:",
+      "-setText:prefixLength:withStyleAttributes:forType:animated:",
+      "-dataByReplacingEntry:forKey:",
+      "-vpnEntry"
+    ],
+    "functions": [
+      "dlopen",
+      "CFNotificationCenterAddObserver"
+    ],
+    "frameworks": [
+      "UIKit",
+      "SystemStatusUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "apps"
+    ],
+    "prefs": "Darwin com.82flex.singlevpnprefs/saved; colors as hex for light/dark.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 14.0; separate iOS 16 / iOS 17 groups."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 4,
+    "disable_method": "Uninstall.",
+    "test_method": "Toggle a VPN: Wi-Fi glyph turns green, no VPN badge.",
+    "known_issues": "Global static _isVPNEnabled shared by all status bars in a process.",
+    "alternatives": [
+      "IOS-STATUSBAR-SINGLEMUTE-MUTEICON-001",
+      "IOS-BATTERY-QUANTA-CASEPCT-001",
+      "IOS-STATUSBAR-CATE-CARRIERDATE-001"
+    ],
+    "comparison": "Status bar content customization approaches: (1) data layer - rewrite the data model before views render: SingleMute (_UIStatusBarData*Entry initFromData: on iOS<=16, STUIStatusBar _updateWithAggregatedData:/_updateWithData: + STStatusBarData dataByReplacingEntry:forKey: on iOS 17+), Quanta (_UIStatusBarData setMainBatteryEntry:), cate (SBStatusBarStateAggregator _sbCarrierNameForOperator:, legacy). (2) item/view layer - hook _UIStatusBar*Item applyUpdate:toDisplayItem: or view setters (SingleVPN, Kattery, CompactStatusBar). Data-layer edits are more robust: every status bar (SpringBoard, apps, lock screen) re-renders consistently and system animations keep working; view-layer edits are simpler for colors/glows but must be redone for STUIStatusBar* classes on iOS 17+ (SystemStatusUI). SingleMute/SingleVPN are the best references for iOS 15-17+ dual paths.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

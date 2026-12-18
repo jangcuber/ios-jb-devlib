@@ -1,0 +1,114 @@
+{
+  "id": "emp0ry/LocalFence",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/emp0ry/LocalFence",
+      "owner": "emp0ry",
+      "description": "Open-source rootless iOS local network inventory and authorized access-control research tool",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 16,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-23T00:51:45Z",
+      "created_at": "2026-08-09T11:56:27Z",
+      "default_branch": "main",
+      "size_kb": 2345,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "ce5d7da171bacc53a3e081162a183d6cf77249c4",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 161,
+      "Objective-C": 1954,
+      "C": 317
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.emp0ry.localfence"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:16.0"
+      ],
+      "min_ios_from_target": [
+        "16.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "tool"
+      ],
+      "dependencies": [
+        "firmware",
+        "network-cmds",
+        "sqlite3"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreLocation",
+      "UIKit",
+      "arpa",
+      "net",
+      "netinet",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "system_utility",
+      "floating_windows",
+      "audio_media",
+      "backup_restore",
+      "ipados",
+      "siri_search"
+    ],
+    "category_scores": {
+      "floating_windows": 1,
+      "audio_media": 1,
+      "backup_restore": 1,
+      "ipados": 1,
+      "system_utility": 2,
+      "siri_search": 1,
+      "connectivity": 1,
+      "privacy_security_ux": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

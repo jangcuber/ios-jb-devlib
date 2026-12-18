@@ -1,0 +1,87 @@
+[
+  {
+    "project": "NightwindDev/CallEndTime",
+    "commit": "ed07ddf403fbfc4dbf3c3e7c174b692ea74281b7",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "reuse": "full",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "api_visibility": "private",
+    "id": "IOS-PHONE-CALLENDTIME-LABEL-001",
+    "name_ko": "최근 통화 상세에 통화 종료 시각 표시",
+    "name_en": "Show call end time in Recents call details",
+    "category": "phone_messages",
+    "subcategories": [
+      "location_time"
+    ],
+    "keywords": [
+      "call end time",
+      "통화 종료 시간",
+      "최근 통화",
+      "PHRecentCallDetailsView",
+      "callOccurrences",
+      "kCHCallOccurrenceDurationKey",
+      "Swift tweak",
+      "MSHookMessageEx",
+      "@objc protocol"
+    ],
+    "summary": "Swift tweak: declares private classes as @objc protocols (PHRecentCallDetailsView, PHRecentCallDetailsItemView, CHRecentCall) to call their properties without headers, then hooks -[PHRecentCallDetailsView didMoveToWindow] with MSHookMessageEx using a @convention(c) closure. For each summary item view it matches callUUID to recentCall.callOccurrences (kCHCallOccurrenceUniqueIdKey), takes kCHCallOccurrenceDateKey + DurationKey, computes end date with the view's calendar and formats with its timeFormatter, adding a tagged UILabel constrained under timeLabel.",
+    "call_flow": "Phone > Recents > (i) -> PHRecentCallDetailsView didMoveToWindow (hooked) -> per item: start + duration -> end time label",
+    "files": [
+      {
+        "path": "Sources/Tweak.swift",
+        "lines": "1-83",
+        "role": "hook + label"
+      },
+      {
+        "path": "Sources/Tweak.S",
+        "lines": "1-3",
+        "role": "mod_init_func entry calling swift_init"
+      }
+    ],
+    "classes": [
+      "PHRecentCallDetailsView",
+      "PHRecentCallDetailsItemView",
+      "CHRecentCall"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-summaries",
+      "-recentCall",
+      "-callOccurrences",
+      "-timeFormatter"
+    ],
+    "functions": [
+      "MSHookMessageEx"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CallHistory (private)",
+      "CydiaSubstrate"
+    ],
+    "target_processes": [
+      "com.apple.mobilephone"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "Makefile TARGET latest:14.0; no firmware constraint in control.",
+      "evidence": "source_analysis"
+    },
+    "disable_method": "Uninstall (Phone restarts).",
+    "test_method": "Phone > Recents > info on a connected call: end time shown under start time.",
+    "known_issues": "Duplicate guard returns early (not continue) once any label exists.",
+    "alternatives": []
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "id": "gilshahar7/GoAway",
+  "platform": "ios",
+  "curated": {
+    "name": "GoAway",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "low",
+    "summary": "Custom text on the 'iPhone is disabled' lock-out modal (iOS 10-12); display-only.",
+    "summary_ko": "'iPhone 사용 불가' 화면 문구 변경 (iOS 10-12), 표시만 변경.",
+    "categories": [
+      "privacy_security_ux",
+      "lockscreen"
+    ],
+    "rootful": true,
+    "package_ids": [
+      "com.gilshahar7.goaway"
+    ],
+    "buildable": "unknown",
+    "notes": "Policy check: cosmetic only; does not alter attempt counting or lock-out.",
+    "features": [
+      "IOS-PRIVACY_SECURITY_UX-GOAWAY-DISABLEDTEXT-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "4d37d6dfb7d34b77e059af2e89bf0855695623ee"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/gilshahar7/GoAway",
+      "owner": "gilshahar7",
+      "description": "Jailbreak Tweak: Changes the \"iPhone is disabled\" text",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 10,
+      "forks": 2,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-04-24T21:38:51Z",
+      "created_at": "2017-04-11T14:15:57Z",
+      "default_branch": "master",
+      "size_kb": 20,
+      "topics": [
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "4d37d6dfb7d34b77e059af2e89bf0855695623ee",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 38,
+      "Objective-C": 19,
+      "Header": 6
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.gilshahar7.goaway"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "SBDashBoardModalView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "lockscreen",
+      "files_packages"
+    ],
+    "category_scores": {
+      "lockscreen": 2,
+      "files_packages": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

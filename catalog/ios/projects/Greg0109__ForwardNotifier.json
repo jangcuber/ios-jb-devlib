@@ -1,0 +1,147 @@
+{
+  "id": "Greg0109/ForwardNotifier",
+  "platform": "ios",
+  "curated": {
+    "name": "ForwardNotifier",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "low",
+    "summary": "Forward notifications to PC/Mac/Linux/iOS via SSH (sshpass) or a LAN HTTP server, with CC toggle and receiver mode.",
+    "summary_ko": "알림을 SSH(sshpass) 또는 LAN HTTP 서버로 PC/맥/리눅스/iOS에 전달, 제어센터 토글·수신 모드.",
+    "categories": [
+      "notifications",
+      "connectivity"
+    ],
+    "rootful": true,
+    "package_ids": [
+      "com.greg0109.forwardnotifier",
+      "com.greg0109.forwardnotifiercc"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "sshpass",
+      "openssh",
+      "applist",
+      "preferenceloader",
+      "curl"
+    ],
+    "buildable": "unknown",
+    "notes": "Security review needed before reuse (plaintext credentials, no host key check, shell construction). Repo contains committed .theos build outputs and packages/.",
+    "features": [
+      "IOS-NOTIFICATIONS-FORWARDNOTIFIER-FORWARD-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "39dfa98e78c7d7580ae4f6b88fe59b1ad6556d8a"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Greg0109/ForwardNotifier",
+      "owner": "Greg0109",
+      "description": "Forward your notifications from your iOS device to your PC/iOS device!",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 91,
+      "forks": 18,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-07-02T01:24:44Z",
+      "created_at": "2020-05-16T19:08:16Z",
+      "default_branch": "master",
+      "size_kb": 29810,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "39dfa98e78c7d7580ae4f6b88fe59b1ad6556d8a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 321,
+      "Header": 167,
+      "Objective-C": 255
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.greg0109.forwardnotifier",
+        "com.greg0109.forwardnotifiercc"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "applist",
+        "curl",
+        "mobilesubstrate",
+        "openssh",
+        "preferenceloader",
+        "sshpass"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AppList",
+      "ControlCenterUIKit",
+      "FrontBoardServices",
+      "Preferences",
+      "SpringBoardServices",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "BBServer",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "notifications",
+      "springboard",
+      "floating_windows",
+      "display",
+      "system_utility",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "notifications": 3,
+      "floating_windows": 1,
+      "display": 1,
+      "system_utility": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

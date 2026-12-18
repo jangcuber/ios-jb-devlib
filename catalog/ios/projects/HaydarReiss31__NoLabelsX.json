@@ -1,0 +1,157 @@
+{
+  "id": "HaydarReiss31/NoLabelsX",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "name": "NoLabelsX",
+    "summary": "Hides all icon labels by recursively hiding SBIconView subviews named *Label* (iOS 15+ rootless).",
+    "summary_ko": "SBIconView 하위 *Label* 뷰를 재귀적으로 숨겨 아이콘 이름 제거(iOS 15+ rootless).",
+    "tier": "candidate",
+    "reuse_value": 1,
+    "maintenance": "unknown",
+    "code_quality": "low",
+    "buildable": "unknown",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.haydareiss.nolabelsx"
+    ],
+    "categories": [
+      "homescreen"
+    ],
+    "features": [
+      "IOS-HOMESCREEN-NOLABELSX-HIDE-001"
+    ],
+    "keywords": [
+      "NoLabelsX",
+      "라벨 숨기기"
+    ],
+    "related": [],
+    "alternatives": [
+      "kolbicz/SBTweaker",
+      "ArtikusHG/NeonBoard",
+      "zachary7829/Springlicious"
+    ],
+    "notes": "GPL-3.0; inferior to setLabelHidden:/iconLabelAlpha approaches."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/HaydarReiss31/NoLabelsX",
+      "owner": "HaydarReiss31",
+      "description": "a tweak that removes app labels in ios 15",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-20T20:32:09Z",
+      "created_at": "2026-09-20T14:35:02Z",
+      "default_branch": "main",
+      "size_kb": 1100,
+      "topics": [
+        "ios",
+        "ios15",
+        "ios15-jailbreak",
+        "labels",
+        "rootless-jailbreak",
+        "theos",
+        "tweak",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "6c5209fbe832d14de0b532b7ca6d6118dc426ded",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 27
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.haydareiss.nolabelsx"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "SBIconView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "homescreen",
+      "files_packages",
+      "springboard",
+      "notifications",
+      "system_utility",
+      "debugging"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 5,
+      "notifications": 2,
+      "actions_automation": 1,
+      "animations": 1,
+      "files_packages": 4,
+      "system_utility": 2,
+      "debugging": 2,
+      "phone_messages": 1,
+      "privacy_security_ux": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

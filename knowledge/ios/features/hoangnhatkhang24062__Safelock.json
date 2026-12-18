@@ -1,0 +1,111 @@
+[
+  {
+    "id": "IOS-HWBTN-SAFELOCK-BLOCKBUTTONS-001",
+    "name_ko": "볼륨 위+아래 동시 누름으로 보안 잠금창 활성화, 잠금 중 모든 하드웨어 버튼·생체인증 차단",
+    "name_en": "Volume up+down combo activates a secure lock window; while active, block every hardware button and biometric path",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "lockscreen",
+      "privacy_security_ux"
+    ],
+    "keywords": [
+      "volume combo",
+      "볼륨 동시 누르기",
+      "버튼 차단",
+      "block hardware buttons",
+      "SBVolumeHardwareButton volumeIncreasePress",
+      "SBLockHardwareButton singlePress doublePress longPress",
+      "SBHomeHardwareButtonActions performSinglePressUpActions",
+      "SBUIBiometricResource _addMatchingAssertion",
+      "secure UIWindow windowLevel",
+      "보안 잠금 화면"
+    ],
+    "summary": "Tracks press/release state in SBVolumeHardwareButton volumeIncreasePress:/Release: and volumeDecreasePress:/Release:; pressing the other key while one is held calls toggleSafeLock(YES) and swallows the event. While locked, volume-up counts 3 presses to show the passcode UI, and every other path returns early without %orig: SBLockHardwareButton singlePress:/doublePress:/longPress:, SBHomeHardwareButton initialButtonDown:/singlePressUp:/doublePressUp:/triplePressUp:/longPress:/buttonDown:/buttonUp:, SBHomeHardwareButtonActions perform*Actions, SBUIBiometricResource _addMatchingAssertion:, SBDashBoardBiometricUnlockController biometricEventMonitor:handleBiometricEvent:. The lock UI is a full-screen secure UIWindow (_setSecure:YES, windowLevel 1e8) with a custom passcode pad; also activatable via Darwin com.khanghoang.safelock/activate (CC module).",
+    "call_flow": "vol up held + vol down press -> toggleSafeLock(YES) -> SafeLockWindow shown -> button/biometric hooks return early -> 3x vol up -> passcode -> unlock",
+    "project": "hoangnhatkhang24062/Safelock",
+    "commit": "3675dadebef593beab8814fbc0466f621304e9d5",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "236-265",
+        "role": "secure window"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "470-523",
+        "role": "volume combo + vol up counter"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "524-639",
+        "role": "button/biometric blocking, ctor"
+      }
+    ],
+    "classes": [
+      "SBVolumeHardwareButton",
+      "SBLockHardwareButton",
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions",
+      "SBUIBiometricResource",
+      "SBDashBoardBiometricUnlockController",
+      "UIWindow"
+    ],
+    "methods": [
+      "-volumeIncreasePress:",
+      "-volumeIncreaseRelease:",
+      "-volumeDecreasePress:",
+      "-volumeDecreaseRelease:",
+      "-singlePress:",
+      "-doublePress:",
+      "-longPress:",
+      "-initialButtonDown:",
+      "-singlePressUp:",
+      "-buttonDown:",
+      "-performSinglePressUpActions",
+      "-performLongPressActions",
+      "-_addMatchingAssertion:",
+      "-biometricEventMonitor:handleBiometricEvent:",
+      "-_setSecure:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardUIServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Prefs bundle + Darwin prefs notification; CC module.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "16.99",
+      "evidence": "source_analysis",
+      "notes": "README: iOS 15-16 rootless (developer_claim); no firmware constraint in control."
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 4,
+    "disable_method": "Prefs; uninstall.",
+    "test_method": "Hold vol up, press vol down: black lock window; side button does nothing.",
+    "known_issues": "Swallowing all button paths can make recovery hard if the passcode UI fails (force restart needed). Press/release tracking can desync if a release is missed.",
+    "alternatives": [
+      "IOS-HWBTN-TRIGGR-COMBO-016",
+      "IOS-HWBTN-TRIGGR-VOLUME-015"
+    ],
+    "comparison": "Safelock detects combos with simple held-flags in SBVolumeHardwareButton; Triggr uses raw physical button events (UIPress types 102/103/104) with timing - more general (any combo, any order) and does not need per-class hooks. Safelock is the reference for 'swallow all buttons' hook list.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

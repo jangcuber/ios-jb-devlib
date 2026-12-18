@@ -1,0 +1,113 @@
+{
+  "id": "Ferrosophy/ytlanguage",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Ferrosophy/ytlanguage",
+      "owner": "Ferrosophy",
+      "description": "YouTube iOS 双语字幕与英语学习插件：双语字幕、长按查词、字幕列表、单词/句子收藏与导出。Bilingual subtitles & language-learning tweak for YouTube iOS.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-27T23:22:46Z",
+      "created_at": "2026-10-27T23:15:54Z",
+      "default_branch": "main",
+      "size_kb": 92,
+      "topics": [
+        "bilingual-subtitles",
+        "dylib",
+        "ios-tweak",
+        "language-learning",
+        "objective-c",
+        "theos",
+        "youtube"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "2ef06eca05c932cac235c42c4c196f057229c721",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 457,
+      "Objective-C": 4151,
+      "Header": 508
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Security",
+      "UIKit",
+      "objc",
+      "os"
+    ],
+    "hooked_classes": [
+      "MLFormat3Captions",
+      "UINavigationController",
+      "YTAppSettingsPresentationData",
+      "YTCaptionViewController",
+      "YTInlinePlayerBarContainerView",
+      "YTMainAppControlsOverlayView",
+      "YTPlayerViewController",
+      "YTSettingsGroupData",
+      "YTSettingsSectionItemManager"
+    ],
+    "hooked_class_count": 9,
+    "hook_method_count": 18,
+    "categories_auto": [
+      "app_tweaks_social",
+      "floating_windows",
+      "settings_app",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "floating_windows": 1,
+      "settings_app": 1,
+      "app_tweaks_social": 15,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

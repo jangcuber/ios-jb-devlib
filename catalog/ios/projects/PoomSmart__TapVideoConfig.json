@@ -1,0 +1,128 @@
+{
+  "id": "PoomSmart/TapVideoConfig",
+  "platform": "ios",
+  "curated": {
+    "name": "TapVideoConfig",
+    "tier": "core",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Change Camera video resolution/fps by tapping the viewfinder indicator; uses CAMCaptureCapabilities to list supported configs and writes com.apple.camera prefs.",
+    "summary_ko": "카메라 뷰파인더의 해상도/fps 표시를 탭해 비디오 구성 변경. CAMCaptureCapabilities로 지원 구성 조회 후 com.apple.camera 설정에 기록.",
+    "ios_min": "11.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "categories": [
+      "camera"
+    ],
+    "keywords": [
+      "camera video config",
+      "카메라 해상도",
+      "CAMViewfinderViewController"
+    ],
+    "related": [
+      "PoomSmart/RecordPause"
+    ],
+    "notes": "PoomSmart camera tweaks are the best references for CameraUI internals.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CAMERA-TAPVIDEOCFG-VIDEOCFG-001"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/PoomSmart/TapVideoConfig",
+      "owner": "PoomSmart",
+      "description": "Changes video configuration directly in iOS Camera app.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 7,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-01T07:26:18Z",
+      "created_at": "2021-02-07T06:04:04Z",
+      "default_branch": "master",
+      "size_kb": 23,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "e3c4a939f6621de1f166323cfc737e9463cc562a",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 276
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ps.tapvideoconfig"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0 iphone:clang:14.5:11.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.camera"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CameraUI",
+      "CoreFoundation",
+      "CoreText",
+      "PSHeader",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CAMCaptureCapabilities",
+      "CAMFramerateIndicatorView",
+      "CAMViewfinderViewController"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "camera"
+    ],
+    "category_scores": {
+      "camera": 7
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,358 @@
+[
+  {
+    "project": "tomaszpoliszuk/AppLibraryController",
+    "commit": "1d373db35ef9ec725efcbc5aeb7a3714fbd4612d",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "gestures"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-SBTWEAKER-HIDEAPPLIB-010"
+    ],
+    "comparison": "Hide/disable App Library: AppLibraryController (iOS 14.0-15.0, GPL) returns NO from SBIconController isAppLibraryAllowed/Supported and controls the last-page overscroll; SBTweaker (iOS 15+, MIT) is the maintained choice for iOS 15-18+. Prefer SBTweaker on 15+, AppLibraryController's selectors as reference for 14.x.",
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite kPackageIdentifier (com.tomaszpoliszuk.applibrarycontroller) re-read on Darwin notification com.tomaszpoliszuk.applibrarycontroller.settingschanged (AppLibraryController.xm 39-58, 443-457); live.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "15.0",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 14.0), firmware (<= 15.0); kIsiOS14_5AndUp branches."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (header + LICENSE.md). Re-implement from selector knowledge.",
+    "disable_method": "enableTweak off (live) or uninstall com.tomaszpoliszuk.applibrarycontroller.",
+    "id": "IOS-HOMESCREEN-APPLIBCTRL-DISABLE-001",
+    "name_ko": "앱 보관함 비활성화 / 마지막 페이지 오버스크롤 제스처 제어",
+    "name_en": "Disable App Library and control last-page overscroll gesture",
+    "category": "homescreen",
+    "keywords": [
+      "disable app library",
+      "hide app library",
+      "앱 보관함 끄기",
+      "앱 보관함 숨기기",
+      "오버스크롤 제스처",
+      "isAppLibraryAllowed",
+      "isAppLibrarySupported",
+      "_shouldIgnoreOverscrollOnLastPageForOrientation:"
+    ],
+    "summary": "-[SBIconController isAppLibraryAllowed] / -isAppLibrarySupported return NO for mode 404 (disabled) and YES otherwise (also enables it where unsupported, e.g. iPad on 14). -[SBRootFolderView _shouldIgnoreOverscrollOnLastPageForCurrentOrientation]/-ForOrientation: return the user's gesture setting so swiping past the last page doesn't open the library.",
+    "call_flow": "SpringBoard asks SBIconController -isAppLibraryAllowed (hook) ; swipe past last page -> SBRootFolderView -_shouldIgnoreOverscrollOnLastPage… (hook)",
+    "files": [
+      {
+        "path": "AppLibraryController.xm",
+        "lines": "197-216",
+        "role": "allowed/supported"
+      },
+      {
+        "path": "AppLibraryController.xm",
+        "lines": "270-285",
+        "role": "overscroll gesture"
+      }
+    ],
+    "classes": [
+      "SBIconController",
+      "SBRootFolderView"
+    ],
+    "methods": [
+      "-isAppLibraryAllowed",
+      "-isAppLibrarySupported",
+      "-_shouldIgnoreOverscrollOnLastPageForCurrentOrientation",
+      "-_shouldIgnoreOverscrollOnLastPageForOrientation:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Mode disabled, respring: swiping left past last page does nothing.",
+    "known_issues": "Supported/allowed values may be cached at launch; respring recommended."
+  },
+  {
+    "project": "tomaszpoliszuk/AppLibraryController",
+    "commit": "1d373db35ef9ec725efcbc5aeb7a3714fbd4612d",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "siri_search"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite kPackageIdentifier (com.tomaszpoliszuk.applibrarycontroller) re-read on Darwin notification com.tomaszpoliszuk.applibrarycontroller.settingschanged (AppLibraryController.xm 39-58, 443-457); live.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "15.0",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 14.0), firmware (<= 15.0); kIsiOS14_5AndUp branches."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (header + LICENSE.md). Re-implement from selector knowledge.",
+    "disable_method": "enableTweak off (live) or uninstall com.tomaszpoliszuk.applibrarycontroller.",
+    "id": "IOS-HOMESCREEN-APPLIBCTRL-LISTMODE-002",
+    "name_ko": "앱 보관함을 알파벳 목록(검색)으로 바로 열기",
+    "name_en": "Open App Library directly in alphabetical list (search) mode",
+    "category": "homescreen",
+    "keywords": [
+      "app library list",
+      "alphabetical list",
+      "앱 보관함 목록 모드",
+      "알파벳 목록",
+      "앱 보관함 검색 바로",
+      "SBHLibrarySearchController",
+      "setActive:animated:",
+      "_SBHLibraryPodIconListView",
+      "SBHLibraryPodFolderView"
+    ],
+    "summary": "Mode 2: -[SBHLibrarySearchController viewWillAppear:] calls setActive:YES (and again after editing ends), hides category pods (_SBHLibraryPodIconListView, SBHLibraryPodFolderView, _SBHLibraryPodIconView, SBFTouchPassThroughView in pod controller via isHidden/setHidden:), and dismisses the overlay when search is dismissed (pre-14.5 _willDismissSearchAnimated:, 14.5+ SBHLibraryViewController willDismissSearchController:/libraryTableViewControllerWillDisappear:). Also optional UI style override, section header threshold (SBHAppLibrarySettings minimumNumberOfIconsToShowSectionHeaderInDeweySearch), square search field (searchContinuousCornerRadius 0).",
+    "call_flow": "open App Library -> SBHLibrarySearchController -viewWillAppear: (hook) -> setActive:YES -> list shown ; dismiss search -> dismissLibraryOverlayAnimated:",
+    "files": [
+      {
+        "path": "AppLibraryController.xm",
+        "lines": "60-186",
+        "role": "list mode + pod hiding"
+      },
+      {
+        "path": "AppLibraryController.xm",
+        "lines": "218-238",
+        "role": "settings/visual config"
+      }
+    ],
+    "classes": [
+      "SBHLibrarySearchController",
+      "SBHLibraryViewController",
+      "_SBHLibraryPodIconListView",
+      "SBHLibraryPodFolderView",
+      "_SBHLibraryPodIconView",
+      "SBFTouchPassThroughView",
+      "SBHAppLibrarySettings",
+      "SBHAppLibraryVisualConfiguration"
+    ],
+    "methods": [
+      "-viewWillAppear:",
+      "-setActive:animated:",
+      "-searchBarTextDidEndEditing:",
+      "-_willDismissSearchAnimated:",
+      "-willDismissSearchController:",
+      "-libraryTableViewControllerWillDisappear:",
+      "-dismissLibraryOverlayAnimated:",
+      "-minimumNumberOfIconsToShowSectionHeaderInDeweySearch",
+      "-searchContinuousCornerRadius"
+    ],
+    "version_differences": "iOS 14.0-14.4: dismiss via SBHLibrarySearchController; 14.5+: SBHLibraryViewController callbacks.",
+    "reuse_value": 3,
+    "test_method": "Mode list: swipe to App Library -> alphabetical list appears immediately; cancel -> back to home.",
+    "known_issues": "Limited to 14.x-15.0 per control."
+  },
+  {
+    "project": "tomaszpoliszuk/AppLibraryController",
+    "commit": "1d373db35ef9ec725efcbc5aeb7a3714fbd4612d",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite kPackageIdentifier (com.tomaszpoliszuk.applibrarycontroller) re-read on Darwin notification com.tomaszpoliszuk.applibrarycontroller.settingschanged (AppLibraryController.xm 39-58, 443-457); live.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "15.0",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 14.0), firmware (<= 15.0); kIsiOS14_5AndUp branches."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (header + LICENSE.md). Re-implement from selector knowledge.",
+    "disable_method": "enableTweak off (live) or uninstall com.tomaszpoliszuk.applibrarycontroller.",
+    "id": "IOS-HOMESCREEN-APPLIBCTRL-LABELS-003",
+    "name_ko": "앱 보관함 라벨·카테고리 배경·폴더 제목 숨김, 배지 표시",
+    "name_en": "App Library labels, category backgrounds, folder titles, badges",
+    "category": "homescreen",
+    "keywords": [
+      "app library labels",
+      "app library badges",
+      "앱 보관함 라벨 숨김",
+      "카테고리 배경",
+      "앱 보관함 배지",
+      "displayNameForLocation:",
+      "SBIconLocationAppLibrary",
+      "SBHLibraryCategoryPodBackgroundView",
+      "SBHFeatherBlurNavigationBar",
+      "SBHomeScreenShowsBadgesInAppLibrary"
+    ],
+    "summary": "-[SBLeafIcon displayNameForLocation:] / -accessoryTypeForLocation: return nil for SBIconLocationAppLibrary* locations to hide labels; -[SBHLibraryCategoryPodBackgroundView _updateVisualStyle] skipped to remove pod backgrounds; SBHFeatherBlurNavigationBar layoutSubviews skipped to hide expanded-folder titles; SBIconView -allowsAccessoryView in library table view follows com.apple.springboard SBHomeScreenShowsBadgesInAppLibrary.",
+    "call_flow": "App Library icon layout -> SBLeafIcon -displayNameForLocation:(AppLibrary*) -> nil",
+    "files": [
+      {
+        "path": "AppLibraryController.xm",
+        "lines": "188-195",
+        "role": "category background"
+      },
+      {
+        "path": "AppLibraryController.xm",
+        "lines": "240-268",
+        "role": "labels and titles"
+      },
+      {
+        "path": "AppLibraryController.xm",
+        "lines": "287-308",
+        "role": "badges + overlay sidebar alpha"
+      }
+    ],
+    "classes": [
+      "SBLeafIcon",
+      "SBHLibraryCategoryPodBackgroundView",
+      "SBHFeatherBlurNavigationBar",
+      "SBIconView",
+      "SBHomeScreenOverlayViewController"
+    ],
+    "methods": [
+      "-displayNameForLocation:",
+      "-accessoryTypeForLocation:",
+      "-_updateVisualStyle",
+      "-layoutSubviews",
+      "-allowsAccessoryView",
+      "-presentationProgress"
+    ],
+    "reuse_value": 3,
+    "test_method": "Turn off category labels: App Library icons have no names."
+  },
+  {
+    "project": "tomaszpoliszuk/AppLibraryController",
+    "commit": "1d373db35ef9ec725efcbc5aeb7a3714fbd4612d",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NSUserDefaults suite kPackageIdentifier (com.tomaszpoliszuk.applibrarycontroller) re-read on Darwin notification com.tomaszpoliszuk.applibrarycontroller.settingschanged (AppLibraryController.xm 39-58, 443-457); live.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": "15.0",
+      "evidence": "source_analysis",
+      "notes": "control Depends firmware (>= 14.0), firmware (<= 15.0); kIsiOS14_5AndUp branches."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0 (header + LICENSE.md). Re-implement from selector knowledge.",
+    "disable_method": "enableTweak off (live) or uninstall com.tomaszpoliszuk.applibrarycontroller.",
+    "id": "IOS-IPADOS-APPLIBCTRL-IPADLAYOUT-004",
+    "name_ko": "iPad 앱 보관함 레이아웃 보정 (검색 배경·폴더 폭·아이콘 간격)",
+    "name_en": "iPadOS App Library layout fixes (search backdrop, pod width, spacing)",
+    "category": "ipados",
+    "keywords": [
+      "ipad app library",
+      "iPadOS",
+      "아이패드 앱 보관함",
+      "레이아웃 보정",
+      "_layoutSearchViews",
+      "_SBHLibraryPodIconListView iconSpacing",
+      "rootFolder:canAddIcon:toIconList:inFolder:",
+      "iconLocationAllowsBadging:"
+    ],
+    "summary": "iPadOS group (kIsiPadOS): SBHLibrarySearchController viewDidAppear: resizes container/search views and search field insets, _layoutSearchViews expands _searchBackdropView MTMaterialView to full screen, _SBHLibraryPodIconListView frame/iconLayoutRect width 393 and spacing 33x37, SBHIconManager canAddIcon allows icons in SBHLibraryCategoriesRootFolder, badging allowed per SpringBoard pref.",
+    "call_flow": "%ctor -> if iPad %init(iPadOS) -> layout hooks",
+    "files": [
+      {
+        "path": "AppLibraryController.xm",
+        "lines": "310-441",
+        "role": "iPadOS group"
+      },
+      {
+        "path": "AppLibraryController.xm",
+        "lines": "443-457",
+        "role": "%ctor"
+      }
+    ],
+    "classes": [
+      "SBHLibrarySearchController",
+      "SBHLibraryPodFolderController",
+      "_SBHLibraryPodIconListView",
+      "SBHIconManager",
+      "MTMaterialView"
+    ],
+    "methods": [
+      "-viewDidAppear:",
+      "-_layoutSearchViews",
+      "-iconLayoutRect",
+      "-iconSpacing",
+      "-effectiveIconSpacing",
+      "-rootFolder:canAddIcon:toIconList:inFolder:",
+      "-iconLocationAllowsBadging:"
+    ],
+    "reuse_value": 2,
+    "test_method": "iPad on iOS 14: App Library usable with proper layout.",
+    "known_issues": "Hard-coded widths (393) tuned for one device size."
+  }
+]

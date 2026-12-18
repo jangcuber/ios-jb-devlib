@@ -1,0 +1,137 @@
+{
+  "id": "mikaelbo/ProxySwitcher",
+  "platform": "ios",
+  "curated": {
+    "summary": "Status bar icon (libstatus9) toggles the current Wi-Fi's HTTP proxy, with a daemon applying settings.",
+    "summary_ko": "상태바 아이콘으로 와이파이 프록시 토글(MIT, iOS 9+ libstatus9).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "connectivity",
+      "statusbar"
+    ],
+    "notes": "Legacy libstatus status bar item + daemon; idea reusable for status bar toggle items.",
+    "verification": "source_analysis",
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/mikaelbo/ProxySwitcher",
+      "owner": "mikaelbo",
+      "description": "Easily enable / disable WiFi proxy on a jailbroken iOS device",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 76,
+      "forks": 19,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-04-24T07:48:08Z",
+      "created_at": "2017-05-23T08:30:08Z",
+      "default_branch": "master",
+      "size_kb": 121,
+      "topics": [
+        "daemon",
+        "ios",
+        "jailbreak",
+        "preferenceloader",
+        "preferences",
+        "proxy",
+        "springboard",
+        "theos",
+        "tweak",
+        "uikit",
+        "wifi"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "f6ea2e40721a6b0a81512a26860d5e636ddf85bb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 187,
+      "Objective-C": 420,
+      "Header": 166,
+      "Objective-C++": 53
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbo42.proxyswitcher",
+        "com.mbo42.proxyswitcherd"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "PreferenceLoader",
+        "Version: 1.0",
+        "firmware",
+        "libstatusbar",
+        "mobilesubstrate",
+        "org.thebigboss.libstatus9"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "RadiosPreferences",
+      "SpringBoard",
+      "UIStatusBarItemView",
+      "_UIAlertControllerView"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "statusbar",
+      "connectivity",
+      "springboard",
+      "homescreen",
+      "controlcenter",
+      "multitasking"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "statusbar": 3,
+      "controlcenter": 1,
+      "multitasking": 1,
+      "settings_app": 1,
+      "connectivity": 3
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

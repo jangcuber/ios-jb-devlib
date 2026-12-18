@@ -1,0 +1,141 @@
+{
+  "id": "3h6-1/IMRead",
+  "platform": "ios",
+  "curated": {
+    "name": "IMRead",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "Clearing a Messages notification marks the message read via IMCore from SpringBoard (iOS 15-16, rootless).",
+    "summary_ko": "메시지 알림을 지우면 IMCore로 해당 메시지 읽음 처리 (iOS 15-16 rootless).",
+    "categories": [
+      "notifications",
+      "phone_messages"
+    ],
+    "ios_min": "15.0",
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.3h6-1.imread"
+    ],
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 16.5 SDK"
+    ],
+    "buildable": "unknown",
+    "notes": "Risk: overrides IMDaemonController capability bits for SpringBoard and hooks dispatch_assert_queue — acceptable for own device but review before reuse.",
+    "features": [
+      "IOS-NOTIFICATIONS-IMREAD-MARKREAD-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "e2c5e082ac3ffae13d8f46480833b51630576d43"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/3h6-1/IMRead",
+      "owner": "3h6-1",
+      "description": "Jailbreak tweak to mark messages as read automatically after clearing their notifications",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-11-28T22:10:52Z",
+      "created_at": "2025-06-08T15:40:35Z",
+      "default_branch": "main",
+      "size_kb": 1562,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "e2c5e082ac3ffae13d8f46480833b51630576d43",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 52,
+      "Logos": 136
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.3h6-1.imread"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Dispatch",
+      "UserNotifications"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetViewController",
+      "IMDaemonController",
+      "NCBulletinActionRunner",
+      "NCBulletinNotificationSource",
+      "NCNotificationMasterList"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 6,
+    "categories_auto": [
+      "notifications",
+      "phone_messages",
+      "homescreen",
+      "lockscreen"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "lockscreen": 2,
+      "notifications": 7,
+      "phone_messages": 4
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

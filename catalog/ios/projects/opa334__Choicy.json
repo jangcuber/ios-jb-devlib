@@ -1,0 +1,115 @@
+{
+  "id": "opa334/Choicy",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/opa334/Choicy",
+      "owner": "opa334",
+      "description": "Advanced tweak configurator for iOS 10 and up",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 516,
+      "forks": 101,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-14T20:07:12Z",
+      "created_at": "2019-11-28T16:46:46Z",
+      "default_branch": "master",
+      "size_kb": 267,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "504e41b6ddfa24b52910c8fdc1b9875494dce55e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 972,
+      "C": 723,
+      "Objective-C": 3567,
+      "Logos": 477
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.opa334.choicy"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:15.0 iphone:clang:13.7:8.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "AltList",
+        "com.opa334.altlist",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.Security",
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "runningboardd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AltList",
+      "CoreFoundation",
+      "MobileCoreServices",
+      "Preferences",
+      "UIKit",
+      "mach",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "FBProcessManager",
+      "RBProcessManager",
+      "SBIconView",
+      "SBUIAction",
+      "SBUIAppIconForceTouchController",
+      "SBUIAppIconForceTouchControllerDataProvider"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "homescreen",
+      "actions_automation",
+      "debugging"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "actions_automation": 2,
+      "debugging": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

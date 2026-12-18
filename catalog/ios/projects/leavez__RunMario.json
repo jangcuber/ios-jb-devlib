@@ -1,0 +1,112 @@
+{
+  "id": "leavez/RunMario",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Lets Super Mario Run run on jailbroken devices (detection bypass), deprecated.",
+    "summary_ko": "탈옥 기기에서 슈퍼마리오런 실행 (탐지 우회)",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "license_verified": "MIT (GitHub)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "detection bypass",
+    "notes": "RESTRICTED reference (jailbreak-detection hiding (game)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "features": [],
+    "restricted": "jailbreak-detection hiding (game)",
+    "policy_history": "Policy: excluded from the library (no feature records)."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/leavez/RunMario",
+      "owner": "leavez",
+      "description": "iOS jailbreak tweak that allow playing SuperMarioRun on jailbreak device",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 27,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-04-02T03:46:01Z",
+      "created_at": "2017-02-07T17:42:59Z",
+      "default_branch": "master",
+      "size_kb": 12,
+      "topics": [
+        "jailbreak",
+        "tweaks"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ee145d53e061a29c6d3d736027141c13536cad11",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 38
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.gao.runmario"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.nintendo.zara"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "NSFileManager"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "dev_runtime",
+      "actions_automation",
+      "audio_media",
+      "files_packages",
+      "app_dev"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "audio_media": 1,
+      "files_packages": 1,
+      "dev_runtime": 2,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "IOS-BATTERY-NIGHTNIGHT-HIBERNATE-001",
+    "name_ko": "배터리 저잔량 시 '절전 동면': 저전력·비행기·Wi-Fi·블루투스·벨소리·화면 끄기 후 복원",
+    "name_en": "Low-battery 'hibernate': force Low Power, airplane, Wi-Fi/BT off, mute, lock & blank, then restore",
+    "category": "battery_charging",
+    "subcategories": [
+      "connectivity",
+      "system_utility"
+    ],
+    "keywords": [
+      "배터리 절전 동면",
+      "battery hibernate",
+      "저전력 모드 켜기",
+      "_CDBatterySaver setPowerMode:error:",
+      "PSLowPowerModeSettingsDetail setEnabled:",
+      "SBAirplaneModeController setInAirplaneMode:",
+      "SBWiFiManager setWiFiEnabled:",
+      "BluetoothManager setPowered:",
+      "lockUIFromSource:withOptions:",
+      "_startFadeOutAnimationFromLockSource:",
+      "비행기 모드"
+    ],
+    "summary": "NNBatteryMonitor polls UIDevice batteryLevel/batteryState (plus notifications); below a threshold NNHibernationController snapshots state (airplane, Wi-Fi, BT, Low Power, lock, proximity, ringtone volume) to a recovery store, then: Low Power on (+[PSLowPowerModeSettingsDetail setEnabled:] or [_CDBatterySaver sharedInstance] -setPowerMode:1 error:), ringer muted, -[SBAirplaneModeController setInAirplaneMode:YES], Wi-Fi off via SBWiFiManager (-setWiFiEnabled: / -setPowered:), Bluetooth off via dlopen'd BluetoothManager (-setEnabled: / -setPowerState:) or SBBluetoothController, locks with -[SBLockScreenManager lockUIFromSource:withOptions:], pauses media (MRMediaRemoteSendCommand Pause) and blanks with -[SBBacklightController _startFadeOutAnimationFromLockSource:]. On charger/level wake (NNWakeGuard, volume-press handling) only the states it changed are restored.",
+    "call_flow": "battery level <= threshold -> hibernateForReason: -> saveRecoverySnapshot -> prepareHibernation (LPM, mute, airplane, WiFi, BT, lock, pause, blank) ; charger connected -> evaluateChargerWake -> restoreCachedState",
+    "project": "burc334/NightNight",
+    "commit": "dbf4b62f127e94b49287902b908fe6a254dc9087",
+    "files": [
+      {
+        "path": "NNHibernationController.m",
+        "lines": "270-584",
+        "role": "hibernate/restore + radio setters"
+      },
+      {
+        "path": "NNBatteryMonitor.m",
+        "lines": "110-195",
+        "role": "battery polling"
+      },
+      {
+        "path": "NNWakeGuard.m",
+        "lines": "148-229",
+        "role": "wake guard"
+      }
+    ],
+    "classes": [
+      "_CDBatterySaver",
+      "PSLowPowerModeSettingsDetail",
+      "SBAirplaneModeController",
+      "SBWiFiManager",
+      "BluetoothManager",
+      "SBBluetoothController",
+      "SBLockScreenManager",
+      "SBBacklightController",
+      "UIDevice"
+    ],
+    "methods": [
+      "-setPowerMode:error:",
+      "+setEnabled:",
+      "-setInAirplaneMode:",
+      "-setWiFiEnabled:",
+      "-isWiFiEnabled",
+      "-setPowered:",
+      "-setEnabled:",
+      "-setPowerState:",
+      "-powerState",
+      "-lockUIFromSource:withOptions:",
+      "-_startFadeOutAnimationFromLockSource:",
+      "-batteryLevel",
+      "-batteryState"
+    ],
+    "functions": [
+      "MRMediaRemoteSendCommand",
+      "dlopen",
+      "objc_msgSend"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "CoreDuet",
+      "BluetoothManager",
+      "Preferences",
+      "MediaRemote"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "NNSettings (enabled, autoHibernate, thresholds) + Darwin prefs-changed notification; recovery snapshot via NNStateStore.",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:16.0, THEOS_PACKAGE_SCHEME ?= rootless. Controllers resolved by name with respondsToSelector fallbacks."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2026).",
+    "reuse_value": 5,
+    "disable_method": "Disable in prefs; uninstall. A recovery snapshot restores radios after a crash.",
+    "test_method": "Set threshold above current level; observe radios off/LPM on; plug charger: states restored.",
+    "known_issues": "Uses multiple selector fallbacks; airplane mode may fail on some builds (logged).",
+    "alternatives": [
+      "IOS-BATTERY-AMPERE-LPMTOGGLE-002",
+      "IOS-CONNECTIVITY-MAGMAEVO-CONNMODULE-002"
+    ],
+    "comparison": "Ampere toggles Low Power via _CDBatterySaver from CC; NightNight adds the Preferences PSLowPowerModeSettingsDetail path and drives Wi-Fi/BT/airplane directly through SpringBoard controllers.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

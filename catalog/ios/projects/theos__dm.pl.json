@@ -1,0 +1,107 @@
+{
+  "id": "theos/dm.pl",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Theos' Perl reimplementation of dpkg-deb -b for building .deb packages.",
+    "summary_ko": "Theos의 deb 패키저 (dpkg-deb 대체 Perl 스크립트)",
+    "tier": "core",
+    "reuse_value": 4,
+    "categories": [
+      "dev_runtime",
+      "files_packages"
+    ],
+    "license_verified": "MIT (LICENSE.md)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [
+      "dm.pl",
+      "deb",
+      "packaging",
+      "Theos"
+    ],
+    "risk": "",
+    "notes": "Used by `make package` when dpkg-deb is absent.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/theos/dm.pl",
+      "owner": "theos",
+      "description": "not dpkg-deb, nor a plane, nor a bird.",
+      "language": "Perl",
+      "license": "MIT",
+      "stars": 41,
+      "forks": 22,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-03-12T23:55:30Z",
+      "created_at": "2013-05-25T23:12:22Z",
+      "default_branch": "master",
+      "size_kb": 92,
+      "topics": [
+        "dpkg-deb",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "d9a3b72e274226dd2823c0a7c1d6d05099f4f51c",
+    "remote_status": "ok",
+    "languages_loc": {},
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dm.pl"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "all"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "null"
+      ],
+      "dependencies": [
+        "bzip2",
+        "gzip",
+        "lzma",
+        "perl",
+        "xz-utils"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "audio_media",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "audio_media": 1,
+      "files_packages": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

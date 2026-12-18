@@ -1,0 +1,31 @@
+{
+  "id": "safe-mode",
+  "platform": "ios",
+  "name": "Safe mode / kill switch",
+  "name_ko": "안전 모드 / 킬 스위치 / 크래시 루프 가드",
+  "summary": "Skip all hooks when an 'enabled' pref is NO, a <bundle>.disabled file exists, or the process crashed early >=3 times in a row (auto-disable)",
+  "keywords": [
+    "safe mode",
+    "kill switch",
+    "crash loop",
+    "respring loop",
+    "disable",
+    "enabled pref",
+    "%ctor",
+    "bootloop"
+  ],
+  "language": "Objective-C",
+  "files": [
+    "src/DLSafeMode.h",
+    "src/DLSafeMode.m"
+  ],
+  "depends_on": [
+    "jb-paths"
+  ],
+  "license": "MIT",
+  "provenance": [],
+  "provenance_note": "original code written for devlib; no third-party code copied",
+  "build_status": "build_verified",
+  "build_check": "compiled + linked into templates/tweak-logos-rootless (Theos 13c2237, iPhoneOS16.5 SDK, arm64+arm64e, rootless) and tweak-logos-rootful (iPhoneOS14.5 SDK) on 2026-12-18; not run on a device",
+  "usage": "%ctor { if (!DLSafeModeShouldLoad(@\"com.me.x\", @\"enabled\")) return; %init; }"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "joncardasis/To-The-Apples-Core",
+  "platform": "ios",
+  "curated": {
+    "name": "To-The-Apples-Core",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Non-jailbreak private API experiments (airplane mode manager, hotspot reader, wallpaper setter) in Swift.",
+    "summary_ko": "탈옥 없이 비공개 API 실험 (비행기 모드, 핫스팟 정보, 배경화면).",
+    "categories": [
+      "connectivity",
+      "springboard"
+    ],
+    "notes": "Educational private-API samples; old iOS. MIT.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/joncardasis/To-The-Apples-Core",
+      "owner": "joncardasis",
+      "description": "⚙️ A collection of non-jailbroken code snippets on reverse-engineered iOS private apis",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 99,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-04-06T02:40:40Z",
+      "created_at": "2016-08-29T19:20:08Z",
+      "default_branch": "master",
+      "size_kb": 273,
+      "topics": [
+        "c",
+        "ios-core",
+        "jailbreak",
+        "jailbroken",
+        "playground",
+        "reverse-engineering",
+        "spoof",
+        "swift"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "17a2e57ad05cf968b45cbaeb87b3c89ba8d31a35",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 234
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "connectivity",
+      "springboard",
+      "homescreen",
+      "lockscreen",
+      "statusbar",
+      "multitasking"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "homescreen": 1,
+      "lockscreen": 1,
+      "statusbar": 1,
+      "multitasking": 1,
+      "battery_charging": 1,
+      "animations": 1,
+      "audio_media": 1,
+      "ipados": 1,
+      "haptics": 1,
+      "connectivity": 3,
+      "privacy_security_ux": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "PoomSmart/Return-YouTube-Music-Dislikes",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/PoomSmart/Return-YouTube-Music-Dislikes",
+      "owner": "PoomSmart",
+      "description": "Bring Back Dislikes On iOS YouTube Music.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 10,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-03-20T15:25:25Z",
+      "created_at": "2024-03-09T12:52:48Z",
+      "default_branch": "main",
+      "size_kb": 76,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "81d252f2f226591c3675e17d63cd0feea4a9ebc8",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 338
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.ps.returnytmdislikes"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0 iphone:clang:latest:11.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.google.ios.youtubemusic"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "PSHeader",
+      "YouTubeHeader",
+      "YouTubeMusicHeader"
+    ],
+    "hooked_classes": [
+      "ASCollectionView",
+      "ELMNodeFactory",
+      "YTLikeService",
+      "YTLikeServiceImpl",
+      "YTMActionRowView",
+      "YTMSettingsResponseViewController"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "app_tweaks_social",
+      "audio_media",
+      "music",
+      "settings_app",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "audio_media": 1,
+      "music": 1,
+      "settings_app": 1,
+      "app_tweaks_social": 9,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

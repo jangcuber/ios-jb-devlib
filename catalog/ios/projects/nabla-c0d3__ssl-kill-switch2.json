@@ -1,0 +1,116 @@
+{
+  "id": "nabla-c0d3/ssl-kill-switch2",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/nabla-c0d3/ssl-kill-switch2",
+      "owner": "nabla-c0d3",
+      "description": "Blackbox tool to disable SSL certificate validation - including certificate pinning - within iOS and macOS applications.",
+      "language": "Objective-C",
+      "license": "NOASSERTION",
+      "stars": 3331,
+      "forks": 491,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-07-09T15:23:58Z",
+      "created_at": "2015-07-11T04:56:25Z",
+      "default_branch": "release",
+      "size_kb": 623,
+      "topics": [
+        "blackbox",
+        "cydia",
+        "ios",
+        "macos",
+        "reverse-engineering",
+        "security",
+        "ssl",
+        "ssl-pinning"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "BSD-3-Clause",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "SSLKillSwitch/fishhook/LICENSE": "BSD-3-Clause"
+    },
+    "source_available": true,
+    "analyzed_commit": "4e69eb4d009b9d4b75c42ba030bbe973b5327a4f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 460,
+      "Header": 97,
+      "C": 213
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nablac0d3.sslkillswitch2"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.AuthKit",
+        "com.apple.UIKit",
+        "com.apple.itunesstored"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cocoa",
+      "Network",
+      "SSLKillSwitch",
+      "Security",
+      "XCTest",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "safari",
+      "settings_app",
+      "tweak_prefs",
+      "files_packages",
+      "system_utility",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "safari": 1,
+      "settings_app": 1,
+      "tweak_prefs": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 1,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

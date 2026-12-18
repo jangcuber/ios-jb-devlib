@@ -1,0 +1,546 @@
+[
+  {
+    "id": "IOS-DEVRUNTIME-ORION-CLASSHOOK-001",
+    "name_ko": "Orion ClassHook: Swift로 ObjC 메서드 후킹 (orig/supr/target)",
+    "name_en": "Orion ClassHook with orig/supr/target proxies (Swift method hooking)",
+    "category": "dev_runtime",
+    "subcategories": [
+      "app_dev"
+    ],
+    "keywords": [
+      "Orion",
+      "ClassHook",
+      "orig",
+      "supr",
+      "targetName",
+      "Swift tweak",
+      "스위프트 트윅",
+      "메서드 후킹",
+      "subclassMode",
+      "@objc selector hook",
+      "tweak_swift template",
+      ".x.swift"
+    ],
+    "summary": "`class MyHook: ClassHook<UILabel>` declares replacement methods with the same Swift-imported name/signature (or @objc(sel:)); class methods use `class func`. `targetName` hooks classes unknown at compile time with Target set to a superclass. Inside a hook, `target` is the receiver, `orig.method()` calls the saved IMP and `supr.method()` sends objc_msgSendSuper via _orion_with_objc_super (stret handling on non-arm64). Final methods are added to the class (class_addMethod), `protocols` adds conformances, `subclassMode` creates a runtime subclass. The Orion preprocessor (.x.swift files) generates glue that registers each method with _GlueClassHookBuilder.",
+    "call_flow": "OrionProcessor parses Tweak.x.swift -> generated glue `activate(withClassHookBuilder:)` addHook(sel, orig storage) -> Backend.apply(.method(cls, sel, replacement)) -> replacement trampoline -> your method (target/orig/supr)",
+    "project": "theos/orion",
+    "commit": "762159dc214d5aafa2edfc7554c659fc3c658b5b",
+    "files": [
+      {
+        "path": "Sources/Orion/ClassHook.swift",
+        "lines": "104-326",
+        "role": "ClassHook API + orig/supr/target"
+      },
+      {
+        "path": "Sources/Orion/ClassHook+Super.swift",
+        "lines": "1-79",
+        "role": "objc_msgSendSuper"
+      },
+      {
+        "path": "Sources/Orion/ClassHook+Glue.swift",
+        "lines": "130-252",
+        "role": "method addition/subclass/protocol glue"
+      },
+      {
+        "path": "Sources/OrionProcessor/OrionGenerator.swift",
+        "lines": "116-260",
+        "role": "glue generation"
+      }
+    ],
+    "classes": [
+      "ClassHook",
+      "_ClassHookClass",
+      "_GlueClassHookBuilder"
+    ],
+    "methods": [
+      "orig",
+      "supr",
+      "target",
+      "targetName",
+      "subclassMode",
+      "protocols"
+    ],
+    "functions": [
+      "class_addMethod",
+      "class_addProtocol",
+      "objc_msgSendSuper"
+    ],
+    "frameworks": [
+      "Orion",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "any process the Orion tweak is injected into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.2",
+      "max": null,
+      "notes": "Makefile subpackages: dev.theos.orion12 firmware >=12.2 <<14.0 and dev.theos.orion14 firmware >=14.0 <<26.0 (Swift ABI stable runtime). Rootless: Makefile only sets rootful LD_DYLIB_INSTALL_NAME when scheme != rootless, so both schemes are built.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dev.theos.orion14 (or orion12)",
+      "mobilesubstrate/ElleKit (Substrate backend)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT. Tweaks normally depend on the Orion runtime package (dev.theos.orion14) instead of copying.",
+    "reuse_value": 5,
+    "disable_method": "Put hooks in a custom HookGroup and only activate() it when prefs enable it; uninstall deb; ElleKit safe mode.",
+    "test_method": "Theos `nic.pl` iphone/tweak_swift template; hook UILabel setText as in README; build and install on device.",
+    "known_issues": "Only ObjC/C can be hooked (not pure Swift). Calling orig inside a recursion-check-disabled context is required; wrong Swift name mapping silently targets the wrong selector — use @objc(...) when unsure.",
+    "alternatives": [
+      "IOS-DEVRUNTIME-TWEAKGUIDE-LOGOS-003"
+    ],
+    "comparison": "Logos (%hook/%orig) is the ObjC equivalent with a Perl preprocessor and no runtime dependency; Orion needs the Orion runtime package and Swift runtime but gives type-checked hooks, @Property, Dynamic and backends.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-ORION-FUNCHOOK-002",
+    "name_ko": "Orion FunctionHook: C 함수 후킹 (Function.symbol/address)",
+    "name_en": "Orion FunctionHook for C functions (Function.symbol / .address)",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "FunctionHook",
+      "Function.symbol",
+      "MSFindSymbol",
+      "C 함수 후킹",
+      "function hook swift",
+      "orig.function",
+      "fishhook",
+      "MSHookFunction"
+    ],
+    "summary": "`class AtoiHook: FunctionHook { static let target = Function.symbol(\"atoi\", image: nil); func function(_:) -> Int32 }`; orig.function calls the original. Function is .address(ptr) or .symbol(name, image:URL?). The Substrate backend resolves via MSGetImageByName/MSFindSymbol and MSHookFunction; the Fishhook backend rebinds lazy/non-lazy symbol pointers (no raw addresses, only imported symbols); the Internal backend rejects function hooks.",
+    "call_flow": "FunctionHook glue -> HookDescriptor.function(Function, replacement) -> Substrate: MSFindSymbol -> MSHookFunction(&old) / Fishhook: orion_rebind_symbols",
+    "project": "theos/orion",
+    "commit": "762159dc214d5aafa2edfc7554c659fc3c658b5b",
+    "files": [
+      {
+        "path": "Sources/Orion/FunctionHook.swift",
+        "lines": "1-132",
+        "role": "API"
+      },
+      {
+        "path": "Sources/OrionBackend_Substrate/SubstrateBackend.swift",
+        "lines": "36-86",
+        "role": "symbol resolution + MSHookFunction"
+      },
+      {
+        "path": "Sources/OrionBackend_Fishhook/FishhookBackend.swift",
+        "lines": "56-167",
+        "role": "fishhook rebinding"
+      }
+    ],
+    "classes": [
+      "FunctionHook",
+      "Backends.Substrate",
+      "Backends.Fishhook"
+    ],
+    "methods": [
+      "orig.function",
+      "target"
+    ],
+    "functions": [
+      "MSHookFunction",
+      "MSFindSymbol",
+      "MSGetImageByName",
+      "rebind_symbols"
+    ],
+    "frameworks": [
+      "Orion",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "any process the Orion tweak is injected into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.2",
+      "max": null,
+      "notes": "Makefile subpackages: dev.theos.orion12 firmware >=12.2 <<14.0 and dev.theos.orion14 firmware >=14.0 <<26.0 (Swift ABI stable runtime). Rootless: Makefile only sets rootful LD_DYLIB_INSTALL_NAME when scheme != rootless, so both schemes are built.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dev.theos.orion14 (or orion12)",
+      "mobilesubstrate/ElleKit (Substrate backend)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT. Tweaks normally depend on the Orion runtime package (dev.theos.orion14) instead of copying.",
+    "reuse_value": 4,
+    "disable_method": "Group-gate the hook.",
+    "test_method": "Hook a libc function in a test app (README atoi example).",
+    "known_issues": "Fishhook only affects calls through symbol stubs from other images; Substrate backend crashes with undefined symbols if no Substrate-compatible library is present.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-ORION-GROUP-003",
+    "name_ko": "Orion HookGroup: iOS 버전/설정에 따라 훅 묶음 지연 활성화",
+    "name_en": "Orion HookGroup deferred activation (per-iOS-version / pref-gated hook sets)",
+    "category": "dev_runtime",
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "keywords": [
+      "HookGroup",
+      "activate()",
+      "DefaultGroup",
+      "typealias Group",
+      "버전별 훅",
+      "조건부 후킹",
+      "%group equivalent",
+      "groupDidActivate",
+      "Tweak protocol"
+    ],
+    "summary": "Hooks declare `typealias Group = MyGroup`; GroupRegistry keeps non-default groups pendingActivation and activates the DefaultGroup right after Tweak.init(). A group struct can carry arguments (e.g. hasNotch) readable in hooks via `group`, and is activated at most once by `MyGroup(...).activate()` — typically inside `struct MyTweak: Tweak { init() { if #available(iOS 14, *) {...} } }`. Activating twice or registering twice is an orionError.",
+    "call_flow": "orion_init (generated @_cdecl ctor) -> Tweak._activate -> GroupRegistry.register(hooks) -> Tweak.init() (activate custom groups) -> backend.activate(defaultHooks) -> tweakDidActivate()",
+    "project": "theos/orion",
+    "commit": "762159dc214d5aafa2edfc7554c659fc3c658b5b",
+    "files": [
+      {
+        "path": "Sources/Orion/Group.swift",
+        "lines": "1-229",
+        "role": "group API + registry"
+      },
+      {
+        "path": "Sources/Orion/Tweak.swift",
+        "lines": "1-124",
+        "role": "tweak lifecycle"
+      },
+      {
+        "path": "Sources/OrionC/orion_lifecycle.c",
+        "lines": "1-18",
+        "role": "constructor"
+      }
+    ],
+    "classes": [
+      "HookGroup",
+      "DefaultGroup",
+      "GroupRegistry",
+      "Tweak"
+    ],
+    "methods": [
+      "activate()",
+      "groupDidActivate()",
+      "tweakDidActivate()",
+      "handleError(_:)"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Orion",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "any process the Orion tweak is injected into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.2",
+      "max": null,
+      "notes": "Makefile subpackages: dev.theos.orion12 firmware >=12.2 <<14.0 and dev.theos.orion14 firmware >=14.0 <<26.0 (Swift ABI stable runtime). Rootless: Makefile only sets rootful LD_DYLIB_INSTALL_NAME when scheme != rootless, so both schemes are built.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dev.theos.orion14 (or orion12)",
+      "mobilesubstrate/ElleKit (Substrate backend)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT. Tweaks normally depend on the Orion runtime package (dev.theos.orion14) instead of copying.",
+    "reuse_value": 5,
+    "disable_method": "Don't activate the group when the pref is off (read prefs in Tweak.init).",
+    "test_method": "Two groups gated on #available; verify only one activates.",
+    "known_issues": "Groups cannot be deactivated (no unhook); toggling off requires branching inside hooks or respring.",
+    "alternatives": [
+      "IOS-DEVRUNTIME-TWEAKGUIDE-LOGOS-003"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-ORION-BACKEND-004",
+    "name_ko": "Orion 후킹 백엔드 교체 (Substrate / Internal 스위즐링 / Fishhook)",
+    "name_en": "Pluggable Orion hooking backends (Substrate, Internal swizzling, Fishhook)",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "Backends.Substrate",
+      "Backends.Internal",
+      "Backends.Fishhook",
+      "MSHookMessageEx",
+      "method_setImplementation",
+      "class_addMethod swizzle",
+      "후킹 백엔드",
+      "jailed tweak",
+      "TweakWithBackend"
+    ],
+    "summary": "Backend protocol: apply(descriptors:) receives .method(cls, sel, replacement, completion) and .function(...) descriptors. Substrate uses MSHookMessageEx/MSHookFunction. Internal swizzles: class_addMethod first (so inherited IMPs aren't clobbered, orig = superclass IMP) else method_setImplementation; it fails function hooks. Fishhook rebinds symbols. Select with `struct MyTweak: TweakWithBackend { static let backend = Backends.Internal() }` — Internal/Fishhook allow non-jailbroken (injected/sideloaded) use without Substrate.",
+    "call_flow": "TweakWithBackend._activate(hooks) -> backend.apply(descriptors) -> completion(orig IMP) stored in glue",
+    "project": "theos/orion",
+    "commit": "762159dc214d5aafa2edfc7554c659fc3c658b5b",
+    "files": [
+      {
+        "path": "Sources/Orion/Backend.swift",
+        "lines": "1-86",
+        "role": "Backend protocol"
+      },
+      {
+        "path": "Sources/Orion/InternalBackend.swift",
+        "lines": "1-66",
+        "role": "ObjC runtime swizzle backend"
+      },
+      {
+        "path": "Sources/OrionBackend_Substrate/SubstrateBackend.swift",
+        "lines": "1-86",
+        "role": "Substrate backend"
+      }
+    ],
+    "classes": [
+      "Backend",
+      "Backends.Internal",
+      "Backends.Substrate",
+      "Backends.Fishhook"
+    ],
+    "methods": [
+      "apply(descriptors:)"
+    ],
+    "functions": [
+      "MSHookMessageEx",
+      "class_addMethod",
+      "method_setImplementation",
+      "method_getImplementation"
+    ],
+    "frameworks": [
+      "Orion",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "any process the Orion tweak is injected into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.2",
+      "max": null,
+      "notes": "Makefile subpackages: dev.theos.orion12 firmware >=12.2 <<14.0 and dev.theos.orion14 firmware >=14.0 <<26.0 (Swift ABI stable runtime). Rootless: Makefile only sets rootful LD_DYLIB_INSTALL_NAME when scheme != rootless, so both schemes are built.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dev.theos.orion14 (or orion12)",
+      "mobilesubstrate/ElleKit (Substrate backend)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT. Tweaks normally depend on the Orion runtime package (dev.theos.orion14) instead of copying.",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Build same tweak with Internal backend into a sideloaded app (theos-jailed) vs Substrate on device.",
+    "known_issues": "Internal backend: no C function hooks.",
+    "alternatives": [],
+    "comparison": "Internal backend's add-then-replace is the correct way to swizzle inherited methods; naive method_exchangeImplementations on a subclass affects the superclass.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-ORION-PROPERTY-005",
+    "name_ko": "Orion @Property·Ivars·Dynamic: 후킹 클래스에 프로퍼티 추가, ivar 접근, 비공개 클래스 호출",
+    "name_en": "Orion @Property (associated objects), Ivars wrapper and Dynamic private-class access",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "@Property",
+      "Ivars",
+      "Dynamic",
+      "associated object",
+      "objc_setAssociatedObject",
+      "ivar 접근",
+      "MSHookIvar equivalent",
+      "private class swift",
+      "dynamicMemberLookup"
+    ],
+    "summary": "@Property(.nonatomic) var x = 0 inside a ClassHook stores per-target values as associated objects keyed by KeyPath-unique addresses (retain/copy/assign + atomic attributes). Ivars<T>(target)._ivarName reads/writes ivars via dynamic member lookup (safelyAccessing variant, weak ivars). Dynamic.ClassName / Dynamic(\"Name\").as(interface:) lets Swift call private classes/initializers by declaring an @objc protocol interface.",
+    "call_flow": "hook body: self.counter += 1 (@Property -> objc_getAssociatedObject/objc_setAssociatedObject); Ivars<UIView>(target)._backgroundView; Dynamic.SBFoo.as(interface: FooIface.self).bar()",
+    "project": "theos/orion",
+    "commit": "762159dc214d5aafa2edfc7554c659fc3c658b5b",
+    "files": [
+      {
+        "path": "Sources/Orion/Property.swift",
+        "lines": "1-237",
+        "role": "@Property"
+      },
+      {
+        "path": "Sources/Orion/Ivars.swift",
+        "lines": "1-136",
+        "role": "Ivars"
+      },
+      {
+        "path": "Sources/Orion/Dynamic.swift",
+        "lines": "1-200",
+        "role": "Dynamic"
+      }
+    ],
+    "classes": [
+      "Property",
+      "Ivars",
+      "Dynamic"
+    ],
+    "methods": [
+      "subscript(dynamicMember:)",
+      "as(interface:)",
+      "convert(_:to:)"
+    ],
+    "functions": [
+      "objc_setAssociatedObject",
+      "objc_getAssociatedObject",
+      "class_getInstanceVariable"
+    ],
+    "frameworks": [
+      "Orion",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "any process the Orion tweak is injected into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.2",
+      "max": null,
+      "notes": "Makefile subpackages: dev.theos.orion12 firmware >=12.2 <<14.0 and dev.theos.orion14 firmware >=14.0 <<26.0 (Swift ABI stable runtime). Rootless: Makefile only sets rootful LD_DYLIB_INSTALL_NAME when scheme != rootless, so both schemes are built.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dev.theos.orion14 (or orion12)",
+      "mobilesubstrate/ElleKit (Substrate backend)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT. Tweaks normally depend on the Orion runtime package (dev.theos.orion14) instead of copying.",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Unit tests in Tests/OrionTests/PropertyTests.swift / IvarsTests.swift / DynamicTests.swift.",
+    "known_issues": "@Property must have a default value and only works on ClassHook types; Ivars crashes on missing ivar unless using safelyAccessing.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DEVRUNTIME-ORION-DEINIT-006",
+    "name_ko": "Orion deinitializer 훅 (dealloc 대체)",
+    "name_en": "Orion deinitializer() hook with DeinitPolicy (dealloc hooking)",
+    "category": "dev_runtime",
+    "subcategories": [],
+    "keywords": [
+      "deinitializer",
+      "DeinitPolicy",
+      "dealloc hook",
+      "해제 시점 후킹",
+      "callOrig",
+      "callSupr",
+      "Orion"
+    ],
+    "summary": "Declaring `func deinitializer() -> DeinitPolicy` in a ClassHook hooks -dealloc: Orion runs it inside an autoreleasepool on a temporary hook instance and then calls the original (.callOrig) or superclass (.callSupr) dealloc depending on the returned policy; calling orig/supr.deinitializer() is an error.",
+    "call_flow": "-[Target dealloc] -> glue -> hook.deinitializer() -> policy -> orig/super dealloc",
+    "project": "theos/orion",
+    "commit": "762159dc214d5aafa2edfc7554c659fc3c658b5b",
+    "files": [
+      {
+        "path": "Sources/Orion/ClassHook+Deinit.swift",
+        "lines": "1-77",
+        "role": "deinit glue"
+      }
+    ],
+    "classes": [
+      "ClassHook",
+      "DeinitPolicy"
+    ],
+    "methods": [
+      "deinitializer()",
+      "-dealloc"
+    ],
+    "functions": [],
+    "frameworks": [
+      "Orion",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "any process the Orion tweak is injected into"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "12.2",
+      "max": null,
+      "notes": "Makefile subpackages: dev.theos.orion12 firmware >=12.2 <<14.0 and dev.theos.orion14 firmware >=14.0 <<26.0 (Swift ABI stable runtime). Rootless: Makefile only sets rootful LD_DYLIB_INSTALL_NAME when scheme != rootless, so both schemes are built.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "dev.theos.orion14 (or orion12)",
+      "mobilesubstrate/ElleKit (Substrate backend)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT. Tweaks normally depend on the Orion runtime package (dev.theos.orion14) instead of copying.",
+    "reuse_value": 3,
+    "disable_method": "n/a",
+    "test_method": "Tests/OrionTests/DeinitTests.swift.",
+    "known_issues": "Don't touch target after returning.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

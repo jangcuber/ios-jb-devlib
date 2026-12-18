@@ -1,0 +1,405 @@
+[
+  {
+    "id": "IOS-LOCKSCREEN-DIARY-WIN10-001",
+    "name_ko": "Windows 10 스타일 잠금화면 시계·날짜·일정/미리알림/알람/날씨 오버레이",
+    "name_en": "Windows 10-style lock screen overlay with time, date and Up Next (events, reminders, alarm, weather)",
+    "category": "lockscreen",
+    "subcategories": [
+      "location_time",
+      "widgets"
+    ],
+    "keywords": [
+      "윈도우 잠금화면",
+      "잠금화면 일정 표시",
+      "다음 일정",
+      "lock screen calendar events",
+      "Up Next",
+      "CSCoverSheetView didMoveToWindow",
+      "EKEventStore",
+      "SBScheduledAlarmObserver nextAlarm",
+      "turnOnScreenFullyWithBacklightSource:",
+      "잠금화면 날씨"
+    ],
+    "summary": "CSCoverSheetView gets %property views and in -didMoveToWindow inserts a full-size diaryView (configurable z-index) with time/date labels, event title/subtitle and battery/Wi-Fi/cellular icons. Data: EKEventStore predicateForEventsWithStartDate / predicateForIncompleteRemindersWithDueDateStarting, next alarm via +[SBScheduledAlarmObserver sharedInstance] _alarmManager.cache.nextAlarm, weather via libpddokdo. -[SBBacklightController turnOnScreenFullyWithBacklightSource:] (only if lock screen visible) refreshes and starts a 1 s NSTimer; -[SBLockScreenManager lockUIFromSource:withOptions:] invalidates it. Stock labels are removed individually (SBFLockScreenDateView _timeLabel, SBFLockScreenDateSubtitleView _label, lunar _alternateDateLabel) because removing SBFLockScreenDateView would break the timer display; CSQuickActionsButton/NCNotificationListSectionRevealHintView -initWithFrame: return nil to remove them.",
+    "call_flow": "CSCoverSheetView -didMoveToWindow -> add diaryView; SBBacklightController -turnOnScreenFullyWithBacklightSource: -> updateDiaryTimeAndDate + fetchNextCalendarEvent/Reminder/Alarm + NSTimer(1s); SBLockScreenManager -lockUIFromSource:withOptions: -> invalidate timer",
+    "project": "kissalexandra/Diary",
+    "commit": "e8a40ad6b44025f961f51c760c1b393e898b222c",
+    "files": [
+      {
+        "path": "Tweak/iPhone/Diary.x",
+        "lines": "290-440",
+        "role": "remove stock lock screen elements"
+      },
+      {
+        "path": "Tweak/iPhone/Diary.x",
+        "lines": "583-1138",
+        "role": "overlay construction, data fetchers"
+      },
+      {
+        "path": "Tweak/iPhone/Diary.x",
+        "lines": "1288-1375",
+        "role": "appear/backlight/lock lifecycle"
+      },
+      {
+        "path": "Tweak/iPhone/Diary.x",
+        "lines": "1454-1606",
+        "role": "battery/Wi-Fi/cellular icon updates"
+      }
+    ],
+    "classes": [
+      "CSCoverSheetView",
+      "CSCoverSheetViewController",
+      "SBBacklightController",
+      "SBLockScreenManager",
+      "SBFLockScreenDateView",
+      "SBFLockScreenDateSubtitleView",
+      "SBScheduledAlarmObserver",
+      "EKEventStore",
+      "CSQuickActionsButton",
+      "SBUIController",
+      "SBWiFiManager"
+    ],
+    "methods": [
+      "-didMoveToWindow",
+      "-viewWillAppear:",
+      "-viewWillDisappear:",
+      "-turnOnScreenFullyWithBacklightSource:",
+      "-lockUIFromSource:withOptions:",
+      "-initWithFrame:",
+      "-batteryCapacityAsPercentage",
+      "-signalStrengthBars"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "EventKit",
+      "MediaRemote",
+      "CoreTelephony",
+      "Cephei"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences love.litten.diarypreferences; feature groups (DiaryTimeAndDate, DiaryHello, DiaryMediaPlayer, DiaryPasscode) %init'ed only when enabled at launch.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); TARGET 14.4:13.0. iOS 13-14 CoverSheet classes (SBFLockScreenDateView with _timeLabel, CSAdjunctItemView, SBDashBoardBiometricUnlockController). Separate iPad build (Tweak/iPad).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common",
+      "com.mrgcgamer.libgcuniversal",
+      "com.peterdev.libpddokdo",
+      "love.litten.libkitten"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT (Diary by Litten). Depends on Cephei, libgcuniversal, libpddokdo (weather), libkitten (artwork colour); drop or replace them for modern rootless builds.",
+    "reuse_value": 4,
+    "disable_method": "Enabled switch in Settings > Diary + respring; uninstall deb.",
+    "test_method": "Enable Diary, lock and wake: large time/date bottom-left with next event; add a calendar event and wake again to see it.",
+    "known_issues": "Allocates NSDateFormatter every second; returning nil from -initWithFrame: may crash on newer iOS; EventKit access from SpringBoard needs entitlement (SpringBoard has it).",
+    "alternatives": [
+      "IOS-LOCKSCREEN-SIMPLELOCKCLOCK-STYLE-001",
+      "IOS-LOCKSCREEN-SOKO-WIDGETS-001"
+    ],
+    "comparison": "Full custom overlay (pre-iOS 16 era) vs Soko's reuse of system widgets on 16+. Diary's backlight-driven timer start/stop is a good battery pattern.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-DIARY-SLIDEUNLOCK-002",
+    "name_ko": "잠금화면 위로 밀어 잠금해제 제스처 (커스텀 영역)",
+    "name_en": "Custom slide-up-to-unlock gesture area on the lock screen",
+    "category": "lockscreen",
+    "subcategories": [
+      "gestures"
+    ],
+    "keywords": [
+      "밀어서 잠금해제",
+      "슬라이드 잠금해제",
+      "slide to unlock",
+      "unlockUIFromSource:withOptions:",
+      "SBLockScreenManager",
+      "UIPanGestureRecognizer",
+      "_isPasscodeVisible",
+      "bounce on tap"
+    ],
+    "summary": "A transparent diaryGestureView (left/right third or full width) on CSCoverSheetView carries a UIPanGestureRecognizer; translation moves/fades the overlay and at -200pt calls -[SBLockScreenManager unlockUIFromSource:17 withOptions:nil], which unlocks directly when no passcode is set or presents the passcode screen otherwise (no bypass). On end it resets unless _isPasscodeVisible. A tap recogniser plays a bounce animation hinting the gesture.",
+    "call_flow": "pan on gesture view -> handleSlideUpToUnlockPan: -> transform/alpha -> translation <= -200 -> SBLockScreenManager -unlockUIFromSource:17 withOptions:nil",
+    "project": "kissalexandra/Diary",
+    "commit": "e8a40ad6b44025f961f51c760c1b393e898b222c",
+    "files": [
+      {
+        "path": "Tweak/iPhone/Diary.x",
+        "lines": "620-700",
+        "role": "gesture view install"
+      },
+      {
+        "path": "Tweak/iPhone/Diary.x",
+        "lines": "1139-1240",
+        "role": "pan/bounce handlers"
+      }
+    ],
+    "classes": [
+      "CSCoverSheetView",
+      "SBLockScreenManager"
+    ],
+    "methods": [
+      "-unlockUIFromSource:withOptions:",
+      "-_isPasscodeVisible",
+      "-handleSlideUpToUnlockPan:",
+      "-handleBounceTap:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "EventKit",
+      "MediaRemote",
+      "CoreTelephony",
+      "Cephei"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences love.litten.diarypreferences; feature groups (DiaryTimeAndDate, DiaryHello, DiaryMediaPlayer, DiaryPasscode) %init'ed only when enabled at launch.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); TARGET 14.4:13.0. iOS 13-14 CoverSheet classes (SBFLockScreenDateView with _timeLabel, CSAdjunctItemView, SBDashBoardBiometricUnlockController). Separate iPad build (Tweak/iPad).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common",
+      "com.mrgcgamer.libgcuniversal",
+      "com.peterdev.libpddokdo",
+      "love.litten.libkitten"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT (Diary by Litten). Depends on Cephei, libgcuniversal, libpddokdo (weather), libkitten (artwork colour); drop or replace them for modern rootless builds.",
+    "reuse_value": 4,
+    "disable_method": "Enabled switch in Settings > Diary + respring; uninstall deb.",
+    "test_method": "Drag up on the gesture area: passcode view appears (or device unlocks without passcode).",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-LOCKSCREEN-SIXLS-SLIDER-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-PRIVACY_SECURITY_UX-DIARY-PASSCODEUI-003",
+    "name_ko": "커스텀 암호 입력 화면 (텍스트 필드 → 시스템 암호 검증)",
+    "name_en": "Custom passcode entry screen that submits to the system passcode check",
+    "category": "privacy_security_ux",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "커스텀 암호 화면",
+      "암호 입력 UI",
+      "custom passcode screen",
+      "attemptUnlockWithPasscode:finishUIUnlock:completion:",
+      "CSPasscodeViewController",
+      "SBUIPasscodeLockNumberPad",
+      "SBDashBoardBiometricUnlockController setAuthenticated:",
+      "Windows login screen"
+    ],
+    "summary": "CSPasscodeViewController -viewDidLoad adds a Windows-style view with a UITextField; stock pieces are hidden (CSPasscodeBackgroundView blur, SBUIPasscodeLockViewWithKeypad status text, SBSimplePasscodeEntryFieldButton, SBUIPasscodeLockNumberPad). Entered text is submitted with -[SBLockScreenManager attemptUnlockWithPasscode:finishUIUnlock:1 completion:nil] (manual, or automatically at 4/6 digits); a wrong code shows an 'incorrect' view based on isUILocked. -[SBDashBoardBiometricUnlockController setAuthenticated:] posts a notification so Face ID success dismisses the screen. The passcode is always verified by iOS; nothing is stored.",
+    "call_flow": "CSPasscodeViewController -viewDidLoad -> custom field -> attemptManualUnlock -> SBLockScreenManager -attemptUnlockWithPasscode:finishUIUnlock:completion: -> isUILocked ? showIncorrectPasswordView : resign",
+    "project": "kissalexandra/Diary",
+    "commit": "e8a40ad6b44025f961f51c760c1b393e898b222c",
+    "files": [
+      {
+        "path": "Tweak/iPhone/Diary.x",
+        "lines": "2315-2955",
+        "role": "DiaryPasscode group"
+      }
+    ],
+    "classes": [
+      "CSPasscodeViewController",
+      "SBLockScreenManager",
+      "SBDashBoardBiometricUnlockController",
+      "CSPasscodeBackgroundView",
+      "SBUIPasscodeLockViewWithKeypad",
+      "SBSimplePasscodeEntryFieldButton",
+      "SBUIPasscodeLockNumberPad",
+      "SBUIPasscodeBiometricResource"
+    ],
+    "methods": [
+      "-viewDidLoad",
+      "-viewWillAppear:",
+      "-viewDidAppear:",
+      "-passcodeLockViewCancelButtonPressed:",
+      "-attemptUnlockWithPasscode:finishUIUnlock:completion:",
+      "-setAuthenticated:",
+      "-updateStatusText:subtitle:animated:",
+      "-hasBiometricAuthenticationCapabilityEnabled"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "EventKit",
+      "MediaRemote",
+      "CoreTelephony",
+      "Cephei"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences love.litten.diarypreferences; feature groups (DiaryTimeAndDate, DiaryHello, DiaryMediaPlayer, DiaryPasscode) %init'ed only when enabled at launch.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); TARGET 14.4:13.0. iOS 13-14 CoverSheet classes (SBFLockScreenDateView with _timeLabel, CSAdjunctItemView, SBDashBoardBiometricUnlockController). Separate iPad build (Tweak/iPad).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common",
+      "com.mrgcgamer.libgcuniversal",
+      "com.peterdev.libpddokdo",
+      "love.litten.libkitten"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT (Diary by Litten). Depends on Cephei, libgcuniversal, libpddokdo (weather), libkitten (artwork colour); drop or replace them for modern rootless builds.",
+    "reuse_value": 3,
+    "disable_method": "Enabled switch in Settings > Diary + respring; uninstall deb.",
+    "test_method": "Lock, swipe up: custom screen with text field; wrong passcode shows error; correct passcode unlocks. Test that Face ID still unlocks.",
+    "known_issues": "Hooking -hasBiometricAuthenticationCapabilityEnabled to skip the Face ID animation changes UX only, but test carefully; passcode string passes through tweak code (keep it in memory only).",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO_MEDIA-DIARY-PLAYER-004",
+    "name_ko": "잠금화면 커스텀 음악 플레이어 (MediaRemote now playing)",
+    "name_en": "Custom lock screen media player via MediaRemote now-playing info",
+    "category": "audio_media",
+    "subcategories": [
+      "lockscreen",
+      "music"
+    ],
+    "keywords": [
+      "잠금화면 음악 위젯",
+      "커스텀 플레이어",
+      "now playing info",
+      "MRMediaRemoteGetNowPlayingInfo",
+      "kMRMediaRemoteNowPlayingInfoArtworkData",
+      "SBMediaController setNowPlayingInfo:",
+      "CSAdjunctItemView",
+      "album artwork"
+    ],
+    "summary": "-[SBMediaController setNowPlayingInfo:] triggers MRMediaRemoteGetNowPlayingInfo on the main queue; artwork/title/artist are put into a player view added to CSCoverSheetView (%property). -_mediaRemoteNowPlayingApplicationIsPlayingDidChange: swaps play/pause icons; the stock adjunct player is removed by returning nil from -[CSAdjunctItemView initWithFrame:]. SpringBoard -applicationDidFinishLaunching: calls setNowPlayingInfo:0 to refresh after respring.",
+    "call_flow": "SBMediaController -setNowPlayingInfo: -> MRMediaRemoteGetNowPlayingInfo -> update diaryArtworkView/labels -> post diaryUpdateNotificationList",
+    "project": "kissalexandra/Diary",
+    "commit": "e8a40ad6b44025f961f51c760c1b393e898b222c",
+    "files": [
+      {
+        "path": "Tweak/iPhone/Diary.x",
+        "lines": "1851-2250",
+        "role": "DiaryMediaPlayer group"
+      }
+    ],
+    "classes": [
+      "SBMediaController",
+      "CSCoverSheetView",
+      "CSAdjunctItemView",
+      "CSCoverSheetViewController"
+    ],
+    "methods": [
+      "-setNowPlayingInfo:",
+      "-_mediaRemoteNowPlayingApplicationIsPlayingDidChange:",
+      "-isPlaying",
+      "-isPaused",
+      "-initWithFrame:"
+    ],
+    "functions": [
+      "MRMediaRemoteGetNowPlayingInfo"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoverSheet",
+      "EventKit",
+      "MediaRemote",
+      "CoreTelephony",
+      "Cephei"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei HBPreferences love.litten.diarypreferences; feature groups (DiaryTimeAndDate, DiaryHello, DiaryMediaPlayer, DiaryPasscode) %init'ed only when enabled at launch.",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); TARGET 14.4:13.0. iOS 13-14 CoverSheet classes (SBFLockScreenDateView with _timeLabel, CSAdjunctItemView, SBDashBoardBiometricUnlockController). Separate iPad build (Tweak/iPad).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common",
+      "com.mrgcgamer.libgcuniversal",
+      "com.peterdev.libpddokdo",
+      "love.litten.libkitten"
+    ],
+    "license": "MIT",
+    "reuse": "adapt",
+    "reuse_notes": "MIT (Diary by Litten). Depends on Cephei, libgcuniversal, libpddokdo (weather), libkitten (artwork colour); drop or replace them for modern rootless builds.",
+    "reuse_value": 4,
+    "disable_method": "Enabled switch in Settings > Diary + respring; uninstall deb.",
+    "test_method": "Play music, lock: custom player shows artwork; pause from Control Center and check the button icon flips.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-AUDIO_MEDIA-LSRESTORE-NOWPLAYING-007"
+    ],
+    "comparison": "Pre-iOS 16 the player can be custom-drawn in SpringBoard via MediaRemote; from iOS 16 the stock player lives in MediaRemoteUI (see LockScreenRestore).",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

@@ -1,0 +1,563 @@
+[
+ {
+  "id": "IOS-PORT-CYLINDER-001",
+  "topic": "porting_case",
+  "subject": "Cylinder (rweichler, iOS <= 12 era) -> Cylinder Reborn (rootful 11-14 + rootless 15+)",
+  "versions": {
+   "from": "11.0",
+   "to": null
+  },
+  "summary": "Original rweichler/cylinder (last commit 2019-11-18, built with its own aite/LuaJIT toolchain) was continued as Cylinder Reborn: two packages from one tree - iphoneos-arm64 rootless (iOS 15+) and iphoneos-arm rootful (iOS 11-14). Rootful build uses an Xcode 11.5 toolchain because iOS 12/13 only load old-ABI arm64e; rootful-only hooks are wrapped in #ifndef THEOS_PACKAGE_INSTALL_PREFIX; Lua script paths go through libroot_dyn_jbrootpath so they resolve on rootful, rootless and roothide.",
+  "details": "README claims 'Compatible with iOS 11-27' (developer claim, not verified per version here). Pattern reusable for any effect tweak that needs both old and new jailbreaks.",
+  "symbols": [
+   "THEOS_PACKAGE_INSTALL_PREFIX",
+   "libroot_dyn_jbrootpath",
+   "ROOTFUL",
+   "SBIconListView"
+  ],
+  "keywords": [
+   "Cylinder",
+   "실린더",
+   "icon scroll effect",
+   "아이콘 스크롤 효과",
+   "porting example",
+   "포팅 사례"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "rweichler/cylinder@8ee61c2032c9f715dba17cf199cedaa4977b7a69:README.md"
+   },
+   {
+    "type": "repo",
+    "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:README.md:9"
+   },
+   {
+    "type": "repo",
+    "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:README.md:50"
+   },
+   {
+    "type": "repo",
+    "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:tweak/luastuff.m:180"
+   },
+   {
+    "type": "repo",
+    "ref": "ryannair05/Cylinder-Reborn@9047697343b25254179cb8d8d1677268856cdc7c:README.md:34"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-PULLOVER-002",
+  "topic": "porting_case",
+  "subject": "PullOver Pro (c1d3r, Xcode project, iOS <= 14) -> Jond-ie port (Theos, rootless/roothide iOS 15+)",
+  "versions": {
+   "from": "15.0",
+   "to": null
+  },
+  "summary": "c1d3rdev/PullOver-Pro (GPL-3.0, Xcode/CocoaPods project, unmaintained, last commit 2021-11-18; iOS 13 support by akusio_RR) was ported to a Theos project with TARGET iphone:clang:16.5:15.0 and THEOS_PACKAGE_SCHEME rootless (roothide build too). Technical changes listed by the porter: the drawer window is attached to SpringBoard's scene, lock state read from SpringBoard's lock-state aggregator with the lock notification as fallback, app list via AltList; the original commercial-era activation/What's New UI was dropped (the original author had re-released the source under GPL-3.0).",
+  "details": "CHANGELOG 3.0.0: 'For iOS 15 to 27 on Rootless and RootHide' (developer claim). Licence remains GPL-3.0 (derivative). Early helper files say 'Rootless port (iOS 15-16)'.",
+  "symbols": [
+   "SBLockStateAggregator",
+   "UIWindowScene",
+   "THEOS_PACKAGE_SCHEME",
+   "AltList"
+  ],
+  "keywords": [
+   "PullOver Pro",
+   "풀오버 프로",
+   "floating app drawer",
+   "앱 서랍",
+   "multitasking",
+   "멀티태스킹",
+   "porting example",
+   "포팅 사례"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "c1d3rdev/PullOver-Pro@4a227b75668929894d7faa5a83ea4bf2ba81edc0:README.md:8"
+   },
+   {
+    "type": "repo",
+    "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:README.md:32"
+   },
+   {
+    "type": "repo",
+    "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Tweak/Tweak.xm:3"
+   },
+   {
+    "type": "repo",
+    "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:Makefile:2"
+   },
+   {
+    "type": "repo",
+    "ref": "Jond-ie/pulloverpro@076da8f07e707453bc58ed9baadeefb40f0e93e4:CHANGELOG.md:9"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-SIXLS-003",
+  "topic": "porting_case",
+  "subject": "SixLS: one tweak covering iOS 11-14 with a runtime 'isLegacy' switch (SBDashBoard vs CS*)",
+  "versions": {
+   "from": "11.0",
+   "to": "14.x"
+  },
+  "summary": "SixLS (iOS 6 lock screen for iOS 11-14) decides at runtime: isLegacy = systemVersion < 13.0, then hooks SBDashBoard* class names on 11/12 and CS* names on 13/14 (e.g. SBDashBoardViewController vs CSCoverSheetViewController) via %init with dynamic class names. Swift parts depend on firmware (>= 12.2) | org.swift.libswift. Rootful only (Architecture iphoneos-arm); no rootless build in repo.",
+  "details": "Shows the 12 -> 13 lock screen rename handled in one binary.",
+  "symbols": [
+   "SBDashBoardViewController",
+   "CSCoverSheetViewController",
+   "%init",
+   "systemVersion"
+  ],
+  "keywords": [
+   "SixLS",
+   "iOS 6 lock screen",
+   "iOS 6 잠금화면",
+   "multi version hooks",
+   "다중 버전 후킹"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:README.md:2"
+   },
+   {
+    "type": "repo",
+    "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:562"
+   },
+   {
+    "type": "repo",
+    "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:control:5"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-CCSUPPORT-004",
+  "topic": "porting_case",
+  "subject": "CCSupport: rootful (11.0+, XINA_SUPPORT) and rootless (15.0+, libroot) from one tree",
+  "versions": {
+   "from": "11.0",
+   "to": null
+  },
+  "summary": "Makefile: rootless -> TARGET iphone:clang:16.5:15.0; otherwise 14.5:11.0 with -DXINA_SUPPORT. All jailbreak paths built from JBROOT_PATH_NSSTRING (libroot). iOS-version branches use kCFCoreFoundationVersionNumber constants (its own iOS_16_0 = 1932.101).",
+  "details": "Upper supported iOS version not verified.",
+  "symbols": [
+   "CCSupport",
+   "JBROOT_PATH_NSSTRING",
+   "XINA_SUPPORT",
+   "kCFCoreFoundationVersionNumber_iOS_16_0"
+  ],
+  "keywords": [
+   "CCSupport port",
+   "제어센터 서포트 포팅"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Makefile:2"
+   },
+   {
+    "type": "repo",
+    "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Makefile:17"
+   },
+   {
+    "type": "repo",
+    "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Defines.h:4"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-CEPHEI-005",
+  "topic": "porting_case",
+  "subject": "libcephei 1.x -> 2.0: dropping rootful and legacy API instead of dual-building",
+  "versions": {
+   "from": "15.0",
+   "to": null
+  },
+  "summary": "Cephei chose not to dual-build: 2.0 is rootless-only (firmware >= 15.0, iphoneos-arm64, forced rootless scheme) and removed deprecated APIs and legacy symlinks; rootful users stay on 1.17.x. Dependents must rebuild against 2.0 and link @rpath/Cephei.framework.",
+  "details": "Contrast with CCSupport/AltList, which keep both schemes.",
+  "symbols": [
+   "Cephei",
+   "ws.hbang.common",
+   "THEOS_PACKAGE_SCHEME"
+  ],
+  "keywords": [
+   "Cephei 2.0",
+   "세페이 2.0",
+   "rootless only library"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "hbang/libcephei@7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57:Makefile:4"
+   },
+   {
+    "type": "repo",
+    "ref": "hbang/libcephei@7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57:control:3"
+   },
+   {
+    "type": "url",
+    "ref": "https://github.com/hbang/libcephei/releases/tag/2.0"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-SBTWEAKER-006",
+  "topic": "porting_case",
+  "subject": "SBTweaker 1.2: added rootless and roothide packages for iOS 15+",
+  "versions": {
+   "from": "15.0",
+   "to": null
+  },
+  "summary": "SBTweaker's CHANGELOG 1.2 adds rootless and roothide packages for iOS 15 and newer; Makefile defaults to rootless (TARGET iphone:clang:15.6:15.0) and documents THEOS_PACKAGE_SCHEME=roothide.",
+  "details": "Small home-screen tweak; useful template for both schemes.",
+  "symbols": [
+   "THEOS_PACKAGE_SCHEME",
+   "SBIconListGridLayoutConfiguration"
+  ],
+  "keywords": [
+   "SBTweaker",
+   "home screen grid",
+   "홈 화면 격자",
+   "roothide package"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "kolbicz/SBTweaker@48adf01d6a3a311e4ee7e22769cce68fe52645e4:CHANGELOG.md:194"
+   },
+   {
+    "type": "repo",
+    "ref": "kolbicz/SBTweaker@48adf01d6a3a311e4ee7e22769cce68fe52645e4:Makefile:5"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-RECOMPILE-007",
+  "topic": "porting_case",
+  "subject": "Recompile-only ports: qnblackcat/rootless-tweaks (avoid Legacy arm64e Support)",
+  "versions": {
+   "from": "15.0",
+   "to": null
+  },
+  "summary": "Collection of open-source tweaks recompiled for Dopamine with the new arm64e ABI so users don't need OldABI / Legacy arm64e Support; notes that Cephei-based tweaks may have preference issues.",
+  "details": "Demonstrates that many rootful tweaks need only a rootless rebuild (scheme + ABI) when no hardcoded paths or removed classes are involved.",
+  "symbols": [
+   "oldabi",
+   "THEOS_PACKAGE_SCHEME",
+   "arm64e"
+  ],
+  "keywords": [
+   "recompile tweak",
+   "트윅 재컴파일",
+   "dopamine old tweaks",
+   "도파민 구트윅"
+  ],
+  "evidence": "developer_claim",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "qnblackcat/rootless-tweaks@33b4ae25d9810c48e81335cbe70b8f23472940af:README.md:2"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-MSBD-008",
+  "topic": "porting_case",
+  "subject": "MacStatusBarAndDock: status bar classes differ 15/16 (_UIStatusBar) vs 17/18 (STUIStatusBar)",
+  "versions": {
+   "from": "15.0",
+   "to": "18.x"
+  },
+  "summary": "iPadOS 15-18 rootless tweak that resolves status bar classes at runtime: UIKit _UIStatusBar on 15/16, SystemStatusUI STUIStatusBar on 17/18 (hierarchy STUIStatusBar_Wrapper > STUIStatusBar > STUIStatusBarForegroundView > STUIStatusBarStringView, 'same shape'); dlopens SystemStatusUI and SpringBoard.framework; stays disabled on newer iOS until the user enables it.",
+  "details": "Tested on Dopamine and palera1n iPads per README (developer claim).",
+  "symbols": [
+   "STUIStatusBar",
+   "_UIStatusBar",
+   "STUIStatusBar_Wrapper",
+   "SystemStatusUI"
+  ],
+  "keywords": [
+   "MacStatusBarAndDock",
+   "맥 상태바",
+   "status bar port iOS 17",
+   "상태바 iOS 17 포팅",
+   "iPadOS"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDMenuBar.x:378"
+   },
+   {
+    "type": "repo",
+    "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:tools/test-barbackground.m:99"
+   },
+   {
+    "type": "repo",
+    "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:README.md:16"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-TRIGGR-009",
+  "topic": "porting_case",
+  "subject": "Triggr: per-version fallbacks for SpringBoard actions (iOS 15-18)",
+  "versions": {
+   "from": "15.0",
+   "to": "18.x"
+  },
+  "summary": "Developer comments document version splits: volume/ringer controls on the SpringBoard app object on iOS 16 but SBMainWorkspace on 15 (15.8); SBVolumeControl has no shared instance on 16.7 so AVSystemController is used; 'prefs:' URLs no longer open from SpringBoard on 16 ('App-prefs:' does); iOS 17 moved switcher model to SBMainSwitcherControllerCoordinator; iOS 18 SpringBoard may refuse to spawn the jailbreak's sh so a daemon runs scripts; flashlight level not a float on 17.",
+  "details": "Comments say 'verified on 16.7 / 15.8' - device tests by the developer, not by this KB, hence developer_claim. Conflicts with theos headers on SBVolumeControl sharedInstance and with others on switcher coordinator version (see IOS-API-SWITCHER-*).",
+  "symbols": [
+   "SBVolumeControl",
+   "AVSystemController",
+   "SBMainWorkspace",
+   "SBMainSwitcherControllerCoordinator",
+   "App-prefs:",
+   "posix_spawn"
+  ],
+  "keywords": [
+   "Triggr",
+   "Activator alternative",
+   "액티베이터 대체",
+   "version fallback",
+   "버전별 대체 처리"
+  ],
+  "evidence": "developer_claim",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:172"
+   },
+   {
+    "type": "repo",
+    "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:336"
+   },
+   {
+    "type": "repo",
+    "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:237"
+   },
+   {
+    "type": "repo",
+    "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:683"
+   },
+   {
+    "type": "repo",
+    "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:257"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-LSR-010",
+  "topic": "porting_case",
+  "subject": "LockScreenRestore: restoring iOS 15 lock screen on iOS 16 (rootless)",
+  "versions": {
+   "from": "16.0",
+   "to": "16.x"
+  },
+  "summary": "Rootless tweak (TARGET iphone:clang:16.5:14.0, THEOS_PACKAGE_SCHEME rootless) that rebuilds the iOS 15 clock/notifications/music/wallpaper on iOS 16, using PaperBoardUI wallpaper classes and SBFLockScreenMetrics. Final version 1.9.8, no longer maintained.",
+  "details": "Reference for iOS 16 lock-screen (PosterKit era) internals.",
+  "symbols": [
+   "PaperBoardUI",
+   "SBFLockScreenMetrics",
+   "CSCoverSheetViewController"
+  ],
+  "keywords": [
+   "LockScreenRestore",
+   "iOS 15 lock screen on 16",
+   "iOS 16 잠금화면 복원"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:README.md:10"
+   },
+   {
+    "type": "repo",
+    "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:Makefile:9"
+   },
+   {
+    "type": "repo",
+    "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:LSRWallpaperPane.xm:98"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-PALETTE-011",
+  "topic": "porting_case",
+  "subject": "Palette18: iOS 18 icon styling backported, iOS 17 + roothide added by contributor",
+  "versions": {
+   "from": "15.0",
+   "to": "17.x"
+  },
+  "summary": "Rootless tweak; a contributor PR added iOS 17 and RootHide support; README instructs building the roothide package with roothide/theos and THEOS_PACKAGE_SCHEME=roothide, and running make clean before switching schemes in the same build dir.",
+  "details": "'make clean between schemes' is a practical pitfall: stale objects from another scheme get packaged.",
+  "symbols": [
+   "THEOS_PACKAGE_SCHEME=roothide",
+   "make clean"
+  ],
+  "keywords": [
+   "Palette18",
+   "icon tint",
+   "아이콘 색상",
+   "roothide build",
+   "루트하이드 빌드"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "sayaome/palette18@32fed64fb17e8817921741bb89f8cccdb7b89c43:README.md:39"
+   },
+   {
+    "type": "repo",
+    "ref": "sayaome/palette18@32fed64fb17e8817921741bb89f8cccdb7b89c43:README.md:35"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-AMPERE-012",
+  "topic": "porting_case",
+  "subject": "Ampere: iOS 14-16, rootful + rootless + separate roothide deb (iphoneos-arm64e)",
+  "versions": {
+   "from": "14.0",
+   "to": "16.x"
+  },
+  "summary": "Ampere (battery tweak) ships rootful and rootless packages on Havoc and a separate RootHide package named ..._iphoneos-arm64e.deb - illustrating the three Architecture values for one tweak.",
+  "details": "Distribution claim from README.",
+  "symbols": [
+   "iphoneos-arm64e",
+   "roothide"
+  ],
+  "keywords": [
+   "Ampere",
+   "battery",
+   "배터리",
+   "three packages"
+  ],
+  "evidence": "developer_claim",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "MTACS/Ampere@059f2f6dcbf4c55b5fd343b96303603b5ee466ff:README.md:2"
+   },
+   {
+    "type": "repo",
+    "ref": "MTACS/Ampere@059f2f6dcbf4c55b5fd343b96303603b5ee466ff:README.md:4"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-DOCK-013",
+  "topic": "porting_case",
+  "subject": "DockController: version-gated features + rootful-only dependency (IconSupport)",
+  "versions": {
+   "from": "11.0",
+   "to": null
+  },
+  "summary": "DockController builds rootless (TARGET iphone:clang:14.5:15.0) or rootful (14.5:11); control Depends 'com.chpwn.iconsupport | firmware (>= 13.0)' (IconSupport only needed before iOS 13) and dlopens IconSupport by its rootful absolute path - which would fail under /var/jb. Features gated: dock gesture in apps (13+), App Library in dock (15+).",
+  "details": "Example of an alternative dependency gated by firmware version.",
+  "symbols": [
+   "IconSupport",
+   "com.chpwn.iconsupport",
+   "firmware (>= 13.0)",
+   "SBDockView"
+  ],
+  "keywords": [
+   "DockController",
+   "독 컨트롤러",
+   "dock tweak",
+   "독 트윅"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "tomaszpoliszuk/DockController@ebf23361b8686d3578af8c0a963705352e60c70f:control:2"
+   },
+   {
+    "type": "repo",
+    "ref": "tomaszpoliszuk/DockController@ebf23361b8686d3578af8c0a963705352e60c70f:Makefile:5"
+   },
+   {
+    "type": "repo",
+    "ref": "tomaszpoliszuk/DockController@ebf23361b8686d3578af8c0a963705352e60c70f:README.md:14"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-VELVET-014",
+  "topic": "porting_case",
+  "subject": "Velvet 3: notification styling iOS 15-18 rootless with guarded %init",
+  "versions": {
+   "from": "15.0",
+   "to": "18.x"
+  },
+  "summary": "Notification banner tweak for iOS 15-18 rootless on A12+ (arm64e), requires ElleKit or Substrate (Dopamine 3, palera1n rootless); hooks are only initialised when NCNotificationShortLookViewController exists.",
+  "details": "Developer claim for ranges.",
+  "symbols": [
+   "NCNotificationShortLookViewController",
+   "%init"
+  ],
+  "keywords": [
+   "Velvet",
+   "notification style",
+   "알림 스타일"
+  ],
+  "evidence": "source_analysis",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "belubruh123/Velvet3@352267e108ff059869228396c1f0be20fd2dd251:README.md:16"
+   },
+   {
+    "type": "repo",
+    "ref": "belubruh123/Velvet3@352267e108ff059869228396c1f0be20fd2dd251:src/Tweak.x:461"
+   }
+  ]
+ },
+ {
+  "id": "IOS-PORT-FAKEPASS-015",
+  "topic": "porting_case",
+  "subject": "FakepassReborn: rebuild an old tweak for new arm64e ABI + rootless on iOS 16.5.1",
+  "versions": {
+   "from": "16.5.1",
+   "to": "16.5.1"
+  },
+  "summary": "Experimental rootless arm64e adaptation of an older lock-screen PIN tweak: rebuilt tweak and prefs for the modern arm64e ABI and rootless packaging, added rootless prefs cleanup on removal. Tested by the author on one iPhone XS Max (A12) iOS 16.5.1 with Dopamine 3.0.9 fork and ElleKit 1.2; package requires exactly 16.5.1.",
+  "details": "Single-device developer test; not a general compatibility statement.",
+  "symbols": [
+   "SBUICurrentPasscodeStyleForUser",
+   "arm64e",
+   "iphoneos-arm64"
+  ],
+  "keywords": [
+   "Fakepass",
+   "rebuild arm64e",
+   "arm64e 재빌드",
+   "single device test"
+  ],
+  "evidence": "developer_claim",
+  "sources": [
+   {
+    "type": "repo",
+    "ref": "skfallin/FakepassReborn@a690748da0b51809b63dd816ff22d28f50faf436:README.md:3"
+   },
+   {
+    "type": "repo",
+    "ref": "skfallin/FakepassReborn@a690748da0b51809b63dd816ff22d28f50faf436:README.md:25"
+   }
+  ]
+ }
+]

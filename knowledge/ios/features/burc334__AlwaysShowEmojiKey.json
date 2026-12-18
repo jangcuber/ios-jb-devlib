@@ -1,0 +1,94 @@
+[
+  {
+    "project": "burc334/AlwaysShowEmojiKey",
+    "commit": "0c7c0584d0fcd1a2e127deca9e9187ee4a258c7c",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-KEYBOARD-ALWAYSEMOJI-KEY-001",
+    "name_ko": "iOS 18 키보드에 이모지 키 항상 표시 (지구본 키를 이모지 키로)",
+    "name_en": "Always show the emoji key on the iOS 18 keyboard (globe slot as emoji key)",
+    "category": "keyboard",
+    "subcategories": [],
+    "keywords": [
+      "emoji key",
+      "이모지 키",
+      "지구본 키",
+      "globe key",
+      "UIKeyboardLayoutStar",
+      "globeKeyDisplaysAsEmojiKey",
+      "UIKBTree",
+      "International-Key",
+      "shouldMergeKey:",
+      "TUIKeyplane",
+      "MSHookMessageEx"
+    ],
+    "summary": "Uses MSHookMessageEx (with retry: hooks installed lazily until UIKeyboardLayoutStar/UIKBTree classes exist) on UIKeyboardLayoutStar -globeKeyDisplaysAsEmojiKey, -showsInternationalKey (also sets _showIntlKey ivar), -updateGlobeKeyDisplayString, -updateMoreAndInternationalKeys, -shouldMergeKey: (prevent merging International-Key) and UIKBTree -updateMoreAndInternationalKeysWithOptions: (force option bit 1). Only on iPhone idiom alphabetic plane, when 'emoji' is in UIKeyboardInputModeController normalizedEnabledInputModeIdentifiers and the field is not secure. The International-Key UIKBTree is made visible with overrideDisplayString 'emoji', then the keyplane view is rebuilt: iOS 18 live TUIKeyplaneView via TUIKeyplane keyplaneFromKBTree: + resetLayoutAndApplyKeyplane:, else setKeyplane: on legacy UIKBKeyplaneView.",
+    "call_flow": "keyboard layout -> updateMoreAndInternationalKeys (hooked) -> International-Key visible as emoji -> ASEKRebuildKeyplaneView (TUIKeyplane/UIKBKeyplaneView)",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-300",
+        "role": "all logic"
+      }
+    ],
+    "classes": [
+      "UIKeyboardLayoutStar",
+      "UIKBTree",
+      "UIKeyboardInputModeController",
+      "UIKeyboardImpl",
+      "TUIKeyplane",
+      "TUIKeyplaneView"
+    ],
+    "methods": [
+      "-globeKeyDisplaysAsEmojiKey",
+      "-showsInternationalKey",
+      "-updateGlobeKeyDisplayString",
+      "-updateMoreAndInternationalKeys",
+      "-shouldMergeKey:",
+      "-updateMoreAndInternationalKeysWithOptions:",
+      "-setOverrideDisplayString:",
+      "+keyplaneFromKBTree:",
+      "-resetLayoutAndApplyKeyplane:",
+      "-normalizedEnabledInputModeIdentifiers"
+    ],
+    "functions": [
+      "MSHookMessageEx",
+      "MSHookIvar"
+    ],
+    "frameworks": [
+      "UIKit",
+      "TextInputUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "18.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 18.0); TARGET latest:18.0; rootless arm64.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": false,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 4,
+    "disable_method": "Uninstall.",
+    "test_method": "iPhone with a single non-emoji keyboard + emoji enabled: emoji key visible next to space; secure fields unchanged.",
+    "known_issues": "Retry loop dispatches 100 install attempts at ctor; iPad idiom excluded.",
+    "alternatives": [
+      "IOS-KEYBOARD-KBCTRL-LAYOUT-001"
+    ],
+    "comparison": "KeyboardController toggles globe/dictation visibility on iOS 8-12 era keys; AlwaysShowEmojiKey manipulates UIKBTree + TUIKeyplane for iOS 18's new keyboard renderer."
+  }
+]

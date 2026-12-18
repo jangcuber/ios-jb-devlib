@@ -1,0 +1,108 @@
+{
+  "id": "theiphoneos1project/Antares",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "iPhone OS 1.x untethered jailbreak (ramdisk/hacktivation tooling).",
+    "summary_ko": "iPhone OS 1.x 언테더드 탈옥(램디스크/해크티베이션).",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules (no jailbreak exploits, detection/auth bypass, piracy/paid unlock, data/secret extraction).",
+    "notes": "RESTRICTED reference (iPhone OS 1.x jailbreak (historical reference)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "restricted": "iPhone OS 1.x jailbreak (historical reference)",
+    "policy_history": "Policy-flagged at triage; no feature records written; code not reused."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/theiphoneos1project/Antares",
+      "owner": "theiphoneos1project",
+      "description": "iPhone OS 1.0 - 1.1.5 untethered jailbreak for iPhone and iPod touch.",
+      "language": "C++",
+      "license": "MIT",
+      "stars": 69,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-09T23:43:40Z",
+      "created_at": "2026-08-07T00:12:36Z",
+      "default_branch": "main",
+      "size_kb": 1130,
+      "topics": [
+        "antares",
+        "ios",
+        "ios1",
+        "iphone",
+        "iphone-2g",
+        "iphoneos",
+        "iphoneos-1",
+        "iphoneos1",
+        "ipod-touch",
+        "ipodtouch",
+        "jailbreak",
+        "untethered"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "8fa530c46ace0fd96a07cac11913c06bd10462be",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 177,
+      "C": 648,
+      "C++": 2052
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "arpa",
+      "netinet",
+      "openssl",
+      "plist",
+      "sys",
+      "wx"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "floating_windows"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "floating_windows": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

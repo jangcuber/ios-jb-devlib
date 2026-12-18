@@ -1,0 +1,189 @@
+{
+  "id": "theos/orion",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "Orion",
+    "summary": "Swift DSL/runtime for jailbreak tweaks (Logos equivalent for Swift): ClassHook, FunctionHook, HookGroup, @Property/Ivars/Dynamic, pluggable Substrate/Internal/Fishhook backends, OrionProcessor preprocessor.",
+    "summary_ko": "Swift로 트윅을 작성하는 DSL·런타임. ClassHook/FunctionHook/HookGroup, @Property·Ivars·Dynamic, Substrate/내부 스위즐링/fishhook 백엔드와 전처리기 제공.",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "slow",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "build_notes": "xcodeproj via Theos (xcodeproj.mk); SPM package also provided; Swift >= 5.3 selects orion14 subpackage.",
+    "verification": "source_analysis",
+    "ios_min": "12.2",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "12.2-13.x (orion12), 14.0-<26 (orion14)",
+        "evidence": "source_analysis",
+        "source": "Makefile SUBPKG_*_FW"
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "devices": "iPhone, iPad",
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "dev.theos.orion12",
+      "dev.theos.orion14"
+    ],
+    "dependencies": [
+      "mobilesubstrate (>= 0.9.5000)"
+    ],
+    "toolchain": [
+      "theos",
+      "Swift 5.3+",
+      "Xcode"
+    ],
+    "categories": [
+      "dev_runtime"
+    ],
+    "features": [
+      "IOS-DEVRUNTIME-ORION-CLASSHOOK-001",
+      "IOS-DEVRUNTIME-ORION-FUNCHOOK-002",
+      "IOS-DEVRUNTIME-ORION-GROUP-003",
+      "IOS-DEVRUNTIME-ORION-BACKEND-004",
+      "IOS-DEVRUNTIME-ORION-PROPERTY-005",
+      "IOS-DEVRUNTIME-ORION-DEINIT-006"
+    ],
+    "keywords": [
+      "Orion",
+      "Swift tweak",
+      "ClassHook",
+      "스위프트 트윅",
+      "Theos tweak_swift"
+    ],
+    "license_verified": "MIT (LICENSE.md)",
+    "risk": "low",
+    "related": [
+      "theos/logos",
+      "MTACS/TweakGuide"
+    ],
+    "alternatives": [
+      "theos/logos"
+    ],
+    "notes": "Guides/*.md except Getting Started are TODO stubs at this commit. Integrate: nic.pl iphone/tweak_swift, hooks in *.x.swift, control Depends dev.theos.orion14."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/theos/orion",
+      "owner": "theos",
+      "description": "Elegant tweak development in pure Swift",
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 287,
+      "forks": 32,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-18T11:25:48Z",
+      "created_at": "2020-08-31T12:02:00Z",
+      "default_branch": "master",
+      "size_kb": 9782,
+      "topics": [
+        "dsl",
+        "ios",
+        "jailbreak",
+        "macos",
+        "objective-c",
+        "runtime",
+        "swift",
+        "swizzling",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "762159dc214d5aafa2edfc7554c659fc3c658b5b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 6367,
+      "Header": 765,
+      "Objective-C": 243,
+      "C": 19
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.theos.orion${SUBPKG_ID}"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "xcodeproj"
+      ],
+      "dependencies": [
+        "${SUBPKG_FW}",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": true,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "BadClass",
+      "BasicClass",
+      "DeClass",
+      "DeSubclass1",
+      "DeSubclass2",
+      "InheritedClass",
+      "InitClass",
+      "MyClass",
+      "MyCopyClass",
+      "NSObject",
+      "NonExistentClass",
+      "Person",
+      "PropertyClass",
+      "PropertyClass2",
+      "SBCallBarView",
+      "SBCallScreenView",
+      "UILabel",
+      "UIView"
+    ],
+    "hooked_class_count": 18,
+    "hook_method_count": 80,
+    "categories_auto": [
+      "dev_runtime",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "app_tweaks_social": 1,
+      "dev_runtime": 4
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

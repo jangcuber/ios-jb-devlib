@@ -1,0 +1,93 @@
+[
+  {
+    "id": "IOS-NOTIF-NOTIFYMUSIC-TRACKBULLETIN-001",
+    "name_ko": "곡 변경 시 아트워크 포함 배너 알림 생성 (libbulletin)",
+    "name_en": "Post a banner notification with artwork on track change (libbulletin)",
+    "category": "notifications",
+    "subcategories": [
+      "music",
+      "audio_media"
+    ],
+    "keywords": [
+      "곡 변경 알림",
+      "song change notification",
+      "JBBulletinManager",
+      "libbulletin",
+      "SBMediaController setNowPlayingInfo:",
+      "MPUNowPlayingController",
+      "kMRMediaRemoteNowPlayingInfoArtworkData",
+      "_nowPlayingAppIsPlayingDidChange",
+      "배너 알림"
+    ],
+    "summary": "Hooks SBMediaController -setNowPlayingInfo: (iOS 11+: refreshes a %property copy via MRMediaRemoteGetNowPlayingInfo) and -_nowPlayingAppIsPlayingDidChange, plus older MPUNowPlayingController. A NotifyMusic singleton abstracts both sources (isPlaying, bundle id, artwork from kMRMediaRemoteNowPlayingInfoArtworkData, duration) and debounces: builds an 'app:title:artist:album:duration' key, waits 0.5-8 s depending on artwork availability, drops duplicates, respects 'while locked' / 'in app' prefs, then posts a banner via libbulletin's -[JBBulletinManager showBulletinWithTitle:message:bundleID:...] (with artwork image variant) under the playing app's bundle id.",
+    "call_flow": "track change -> SBMediaController setNowPlayingInfo: (hook) -> MRMediaRemoteGetNowPlayingInfo -> NotifyMusic _showNotifyMusic -> delay -> dedupe -> JBBulletinManager showBulletinWithTitle:",
+    "project": "gilshahar7/NotifyMusic",
+    "commit": "42154ff7ec8c0ec4450b8f0a740d854e613b7168",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-281",
+        "role": "entire tweak"
+      }
+    ],
+    "classes": [
+      "SBMediaController",
+      "MPUNowPlayingController",
+      "JBBulletinManager",
+      "SBLockScreenManager"
+    ],
+    "methods": [
+      "-setNowPlayingInfo:",
+      "-_nowPlayingAppIsPlayingDidChange",
+      "-nowPlayingApplication",
+      "-isPlaying",
+      "-currentNowPlayingArtwork",
+      "-showBulletinWithTitle:message:bundleID:",
+      "-isUILocked",
+      "-_accessibilityFrontMostApplication"
+    ],
+    "functions": [
+      "MRMediaRemoteGetNowPlayingInfo",
+      "notify_post"
+    ],
+    "frameworks": [
+      "MediaRemote",
+      "SpringBoard",
+      "libbulletin"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "notifymusicprefs (enablewhilelocked, enableinapp, showalbumname, albumastitle, showagainwhenartavail).",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Branches on systemVersion >= 11.0 (MediaRemote path) vs older MPUNowPlayingController; libbulletin dependency limits modern support. No firmware bound in control."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "net.limneos.libbulletin"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall.",
+    "test_method": "Skip a track: a banner with song/artist and artwork appears.",
+    "known_issues": "Manual retain/release; depends on libbulletin.",
+    "alternatives": [
+      "IOS-AUDIO-SUSHI-NOWPLAYINGBANNER-001"
+    ],
+    "comparison": "NotifyMusic uses real system bulletins (libbulletin); Sushi draws its own banner window with controls.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

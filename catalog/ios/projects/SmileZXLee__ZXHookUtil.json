@@ -1,0 +1,121 @@
+{
+  "id": "SmileZXLee/ZXHookUtil",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Tweak utility functions: call-chain tracing, recursive view lookup, request interception, block inspection.",
+    "summary_ko": "트윅용 훅 유틸 함수 모음 (호출 체인 추적, 뷰 탐색, 요청 가로채기)",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "categories": [
+      "debugging",
+      "dev_runtime"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [],
+    "risk": "Request interception/keychain helpers",
+    "notes": "Contains keychain-clearing and global request interception helpers; review before reuse.",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/SmileZXLee/ZXHookUtil",
+      "owner": "SmileZXLee",
+      "description": "【iOS安全】高效Tweak工具函数集，基于theos、monkeyDev。(含方法调用链追踪、递归获取任意层级view、拦截并修改全局请求、清除keyChain数据、block还原、打印类的属性和方法、数据转换、数据存储、添加轮询、网络请求、加密解密等各种协助逆向分析函数)-仅限用于测试和加强自己的应用，禁止用于任何其他用途",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 290,
+      "forks": 84,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-01-04T15:34:12Z",
+      "created_at": "2019-03-11T17:41:14Z",
+      "default_branch": "master",
+      "size_kb": 950,
+      "topics": [
+        "hook",
+        "reverse-engineering"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "Demo/ZXHookUtilDemo/ZXHookUtilDemo/TargetApp/ZXHookUtilTestApp.app/LICENSE": "MIT",
+      "Demo/ZXHookUtilTestApp/ZXHookUtilTestApp/TestClass/ThirdParty(第三方)/MJRefresh/LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "6511680281c5a6f6936c538dbd6f68620fd6fcf2",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 11952,
+      "Header": 4207,
+      "Objective-C++": 444,
+      "C": 265,
+      "Logos": 10
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AssetsLibrary",
+      "CaptainHook",
+      "CommonCrypto",
+      "Cycript",
+      "JavaScriptCore",
+      "MobileCoreServices",
+      "Photos",
+      "QuartzCore",
+      "UIKit",
+      "WebKit",
+      "XCTest",
+      "arpa",
+      "mach",
+      "malloc",
+      "net",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "dev_runtime",
+      "actions_automation",
+      "system_utility",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "system_utility": 1,
+      "phone_messages": 1,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "tweak-orion-swift",
+  "platform": "ios",
+  "summary": "Orion (Swift) tweak, rootless: ClassHook with targetName, HookGroup activated per iOS version, safe-mode before orion_init()",
+  "summary_ko": "Orion(Swift) 트윅 (rootless): ClassHook/targetName, iOS 버전별 HookGroup, orion_init() 전에 safe-mode 검사",
+  "keywords": [
+    "orion",
+    "swift",
+    "ClassHook",
+    "HookGroup",
+    "Tweak",
+    "orion_init",
+    "rootless",
+    "dev.theos.orion14"
+  ],
+  "language": "Swift/Objective-C",
+  "package_scheme": "rootless",
+  "theos_target": "iphone:clang:16.5:15.0",
+  "archs": "arm64 arm64e",
+  "based_on": "theos NIC iphone/tweak_swift (CC0); Package.swift copied unchanged",
+  "components": [
+    "jb-paths",
+    "safe-mode"
+  ],
+  "license": "MIT (Package.swift: CC0 from Theos NIC template)",
+  "build_status": "build_verified",
+  "build_log": "ld: warning: -multiply_defined is obsolete\ndm.pl: building package `com.devlib.probeorion:iphoneos-arm64' in `./packages/com.devlib.probeorion_0.0.1_iphoneos-arm64.deb'\nBuilt OK (rootless, arm64+arm64e, Swift via Xcode 27.3 toolchain). Resulting control Depends: dev.theos.orion (>= 1.0.0) (from ${ORION}). First-ever Orion build on this machine bootstrapped Orion's preprocessor (~11 min, SwiftPM fetched swift-syntax) into ~/theos/vendor/orion/.theos_build (git-ignored build cache).",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3"
+  },
+  "date": "2026-12-18",
+  "instantiate": "python3 -I tools/new_project.py tweak-orion-swift <dest> --name MyTweak",
+  "next_steps": "cd <dest> && make package (first build compiles Orion's preprocessor; `make spm` for Xcode/SourceKit)"
+}

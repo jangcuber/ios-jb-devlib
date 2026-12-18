@@ -1,0 +1,130 @@
+{
+  "id": "Hoangdus/BoopBoopBoop",
+  "platform": "ios",
+  "curated": {
+    "name": "BoopBoopBoop",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Custom mp3 sounds for lock/unlock, wrong passcode, charging and keypad (SBSleepWakeHardwareButtonInteraction, SBUIController, SBUIPasscodeLockViewBase).",
+    "summary_ko": "잠금·잘못된 암호·충전 등 시스템 사운드 mp3 교체.",
+    "categories": [
+      "audio_media",
+      "lockscreen"
+    ],
+    "code_quality": "low",
+    "verification": "static_analysis",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "Compare with SixLS sound hooks.",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "d8299d89f4e6c8321b875f5cbdf4b8f7ae131846"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Hoangdus/BoopBoopBoop",
+      "owner": "Hoangdus",
+      "description": "Custom sound for iOS",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 7,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-03-21T05:26:10Z",
+      "created_at": "2021-07-31T14:26:26Z",
+      "default_branch": "main",
+      "size_kb": 1753,
+      "topics": [
+        "ios",
+        "jailbreak-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "d8299d89f4e6c8321b875f5cbdf4b8f7ae131846",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 219,
+      "Header": 71,
+      "Objective-C": 73
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.hoangdus.boopboopboop"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "SBCoverSheetPrimarySlidingViewController",
+      "SBLockScreenManager",
+      "SBSleepWakeHardwareButtonInteraction",
+      "SBUIController",
+      "SBUIPasscodeLockViewBase"
+    ],
+    "hooked_class_count": 5,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "lockscreen",
+      "hardware_buttons",
+      "springboard",
+      "folders",
+      "animations",
+      "audio_media"
+    ],
+    "category_scores": {
+      "springboard": 1,
+      "folders": 1,
+      "lockscreen": 6,
+      "hardware_buttons": 2,
+      "animations": 1,
+      "audio_media": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

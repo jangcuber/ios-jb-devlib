@@ -1,0 +1,306 @@
+[
+  {
+    "id": "IOS-AUDIO-SOUNDDECK-PCMGAIN-001",
+    "name_ko": "앱별 PCM 게인: RemoteIO 렌더 콜백 교체 / 렌더 노티파이로 샘플 스케일링 (램프 포함)",
+    "name_en": "Per-app PCM gain by wrapping RemoteIO render callbacks / render-notify taps with ramping",
+    "category": "audio_media",
+    "keywords": [
+      "앱별 볼륨",
+      "per-app volume",
+      "AudioUnitSetProperty",
+      "kAudioUnitProperty_SetRenderCallback",
+      "AudioUnitAddRenderNotify",
+      "AUGraphConnectNodeInput",
+      "RemoteIO",
+      "MSHookFunction dlsym",
+      "gain ramp",
+      "PCM 샘플 스케일",
+      "볼륨 믹서"
+    ],
+    "summary": "Backend dylib injected into apps hooks AudioToolbox via dlsym+MSHookFunction: AudioComponentInstanceNew, AudioUnitSetProperty, AudioUnitInitialize, AudioOutputUnitStart, AudioComponentInstanceDispose, AUGraphConnectNodeInput/AUGraphStart. For RemoteIO output units, if the app's own code (dladdr: not /System, /usr/lib or Cryptexes; OpenAL and WebKit allowed for the web agent) installs kAudioUnitProperty_SetRenderCallback, the callback is swapped for a wrapper that calls the original then multiplies samples (mode 1); for MakeConnection/AUGraph outputs a post-render AudioUnitAddRenderNotify tap does it (mode 2). Samples are converted per stream format (SDPCM), gain changes are ramped over ~5 ms, and input/output RMS are published for diagnostics. Framework-owned paths are left to native volume adapters to avoid double gain.",
+    "call_flow": "app AudioUnitSetProperty(SetRenderCallback) (hook) -> hostCode? -> replace with render() -> original callback -> process(): sample*gain (ramp) ; gain change -> notify state -> update()",
+    "project": "repos1tory/SoundDeck",
+    "commit": "0046129cdabb1236f6e1004660d108bccd4fe789",
+    "files": [
+      {
+        "path": "Backend/Runtime.mm",
+        "lines": "1-180",
+        "role": "AudioUnit/AUGraph hooks + PCM processing"
+      },
+      {
+        "path": "Backend/SDPCM.h",
+        "lines": "1-20",
+        "role": "sample format helpers"
+      },
+      {
+        "path": "Backend/AUProviders.inc.mm",
+        "lines": "1-81",
+        "role": "AU providers"
+      }
+    ],
+    "classes": [
+      "AudioUnit / AUGraph (C API)"
+    ],
+    "methods": [
+      "AudioComponentInstanceNew() [C function hook]",
+      "AudioUnitSetProperty() [C function hook]",
+      "AudioUnitInitialize() [C function hook]",
+      "AudioOutputUnitStart() [C function hook]",
+      "AudioComponentInstanceDispose() [C function hook]",
+      "AUGraphConnectNodeInput() [C function hook]",
+      "AUGraphStart() [C function hook]"
+    ],
+    "functions": [
+      "AudioComponentInstanceNew",
+      "AudioUnitSetProperty",
+      "AudioUnitAddRenderNotify",
+      "AudioUnitGetProperty",
+      "AudioOutputUnitStart",
+      "AUGraphConnectNodeInput",
+      "AUGraphNodeInfo",
+      "MSHookFunction",
+      "dlsym",
+      "dladdr"
+    ],
+    "frameworks": [
+      "AudioToolbox"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "UIKit apps (excluding system bundles)",
+      "WebContent (web agent build)",
+      "com.apple.springboard (CC bridge)"
+    ],
+    "prefs": "Per-app gains + global/config flags as Darwin notify states (notify_get_state); prefs files under SD_DIR.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Packaging/control Depends firmware>=15.0, ellekit, Architecture iphoneos-arm64 (rootless). Uses dlsym + MSHookFunction for AudioToolbox entry points."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit",
+      "uikittools",
+      "com.opa334.ccsupport"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2026). THIRD_PARTY_NOTICES.md lists other notices.",
+    "reuse_value": 5,
+    "disable_method": "Global toggle (notify state) restores gain 1.0; uninstall.",
+    "test_method": "Play audio in two apps; lower one app in the CC mixer; check only it gets quieter.",
+    "known_issues": "Max 256 tracked units; only RemoteIO output subtype handled.",
+    "alternatives": [
+      "IOS-AUDIO-VOLMIXER-AUDIOUNIT-002",
+      "IOS-AUDIO-BEGONECIA-MICZERO-001"
+    ],
+    "comparison": "VolumeMixer scales in AudioUnitRender-level hooks per app with an IPC HUD; SoundDeck differentiates host-owned vs framework-owned render paths (dladdr) and uses native volume adapters for AVPlayer/AudioQueue to avoid double gain.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-SOUNDDECK-NATIVEVOL-002",
+    "name_ko": "AVPlayer/AVAudioPlayer/AudioQueue 네이티브 볼륨 어댑터 + MixWithOthers 강제",
+    "name_en": "Native volume adapters for AVPlayer / AVAudioPlayer / AudioQueue and forced MixWithOthers",
+    "category": "audio_media",
+    "keywords": [
+      "AVPlayer setVolume:",
+      "AVAudioPlayer volume",
+      "AVSampleBufferAudioRenderer",
+      "AudioQueueSetParameter",
+      "kAudioQueueParam_Volume",
+      "MSHookMessageEx",
+      "objc_setAssociatedObject",
+      "AVAudioSessionCategoryOptionMixWithOthers",
+      "동시 재생",
+      "앱 볼륨"
+    ],
+    "summary": "For framework players, setVolume:/volume on AVPlayer, AVAudioPlayer and AVSampleBufferAudioRenderer are hooked with MSHookMessageEx: the app's requested base volume is kept as an associated object and the real volume is base*gain, while -volume returns the base so the app never sees the change. AudioQueueSetParameter/GetParameter(kAudioQueueParam_Volume) are wrapped the same way. -play/-setRate:/-playAtTime: re-apply gain. AVAudioSession -setActive:withOptions:error: is hooked so Playback/SoloAmbient sessions get AVAudioSessionCategoryOptionMixWithOthers (and DuckOthers removed) when mixing is on, letting apps play together; record categories are excluded.",
+    "call_flow": "app [player setVolume:v] (hook) -> store base v -> original setVolume:(v*gain) ; gain change -> for tracked players/queues re-apply ; session setActive:YES -> applyMix (MixWithOthers)",
+    "project": "repos1tory/SoundDeck",
+    "commit": "0046129cdabb1236f6e1004660d108bccd4fe789",
+    "files": [
+      {
+        "path": "Backend/NativeAdapters.inc.mm",
+        "lines": "1-136",
+        "role": "native adapters"
+      },
+      {
+        "path": "Backend/Runtime.mm",
+        "lines": "190-215",
+        "role": "AVAudioSession mixing"
+      }
+    ],
+    "classes": [
+      "AVPlayer",
+      "AVAudioPlayer",
+      "AVSampleBufferAudioRenderer",
+      "AVAudioSession"
+    ],
+    "methods": [
+      "-setVolume:",
+      "-volume",
+      "-play",
+      "-setRate:",
+      "-playAtTime:",
+      "-setActive:withOptions:error:",
+      "-setCategory:mode:options:error:"
+    ],
+    "functions": [
+      "AudioQueueSetParameter",
+      "AudioQueueGetParameter",
+      "MSHookMessageEx",
+      "objc_setAssociatedObject"
+    ],
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "UIKit apps (excluding system bundles)",
+      "WebContent (web agent build)",
+      "com.apple.springboard (CC bridge)"
+    ],
+    "prefs": "Per-app gains + global/config flags as Darwin notify states (notify_get_state); prefs files under SD_DIR.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Packaging/control Depends firmware>=15.0, ellekit, Architecture iphoneos-arm64 (rootless). Uses dlsym + MSHookFunction for AudioToolbox entry points."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit",
+      "uikittools",
+      "com.opa334.ccsupport"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2026). THIRD_PARTY_NOTICES.md lists other notices.",
+    "reuse_value": 5,
+    "disable_method": "Global toggle (notify state) restores gain 1.0; uninstall.",
+    "test_method": "Play a video in Safari and music in an app at once (mixing on) and adjust each.",
+    "alternatives": [
+      "IOS-AUDIO-PDSTM-NOPAUSE-001"
+    ],
+    "comparison": "Both force MixWithOthers; SoundDeck does it centrally with per-app gain.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-SOUNDDECK-MIXERMODULE-003",
+    "name_ko": "확장형 CC 믹서 모듈 (앱별 슬라이더 + 시스템 볼륨) 및 SpringBoard CC 표시/닫기 브리지",
+    "name_en": "Expandable CC mixer module (per-app sliders + system volume) and SpringBoard CC present/dismiss bridge",
+    "category": "controlcenter",
+    "subcategories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "제어센터 믹서",
+      "CC mixer",
+      "CCUIContentModuleContentViewController",
+      "preferredExpandedContentHeight",
+      "MPVolumeView",
+      "SBControlCenterController presentAnimated:",
+      "dismissAnimated:",
+      "_applicationIconImageForBundleIdentifier:format:scale:",
+      "notify_register_dispatch",
+      "확장 모듈"
+    ],
+    "summary": "CCSupport module whose content VC shows a compact tile (SF Symbol slider.horizontal.3) and an expanded panel: system media volume (direct SDMasterVolume if available, else MPVolumeView fallback) and a UITableView of playing apps with icons from +[UIImage _applicationIconImageForBundleIdentifier:format:scale:] and gain sliders; expanded height = 68 + rows*64 (max 560). It implements shouldBeginTransitionToExpandedContentMode / providesOwnPlatter. A SpringBoard-only constructor (SDBridge.m) listens for notify names to present or dismiss Control Center through SBControlCenterController, choosing whichever present/dismiss selector exists by checking NSMethodSignature.",
+    "call_flow": "CC module tap -> expand -> table of apps (from notify/prefs) -> slider -> save gain -> notify -> app runtime update() ; external 'cc.show' notify -> SDBridge -> SBControlCenterController presentAnimated:",
+    "project": "repos1tory/SoundDeck",
+    "commit": "0046129cdabb1236f6e1004660d108bccd4fe789",
+    "files": [
+      {
+        "path": "ControlCenter/SDControlCenter.m",
+        "lines": "1-169",
+        "role": "CC module content VC"
+      },
+      {
+        "path": "ControlCenter/SDBridge.m",
+        "lines": "1-43",
+        "role": "SpringBoard CC bridge"
+      },
+      {
+        "path": "App/SDMasterVolume.m",
+        "lines": "1-27",
+        "role": "system volume"
+      }
+    ],
+    "classes": [
+      "SBControlCenterController",
+      "MPVolumeView",
+      "UIImage",
+      "CCUIContentModuleContentViewController"
+    ],
+    "methods": [
+      "-preferredExpandedContentHeight",
+      "-preferredExpandedContentWidth",
+      "-providesOwnPlatter",
+      "-shouldBeginTransitionToExpandedContentMode",
+      "-presentAnimated:",
+      "-dismissAnimated:",
+      "-isPresented",
+      "+_applicationIconImageForBundleIdentifier:format:scale:"
+    ],
+    "functions": [
+      "notify_register_dispatch",
+      "class_copyMethodList",
+      "objc_msgSend"
+    ],
+    "frameworks": [
+      "ControlCenterUIKit",
+      "MediaPlayer",
+      "SpringBoard"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "UIKit apps (excluding system bundles)",
+      "WebContent (web agent build)",
+      "com.apple.springboard (CC bridge)"
+    ],
+    "prefs": "Per-app gains + global/config flags as Darwin notify states (notify_get_state); prefs files under SD_DIR.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Packaging/control Depends firmware>=15.0, ellekit, Architecture iphoneos-arm64 (rootless). Uses dlsym + MSHookFunction for AudioToolbox entry points."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit",
+      "uikittools",
+      "com.opa334.ccsupport"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE 2026). THIRD_PARTY_NOTICES.md lists other notices.",
+    "reuse_value": 4,
+    "disable_method": "Global toggle (notify state) restores gain 1.0; uninstall.",
+    "test_method": "Add SoundDeck module in CC settings, play audio, long-press/tap to expand the mixer.",
+    "alternatives": [
+      "IOS-AUDIO-VOLMIXER-HUDIPC-003"
+    ],
+    "comparison": "VolumeMixer shows per-app sliders inside the volume HUD; SoundDeck uses an expandable CCSupport module.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

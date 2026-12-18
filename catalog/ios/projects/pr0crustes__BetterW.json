@@ -1,0 +1,133 @@
+{
+  "id": "pr0crustes/BetterW",
+  "platform": "ios",
+  "curated": {
+    "summary": "WhatsApp utilities incl. 'Don't Delete' (WAChatStorage -revokeIncomingMessage:… keeps messages the sender deleted), hide read receipts/online/typing.",
+    "summary_ko": "WhatsApp 유틸(상대가 삭제한 메시지 보존 등) → 정책상 제외.",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "verification": "metadata_only",
+    "features": [],
+    "risk": "Policy: excluded per CLAUDE.md ground rules / g3 task policy. No feature records written.",
+    "notes": "POLICY: src/tweak/NoDelete.xm keeps other people's deleted messages (anti-revoke).",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "dd0ade5aaa5245100645b7b50d9dc92022b3f250",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/pr0crustes/BetterW",
+      "owner": "pr0crustes",
+      "description": "A mobile substrate tweak that adds features to whatsapp.",
+      "language": "Logos",
+      "license": "Apache-2.0",
+      "stars": 20,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-08-16T21:48:10Z",
+      "created_at": "2018-08-30T13:19:34Z",
+      "default_branch": "master",
+      "size_kb": 1458,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "Apache-2.0",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "Apache-2.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "dd0ade5aaa5245100645b7b50d9dc92022b3f250",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 34,
+      "Header": 282,
+      "Logos": 558,
+      "Objective-C++": 114
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.pr0crustes.betterw"
+      ],
+      "theos_targets": [
+        "iphone:11.2:10.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "10.0"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "net.whatsapp.WhatsApp"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UIDevice",
+      "WACallManager",
+      "WAChatManager",
+      "WAChatMessagesViewController",
+      "WAChatSessionCell",
+      "WAChatStorage",
+      "WAContactTableViewCell",
+      "WAMessage",
+      "WAProfilePictureScrollView",
+      "WAStatusViewerViewController",
+      "XMPPConnectionMain",
+      "XMPPPresenceStanza"
+    ],
+    "hooked_class_count": 12,
+    "hook_method_count": 19,
+    "categories_auto": [
+      "location_time",
+      "dev_runtime",
+      "actions_automation",
+      "keyboard",
+      "app_tweaks_social",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "actions_automation": 1,
+      "keyboard": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 1,
+      "location_time": 18,
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

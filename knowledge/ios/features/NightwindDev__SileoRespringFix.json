@@ -1,0 +1,98 @@
+[
+  {
+    "id": "IOS-SYSUTIL-SILEORESPRINGFIX-KILLALL-001",
+    "name_ko": "Sileo의 리스프링 버튼을 sbreload 대신 killall SpringBoard로 교체 (Swift 클래스 후킹)",
+    "name_en": "Replace Sileo's post-install respring (sbreload) with killall SpringBoard (hooking a Swift class from Logos)",
+    "category": "system_utility",
+    "subcategories": [
+      "app_tweaks_social",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "SileoRespringFix",
+      "killall SpringBoard",
+      "sbreload black screen",
+      "Dopamine 리스프링",
+      "Swift 클래스 후킹",
+      "%init(Class = NSClassFromString)",
+      "Sileo.DownloadsTableViewController",
+      "리스프링 수정",
+      "ROOT_PATH"
+    ],
+    "summary": "Hooks Sileo's Swift class Sileo.DownloadsTableViewController (bound in %ctor via %init(DownloadsTableViewController = NSClassFromString(@\"Sileo.DownloadsTableViewController\"), ...)). In -completeButtonTapped: it compares the button title with Sileo's localized 'After_Install_Respring' string; if it's the respring button it fades/scales the key window (0.2s) like Sileo does and then posix_spawns ROOT_PATH(/usr/bin/killall) SpringBoard and killall Sileo instead of Sileo's sbreload, which caused black screens on Dopamine.",
+    "call_flow": "Sileo complete button -> -[Sileo.DownloadsTableViewController completeButtonTapped:] (hook) -> title == localized After_Install_Respring -> UIView animate window alpha 0 -> respring() -> posix_spawn killall SpringBoard; killall Sileo",
+    "project": "NightwindDev/SileoRespringFix",
+    "commit": "df8f5411e0ec7b5e7154affeef0ffc0aa5809e2b",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-43",
+        "role": "hook + %init with Swift class names"
+      },
+      {
+        "path": "Headers.h",
+        "lines": "1-19",
+        "role": "respring() via posix_spawn"
+      },
+      {
+        "path": "SileoRespringFix.plist",
+        "lines": "1-1",
+        "role": "filter org.coolstar.SileoStore"
+      },
+      {
+        "path": "Makefile",
+        "lines": "1-19",
+        "role": "build (GO_EASY_ON_ME note)"
+      }
+    ],
+    "classes": [
+      "Sileo.DownloadsTableViewController",
+      "Sileo.DownloadConfirmButton"
+    ],
+    "methods": [
+      "-completeButtonTapped:"
+    ],
+    "functions": [
+      "posix_spawn",
+      "NSClassFromString"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "org.coolstar.SileoStore (Sileo)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "Makefile TARGET iphone:clang:16.4:14.0, ARCHS arm64 arm64e; uses <rootless.h> ROOT_PATH. control Architecture iphoneos-arm (rootful field) though written for Dopamine (rootless).",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate (>= 0.9.5000)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (Copyright (c) 2023 Nightwind).",
+    "reuse_value": 3,
+    "disable_method": "Uninstall; tweak only affects Sileo.",
+    "test_method": "Install a package in Sileo that requests respring; tap Respring; SpringBoard restarts without black screen.",
+    "known_issues": "Relies on Sileo's localized string key and Swift class names; GO_EASY_ON_ME is set to bypass a Logos warning about unknown classes in %init.",
+    "alternatives": [
+      "IOS-SYSUTIL-ZEBRA-RESPRING-004",
+      "IOS-SYSUTIL-CEPHEI-RESPRING-005"
+    ],
+    "comparison": "Demonstrates the Logos pattern for hooking Swift classes (module-qualified name via %init(Class = NSClassFromString(...)))",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

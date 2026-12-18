@@ -1,0 +1,119 @@
+[
+  {
+    "id": "IOS-MUSIC-BETTERMUSIC-SWIFTSTYLE-001",
+    "name_ko": "음악 앱(Swift) UI 재스타일링 — MusicApplication.* Swift 클래스를 %init 별칭으로 훅 + 크래시 루프 자동 안전 모드",
+    "name_en": "Restyle the Music app's Swift UI — hook MusicApplication.* Swift classes via %init aliases, with automatic crash-loop safe mode",
+    "category": "music",
+    "subcategories": [
+      "theming",
+      "dev_runtime"
+    ],
+    "keywords": [
+      "music app theme",
+      "음악 앱 디자인",
+      "애플 뮤직 UI",
+      "apple music restyle",
+      "MusicApplication.SongCell",
+      "MusicApplication.DetailHeader",
+      "MusicApplication.NavigationBar",
+      "Swift class hook",
+      "%init alias",
+      "safe mode",
+      "크래시 방지",
+      "탭 이름 변경",
+      "layoutSubviews"
+    ],
+    "summary": "Music's UI classes are Swift (MusicApplication.ArtworkComponentImageView, .PosterCell, .DetailHeader, .NavigationBar, .SongCell). Logos cannot name them directly, so the Styling group hooks placeholder names (BMArtView, BMPosterCell, ...) and %init(Styling, BMArtView = objc_getClass(\"MusicApplication.ArtworkComponentImageView\"), ...) binds them at runtime 1.5 s after launch, only if all five classes exist. Each -layoutSubviews hook calls %orig then restyles (rounded artwork/cards, cleared cell/header backgrounds, nav bar styling) behind per-feature prefs; _UISystemBackgroundView is hidden while a tinted page is active; UILabel -setText:/-setAttributedText: rename the 'Listen Now'/'Browse' tabs. BMCheckSafeMode() counts launches that die within 25 s using marker files under /var/jb/var/mobile/Library; after 3 early deaths (or a SafeMode pref) all styling is skipped, so a bad update cannot make Music unusable.",
+    "call_flow": "Music launch -> BMCheckSafeMode (marker + death counter) -> %init generic hooks -> +1.5 s BMInitStyling -> objc_getClass(\"MusicApplication.*\") -> %init(Styling, aliases) -> -layoutSubviews -> %orig -> BMStyle* (prefs) ; +25 s survived -> reset counter",
+    "project": "Rocketkid300/better-music",
+    "commit": "dde288fa2cff0138ccda7ec674a7c9ee10c9d56a",
+    "files": [
+      {
+        "path": "music/Tweak.xm",
+        "lines": "80-98",
+        "role": "crash-loop safe mode"
+      },
+      {
+        "path": "music/Tweak.xm",
+        "lines": "845-917",
+        "role": "SysBG/Styling hook groups and tab renaming"
+      },
+      {
+        "path": "music/Tweak.xm",
+        "lines": "952-972",
+        "role": "runtime class binding and constructor"
+      },
+      {
+        "path": "music/BetterMusic.plist",
+        "lines": "1-1",
+        "role": "filter com.apple.Music"
+      }
+    ],
+    "classes": [
+      "MusicApplication.ArtworkComponentImageView",
+      "MusicApplication.PosterCell",
+      "MusicApplication.DetailHeader",
+      "MusicApplication.NavigationBar",
+      "MusicApplication.SongCell",
+      "_UISystemBackgroundView",
+      "UILabel"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-didMoveToSuperview",
+      "-setText:",
+      "-setAttributedText:"
+    ],
+    "functions": [
+      "objc_getClass",
+      "BMCheckSafeMode",
+      "BMInitStyling"
+    ],
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Music"
+    ],
+    "prefs": "CFPreferences domain BM_DOMAIN with keys CardRounding, DetailStyle, TabRename, SafeMode (prefs bundle); read live via BMPrefOn().",
+    "ios_versions": {
+      "min": "15.0",
+      "max": "15.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:15.0 and control 'firmware (>= 15.0), firmware (<< 16.0)'.",
+      "other_evidence": [
+        {
+          "level": "developer_claim",
+          "notes": "control: 'iOS 26 look for Apple Music on iOS 15'."
+        }
+      ]
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile THEOS_PACKAGE_SCHEME = rootless; control Architecture iphoneos-arm64; safe-mode paths hard-code /var/jb."
+    },
+    "dependencies": [
+      "mobilesubstrate (>= 0.9.5000)",
+      "preferenceloader"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE, 2026 rocketkid300). The Swift-class alias binding and the safe-mode counter are reusable as-is.",
+    "reuse_value": 3,
+    "disable_method": "Set SafeMode in prefs (styling skipped) or let auto safe mode trigger after 3 early crashes; per-feature toggles; uninstall.",
+    "test_method": "iOS 15: open an album — rounded artwork, translucent detail header; tabs read Home/New. Force three crashes within 25 s (e.g. kill Music quickly) and verify styling is skipped on the 4th launch.",
+    "known_issues": "Global UILabel/UIView hooks run app-wide (string compare on every setText:). Swift class names change across Music versions — missing classes disable styling entirely. Safe-mode files assume rootless /var/jb.",
+    "alternatives": [
+      "IOS-MUSIC-CLEANERDLMUSIC-SONGCELL-001",
+      "IOS-AUDIO-MPCC-COLOR-001"
+    ],
+    "comparison": "CleanerDownloadedMusic hooks the same MusicApplication.SongCell but from Swift via MSHookMessageEx and touches one cell; better-music is a broad restyle with a crash-loop guard. MPCC-COLOR-001 targets the media controls, not the Music app.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:gapfill-aod-photos-connectivity",
+    "analyzed_at": "2026-12-18"
+  }
+]

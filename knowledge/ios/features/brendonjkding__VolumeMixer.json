@@ -1,0 +1,309 @@
+[
+  {
+    "id": "IOS-AUDIO-VOLMIXER-PERAPP-001",
+    "name_ko": "앱별 볼륨 조절 (AVPlayer/AVAudioPlayer/AudioQueue 볼륨 스케일)",
+    "name_en": "Per-app volume scaling (AVPlayer/AVAudioPlayer/AudioQueue volume)",
+    "category": "audio_media",
+    "subcategories": [
+      "app_tweaks_social"
+    ],
+    "keywords": [
+      "앱별 볼륨",
+      "per-app volume",
+      "volume mixer",
+      "볼륨 믹서",
+      "AudioQueueSetParameter",
+      "kAudioQueueParam_Volume",
+      "AVPlayer setVolume",
+      "AVAudioPlayer",
+      "AVSampleBufferAudioRenderer",
+      "%hookf"
+    ],
+    "summary": "Injected into user apps (filter com.apple.UIKit + WebKit.WebContent, then restricted at %ctor to apps whose bundle id is in the shared com.apple.UIKit defaults list). It remembers the last AudioQueue/AVPlayer/AVAudioPlayer/AVSampleBufferAudioRenderer instance and forces its volume to the per-app scale g_curScale: %hookf AudioQueueSetParameter (kAudioQueueParam_Volume), AudioQueuePrime and AudioQueueStartWithFlags (resolved with dlsym), AVAudioPlayer/AVPlayer -play/-setRate:/-setVolume:, AVSampleBufferAudioRenderer -setVolume:; system sounds (AudioServicesPlaySystemSoundWithOptions) are dropped at scale 0. setScale() reapplies to all live players.",
+    "call_flow": "app %ctor (enabled) -> %init(app, AudioQueueStartUnified=dlsym(...)) -> initScale() from defaults ; player -play/-setVolume: -> volume = g_curScale ; IPC setVolume: -> setScale() -> AudioQueueSetParameter / player.volume",
+    "project": "brendonjkding/VolumeMixer",
+    "commit": "dd8a2de08ed6af01d37109db95ebb7d503fc0827",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "16-50",
+        "role": "enabled-app check, shared defaults"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "219-389",
+        "role": "AudioQueue + AVFoundation hooks"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "390-406",
+        "role": "initScale/setScale"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "440-472",
+        "role": "%ctor"
+      },
+      {
+        "path": "VolumeMixer.plist",
+        "lines": "1-7",
+        "role": "filter"
+      }
+    ],
+    "classes": [
+      "AVPlayer",
+      "AVAudioPlayer",
+      "AVSampleBufferAudioRenderer",
+      "AVAudioSession"
+    ],
+    "methods": [
+      "-play",
+      "-setRate:",
+      "-setVolume:",
+      "+alloc",
+      "-setActive:withOptions:error:"
+    ],
+    "functions": [
+      "AudioQueueSetParameter",
+      "AudioQueuePrime",
+      "AudioQueueStartWithFlags",
+      "AudioServicesPlaySystemSoundWithOptions",
+      "dlsym"
+    ],
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "user apps (enabled list)",
+      "com.apple.WebKit.WebContent"
+    ],
+    "prefs": "NSUserDefaults suite com.apple.UIKit (shared, readable by all apps) keys for enabled apps, per-app scales, web toggle; notify com.brend0n.volumemixer/loadPref.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:7.0 (not meaningful); uses AudioQueueStartWithFlags (dlsym fallback to AudioQueueStart), FBProcessManager, AXPassthroughWindow. No explicit version gates; tested range unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist",
+      "MRYIPC (vendored)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy with notice. MRYIPC is vendored (check its own license).",
+    "reuse_value": 4,
+    "disable_method": "Remove app from the enabled list in prefs (hooks only %init in listed apps); uninstall com.brend0n.volumemixer.",
+    "test_method": "Enable an app (e.g. Music), set its slider to 30% in the VolumeMixer HUD; only that app's output drops.",
+    "known_issues": "Tracks only the last player instance per type; apps with multiple players or using AVAudioEngine/AudioUnit need the AudioUnit path (IOS-AUDIO-VOLMIXER-AUDIOUNIT-002).",
+    "alternatives": [
+      "IOS-AUDIO-VOLMIXER-AUDIOUNIT-002"
+    ],
+    "comparison": "Player-level scaling is cheap and safe; AudioUnit render-callback wrapping covers games/WebAudio but is fragile.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-VOLMIXER-AUDIOUNIT-002",
+    "name_ko": "AudioUnit 렌더 콜백 래핑으로 PCM 샘플 볼륨 조절 (런타임 트램펄린)",
+    "name_en": "Scale PCM samples by wrapping AudioUnit render callbacks (runtime trampoline)",
+    "category": "audio_media",
+    "subcategories": [
+      "dev_runtime"
+    ],
+    "keywords": [
+      "AudioUnitSetProperty",
+      "kAudioUnitProperty_SetRenderCallback",
+      "AURenderCallback",
+      "PCM 볼륨",
+      "render callback hook",
+      "trampoline",
+      "mmap",
+      "mach_vm_protect",
+      "웹 오디오 볼륨",
+      "게임 볼륨"
+    ],
+    "summary": "%hookf AudioUnitSetProperty records, per AudioUnit, the app's render callback (kAudioUnitProperty_SetRenderCallback, input/global scope) and stream format (kAudioUnitProperty_StreamFormat: linear PCM flags/bits). Once both are known it builds a per-callback trampoline: a code template is copied to an mmap'ed page, the original callback and a templated my_inputProc<short|float|uint8_t> are patched in as literals and the page is made RX with mach_vm_protect; then it re-sets the render callback to the trampoline. my_inputProc reads the original from x16, calls it, then multiplies every sample by auCurScale with clamping. Optional for WebKit WebContent (WebAudio).",
+    "call_flow": "AudioUnitSetProperty(SetRenderCallback|StreamFormat) (hook) -> VMHookInfo per unit -> make_trampoline(my_inputProc<T>, origProc) -> %orig(SetRenderCallback, trampoline) ; render -> trampoline -> my_inputProc<T> -> orig -> volume_adjust(samples, auCurScale)",
+    "project": "brendonjkding/VolumeMixer",
+    "commit": "dd8a2de08ed6af01d37109db95ebb7d503fc0827",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "52-217",
+        "role": "trampoline + AudioUnitSetProperty hook"
+      },
+      {
+        "path": "VMHookAudioUnit.hpp",
+        "lines": "1-40",
+        "role": "templated sample scaling + orig recovery"
+      }
+    ],
+    "classes": [
+      "AudioUnit (C API: AURenderCallbackStruct)"
+    ],
+    "methods": [
+      "AudioUnitSetProperty() [C function hook]"
+    ],
+    "functions": [
+      "AudioUnitSetProperty",
+      "mmap",
+      "mach_vm_protect",
+      "memmem"
+    ],
+    "frameworks": [
+      "AudioToolbox",
+      "AudioUnit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "user apps (enabled list)",
+      "com.apple.WebKit.WebContent (optional)"
+    ],
+    "prefs": "NSUserDefaults suite com.apple.UIKit (shared, readable by all apps) keys for enabled apps, per-app scales, web toggle; notify com.brend0n.volumemixer/loadPref.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:7.0 (not meaningful); uses AudioQueueStartWithFlags (dlsym fallback to AudioQueueStart), FBProcessManager, AXPassthroughWindow. No explicit version gates; tested range unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist",
+      "MRYIPC (vendored)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy with notice. MRYIPC is vendored (check its own license).",
+    "reuse_value": 3,
+    "disable_method": "Remove app from the enabled list in prefs (hooks only %init in listed apps); uninstall com.brend0n.volumemixer.",
+    "test_method": "Enable a game using RemoteIO AudioUnit; adjust its slider and verify loudness changes.",
+    "known_issues": "Creating executable pages at runtime requires the jailbreak's codesigning/JIT allowance (works under substrate/ElleKit environments but may fail with strict CS); only handles interleaved PCM of 8/16-bit int or float; caches trampolines forever.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-AUDIO-VOLMIXER-HUDIPC-003",
+    "name_ko": "SpringBoard 볼륨 믹서 HUD 창 + 앱 간 IPC (MRYIPC) + CC 모듈",
+    "name_en": "SpringBoard mixer HUD window + app IPC (MRYIPC) + CC module",
+    "category": "audio_media",
+    "subcategories": [
+      "controlcenter",
+      "hardware_buttons"
+    ],
+    "keywords": [
+      "볼륨 믹서 HUD",
+      "mixer overlay window",
+      "MRYIPCCenter",
+      "callExternalVoidMethod",
+      "SBVolumeControl increaseVolume",
+      "AXPassthroughWindow windowLevel",
+      "FBProcessManager processForPID",
+      "CC module open HUD",
+      "IPC between apps"
+    ],
+    "summary": "Each enabled app, on first audio use, registers with SpringBoard through MRYIPC (center com.brend0n.volumemixer/register, args bundleID+pid) and starts its own MRYIPC server named com.brend0n.volumemixer/<bundle>~<pid>/setVolume. SpringBoard hosts VMHUDWindow (level above AXPassthroughWindow) with a collection view of registered apps; liveness is checked with kill(pid,0) and FBProcessManager taskState. Sliders call the app's setVolume: IPC. The HUD opens via SBVolumeControl -increaseVolume/-decreaseVolume (optional, class chosen with %init(SB, VolumeControlClass=SBVolumeControl ?: VolumeControl)), Activator listeners or a CCUIToggleModule (ccvolumemixer) that toggles the window and dismisses CC via SBControlCenterController.",
+    "call_flow": "app registerApp() -> MRYIPC register:{bundleID,pid} -> SB VMHUDRootViewController -register: ; volume button -> SBVolumeControl -increaseVolume (hook) -> hudWindow showWindow ; slider -> MRYIPC .../setVolume -> app setScale()",
+    "project": "brendonjkding/VolumeMixer",
+    "commit": "dd8a2de08ed6af01d37109db95ebb7d503fc0827",
+    "files": [
+      {
+        "path": "TweakSB.xm",
+        "lines": "1-77",
+        "role": "SpringBoard side"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "408-438",
+        "role": "app-side IPC server/registration"
+      },
+      {
+        "path": "VMHUDRootViewController.m",
+        "lines": "110-220",
+        "role": "app list, liveness, IPC register"
+      },
+      {
+        "path": "ccvolumemixer/CCVolumeMixer.m",
+        "lines": "1-27",
+        "role": "CC toggle module"
+      }
+    ],
+    "classes": [
+      "SBVolumeControl",
+      "VolumeControl",
+      "SpringBoard",
+      "AXPassthroughWindow",
+      "FBProcessManager",
+      "SBControlCenterController",
+      "CCUIToggleModule"
+    ],
+    "methods": [
+      "-increaseVolume",
+      "-decreaseVolume",
+      "-applicationDidFinishLaunching:",
+      "-processForPID:",
+      "-dismissAnimated:completion:",
+      "-setSelected:"
+    ],
+    "functions": [
+      "kill",
+      "notify_register_dispatch"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.springboard",
+      "user apps"
+    ],
+    "prefs": "NSUserDefaults suite com.apple.UIKit (shared, readable by all apps) keys for enabled apps, per-app scales, web toggle; notify com.brend0n.volumemixer/loadPref.",
+    "ios_versions": {
+      "min": null,
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:latest:7.0 (not meaningful); uses AudioQueueStartWithFlags (dlsym fallback to AudioQueueStart), FBProcessManager, AXPassthroughWindow. No explicit version gates; tested range unknown."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.altlist",
+      "MRYIPC (vendored)"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: copy with notice. MRYIPC is vendored (check its own license).",
+    "reuse_value": 4,
+    "disable_method": "Remove app from the enabled list in prefs (hooks only %init in listed apps); uninstall com.brend0n.volumemixer.",
+    "test_method": "Add the VolumeMixer CC module, tap it: HUD lists running enabled apps with sliders.",
+    "known_issues": "IPC relies on MRYIPC (MRYIPC uses distributed notifications/XPC internally); dead pids pruned lazily.",
+    "alternatives": [],
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

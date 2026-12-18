@@ -1,0 +1,126 @@
+{
+  "id": "forcequitOS/Lightshield",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "Lightshield",
+    "summary": "Lightweight Lockdown Mode for WebKit (MIT)",
+    "summary_ko": "WebKit 경량 잠금 모드(MIT, iOS 15+).",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "categories": [
+      "privacy_security_ux",
+      "safari"
+    ],
+    "notes": "Defensive WebKit feature disabling.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/forcequitOS/Lightshield",
+      "owner": "forcequitOS",
+      "description": "A lightweight Lockdown Mode alternative for jailbroken iOS.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 67,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-04-04T04:27:46Z",
+      "created_at": "2026-04-04T04:20:35Z",
+      "default_branch": "main",
+      "size_kb": 82,
+      "topics": [
+        "ios",
+        "jailbreak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "59d8295854178d1d7969335793198f9935589cdd",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 54
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "cc.forcequit.lightshield"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "com.opa334.libsandy",
+        "firmware",
+        "preferenceloader",
+        "sandy"
+      ],
+      "target_bundles": [
+        "---",
+        "com.apple.SafariViewService",
+        "com.apple.WebKit",
+        "com.apple.WebKit.WebContent",
+        "com.apple.mobilesafari"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreFoundation"
+    ],
+    "hooked_classes": [
+      "_WKProcessPoolConfiguration"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "safari",
+      "theming",
+      "settings_app",
+      "files_packages",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "theming": 1,
+      "safari": 2,
+      "settings_app": 1,
+      "files_packages": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,9 @@
+Package: __BUNDLE_ID__
+Name: __NAME__
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Description: __NAME__ - SwiftUI app (devlib template swiftui-app)
+Maintainer: __AUTHOR__
+Author: __AUTHOR__
+Section: Utilities
+Depends: firmware (>= 15.0)

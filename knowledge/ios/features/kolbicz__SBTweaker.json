@@ -1,0 +1,2089 @@
+[
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "springboard"
+    ],
+    "alternatives": [
+      "IOS-FOLDERS-BOLDERS-GRID-001",
+      "IOS-FOLDERS-SPRINGLICIOUS-GRID-002"
+    ],
+    "comparison": "Grid sizes: Bolders (GPL, iOS 14+) scopes folder rows/cols to the folder layout and fixes capacity; SBTweaker (MIT, iOS 15+) scopes Home Screen/dock grids by icon location; Springlicious (MIT, iOS 13-14) hooks SBIconListGridLayoutConfiguration numberOfPortraitRows/Columns unscoped, which also changes non-folder grids - least robust.",
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-HOMESCREEN-SBTWEAKER-GRID-001",
+    "name_ko": "홈 화면 아이콘 행/열 개수 변경 (레이아웃 구성 getter 후킹)",
+    "name_en": "Custom Home Screen rows/columns via SBIconListGridLayoutConfiguration getters",
+    "category": "homescreen",
+    "keywords": [
+      "home screen grid",
+      "rows columns",
+      "홈 화면 격자",
+      "아이콘 행 열",
+      "아이콘 배열 변경",
+      "5열",
+      "SBIconListGridLayoutConfiguration",
+      "numberOfPortraitColumns",
+      "numberOfPortraitRows",
+      "iconColumnsForCurrentOrientation",
+      "listLayoutProvider",
+      "SBIconLocationRoot"
+    ],
+    "summary": "Hooks the getters of SBIconListGridLayoutConfiguration (numberOfPortraitRows/Columns) and returns the configured count only for the configuration object that the SBHIconManager's listLayoutProvider returns for SBIconLocationRoot (identity tracked in weak NSHashTables, copies follow via -copyWithZone:). Identifying by object identity instead of guessing by stock geometry avoids touching App Library pods and folders. SBIconListView -iconRowsForCurrentOrientation/-iconColumnsForCurrentOrientation/-…ForSpacingCalculation are also overridden for views whose iconLocation is SBIconLocationRoot or SBIconLocationRootWithWidgets (iOS 15 widget pages). -[SBHIconManager listLayoutProvider] registers identities and writes the values into the config at first query, so the very first layout pass after respring already uses them.",
+    "call_flow": "SBHIconManager -listLayoutProvider (hook) -> layoutForIconLocation:@\"SBIconLocationRoot\" -> layoutConfiguration -> sbc_patch_root_config (setNumberOfPortraitColumns:/Rows:) ; any layout pass -> SBIconListGridLayoutConfiguration -numberOfPortraitRows (hook) -> sbc_config_kind == ROOT -> clamp(hsRows,1,10) ; SBIconListView -iconRowsForCurrentOrientation (hook) -> iconLocation check -> pref value",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "821-1077",
+        "role": "prefs cache, config identity tracking, layout-configuration getter/setter hooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1080-1140",
+        "role": "SBIconListView dimension hooks for root/widget pages"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1726-1831",
+        "role": "launch-time instant apply in -listLayoutProvider"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "583-600",
+        "role": "patch_homescreen_grid (live apply, disables autofit)"
+      }
+    ],
+    "classes": [
+      "SBIconListGridLayoutConfiguration",
+      "SBIconListView",
+      "SBHIconManager"
+    ],
+    "methods": [
+      "-numberOfPortraitRows",
+      "-numberOfPortraitColumns",
+      "-setNumberOfPortraitColumns:",
+      "-setNumberOfPortraitRows:",
+      "-copyWithZone:",
+      "-iconRowsForCurrentOrientation",
+      "-iconColumnsForCurrentOrientation",
+      "-iconRowsForSpacingCalculation",
+      "-iconsInRowForSpacingCalculation",
+      "-layoutSubviews",
+      "-listLayoutProvider",
+      "-layoutForIconLocation:",
+      "-setAutomaticallyAdjustsLayoutMetricsToFit:"
+    ],
+    "version_differences": "iOS 15 uses SBIconLocationRootWithWidgets for widget pages (handled). iOS 17+ also needs the list-model grid hook (IOS-HOMESCREEN-SBTWEAKER-GRIDMODEL-002); switching the grid off on 17+ needs a respring (Tweak.x 3592-3597).",
+    "reuse_value": 5,
+    "test_method": "Enable Home Screen grid 5x7, Apply; check icons reflow without respring on iOS 15/16; on 17+ respring. Verify App Library and folders keep stock 3x3/pod layout.",
+    "known_issues": "iOS 17+: pages are created at launch with the custom grid; turning it off requires respring. Large grids with large icon scale can overlap (insets are constrained, Tweak.x 704-725)."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "MSHookMessageEx",
+      "method_getReturnType",
+      "method_getArgumentType"
+    ],
+    "subcategories": [
+      "widgets"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "17.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Gated by sbc_os_major() >= 17 (Tweak.x 1283-1285, 1704-1706)."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-HOMESCREEN-SBTWEAKER-GRIDMODEL-002",
+    "name_ko": "iOS 17/18 홈 화면 페이지 모델 격자 크기 변경 (용량/위젯 배치 일치)",
+    "name_en": "iOS 17/18 root list model grid size (page capacity) via listGridSizeForFolderClass:",
+    "category": "homescreen",
+    "keywords": [
+      "iOS 17 grid",
+      "iOS 18 home screen rows",
+      "홈 화면 페이지 용량",
+      "아이콘 격자 모델",
+      "listGridSizeForFolderClass",
+      "listWithNonDefaultSizedIconsGridSizeForFolderClass",
+      "SBHIconModel",
+      "SBRootFolder",
+      "SBHIconGridSize"
+    ],
+    "summary": "On iOS 17+ each Home Screen page's SBIconListModel keeps the grid it was created with (stock 4x6), so view-only hooks show extra rows but capacity/free placement still count 24 cells. SBTweaker hooks -[SBHIconManager listGridSizeForFolderClass:], -listWithNonDefaultSizedIconsGridSizeForFolderClass: and -[SBHIconModel listGridSizeForFolderClass:] and returns the custom grid when folderClass is a subclass of SBRootFolder, so pages are built with the right grid at launch (respring needed). Hooks are installed with MSHookMessageEx only after verifying the method's return encoding contains `=SS}` (two unsigned shorts) and the argument is a Class.",
+    "call_flow": "%ctor -> sbc_install_home_layout_hooks (major>=17) -> sbc_hook_grid_getter (type-encoding check) -> MSHookMessageEx ; SpringBoard builds root folder pages -> listGridSizeForFolderClass:(SBRootFolder) -> sbc_root_list_grid -> {hsCols, hsRows}",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1256-1347",
+        "role": "rationale, OS-version helpers, root grid replacement, checked hook installer"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1704-1724",
+        "role": "installation per iOS version"
+      }
+    ],
+    "classes": [
+      "SBHIconManager",
+      "SBHIconModel",
+      "SBRootFolder"
+    ],
+    "methods": [
+      "-listGridSizeForFolderClass:",
+      "-listWithNonDefaultSizedIconsGridSizeForFolderClass:"
+    ],
+    "reuse_value": 5,
+    "test_method": "iOS 17/18: set 5x7, respring, drag icons into rows 7 and column 5; page must accept 35 items; widgets can move into extra rows.",
+    "known_issues": "Needs respring to take effect or be reverted; existing saved icon state with more items than stock capacity relies on this hook being present at load."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "MSHookMessageEx",
+      "class_getInstanceMethod"
+    ],
+    "subcategories": [
+      "ipados"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-HOMESCREEN-SBTWEAKER-LANDSCAPE-003",
+    "name_ko": "가로 모드 홈 화면 행/열·여백·아이콘 크기 (런타임 조건부 후킹)",
+    "name_en": "Landscape Home Screen grid/insets/icon size via conditional MSHookMessageEx",
+    "category": "homescreen",
+    "keywords": [
+      "landscape home screen",
+      "iPad home grid",
+      "가로 모드 홈 화면",
+      "아이패드 아이콘 배열",
+      "numberOfLandscapeRows",
+      "numberOfLandscapeColumns",
+      "landscapeLayoutInsets",
+      "landscapeIconImageInfo",
+      "MSHookMessageEx"
+    ],
+    "summary": "Landscape accessors on SBIconListGridLayoutConfiguration differ between iOS releases/devices, so instead of %hook (which would call a missing %orig) SBTweaker installs replacements with MSHookMessageEx only when class_getInstanceMethod finds numberOfLandscapeRows / numberOfLandscapeColumns / landscapeLayoutInsets / landscapeIconImageInfo. Replacements add the landscape extras, clamp insets so the grid still fits (constrained_grid_insets) and scale icon geometry, only for the identified root configuration.",
+    "call_flow": "%ctor -> sbc_install_landscape_hooks -> class_getInstanceMethod? -> MSHookMessageEx(SBIconListGridLayoutConfiguration, numberOfLandscapeRows, sbc_landscape_rows) ; layout -> sbc_landscape_rows -> sbc_config_kind==ROOT -> hsRowsLandscape",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1142-1234",
+        "role": "landscape replacements and conditional installer"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "704-725",
+        "role": "constrained_grid_insets"
+      }
+    ],
+    "classes": [
+      "SBIconListGridLayoutConfiguration"
+    ],
+    "methods": [
+      "-numberOfLandscapeRows",
+      "-numberOfLandscapeColumns",
+      "-landscapeLayoutInsets",
+      "-landscapeIconImageInfo"
+    ],
+    "reuse_value": 4,
+    "test_method": "iPad: enable landscape grid 7x4, rotate; verify only rotating Home Screens change.",
+    "known_issues": "Only affects devices whose Home Screen rotates (iPad / Plus models with rotation)."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "MSHookMessageEx",
+      "method_getTypeEncoding"
+    ],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-WIDGETS-HSWIDGETS-GRIDRESERVE-001",
+      "IOS-WIDGETS-RWB-RBSHAPE-001"
+    ],
+    "comparison": "Widgets: HSWidgets (MIT) adds widgets to the Home Screen on iOS 10-13 by reserving icon grid cells (pre-native widgets); on iOS 17+ SBTweaker lets native widgets sit on any row/column of custom grids; RemoveWidgetBackground (MIT, 15-17) restyles native widgets inside chronod. Different layers - not mutually exclusive.",
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "17.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Installed only when major >= 17; direct placement only on 18+ (Tweak.x 1704-1717). Encodings checked: v32@0:8@16@24, B48@0:8@16Q24@32@40."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-WIDGETS-SBTWEAKER-ANYROW-004",
+    "name_ko": "사용자 지정 격자에서 위젯을 아무 행/열에 배치 (iOS 17/18)",
+    "name_en": "Widgets on any row/column of a custom grid (icon layout behavior + direct placement)",
+    "category": "widgets",
+    "keywords": [
+      "widget placement",
+      "widget any row",
+      "위젯 배치",
+      "위젯 자유 배치",
+      "홈 화면 위젯 위치",
+      "listsIconLayoutBehaviorForFolderClass",
+      "iconLayoutBehavior",
+      "prioritizesDirectIconPlacement",
+      "SBIconDragManager",
+      "allowedOnAnyRow"
+    ],
+    "summary": "On iPhone SpringBoardHome keeps widgets on 2x2 blocks; with a custom column count that leaves gaps. SBTweaker ORs the allowedOnAnyRow|allowedOnAnyColumn bits (0x3) into -[SBHIconModel listsIconLayoutBehaviorForFolderClass:], -[SBFolder listsIconLayoutBehavior] and -[SBIconListModel iconLayoutBehavior] for root lists. On iOS 18 it also makes -[SBIconDragManager prioritizesDirectIconPlacement] return YES only while a non-default-size (widget) drag is over a root page (thread-local flag set around -updatePlaceholderPositionForDropSession:inIconListView: and -movePlaceholderForDraggedIcons:…), so the widget is centred on the finger like on iPad. All hooks are type-encoding checked before MSHookMessageEx.",
+    "call_flow": "drag widget -> SBIconDragManager -updatePlaceholderPositionForDropSession:inIconListView: (hook sets sbc_direct_placement if widget on SBIconLocationRoot*) -> -prioritizesDirectIconPlacement (hook returns YES) -> placement ; layout -> SBIconListModel -iconLayoutBehavior (hook |= 0x3)",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1349-1519",
+        "role": "layout-behavior hooks and iOS 18 direct placement hooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1704-1724",
+        "role": "install per iOS version"
+      }
+    ],
+    "classes": [
+      "SBHIconModel",
+      "SBFolder",
+      "SBIconListModel",
+      "SBIconDragManager",
+      "SBRootFolder"
+    ],
+    "methods": [
+      "-listsIconLayoutBehaviorForFolderClass:",
+      "-listsIconLayoutBehavior",
+      "-iconLayoutBehavior",
+      "-prioritizesDirectIconPlacement",
+      "-updatePlaceholderPositionForDropSession:inIconListView:",
+      "-movePlaceholderForDraggedIcons:toGridCellIndex:inListView:forDragWithIdentifier:",
+      "-iconDragContextForDragWithIdentifier:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Custom 5-column grid, drag a 2x2 widget to column 2/odd row; it must stay where dropped and remain after respring.",
+    "known_issues": "Relies on private bit values (0x3) of icon layout behavior; iOS renumbering would silently change semantics."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "MSHookMessageEx"
+    ],
+    "subcategories": [
+      "widgets"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "17.0",
+      "max": "17.99",
+      "evidence": "source_analysis",
+      "notes": "Installed only when 17 <= major < 18 (Tweak.x 1714-1717); iOS 18 has native free placement."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-HOMESCREEN-SBTWEAKER-FREEPLACE17-005",
+    "name_ko": "iOS 17 자유 아이콘 배치 (iOS 18식 빈칸 허용 스냅)",
+    "name_en": "iOS 17 free icon placement (enable hidden snap-to-grid)",
+    "category": "homescreen",
+    "keywords": [
+      "free icon placement",
+      "icon gaps",
+      "아이콘 자유 배치",
+      "빈칸 배치",
+      "iOS 18 스타일 홈 화면",
+      "snap to grid",
+      "isSnapToGridAllowed",
+      "canSnapToGridInIconLocation",
+      "fixedIconLocationBehavior",
+      "insertIcon:atGridPath:options:",
+      "relocateFixedIconsInGridRange"
+    ],
+    "summary": "iOS 17 SpringBoardHome already contains iOS 18's snap-to-grid, disabled on iPhone. SBTweaker enables it for root lists: forces SBIconDragManager -isSnapToGridAllowed / -canSnapToGridInIconLocation: (SBIconLocationRoot*) and SBIconDragContext -isSnapToGridAllowed to YES; maps fixed icon location behavior 0->1 (iPhone) and 3->2 (iPad) on SBHIconModel/SBFolder/SBIconListModel; adds placeholder options 0x6 in SBIconListViewPlaceholderAssertion -options; ORs 0x302 into -[SBFolder insertIcon:atGridPath:options:] while -predictable_performIconDrop:… runs on a root page; and skips -relocateFixedIconsInGridRange:gridCellInfoOptions: when the range doesn't fit the grid (avoids a SpringBoardHome assertion).",
+    "call_flow": "drop icon on root page -> SBIconDragManager -predictable_performIconDrop:… (hook sets sbc_snap_drop) -> SBFolder -insertIcon:atGridPath:options: (options |= 0x302) -> icon stays at cell ; layout -> SBIconListModel -fixedIconLocationBehavior (0->1)",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1521-1702",
+        "role": "all iOS 17 snap-to-grid hooks and checked installation"
+      }
+    ],
+    "classes": [
+      "SBIconDragManager",
+      "SBIconDragContext",
+      "SBHIconModel",
+      "SBFolder",
+      "SBIconListModel",
+      "SBIconListViewPlaceholderAssertion"
+    ],
+    "methods": [
+      "-isSnapToGridAllowed",
+      "-canSnapToGridInIconLocation:",
+      "-listsFixedIconLocationBehaviorForFolderClass:",
+      "-listsFixedIconLocationBehavior",
+      "-fixedIconLocationBehavior",
+      "-options",
+      "-predictable_performIconDrop:identifier:draggedIconIdentifiers:inIconListView:",
+      "-insertIcon:atGridPath:options:",
+      "-relocateFixedIconsInGridRange:gridCellInfoOptions:"
+    ],
+    "reuse_value": 4,
+    "test_method": "iOS 17 iPhone: enable Free Icon Placement, respring, drop an app icon into an empty cell leaving gaps; verify it persists after respring.",
+    "known_issues": "Private enum values (1/2/3, 0x6, 0x302) are iOS 17 specific; iOS 18 renumbered them (comment Tweak.x 1521-1527)."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "dock"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-HOMESCREEN-SBTWEAKER-SPACING-006",
+    "name_ko": "홈 화면/독 아이콘 여백(인셋) 조절",
+    "name_en": "Home Screen and dock layout insets (spacing) via portraitLayoutInsets",
+    "category": "homescreen",
+    "keywords": [
+      "icon spacing",
+      "home screen insets",
+      "아이콘 간격",
+      "홈 화면 여백",
+      "독 여백",
+      "portraitLayoutInsets",
+      "setPortraitLayoutInsets",
+      "SBIconListGridLayoutConfiguration",
+      "dock spacing"
+    ],
+    "summary": "Adds user extras (top/left/bottom/right for Home, left/right for Dock) to the configuration's native portraitLayoutInsets instead of fixed bases, clamps each edge to >= 0 and shrinks excess so at least a 36pt*scale cell remains per row/column (constrained_grid_insets). Applied both in the -portraitLayoutInsets getter hook (identity-checked ROOT/DOCK config) and by writing -setPortraitLayoutInsets: on apply/first provider query.",
+    "call_flow": "layout -> SBIconListGridLayoutConfiguration -portraitLayoutInsets (hook) -> sbc_base_insets(native) + homeEx* -> sbc_nonnegative_insets -> constrained_grid_insets(cols, rows, scale)",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "602-664",
+        "role": "inset math and apply"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "704-725",
+        "role": "constrained_grid_insets"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1026-1046",
+        "role": "getter hook"
+      }
+    ],
+    "classes": [
+      "SBIconListGridLayoutConfiguration"
+    ],
+    "methods": [
+      "-portraitLayoutInsets",
+      "-setPortraitLayoutInsets:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Set Extra Top +60 and Left -20; icons shift live; set back to 0 -> stock layout.",
+    "known_issues": "Negative extras limited to native inset (cannot push grid off-screen)."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "dock"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-HOMESCREEN-SBTWEAKER-ICONSCALE-007",
+    "name_ko": "홈 화면/독 아이콘 크기 배율 조절 (iconImageInfo)",
+    "name_en": "Home/Dock icon size scaling via SBIconImageInfo",
+    "category": "homescreen",
+    "keywords": [
+      "icon size",
+      "icon scale",
+      "아이콘 크기",
+      "아이콘 확대 축소",
+      "독 아이콘 크기",
+      "iconImageInfo",
+      "SBIconImageInfo",
+      "setIconImageInfo",
+      "continuousCornerRadius",
+      "_updateAfterManualIconImageInfoChangeInvalidatingLayout"
+    ],
+    "summary": "Hooks -[SBIconListGridLayoutConfiguration iconImageInfo] and returns the native SBIconImageInfo {size, scale, continuousCornerRadius} multiplied (size and corner radius) by homeScale/dockScale for the identified root/dock config. The native value is stored as an associated object on first read, replaced when SpringBoard itself calls -setIconImageInfo:, and copied to config copies, so repeated passes are idempotent (no compounding). Live refresh pushes the info into existing SBIconView instances whose icon is SBApplicationIcon only (widgets/folders assert on forced size).",
+    "call_flow": "layout -> SBIconListGridLayoutConfiguration -iconImageInfo (hook) -> native*scale ; apply -> refresh_list_view_icons -> SBIconView -setIconImageInfo: -> -_updateAfterManualIconImageInfoChangeInvalidatingLayout:YES",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "666-784",
+        "role": "native info storage, scaling, icon view refresh"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1048-1076",
+        "role": "getter/setter hooks"
+      }
+    ],
+    "classes": [
+      "SBIconListGridLayoutConfiguration",
+      "SBIconView",
+      "SBApplicationIcon"
+    ],
+    "methods": [
+      "-iconImageInfo",
+      "-setIconImageInfo:",
+      "-_updateAfterManualIconImageInfoChangeInvalidatingLayout:"
+    ],
+    "reuse_value": 5,
+    "test_method": "Set Home scale 0.8, Dock 1.1; apply; verify app icons resize live and widgets unaffected; disable -> native size restored.",
+    "known_issues": "Only SBApplicationIcon views are refreshed live; folder icons update at next layout."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-DOCK-DOCKCTRL-MAXITEMS-004",
+      "IOS-DOCK-INFINIDOCK16-CAPACITY-002",
+      "IOS-DOCK-INFINIDOCK16-SCROLL-001"
+    ],
+    "comparison": "Dock capacity: SBTweaker (iOS 15+, MIT) changes grid columns + model capacity together and applies without respring - most robust for 1-8 fixed icons on modern iOS. DockController (iOS 11+, GPL) only raises list-model maxIconCount (5 on iPhone, up to 20 iPad), relying on stock layout. Infinidock16 (iOS 15-16 only, BSD-2) raises capacity to 100 and adds a UIScrollView inside SBDockIconListView - only option for >8 icons but version-gated to 15-16 and heavier (frame correction hooks).",
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-DOCK-SBTWEAKER-DOCKCOUNT-008",
+    "name_ko": "독 아이콘 개수 변경 (1~8개, 리스프링 없이)",
+    "name_en": "Dock icon count 1-8 (grid size + capacity) without respring",
+    "category": "dock",
+    "keywords": [
+      "dock icons",
+      "5 icon dock",
+      "독 아이콘 개수",
+      "독 5개",
+      "독 아이콘 늘리기",
+      "maxIconCountForDock",
+      "SBDockIconListModel",
+      "gridSize",
+      "SBDockIconListView",
+      "numberOfPortraitColumns"
+    ],
+    "summary": "Raises dock capacity by (a) returning dockIcons from -[SBIconController maxIconCountForDock], (b) widening -[SBDockIconListModel gridSize].columns, (c) returning dockIcons from -numberOfPortraitColumns of the dock layout configuration (identified via SBIconLocationDock, with a boot-time 1-row/4-column fallback so icon-state validation at load doesn't evict the 5th icon), and (d) writing the values into the live dock model/config and disabling autofit, patched on -[SBDockIconListView didMoveToWindow]. Native values are recorded and restored when switched off.",
+    "call_flow": "SpringBoard load icon state -> SBIconController -maxIconCountForDock (hook) ; SBDockIconListModel -gridSize (hook columns>=dockIcons) ; SBDockIconListView -didMoveToWindow -> sbc_patch_dock_config -> setNumberOfPortraitColumns: ; apply -> patch_dock -> setGridSize: + setNeedsLayout",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "553-581",
+        "role": "patch/restore dock"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "998-1024",
+        "role": "columns getter with dock fallback"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1236-1254",
+        "role": "SBDockIconListModel gridSize hooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1779-1845",
+        "role": "dock config patch on didMoveToWindow"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1996-2006",
+        "role": "maxIconCountForDock"
+      }
+    ],
+    "classes": [
+      "SBIconController",
+      "SBDockIconListModel",
+      "SBDockIconListView",
+      "SBIconListGridLayoutConfiguration"
+    ],
+    "methods": [
+      "-maxIconCountForDock",
+      "-gridSize",
+      "-setGridSize:",
+      "-didMoveToWindow",
+      "-numberOfPortraitColumns",
+      "-setAutomaticallyAdjustsLayoutMetricsToFit:"
+    ],
+    "reuse_value": 5,
+    "test_method": "Set dock icons 6, Apply; drag 2 more apps into dock; respring and confirm the 6 icons persist.",
+    "known_issues": "If identity lookup fails before the provider is up, the 1-row/4-col fallback assumes stock dock geometry."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "objc_setAssociatedObject",
+      "CFNotificationCenterAddObserver"
+    ],
+    "subcategories": [
+      "tweak_prefs"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-HOMESCREEN-SBTWEAKER-NATIVERESTORE-009",
+    "name_ko": "설정 끄면 리스프링 없이 원래 레이아웃 값 복원 (원본 값 기록 패턴)",
+    "name_en": "Record native layout values and restore them live when a feature is switched off",
+    "category": "homescreen",
+    "keywords": [
+      "live apply",
+      "no respring",
+      "리스프링 없이 적용",
+      "원래 값 복원",
+      "설정 즉시 반영",
+      "objc_setAssociatedObject",
+      "native value",
+      "relayout",
+      "layoutIconListsWithAnimationType:forceRelayout:"
+    ],
+    "summary": "Generic pattern: before the tweak first writes columns/rows/insets/gridSize/autofit into a SpringBoard object, the native value is read (with getter hooks bypassed via sbc_reading_native) and stored in an associated NSMutableDictionary; SpringBoard's own setter calls update it (sbc_note_native) and -copyWithZone: copies it. sbc_apply() writes native values back for every feature that is off and forces SBHIconManager relayout (setNeedsRelayout:/relayout/layoutIconListsWithAnimationType:forceRelayout:).",
+    "call_flow": "cz.kolbi.sbtweaker/apply -> sbc_apply_notification (+0.3s) -> sbc_apply -> patch_* or restore_* (sbc_restore_native) -> force_manager_relayout",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "416-530",
+        "role": "native value recording/restoring helpers"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "3582-3715",
+        "role": "sbc_apply + restore functions + notification handler"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "234-241",
+        "role": "force_manager_relayout"
+      }
+    ],
+    "classes": [
+      "SBIconListGridLayoutConfiguration",
+      "SBDockIconListModel",
+      "SBIconListView",
+      "SBHIconManager"
+    ],
+    "methods": [
+      "-setNeedsRelayout:",
+      "-relayout",
+      "-layoutIconListsWithAnimationType:forceRelayout:"
+    ],
+    "reuse_value": 5,
+    "test_method": "Toggle any layout feature off; stock layout must return without respring (except iOS 17+ grid).",
+    "known_issues": "iOS 17+ root grid intentionally not restored live (models built at launch)."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "object_setIvar",
+      "class_getInstanceVariable"
+    ],
+    "subcategories": [
+      "dock"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-APPLIBCTRL-DISABLE-001"
+    ],
+    "comparison": "Hide/disable App Library: AppLibraryController (iOS 14.0-15.0, GPL) returns NO from SBIconController isAppLibraryAllowed/Supported and controls the last-page overscroll; SBTweaker (iOS 15+, MIT) is the maintained choice for iOS 15-18+. Prefer SBTweaker on 15+, AppLibraryController's selectors as reference for 14.x.",
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-HOMESCREEN-SBTWEAKER-HIDEAPPLIB-010",
+    "name_ko": "앱 보관함(App Library) 숨기기",
+    "name_en": "Hide App Library page (and iPad dock button)",
+    "category": "homescreen",
+    "keywords": [
+      "hide app library",
+      "disable app library",
+      "앱 보관함 숨기기",
+      "앱 보관함 제거",
+      "앱 라이브러리 끄기",
+      "trailingCustomViewControllers",
+      "trailingCustomViewController",
+      "_trailingCustomPageCount",
+      "isAppLibrarySupported",
+      "SBFloatingDockDefaults appLibraryEnabled"
+    ],
+    "summary": "The App Library is the root folder's trailing custom page. SBTweaker returns @[] / nil from -[SBRootFolderController trailingCustomViewControllers] (iOS 17.4+/18 plural) and -trailingCustomViewController (15-17.3 singular), the same on SBRootFolderView plus -_trailingCustomPageCount = 0, returns NO from -[SBIconController isAppLibrarySupported]/-isAppLibraryAllowed and -[SBFloatingDockDefaults appLibraryEnabled] (iPad dock button). On root view -didMoveToWindow it also clears the _trailingCustomViewControllers/_trailingCustomViewController ivars via object_setIvar for state captured before hooks.",
+    "call_flow": "SBRootFolderView -didMoveToWindow (MSHookMessageEx) -> sbc_poke_trailing (object_setIvar) ; page layout -> SBRootFolderController -trailingCustomViewControllers (hook) -> @[] -> no trailing page",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1847-1892",
+        "role": "controller hooks + rationale"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1963-2034",
+        "role": "view hooks, SBIconController/SBFloatingDockDefaults hooks, ivar poke"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "2156-2180",
+        "role": "didMoveToWindow hook installing poke"
+      }
+    ],
+    "classes": [
+      "SBRootFolderController",
+      "SBRootFolderView",
+      "SBIconController",
+      "SBFloatingDockDefaults"
+    ],
+    "methods": [
+      "-trailingCustomViewControllers",
+      "-trailingCustomViewController",
+      "-trailingCustomView",
+      "-_trailingCustomPageCount",
+      "-isAppLibrarySupported",
+      "-isAppLibraryAllowed",
+      "-appLibraryEnabled",
+      "-didMoveToWindow"
+    ],
+    "version_differences": "iOS 15-17.3 singular trailingCustomViewController; 17.4+/18 plural trailingCustomViewControllers (comment Tweak.x 1877-1882).",
+    "reuse_value": 5,
+    "test_method": "Enable Hide App Library; swipe past last page: no App Library; iPad floating dock has no library button.",
+    "known_issues": "Search/App Library spotlight-like features that depend on library controller may be unavailable."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-NEONBOARD-PAGEDOTS-006",
+      "IOS-HOMESCREEN-SEARCHDOTS-PILL-001",
+      "IOS-HOMESCREEN-SEARCHDOTS-TAP-002",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003"
+    ],
+    "comparison": "Page dots: SBTweaker offsets dots/Search pill via transform (iOS 15+, MIT); NeonBoard swaps dot images (theme, <=14); SearchDots (GPL) rebuilds SBIconListPageControl into a Search pill with tap actions on 15.0-15.7 (native on 16+); Springlicious only hides dots (setHidden YES).",
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-HOMESCREEN-SBTWEAKER-PAGEDOTS-011",
+    "name_ko": "페이지 점/검색 알약 위치 이동",
+    "name_en": "Offset page dots / Search pill with a view transform",
+    "category": "homescreen",
+    "keywords": [
+      "page dots position",
+      "search pill",
+      "페이지 점 위치",
+      "페이지 인디케이터 이동",
+      "검색 버튼 위치",
+      "scrollAccessoryView",
+      "pageControl",
+      "SBRootFolderView",
+      "CGAffineTransformTranslate"
+    ],
+    "summary": "After -[SBRootFolderView layoutSubviews]/-_layoutSubviews, moves the root scrollAccessoryView (iOS 18: Search pill + dots container) or, if absent, pageControl by applying a translation transform on top of the stock transform. Using transform rather than center survives SpringBoard re-centering on page changes and keeps hit-testing aligned; last applied transform/offset are remembered via associated objects to detect SpringBoard replacing the transform.",
+    "call_flow": "SBRootFolderView -layoutSubviews (hook) -> %orig -> sbc_apply_root_indicator_offset -> scrollAccessoryView ?: pageControl -> sbc_set_indicator_offset -> view.transform = base + (x,y)",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1894-1961",
+        "role": "offset logic"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1963-1985",
+        "role": "layout hooks"
+      }
+    ],
+    "classes": [
+      "SBRootFolderView"
+    ],
+    "methods": [
+      "-layoutSubviews",
+      "-_layoutSubviews",
+      "-scrollAccessoryView",
+      "-pageControl"
+    ],
+    "reuse_value": 4,
+    "test_method": "Set page indicator Y -40; dots/search pill move up and remain tappable after paging.",
+    "known_issues": "Portrait/landscape determined by bounds aspect."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen",
+      "lockscreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "SpringBoard",
+      "CoverSheet",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-GESTURES-SBTWEAKER-DT2LOCK-012",
+    "name_ko": "홈 화면/잠금 화면 두 번 탭하여 화면 잠금",
+    "name_en": "Double-tap to lock on Home Screen and Lock Screen",
+    "category": "gestures",
+    "keywords": [
+      "double tap to lock",
+      "doubletap sleep",
+      "두 번 탭 잠금",
+      "더블탭 화면 끄기",
+      "_simulateLockButtonPress",
+      "UITapGestureRecognizer",
+      "CSCoverSheetViewController",
+      "SBRootFolderView"
+    ],
+    "summary": "Adds a 2-tap UITapGestureRecognizer targeting [SpringBoard sharedApplication] with action -_simulateLockButtonPress to SBRootFolderView (on didMoveToWindow) and to CSCoverSheetViewController's root view (viewDidLoad, with isKindOfClass guard against Logos superclass hooking). Delegates reject touches on icons, dock, folders, UIControls and any visible view whose class name contains Passcode/NumberPad/Keypad; recognizers stay installed and delegates return NO while the switch is off so toggling is live.",
+    "call_flow": "double tap empty area -> SBTHomeDoubleTapDelegate -gestureRecognizer:shouldReceiveTouch: (filters) -> -gestureRecognizerShouldBegin: -> SpringBoard -_simulateLockButtonPress",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "2036-2202",
+        "role": "recognizer factory, delegates, home/lock install hooks"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBRootFolderView",
+      "CSCoverSheetViewController",
+      "SBIconView",
+      "SBDockIconListView"
+    ],
+    "methods": [
+      "-_simulateLockButtonPress",
+      "-didMoveToWindow",
+      "-viewDidLoad",
+      "-gestureRecognizer:shouldReceiveTouch:",
+      "-gestureRecognizerShouldBegin:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Enable dtlHomeScreen; double tap wallpaper area -> screen locks; double tap icon -> no lock.",
+    "known_issues": "Class-name substring filtering for passcode UI is heuristic."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "_SetUIAnimationDragCoefficient",
+      "dlsym",
+      "dlopen",
+      "__builtin_ptrauth_strip",
+      "MSHookMessageEx"
+    ],
+    "subcategories": [
+      "springboard"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-SBTWEAKER-FASTTRANS-015",
+      "IOS-ANIMATIONS-SPEEDSTER-APPLAUNCH-001",
+      "IOS-ANIMATIONS-SPEEDSTER-INAPP-003",
+      "IOS-ANIMATIONS-NOSLOWANIM-FACTOR-001",
+      "IOS-FOLDERS-SPEEDSTER-FOLDERANIM-002"
+    ],
+    "comparison": "Animation speed: SBTweaker uses the global UIAnimationDragCoefficient (iOS 17+ decoder, MIT) - one knob for everything, most robust on modern iOS. Speedster (iOS 13+, GPL) tunes individual spring settings (SBFFluidBehaviorSettings response/damping, SBFAnimationSettings mass, CASpringAnimation in apps) - finer control but setter hooks are global and need respring. NoSlowAnimations (MIT) uses SB(F)AnimationFactorySettings slowDownFactor which only exists on iOS 7-9.",
+    "frameworks": [
+      "UIKitCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "17.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Decoder handles iOS 17 float store and iOS 18+/26 gated double (comments Tweak.x 2208-2212, 2306-2318); iOS 15/16 layout not explicitly handled (unknown)."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-ANIMATIONS-SBTWEAKER-DRAGCOEF-013",
+    "name_ko": "시스템 애니메이션 속도 조절 (UIAnimationDragCoefficient 전역 변수 직접 기록)",
+    "name_en": "System-wide animation speed via UIAnimationDragCoefficient global (ARM64 disassembly)",
+    "category": "animations",
+    "keywords": [
+      "animation speed",
+      "faster animations",
+      "애니메이션 속도",
+      "애니메이션 빠르게",
+      "UIAnimationDragCoefficient",
+      "_SetUIAnimationDragCoefficient",
+      "UIKitCore",
+      "ADRP",
+      "slow animations"
+    ],
+    "summary": "Resolves _SetUIAnimationDragCoefficient in UIKitCore with dlsym, strips PAC, follows a leading B, then decodes up to 80 ARM64 instructions (ADRP/ADD/LDR/STR St|Dt) to find the global that stores the coefficient (float on iOS 17; on 18+/26 a double guarded by a revision/once pair). It writes the configured value directly (and stock 1.0 when switched off). Because a non-1.0 coefficient desynchronizes the add-widget flow, the stock value is restored when -addWidgetSheetViewController:didSelectWidgetIconView: fires on SBRootFolderController/SBHPadAddSheetViewController and re-applied after 3 s (polled every 250 ms, max 60 s).",
+    "call_flow": "sbc_apply -> sbc_apply_drag_coefficient -> override_drag_coefficient -> find_drag (dlsym + instruction decode, once) -> *(float|double*)(g+valOff)=v ; add widget -> sbc_root_add_widget -> sbc_suspend_drag_coefficient -> timer -> sbc_end_drag_suspension",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "2204-2343",
+        "role": "global locator + writer"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "2345-2435",
+        "role": "widget-flow suspension hooks"
+      }
+    ],
+    "classes": [
+      "SBRootFolderController",
+      "SBHPadAddSheetViewController"
+    ],
+    "methods": [
+      "-addWidgetSheetViewController:didSelectWidgetIconView:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Set Drag Coefficient 0.5 -> all SpringBoard animations ~2x faster; 1.0 -> stock. Check log [SBT:DRAG] find_drag result.",
+    "known_issues": "Instruction-pattern scanning is fragile across iOS builds; a wrong match writes to an unrelated global. Only affects the SpringBoard process."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "lockscreen"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-SPEEDSTER-WAKE-004",
+      "IOS-ANIMATIONS-SPEEDSTER-EXTRAS-005"
+    ],
+    "comparison": "Wake/sleep and unlock fly-in: SBTweaker (MIT, iOS 15+) is direction-aware for backlight fade; Speedster (GPL, iOS 13+) returns one value for SBFWakeAnimationSettings backlightFadeDuration and also offers speedMultiplierForWake; both disable CSCoverSheetTransitionSettings iconsFlyIn.",
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardFoundation",
+      "CoverSheet"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-ANIMATIONS-SBTWEAKER-WAKE-014",
+    "name_ko": "화면 켜짐/꺼짐 애니메이션 및 잠금해제 아이콘 날아오기 제거",
+    "name_en": "Disable wake/sleep backlight fade and unlock icon fly-in",
+    "category": "animations",
+    "keywords": [
+      "wake animation",
+      "screen off fade",
+      "화면 켜짐 애니메이션",
+      "화면 꺼짐 페이드",
+      "잠금 해제 아이콘 애니메이션",
+      "backlightFadeDuration",
+      "speedMultiplierForWake",
+      "SBFWakeAnimationSettings",
+      "SBScreenWakeAnimationController",
+      "setIconsFlyIn"
+    ],
+    "summary": "Wake is gated by both the backlight fade duration and the speed multiplier; sleep only by the fade. SBTweaker tracks wake vs sleep in a flag set by -[SBScreenWakeAnimationController _animationSettingsForBacklightChangeSource:isWake:] (and +backlightFadeDurationForSource:isWake: where it exists), returns 0 from -backlightFadeDuration (controller and SBFWakeAnimationSettings) for the disabled direction, and 1000 from -speedMultiplierForWake/-speedMultiplierForLiftToWake. Icon fly-in after unlock is disabled by forcing NO into -[CSCoverSheetTransitionSettings setIconsFlyIn:]. Approach adapted from Speedster (getter hooks instead of ivar pokes).",
+    "call_flow": "wake -> SBScreenWakeAnimationController -_animationSettingsForBacklightChangeSource:isWake: (flag) -> SBFWakeAnimationSettings -backlightFadeDuration (0) + -speedMultiplierForWake (1000) ; unlock -> CSCoverSheetTransitionSettings -setIconsFlyIn:(NO)",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "2437-2520",
+        "role": "wake/sleep hooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "2722-2728",
+        "role": "icon fly-in"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "3833-3836",
+        "role": "conditional WakeExact init"
+      }
+    ],
+    "classes": [
+      "SBScreenWakeAnimationController",
+      "SBFWakeAnimationSettings",
+      "CSCoverSheetTransitionSettings"
+    ],
+    "methods": [
+      "+backlightFadeDurationForSource:isWake:",
+      "-_animationSettingsForBacklightChangeSource:isWake:",
+      "-backlightFadeDuration",
+      "-speedMultiplierForWake",
+      "-speedMultiplierForLiftToWake",
+      "-setIconsFlyIn:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Enable noWakeAnim: pressing side button shows lock screen instantly; noSleepFade: screen cuts off without fade.",
+    "known_issues": "Comment notes lock screen clock may stay hidden in some wake paths (README 1.4.0 notes); locking from an app bypasses +backlightFadeDurationForSource:isWake:."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "method_setImplementation",
+      "imp_implementationWithBlock",
+      "class_copyMethodList"
+    ],
+    "subcategories": [
+      "app_tweaks_social"
+    ],
+    "alternatives": [
+      "IOS-ANIMATIONS-SBTWEAKER-DRAGCOEF-013",
+      "IOS-ANIMATIONS-SPEEDSTER-APPLAUNCH-001",
+      "IOS-ANIMATIONS-SPEEDSTER-INAPP-003",
+      "IOS-ANIMATIONS-NOSLOWANIM-FACTOR-001",
+      "IOS-FOLDERS-SPEEDSTER-FOLDERANIM-002"
+    ],
+    "comparison": "Animation speed: SBTweaker uses the global UIAnimationDragCoefficient (iOS 17+ decoder, MIT) - one knob for everything, most robust on modern iOS. Speedster (iOS 13+, GPL) tunes individual spring settings (SBFFluidBehaviorSettings response/damping, SBFAnimationSettings mass, CASpringAnimation in apps) - finer control but setter hooks are global and need respring. NoSlowAnimations (MIT) uses SB(F)AnimationFactorySettings slowDownFactor which only exists on iOS 7-9.",
+    "frameworks": [
+      "UIKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "all UIKit apps (bundle filter com.apple.UIKit)",
+      "com.apple.springboard"
+    ],
+    "prefs": "Read in apps from the 64-bit Darwin notify state cz.kolbi.sbtweaker/appState published by SpringBoard (bits 3/4 + duration ms), see IOS-TWEAKPREFS-SBTWEAKER-APPSTATE-019.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-ANIMATIONS-SBTWEAKER-FASTTRANS-015",
+    "name_ko": "앱 내 화면 전환/시트 애니메이션 가속 (CALayer addAnimation 클램프)",
+    "name_en": "Fast in-app page transitions and sheets by clamping Core Animation durations",
+    "category": "animations",
+    "keywords": [
+      "fast page transition",
+      "no slide",
+      "화면 전환 빠르게",
+      "푸시 애니메이션 제거",
+      "시트 애니메이션 가속",
+      "CALayer addAnimation:forKey:",
+      "_UINavigationParallaxTransition",
+      "transitionDuration",
+      "presentViewController",
+      "imp_implementationWithBlock"
+    ],
+    "summary": "Instead of forcing animated:NO (breaks apps), push/pop/present/dismiss still run animated but a 'clamp window' is opened: from UINavigationController push/pop (until transitionCoordinator completion or d+1 s), from _UINavigationParallaxTransition / app-provided animators (hooked at runtime via the navigation delegate's animationController… return, method_setImplementation with block capturing exact orig IMP), and from UIViewController present/dismiss (completion-wrapped, 3 s max). While open, -[CALayer addAnimation:forKey:] copies each finite CABasic/Keyframe/Group animation and sets speed so it fits the target duration, zeroing beginTime/timeOffset. Interactive (swipe-back) transitions are never touched.",
+    "call_flow": "pushViewController:animated: (hook) -> ns_clampNavTransition -> ns_startClamp(d) ; UIKit adds animations -> CALayer -addAnimation:forKey: (hook) -> [anim copy] -> ns_clampAnimation (speed = duration/target) -> %orig ; transition completion -> ns_endClamp",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "2938-3015",
+        "role": "duration from app state, clamp math"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "3040-3082",
+        "role": "CALayer hook (copy-before-mutate)"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "3084-3319",
+        "role": "clamp windows, nav/animator/present hooks"
+      }
+    ],
+    "classes": [
+      "CALayer",
+      "UINavigationController",
+      "_UINavigationParallaxTransition",
+      "UIViewController",
+      "CAAnimation"
+    ],
+    "methods": [
+      "-addAnimation:forKey:",
+      "-pushViewController:animated:",
+      "-popViewControllerAnimated:",
+      "-setDelegate:",
+      "-transitionDuration:",
+      "-animateTransition:",
+      "-interruptibleAnimatorForTransition:",
+      "-presentViewController:animated:completion:",
+      "-dismissViewControllerAnimated:completion:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Enable Fast Page Transitions 0.05 s; open Settings rows / Messages chats: push is near-instant; swipe-back still interactive.",
+    "known_issues": "Runs in every app: copy-before-mutate added in 1.3.10 because mutating animations from animationForKey: threw exceptions (README). Excluded Apps list disables it per app."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "method_setImplementation",
+      "imp_implementationWithBlock"
+    ],
+    "subcategories": [
+      "animations"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps",
+      "com.apple.springboard"
+    ],
+    "prefs": "App state bit 5 + duration ms in bits 48-63 of cz.kolbi.sbtweaker/appState.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-KEYBOARD-SBTWEAKER-FASTKB-016",
+    "name_ko": "키보드 표시/숨김 애니메이션 가속",
+    "name_en": "Fast keyboard show/hide animation",
+    "category": "keyboard",
+    "keywords": [
+      "fast keyboard",
+      "keyboard animation",
+      "키보드 애니메이션 빠르게",
+      "키보드 올라오는 속도",
+      "UIInputViewAnimationStyle",
+      "launchAnimation:afterStarted:completion:forHost:fromCurrentPosition:",
+      "moveFromPlacement:toPlacement:starting:completion:",
+      "UIInputWindowController",
+      "UITrackingElementWindowController"
+    ],
+    "summary": "Caps -[UIInputViewAnimationStyle duration] (also the duration reported in keyboard notifications so app-driven input bars follow) and opens the shared CALayer clamp window when keyboard animations start: block-based method_setImplementation on -launchAnimation:afterStarted:completion:forHost:fromCurrentPosition: of UIInputViewAnimationStyle/_UIViewControllerKeyboardAnimationStyle/_UIKeyboardAnimatorAnimationStyle and -moveFromPlacement:toPlacement:starting:completion: of UIInputWindowController (<=18) / UITrackingElementWindowController (later), only where the class defines the method itself. Window closes on UIKeyboardDid* notifications or after 1 s.",
+    "call_flow": "keyboard show -> UIInputWindowController -moveFromPlacement:… (swizzled) -> sbt_keyboard_begin -> ns_startClamp ; CALayer -addAnimation:forKey: -> clamp ; UIKeyboardDidShowNotification -> sbt_keyboard_end",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "3321-3439",
+        "role": "keyboard hooks and notification window"
+      }
+    ],
+    "classes": [
+      "UIInputViewAnimationStyle",
+      "_UIViewControllerKeyboardAnimationStyle",
+      "_UIKeyboardAnimatorAnimationStyle",
+      "UIInputWindowController",
+      "UITrackingElementWindowController"
+    ],
+    "methods": [
+      "-duration",
+      "-launchAnimation:afterStarted:completion:forHost:fromCurrentPosition:",
+      "-moveFromPlacement:toPlacement:starting:completion:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Enable Fast Keyboard 0.01; tap a text field in Messages: keyboard and input bar appear instantly; interactive scroll-dismiss still tracks finger.",
+    "known_issues": "Class names differ per iOS; unsupported classes are skipped silently."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "keyboard"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "UIKit",
+      "QuartzCore"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps",
+      "com.apple.springboard"
+    ],
+    "prefs": "App state bit 0 of cz.kolbi.sbtweaker/appState.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-ANIMATIONS-SBTWEAKER-FASTCOPY-017",
+    "name_ko": "복사/붙여넣기 메뉴 즉시 표시 (Fast Copy)",
+    "name_en": "Instant copy/paste edit menu (Fast Copy)",
+    "category": "animations",
+    "keywords": [
+      "fast copy",
+      "copy paste menu",
+      "복사 메뉴 빠르게",
+      "붙여넣기 메뉴 지연 제거",
+      "showCalloutBarAfterDelay",
+      "UITextSelectionView",
+      "UICalloutBar",
+      "_UIEditMenuContainerView",
+      "_UIEditMenuListView"
+    ],
+    "summary": "Passes 0 as the delay to -[UITextSelectionView showCalloutBarAfterDelay:] and, in the CALayer -addAnimation:forKey: hook, makes animations instant (0.01 s) when the layer's delegate chain (12 levels) contains UICalloutBar (iOS 15) or _UIEditMenuContainerView/_UIEditMenuListView (iOS 16+). This avoids hooking version-specific presentation methods.",
+    "call_flow": "text selection -> UITextSelectionView -showCalloutBarAfterDelay:(0) ; menu animation -> CALayer -addAnimation:forKey: -> sbt_layer_in_edit_menu -> clamp 0.01",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "2926-2936",
+        "role": "callout delay hook"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "3017-3082",
+        "role": "edit-menu layer detection + CALayer hook"
+      }
+    ],
+    "classes": [
+      "UITextSelectionView",
+      "CALayer",
+      "UICalloutBar",
+      "_UIEditMenuContainerView",
+      "_UIEditMenuListView"
+    ],
+    "methods": [
+      "-showCalloutBarAfterDelay:",
+      "-addAnimation:forKey:"
+    ],
+    "reuse_value": 3,
+    "test_method": "Long-press text in Notes: menu appears without delay or zoom animation.",
+    "known_issues": "UITextSelectionView path may not exist on newer iOS (hook simply never fires)."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "notify_register_dispatch",
+      "notify_get_state"
+    ],
+    "subcategories": [
+      "display",
+      "animations"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "all UIKit apps"
+    ],
+    "prefs": "App state bit 2 of cz.kolbi.sbtweaker/appState.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-THEMING-SBTWEAKER-PARALLAX-018",
+    "name_ko": "배경화면/아이콘 시차(패럴랙스) 효과 끄기 (동작 줄이기 없이)",
+    "name_en": "Disable parallax/motion effects without Reduce Motion",
+    "category": "theming",
+    "keywords": [
+      "disable parallax",
+      "wallpaper motion",
+      "패럴랙스 끄기",
+      "배경화면 움직임 끄기",
+      "시차 효과",
+      "_beginSuspendingMotionEffectsForReason:",
+      "_endSuspendingMotionEffectsForReason:",
+      "_recenterMotionEffects",
+      "UIMotionEffect"
+    ],
+    "summary": "Calls the private class methods +[UIView _recenterMotionEffects] (animated) and +[UIView _beginSuspendingMotionEffectsForReason:] with its own reason string (same mechanism UIKit uses for screen mirroring) in every process when the published app-state bit is set; +_endSuspendingMotionEffectsForReason: undoes it. Each process (SpringBoard, apps) has its own motion engine, so it runs at launch and on each state change.",
+    "call_flow": "SpringBoard publishes appState (bit 2) -> notify_register_dispatch handler in each process -> sbt_apply_parallax -> +[UIView _beginSuspendingMotionEffectsForReason:@\"cz.kolbi.sbtweaker.noParallax\"]",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "2790-2836",
+        "role": "parallax suspension + app state watch"
+      }
+    ],
+    "classes": [
+      "UIView"
+    ],
+    "methods": [
+      "+_beginSuspendingMotionEffectsForReason:",
+      "+_endSuspendingMotionEffectsForReason:",
+      "+_recenterMotionEffects"
+    ],
+    "reuse_value": 4,
+    "test_method": "Enable Disable Parallax; tilt device on Home Screen: wallpaper and icons stay still while Reduce Motion remains off.",
+    "known_issues": "Private UIView class methods; absent ones are checked with respondsToSelector."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "notify_register_check",
+      "notify_set_state",
+      "notify_get_state",
+      "notify_post",
+      "notify_register_dispatch",
+      "notify_cancel"
+    ],
+    "subcategories": [
+      "app_settings"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "libnotify",
+      "Foundation"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "com.apple.springboard",
+      "all UIKit apps"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-TWEAKPREFS-SBTWEAKER-APPSTATE-019",
+    "name_ko": "샌드박스 앱에 설정 전달 (notify 64비트 상태) 및 앱별 제외",
+    "name_en": "Publish settings to sandboxed apps via 64-bit Darwin notify state + per-app exclusion",
+    "category": "tweak_prefs",
+    "keywords": [
+      "sandboxed app preferences",
+      "notify_set_state",
+      "샌드박스 앱 설정 읽기",
+      "트윅 설정 전달",
+      "앱별 제외",
+      "notify_get_state",
+      "notify_register_check",
+      "Darwin notification state",
+      "excluded apps"
+    ],
+    "summary": "Sandboxed apps cannot read the tweak's CFPreferences domain, so SpringBoard packs all app-side switches and three 16-bit millisecond durations into one uint64 and sets it with notify_set_state on cz.kolbi.sbtweaker/appState (then notify_post). App processes read it with notify_register_check/notify_get_state at %ctor and on notify_register_dispatch. Excluded apps each get a separate notify name cz.kolbi.sbtweaker/excluded/<bundleID> with state 1 (SpringBoard keeps the tokens alive); an app excluded at launch installs no hooks at all, extensions follow their containing app.",
+    "call_flow": "Settings change -> cz.kolbi.sbtweaker/apply -> SpringBoard sbt_publish_app_state -> notify_set_state(token, bits) + notify_post ; app %ctor -> sbt_watch_excluded -> sbt_watch_app_state -> notify_get_state -> sbt_cached_app_state",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "2730-2924",
+        "role": "bit layout, readers, publisher, exclusion"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "3801-3866",
+        "role": "%ctor split SpringBoard vs app processes"
+      },
+      {
+        "path": "SBTweaker.plist",
+        "lines": "1-9",
+        "role": "bundle filter SpringBoard + UIKit"
+      }
+    ],
+    "classes": [
+      "NSBundle"
+    ],
+    "methods": [
+      "-bundleIdentifier"
+    ],
+    "reuse_value": 5,
+    "test_method": "Toggle Fast Copy in Settings, then in a running app check behaviour changes without relaunch; add the app to Excluded Apps -> features off immediately.",
+    "known_issues": "Only 64 bits available: list-like settings need per-name states."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "display"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-LOCKSCREEN-SBTWEAKER-IDLE-020",
+    "name_ko": "잠금 화면 자동 꺼짐 시간 연장",
+    "name_en": "Longer Lock Screen idle timeout via minimumLockscreenIdleTime",
+    "category": "lockscreen",
+    "keywords": [
+      "lock screen timeout",
+      "lockscreen dim",
+      "잠금 화면 꺼짐 시간",
+      "잠금 화면 유지 시간",
+      "minimumLockscreenIdleTime",
+      "SBIdleTimerGlobalStateMonitor",
+      "SBIdleTimerDescriptorFactory"
+    ],
+    "summary": "SpringBoard floors every lock-screen idle descriptor (via -[SBIdleTimerDescriptorFactory sanitizeDescriptorForLockscreenDefaults:]) with -[SBIdleTimerGlobalStateMonitor minimumLockscreenIdleTime]; returning the configured seconds raises the timeout for all lock-screen states (before/after Face ID, notifications, Siri) and is re-read on next lock. Auto-Lock still caps it.",
+    "call_flow": "lock screen shown -> descriptor sanitize -> SBIdleTimerGlobalStateMonitor -minimumLockscreenIdleTime (hook) -> lockScreenDuration",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "3441-3468",
+        "role": "rationale + hook"
+      }
+    ],
+    "classes": [
+      "SBIdleTimerGlobalStateMonitor"
+    ],
+    "methods": [
+      "-minimumLockscreenIdleTime"
+    ],
+    "reuse_value": 4,
+    "test_method": "Set 60 s; lock the device and wake it: lock screen stays lit 60 s (if Auto-Lock >= 1 min).",
+    "known_issues": "Cannot exceed Auto-Lock setting."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "SpringBoard",
+      "SpotlightUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.Spotlight"
+    ],
+    "prefs": "App state bit 1 (Spotlight process is sandboxed).",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-SIRISEARCH-SBTWEAKER-SPOTDISMISS-021",
+    "name_ko": "Spotlight 결과 실행 후 검색창 닫고 검색어 지우기",
+    "name_en": "Dismiss Spotlight and clear query after opening a result",
+    "category": "siri_search",
+    "keywords": [
+      "spotlight dismiss",
+      "clear search",
+      "스포트라이트 닫기",
+      "검색어 지우기",
+      "검색 후 홈 화면",
+      "_executeApplicationTransitionRequest:",
+      "SBHomeScreenReturnToSpotlightPolicy",
+      "SPUISearchViewController",
+      "clearQueryOnDismissal",
+      "checkClearTimer"
+    ],
+    "summary": "In SpringBoard, -[SBMainWorkspace _executeApplicationTransitionRequest:] synchronously dismisses Spotlight (SBHIconManager -dismissSpotlightAnimated:completionHandler:, fallbacks for older layouts) while the launching app covers the screen and retries on the next run-loop turn; -[SBHomeScreenReturnToSpotlightPolicy willReactivateSpotlight] returns NO. In the Spotlight UI process (com.apple.Spotlight), -[SPUISearchViewController clearQueryOnDismissal] returns YES and -checkClearTimer reports the 8-minute clear timer expired.",
+    "call_flow": "tap Spotlight result -> SBMainWorkspace -_executeApplicationTransitionRequest: (hook) -> sbt_dismiss_spotlight -> %orig ; Spotlight process -> SPUISearchViewController -checkClearTimer -> clearTimerExpired",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "3470-3580",
+        "role": "SpringBoard + Spotlight hooks"
+      }
+    ],
+    "classes": [
+      "SBMainWorkspace",
+      "SBHomeScreenReturnToSpotlightPolicy",
+      "SPUISearchViewController",
+      "SBHIconManager",
+      "SBIconController"
+    ],
+    "methods": [
+      "-_executeApplicationTransitionRequest:",
+      "-willReactivateSpotlight",
+      "-clearQueryOnDismissal",
+      "-checkClearTimer",
+      "-dismissSpotlightAnimated:completionHandler:",
+      "-isShowingSpotlightOrLeadingCustomView"
+    ],
+    "reuse_value": 3,
+    "test_method": "Search an app in Spotlight, open it, go home: Home Screen shown, swipe down again: empty field.",
+    "known_issues": "Method names vary by iOS version; missing ones are no-ops."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "jbroot",
+      "NSPropertyListSerialization"
+    ],
+    "subcategories": [
+      "backup_restore"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-ICONORDER-PRESERVE-001",
+      "IOS-HOMESCREEN-ICONSTATE-PRESERVE-001"
+    ],
+    "comparison": "Icon layout preservation: IconState (MIT, 21 lines) and IconOrder (AGPL, roothide-aware, toggle + Gridiculous fix) both shadow SBDefaultIconModelStore save/load and always return the shadow copy (can mask legit external changes). SBTweaker (MIT) instead offers explicit backup and guarded restore of IconState.plist - safer for users, while IconState is the minimal reusable pattern.",
+    "frameworks": [
+      "SpringBoardHome",
+      "Foundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-HOMESCREEN-SBTWEAKER-ICONBACKUP-022",
+    "name_ko": "홈 화면 아이콘 배치 자동 백업/복원 (재탈옥 후)",
+    "name_en": "Icon layout backup and guarded restore (IconState.plist)",
+    "category": "homescreen",
+    "keywords": [
+      "icon layout backup",
+      "restore icon layout",
+      "아이콘 배치 백업",
+      "아이콘 배열 복원",
+      "재탈옥 아이콘 초기화",
+      "IconState.plist",
+      "SBIconModelPropertyListFileStore",
+      "saveCurrentIconState:error:",
+      "importState:",
+      "noteIconStateChangedExternally",
+      "SBDefaultIconModelStore"
+    ],
+    "summary": "Hooks -[SBIconModelPropertyListFileStore saveCurrentIconState:error:] / -_save:url:error: to serialize every successful native save into a plist under /var/mobile/Library/Preferences (jbroot() on roothide) on a serial background queue. At launch, if a snapshot exists, saves are suppressed (guard) and 0.8 s after applicationDidFinishLaunching the snapshot is written to [SBDefaultIconModelStore currentIconStateURL], imported with -[SBIconModel importState:] and announced via -[SBIconController noteIconStateChangedExternally] unless it already equals the current state. Manual backup/restore is triggered by a Darwin notification accepted only with a fresh timestamp written to the prefs domain.",
+    "call_flow": "icon change -> SBIconModelPropertyListFileStore -saveCurrentIconState:error: (hook) -> sbt_write_icon_layout_snapshot ; SpringBoard -applicationDidFinishLaunching: (hook) -> +0.8s sbt_restore_icon_layout -> importState: -> noteIconStateChangedExternally",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "243-414",
+        "role": "paths, snapshot write, restore, store hooks"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "3717-3744",
+        "role": "launch-time restore with save guard"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "3778-3799",
+        "role": "manual backup/restore request handler"
+      }
+    ],
+    "classes": [
+      "SBIconModelPropertyListFileStore",
+      "SBDefaultIconModelStore",
+      "SBIconController",
+      "SBIconModel",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-saveCurrentIconState:error:",
+      "-_save:url:error:",
+      "-currentIconStateURL",
+      "-importState:",
+      "-noteIconStateChangedExternally",
+      "-applicationDidFinishLaunching:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Enable backup, rearrange icons, then reset Home Screen layout (or re-jailbreak): after respring the saved arrangement returns.",
+    "known_issues": "Restoring over a changed app set may drop missing apps; snapshot removed when the feature is switched off."
+  },
+  {
+    "project": "kolbicz/SBTweaker",
+    "commit": "48adf01d6a3a311e4ee7e22769cce68fe52645e4",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "CFNotificationCenterAddObserver",
+      "CFPreferencesCopyAppValue",
+      "CFPreferencesSetAppValue"
+    ],
+    "subcategories": [
+      "springboard"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "frameworks": [
+      "FrontBoardServices",
+      "Preferences"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.Preferences"
+    ],
+    "prefs": "CFPreferencesCopyMultiple on domain cz.kolbi.sbtweaker (cached on main thread, Tweak.x 836-861); Settings pane posts Darwin notification cz.kolbi.sbtweaker/apply -> sbc_apply(YES) re-reads and re-applies live (Tweak.x 3707-3715). Master switch `enabled` gates every feature.",
+    "ios_versions": {
+      "min": "15.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:15.6:15.0; README claims iOS/iPadOS 15+; code has runtime gates for 17 and 18 and comments for iOS 26. max unknown."
+    },
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": true
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT: copy/adapt with copyright notice. Code is defensive (respondsToSelector/type-encoding checks) and suitable as a base.",
+    "disable_method": "Settings > SBTweaker: turn off the feature switch or master `enabled` (applies live via cz.kolbi.sbtweaker/apply; native values are restored). Otherwise uninstall cz.kolbi.sbtweaker or boot ElleKit/Substrate safe mode.",
+    "id": "IOS-TWEAKPREFS-SBTWEAKER-RESPRING-023",
+    "name_ko": "설정 앱에서 안전한 리스프링 요청 (타임스탬프 검증)",
+    "name_en": "Authenticated respring relay from Settings pane (fresh timestamp + Darwin notification)",
+    "category": "tweak_prefs",
+    "keywords": [
+      "respring button",
+      "rootless respring",
+      "리스프링 버튼",
+      "설정에서 리스프링",
+      "exitAndRelaunch",
+      "FBSystemService",
+      "CFNotificationCenterPostNotification",
+      "Darwin notification"
+    ],
+    "summary": "The Preferences bundle cannot relaunch SpringBoard on rootless/roothide, so it writes respringRequest = now into the prefs domain (sandboxed apps cannot write it) and posts cz.kolbi.sbtweaker/respring. SpringBoard synchronizes prefs, consumes the key and calls -[FBSystemService exitAndRelaunch:YES] only if the timestamp is within 10 s, so random apps can't trigger a respring by posting the notification.",
+    "call_flow": "SBTRootListController -respring -> CFPreferencesSetAppValue(respringRequest) -> post cz.kolbi.sbtweaker/respring -> SpringBoard sbc_respring_notification -> timestamp check -> FBSystemService -exitAndRelaunch:YES",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "3746-3776",
+        "role": "SpringBoard relay"
+      },
+      {
+        "path": "sbtweakerprefs/SBTRootListController.m",
+        "lines": "60-75",
+        "role": "notification post helper"
+      },
+      {
+        "path": "sbtweakerprefs/SBTRootListController.m",
+        "lines": "140-150",
+        "role": "respring request"
+      }
+    ],
+    "classes": [
+      "FBSystemService"
+    ],
+    "methods": [
+      "-exitAndRelaunch:"
+    ],
+    "reuse_value": 4,
+    "test_method": "Tap Respring in the pane -> SpringBoard restarts; posting the notification from another process without the pref key does nothing.",
+    "known_issues": "Clock skew >10 s between write and handling rejects the request."
+  }
+]

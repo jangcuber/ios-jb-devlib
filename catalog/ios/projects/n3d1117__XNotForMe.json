@@ -1,0 +1,101 @@
+{
+  "id": "n3d1117/XNotForMe",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "XNotForMe",
+    "summary": "Force chronological Following timeline in X (no license)",
+    "summary_ko": "X(트위터) 추천 탭 제거, 팔로잉 타임라인 고정(라이선스 없음).",
+    "tier": "candidate",
+    "reuse_value": 2,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "No license -> reference only.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "NONE"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/n3d1117/XNotForMe",
+      "owner": "n3d1117",
+      "description": "iOS tweak to completely remove the \"For You\" tab and retain scroll position in X/Twitter",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 22,
+      "forks": 8,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-18T20:49:22Z",
+      "created_at": "2024-07-11T11:48:32Z",
+      "default_branch": "main",
+      "size_kb": 12,
+      "topics": [
+        "ios",
+        "logos",
+        "theos",
+        "tweak",
+        "twitter"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "1d5386e1843c169877a12728ac2580e19ade27fb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 259
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "NSUserDefaults",
+      "TFNScrollingSegmentedViewController",
+      "TFNTwitterAccount",
+      "THFHomeTimelineFilterStateProvider",
+      "THFURTHomeTimelineStream",
+      "TwitterHomeFeatures",
+      "_TtC32TwitterHomeFeatureImplementation35HomeTimelineContainerViewController"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 32,
+    "categories_auto": [
+      "app_tweaks_social",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "app_tweaks_social": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

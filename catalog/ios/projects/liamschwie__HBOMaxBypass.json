@@ -1,0 +1,130 @@
+{
+  "id": "liamschwie/HBOMaxBypass",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "summary": "Third-party streaming app tweak that skips its server-flagged forced-upgrade screen on older iOS.",
+    "summary_ko": "서드파티 스트리밍 앱의 강제 업데이트 화면 건너뛰기.",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "verification": "metadata_only",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": null,
+    "roothide": null,
+    "features": [],
+    "notes": "Triage only (README/control/LICENSE/file list). GPL-3.0; off-group, not analysed. Circumvents a vendor's version gate (not security/piracy per se) - keep reference-only, no records."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/liamschwie/HBOMaxBypass",
+      "owner": "liamschwie",
+      "description": "A jailbreak tweak that bypasses the forced upgrade in the HBO Max app on unsupported iOS versions.",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 5,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-30T19:30:22Z",
+      "created_at": "2026-03-27T15:15:10Z",
+      "default_branch": "main",
+      "size_kb": 149,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "jailbreak-tweak",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "bd5672feecce02f74773a71b0fa953c0e52158ce",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 63
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.liamschwie.hbomaxbypass"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.wbd.stream"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "NSURLSession",
+      "UIDevice"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 2,
+    "categories_auto": [
+      "homescreen",
+      "actions_automation",
+      "display",
+      "theming",
+      "system_utility",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "actions_automation": 1,
+      "display": 1,
+      "theming": 1,
+      "system_utility": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

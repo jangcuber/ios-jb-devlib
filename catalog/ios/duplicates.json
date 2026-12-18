@@ -1,0 +1,4113 @@
+{
+  "same_package_id": {
+    "com.cortex.carplayenable": [
+      "EthanArbuckle/carplay-cast",
+      "epeth0mus/carplay-netflix"
+    ],
+    "com.johndie.triggr": [
+      "Jond-ie/triggr",
+      "Jond-ie/triggr-beta"
+    ],
+    "com.iosspect.tool": [
+      "thecybersandeep/iosspect",
+      "vivjvh2668/iosspect"
+    ]
+  },
+  "same_repo_name": {
+    "docker": [
+      "0xCyberLiTech/Docker",
+      "codyd51/Docker",
+      "kirb/docker"
+    ],
+    "hidedots": [
+      "0xdbug/HideDots",
+      "ChristopherA8/hidedots"
+    ],
+    "3dappversionspoofer": [
+      "0xkuj/3DAppVersionSpoofer",
+      "roothide/3DAppVersionSpoofer"
+    ],
+    "dopamine": [
+      "15-minute-discourse/dopamine",
+      "Bunkerbewohner/dopamine",
+      "Cryptiiiic/Dopamine",
+      "Lessica/Dopamine",
+      "Oxymarun/dopamine",
+      "catppuccin/dopamine",
+      "dischargedbyai/dopamine",
+      "jehelk/dopamine",
+      "kolbicz/Dopamine",
+      "opa334/Dopamine",
+      "p0358/Dopamine",
+      "zyq5945/dopamine"
+    ],
+    "jailedspeedads": [
+      "34306/JailedSpeedAds",
+      "Smethan/JailedSpeedAds"
+    ],
+    "shimastyle": [
+      "34306/ShimaStyle",
+      "j4tech236/ShimaStyle"
+    ],
+    "facite": [
+      "3n3a-archive/facite",
+      "induwarapivindu-art/facite"
+    ],
+    "instaplus": [
+      "4nil5en/InstaPlus",
+      "eYushaa/InstaPlus"
+    ],
+    "dsh-purge": [
+      "555bbbAAA/dsh-purge",
+      "HandlerOne01/dsh-purge",
+      "HimLeoing/dsh-purge",
+      "dongliuwuzhong-arch/DSH-purge",
+      "kingcharleslzy-ai/dsh-purge",
+      "mmparko/dsh-purge",
+      "qiuqianyi66/dsh-purge"
+    ],
+    "batsign": [
+      "8yy/BatSign",
+      "AdGanamey/BatSign"
+    ],
+    "logos": [
+      "DesenvolvimentoDeBots/Logos",
+      "JanusGraph/logos",
+      "JetBrains/logos",
+      "MichaelCurrin/logos",
+      "Monitorr/Logos",
+      "Muirey03/logos",
+      "Yukiroshi/Logos",
+      "abranhe/logos",
+      "abrudz/logos",
+      "brendonjkding/logos",
+      "coolstar/logos",
+      "galtzo-floss/logos",
+      "gilbarbara/logos",
+      "log-z/logos",
+      "matifali/logos",
+      "mtzfactory/logos",
+      "portalform/logos",
+      "sbingner/logos",
+      "seanpm2001/Logos",
+      "theos/logos",
+      "voxpupuli/logos"
+    ],
+    "cosmos": [
+      "acquitelol/cosmos",
+      "solveforceapp/Cosmos"
+    ],
+    "enmity-plugins": [
+      "ConnorDoesDev/enmity-plugins",
+      "acquitelol/enmity-plugins"
+    ],
+    "flora": [
+      "EliasTekdin/Flora",
+      "acquitelol/flora"
+    ],
+    "zed-extensions": [
+      "Baw-Appie/zed-extensions",
+      "acquitelol/zed-extensions"
+    ],
+    "iswipe": [
+      "akemin-dayo/iSwipe",
+      "wyndwarrior/iSwipe"
+    ],
+    "localization": [
+      "akemin-dayo/Localization",
+      "ichitaso/Localization",
+      "rpetrich/Localization"
+    ],
+    "safestrat": [
+      "akemin-dayo/safestrat",
+      "coolstar/safestrat"
+    ],
+    "simject": [
+      "Lessica/simject",
+      "SparkDev97/simject",
+      "akemin-dayo/simject",
+      "uroboro/simject"
+    ],
+    "stackxi": [
+      "Muirey03/StackXI",
+      "akemin-dayo/StackXI"
+    ],
+    "orion": [
+      "Cl4r4-5/OriON",
+      "MTACS/Orion",
+      "OrionMinecraft/Orion",
+      "Wafelack/orion",
+      "alamminsalo/orion",
+      "carousell/Orion",
+      "ctjong/orion",
+      "kannkyo/orion",
+      "kmesh-net/orion",
+      "level3tjg/orion",
+      "orion-rs/orion",
+      "pluginsGLPI/orion",
+      "roothide/orion",
+      "sintel-dev/Orion",
+      "theos/orion"
+    ],
+    "redditundoscrollup": [
+      "aleksilassila/RedditUndoScrollUp",
+      "level3tjg/RedditUndoScrollUp"
+    ],
+    "pasteandgo2": [
+      "alexmodrono/PasteAndGo2",
+      "p0358/PasteAndGo2"
+    ],
+    "windows-optimizer": [
+      "Alexsncr/windows-optimizer",
+      "MaxnelOne/windows-optimizer",
+      "imagineSamurai/Windows-Optimizer"
+    ],
+    "iosrebook": [
+      "AloneMonkey/iOSREBook",
+      "ConfuseStaticLibraries/iOSREBook"
+    ],
+    "dynamicislandtweak": [
+      "alsomarcusj/DynamicIslandTweak",
+      "langshiyunyi/DynamicIslandTweak",
+      "zxyzxy952/DynamicIslandTweak"
+    ],
+    "showcase": [
+      "amineross/showcase",
+      "ashikase/ShowCase",
+      "ichitaso/ShowCase"
+    ],
+    "hapticvolume": [
+      "NelsonDane/HapticVolume",
+      "amirldn/hapticvolume"
+    ],
+    "repo": [
+      "CodeyMoore/repo",
+      "CreatureSurvive/repo",
+      "HaydarReiss31/repo",
+      "Jond-ie/repo",
+      "PlayDay-iOS/repo",
+      "RedenticDev/Repo",
+      "andersondb1/repo",
+      "canpng/repo",
+      "cj81499/repo",
+      "cooperpaixao/repo",
+      "cydiaa1/repo",
+      "dobabaophuc1706/repo",
+      "doguner1/repo",
+      "evaneliasyoung/repo",
+      "gebeto/repo",
+      "jbyou/repo",
+      "kolbicz/repo",
+      "miron302/repo",
+      "moyai89/repo",
+      "nullpixel/repo",
+      "okasi/repo",
+      "pixeljellyfish/repo",
+      "qnblackcat/repo",
+      "quocanle-group/repo",
+      "s-gdn/repo",
+      "supermamon/repo",
+      "tr3tol/repo",
+      "udevsharold/repo",
+      "videotoaster/repo",
+      "zephyranthess/repo"
+    ],
+    "peek-a-boo": [
+      "andrewwiik/Peek-a-Boo",
+      "ryannair05/Peek-a-Boo"
+    ],
+    "tweaks": [
+      "EricRabil/Tweaks",
+      "Kuuuuuuuu/Tweaks",
+      "NohamR/Tweaks",
+      "Tonyk7/Tweaks",
+      "andrewwiik/Tweaks",
+      "coleflowers/tweaks",
+      "conradev/Tweaks",
+      "cukingpro/tweaks",
+      "erikrole/tweaks",
+      "grp/tweaks",
+      "harrywantstodev/Tweaks",
+      "hekatos/tweaks",
+      "ichitaso/tweaks",
+      "mwkambrose/Tweaks",
+      "notion-enhancer/tweaks",
+      "ryannair05/Tweaks",
+      "soum91/tweaks",
+      "strayfade/tweaks",
+      "tevelee/Tweaks",
+      "waruhachi/Tweaks"
+    ],
+    "anemone-oss": [
+      "AnemoneTeam/Anemone-OSS",
+      "coolstar/Anemone-OSS"
+    ],
+    "ios": [
+      "ansjdnakjdnajkd/iOS",
+      "cloudcord-mod/ios",
+      "elihwyma/iOS"
+    ],
+    "flex": [
+      "AnthoPakPak/FLEX",
+      "Lessica/FLEX",
+      "PoomSmart/FLEX",
+      "elihwyma/FLEX",
+      "jacobcxdev/FLEX",
+      "opa334/FLEX"
+    ],
+    "fontawesome.swift": [
+      "AnthoPakPak/FontAwesome.swift",
+      "thatmarcel/FontAwesome.swift"
+    ],
+    "ios-runtime-headers": [
+      "AnthoPakPak/iOS-Runtime-Headers",
+      "CreatureSurvive/iOS-Runtime-Headers",
+      "SparkDev97/iOS-Runtime-Headers",
+      "aydenp/iOS-Runtime-Headers",
+      "leftyfl1p/iOS-Runtime-Headers",
+      "udevsharold/iOS-Runtime-Headers"
+    ],
+    "reflex": [
+      "AnthoPakPak/Reflex",
+      "leftyfl1p/reFLEX"
+    ],
+    "uyouplus": [
+      "AnthoPakPak/uYouPlus",
+      "MTACS/uYouPlus",
+      "julioverne/uYouPlus",
+      "qnblackcat/uYouPlus"
+    ],
+    "ytlite": [
+      "AnthoPakPak/YTLite",
+      "PoomSmart/YTLite",
+      "dayanch96/YTLite",
+      "ichitaso/YTLite",
+      "qnblackcat/YTLite"
+    ],
+    "revealloader": [
+      "ApexTweaks/RevealLoader",
+      "pookjw/RevealLoader"
+    ],
+    "neonboard": [
+      "ArtikusHG/NeonBoard",
+      "Lessica/NeonBoard"
+    ],
+    "backgrounder": [
+      "ashikase/Backgrounder",
+      "ichitaso/Backgrounder"
+    ],
+    "crashreporter": [
+      "SparkDev97/CrashReporter",
+      "ashikase/CrashReporter",
+      "julioverne/CrashReporter",
+      "rpetrich/CrashReporter"
+    ],
+    "lastapp": [
+      "ashikase/LastApp",
+      "ichitaso/LastApp"
+    ],
+    "atlas": [
+      "Atlas-OS/Atlas",
+      "ChristopherA8/Atlas"
+    ],
+    "libcolorpicker": [
+      "atomikpanda/libcolorpicker",
+      "brendonjkding/libcolorpicker",
+      "ichitaso/libcolorpicker"
+    ],
+    "isjailbroken": [
+      "avltree9798/isJailbroken",
+      "developerinsider/isJailBroken"
+    ],
+    "windows11": [
+      "awesome-windows11/windows11",
+      "vacpp/windows11"
+    ],
+    "vcam": [
+      "Tutsyroll35/VCam",
+      "awolfafterdark/Vcam",
+      "lxxsoufahk/VCam"
+    ],
+    "deviceinfo": [
+      "BandarHL/DeviceInfo",
+      "Lessica/DeviceInfo",
+      "MTACS/DeviceInfo"
+    ],
+    "dicoy": [
+      "W9720/DiCoy",
+      "bauzonkid/DiCoy",
+      "shenwang2/DiCoy"
+    ],
+    "axon": [
+      "Baw-Appie/Axon",
+      "MTACS/Axon",
+      "eliteguy1/Axon"
+    ],
+    "batterybuddy": [
+      "Baw-Appie/BatteryBuddy",
+      "kissalexandra/BatteryBuddy"
+    ],
+    "carplay-cast": [
+      "Baw-Appie/carplay-cast",
+      "EthanArbuckle/carplay-cast",
+      "leftyfl1p/carplay-cast"
+    ],
+    "content": [
+      "Baw-Appie/content",
+      "Lessica/content"
+    ],
+    "dobby": [
+      "Baw-Appie/Dobby",
+      "roothide/Dobby"
+    ],
+    "docs": [
+      "Baw-Appie/docs",
+      "Lrdsnow/docs",
+      "christmas-countdown/docs"
+    ],
+    "flyjb-x": [
+      "Baw-Appie/FlyJB-X",
+      "opa334/FlyJB-X"
+    ],
+    "fugu14": [
+      "Baw-Appie/Fugu14",
+      "coolstar/Fugu14",
+      "nahtedetihw/Fugu14"
+    ],
+    "goodges": [
+      "Baw-Appie/Goodges",
+      "NoisyFlake/Goodges"
+    ],
+    "hikari-llvm15": [
+      "Baw-Appie/Hikari-LLVM15",
+      "dayanch96/Hikari-LLVM15"
+    ],
+    "llvm-project": [
+      "Baw-Appie/llvm-project",
+      "Muirey03/llvm-project",
+      "coolstar/llvm-project",
+      "sbingner/llvm-project"
+    ],
+    "mryipc": [
+      "Baw-Appie/MRYIPC",
+      "Lessica/MRYIPC",
+      "MTACS/MRYIPC",
+      "Muirey03/MRYIPC"
+    ],
+    "perseus": [
+      "Baw-Appie/perseus",
+      "udevsharold/perseus"
+    ],
+    "pullover-pro": [
+      "Baw-Appie/PullOver-Pro",
+      "Lessica/PullOver-Pro",
+      "c1d3rdev/PullOver-Pro"
+    ],
+    "reveil": [
+      "Baw-Appie/Reveil",
+      "Lessica/Reveil"
+    ],
+    "shadow": [
+      "Baw-Appie/shadow",
+      "Lessica/shadow",
+      "jjolano/shadow"
+    ],
+    "slices": [
+      "Baw-Appie/Slices",
+      "MTACS/Slices",
+      "hetelek/Slices"
+    ],
+    "sneakyshot": [
+      "Baw-Appie/SneakyShot",
+      "Lessica/SneakyShot"
+    ],
+    "snowboardlocalisation": [
+      "Baw-Appie/SnowBoardLocalisation",
+      "SparkDev97/SnowBoardLocalisation"
+    ],
+    "squirreldisk": [
+      "Baw-Appie/squirreldisk",
+      "Randy420Marsh/squirreldisk"
+    ],
+    "swiftterm": [
+      "Baw-Appie/SwiftTerm",
+      "Lessica/SwiftTerm",
+      "hbang/SwiftTerm"
+    ],
+    "test": [
+      "Baw-Appie/test",
+      "NightwindDev/Test"
+    ],
+    "theos": [
+      "Baw-Appie/theos",
+      "DGh0st/theos",
+      "Lessica/theos",
+      "MaxOfIraq/theos",
+      "PoomSmart/theos",
+      "Qusic/theos",
+      "brendonjkding/theos",
+      "coolstar/theos",
+      "elihwyma/theos",
+      "heitorrosa/TheOS",
+      "ichitaso/theos",
+      "jacobcxdev/theos",
+      "kirb/theos",
+      "opa334/theos",
+      "roothide/theos",
+      "rpetrich/theos",
+      "sbingner/theos",
+      "theos/theos"
+    ],
+    "trollrecorder": [
+      "Baw-Appie/TrollRecorder",
+      "owngoal-dev/TrollRecorder"
+    ],
+    "trollstore": [
+      "Baw-Appie/TrollStore",
+      "opa334/TrollStore",
+      "skka3134/TrollStore",
+      "udevsharold/TrollStore"
+    ],
+    "typestatus": [
+      "Baw-Appie/TypeStatus",
+      "hbang/TypeStatus",
+      "ichitaso/TypeStatus"
+    ],
+    "vnodebypass": [
+      "Baw-Appie/vnodebypass",
+      "ichitaso/vnodebypass",
+      "level3tjg/vnodebypass",
+      "xiangfeidexiaohuo/vnodebypass"
+    ],
+    "volumemixer": [
+      "Baw-Appie/VolumeMixer",
+      "brendonjkding/VolumeMixer"
+    ],
+    "reprovision-reborn-again": [
+      "bb91z/ReProvision-Reborn-Again",
+      "qnblackcat/ReProvision-Reborn-Again"
+    ],
+    "fullsafari": [
+      "Bensge/FullSafari",
+      "NoisyFlake/FullSafari",
+      "PoomSmart/FullSafari"
+    ],
+    "dotfiles": [
+      "Cryptiiiic/dotfiles",
+      "TheRealKeto/dotfiles",
+      "berkiyo/dotfiles",
+      "jgillman/dotfiles",
+      "jpereira/dotfiles",
+      "kirb/dotfiles",
+      "rastasheep/dotfiles",
+      "rweichler/dotfiles",
+      "xyzprtk/dotfiles"
+    ],
+    "assets": [
+      "PeerMeHQ/assets",
+      "UbuntuBudgie/assets",
+      "berty/assets",
+      "freeCodeCamp/assets"
+    ],
+    "helloworldtweak": [
+      "blueberrywaffle/helloworldtweak",
+      "wwangmc/HelloWorldTweak"
+    ],
+    "icons": [
+      "borkempire/icons",
+      "dayanch96/icons",
+      "nvstly/icons"
+    ],
+    "ios13-simulatetouch": [
+      "borkleyspook/IOS13-SimulateTouch",
+      "xuan32546/IOS13-SimulateTouch"
+    ],
+    "anyunlock": [
+      "Bottomtocontinue/AnyUnlock",
+      "Copperrutrim/AnyUnlock",
+      "Limitkuinverter/anyunlock"
+    ],
+    "logo-api": [
+      "Brandfetch/Logo-API",
+      "logo-dev/logo-api",
+      "logo-kit/logo-api",
+      "logoapi/logo-api"
+    ],
+    "altlist": [
+      "Lessica/AltList",
+      "PoomSmart/AltList",
+      "brendonjkding/AltList",
+      "ichitaso/AltList",
+      "opa334/AltList",
+      "roothide/AltList"
+    ],
+    "applist": [
+      "Lessica/AppList",
+      "brendonjkding/AppList",
+      "ichitaso/AppList",
+      "rpetrich/AppList"
+    ],
+    "ccsupport": [
+      "Jond-ie/CCSupport",
+      "brendonjkding/CCSupport",
+      "ichitaso/CCSupport",
+      "opa334/CCSupport",
+      "roothide/CCSupport"
+    ],
+    "choicy": [
+      "Lessica/Choicy",
+      "brendonjkding/Choicy",
+      "opa334/Choicy",
+      "roothide/Choicy"
+    ],
+    "headers": [
+      "LacertosusRepo/headers",
+      "NoisyFlake/headers",
+      "PoomSmart/headers",
+      "brendonjkding/headers",
+      "roothide/headers",
+      "sbingner/headers"
+    ],
+    "kingfisher": [
+      "CreatureSurvive/Kingfisher",
+      "brendonjkding/Kingfisher"
+    ],
+    "konban": [
+      "brendonjkding/Konban",
+      "nicho1asdev/Konban"
+    ],
+    "lib": [
+      "brendonjkding/lib",
+      "elihwyma/lib",
+      "roothide/lib",
+      "sbingner/lib"
+    ],
+    "libcephei": [
+      "Muirey03/libcephei",
+      "PoomSmart/libcephei",
+      "brendonjkding/libcephei",
+      "hbang/libcephei",
+      "roothide/libcephei"
+    ],
+    "pongobrix": [
+      "TheRealKeto/PongoBRIX",
+      "brendonjkding/PongoBRIX"
+    ],
+    "preferenceloader-sim": [
+      "PoomSmart/preferenceloader-sim",
+      "brendonjkding/preferenceloader-sim"
+    ],
+    "swipeselection": [
+      "PoomSmart/SwipeSelection",
+      "brendonjkding/SwipeSelection",
+      "ichitaso/SwipeSelection",
+      "kirb/SwipeSelection",
+      "kylehowells/SwipeSelection"
+    ],
+    "templates": [
+      "brendonjkding/templates",
+      "theos/templates"
+    ],
+    "media": [
+      "MyEtherWallet/Media",
+      "buckaroo-it/Media",
+      "guess-js/media"
+    ],
+    "flexloader": [
+      "buginux/FLEXLoader",
+      "joshuaseltzer/FLEXLoader"
+    ],
+    "apt": [
+      "burc334/apt",
+      "itsnebulalol/apt",
+      "kirb/apt"
+    ],
+    "malware": [
+      "bxlcity/malware",
+      "mahmudz/malware"
+    ],
+    "notchification": [
+      "Lessica/Notchification",
+      "c1d3rdev/Notchification"
+    ],
+    "afc2d-arm64": [
+      "Cannathea/afc2d-arm64",
+      "PoomSmart/afc2d-arm64"
+    ],
+    "branding": [
+      "Cartizon/Branding",
+      "HearthSim/branding",
+      "fomantic/branding",
+      "herber-legacy-4-varld-1/branding",
+      "litestar-org/branding",
+      "minecrafthome/branding",
+      "qiekub/branding",
+      "server-state/branding"
+    ],
+    "design": [
+      "cbgaindia/design",
+      "kossiitkgp/design",
+      "osdc/design"
+    ],
+    "brand": [
+      "OceanApocalypse/brand",
+      "cdnjs/brand",
+      "chernivtsijs/brand",
+      "cumbucadev/brand",
+      "dahliaOS/brand",
+      "elementary-br/brand",
+      "elementary/brand",
+      "scanapi/brand",
+      "solvebeam/brand"
+    ],
+    "optimizer": [
+      "cementostrichsport/Optimizer",
+      "hellzerg/optimizer"
+    ],
+    "modernxi": [
+      "NepetaDev/ModernXI",
+      "chasewyrick/ModernXI",
+      "julioverne/ModernXI"
+    ],
+    "wechatbot": [
+      "Childcentered-reducing549/wechatbot",
+      "onezens/WeChatBot"
+    ],
+    "chatwall": [
+      "ChristopherA8/chatwall",
+      "ryannair05/chatwall"
+    ],
+    "olympus": [
+      "ChristopherA8/Olympus",
+      "coolstar/Olympus"
+    ],
+    "omarchy-tweaks": [
+      "Newstrife/omarchy-tweaks",
+      "cliqueprojeto/omarchy-tweaks"
+    ],
+    "artwork": [
+      "TarsCloud/ArtWork",
+      "cncf/artwork",
+      "lfai/artwork",
+      "webhintio/artwork",
+      "xwp/artwork"
+    ],
+    "theos-examples": [
+      "MTACS/Theos-Examples",
+      "codyd51/Theos-Examples"
+    ],
+    "lockwidgets": [
+      "MTACS/LockWidgets",
+      "conorthedev/LockWidgets"
+    ],
+    "playing": [
+      "conorthedev/Playing",
+      "nahtedetihw/Playing"
+    ],
+    "copypasta": [
+      "CreatureSurvive/Copypasta",
+      "NepetaDev/Copypasta",
+      "conradev/copypasta",
+      "opa334/Copypasta"
+    ],
+    "dolphin": [
+      "conradev/dolphin",
+      "coolstar/dolphin"
+    ],
+    "ffmpeg": [
+      "Randy420Marsh/FFmpeg",
+      "conradev/FFmpeg"
+    ],
+    "homebrew-core": [
+      "TheRealKeto/homebrew-core",
+      "conradev/homebrew-core"
+    ],
+    "jetsamctl": [
+      "PoomSmart/jetsamctl",
+      "conradev/jetsamctl"
+    ],
+    "linux": [
+      "Randy420Marsh/linux",
+      "conradev/linux",
+      "coolstar/linux"
+    ],
+    "nixpkgs": [
+      "TheRealKeto/nixpkgs",
+      "conradev/nixpkgs",
+      "itsnebulalol/nixpkgs"
+    ],
+    "open": [
+      "conradev/Open",
+      "ichitaso/Open"
+    ],
+    "palera1n": [
+      "Italogc/Palera1n",
+      "NoisyFlake/palera1n",
+      "conradev/palera1n",
+      "elihwyma/palera1n",
+      "palera1n/palera1n"
+    ],
+    "weeloader": [
+      "conradev/WeeLoader",
+      "ichitaso/WeeLoader",
+      "rpetrich/WeeLoader",
+      "uroboro/WeeLoader"
+    ],
+    "alcplugfix": [
+      "coolstar/ALCPlugFix",
+      "joshuaseltzer/ALCPlugFix"
+    ],
+    "async_awake-fun": [
+      "MTACS/async_awake-fun",
+      "coolstar/async_awake-fun"
+    ],
+    "browserchooser": [
+      "coolstar/BrowserChooser",
+      "ichitaso/BrowserChooser",
+      "rpetrich/BrowserChooser"
+    ],
+    "cctools-port": [
+      "coolstar/cctools-port",
+      "sbingner/cctools-port"
+    ],
+    "chimera.coolstar.org": [
+      "coolstar/chimera.coolstar.org",
+      "elihwyma/chimera.coolstar.org"
+    ],
+    "chimera13": [
+      "Skittyblock/Chimera13",
+      "coolstar/Chimera13"
+    ],
+    "classdump-dyld": [
+      "coolstar/classdump-dyld",
+      "uroboro/classdump-dyld"
+    ],
+    "condor": [
+      "coolstar/Condor",
+      "hbang/Condor"
+    ],
+    "cylinder": [
+      "coolstar/cylinder",
+      "ichitaso/cylinder",
+      "rweichler/cylinder",
+      "ryannair05/cylinder"
+    ],
+    "darwin-xnu": [
+      "Muirey03/darwin-xnu",
+      "coolstar/darwin-xnu"
+    ],
+    "dimentio": [
+      "Cryptiiiic/dimentio",
+      "coolstar/dimentio"
+    ],
+    "documentation": [
+      "EnlighterJS/documentation",
+      "coolstar/documentation"
+    ],
+    "down": [
+      "Lessica/Down",
+      "coolstar/Down",
+      "elihwyma/Down"
+    ],
+    "futurerestore": [
+      "coolstar/futurerestore",
+      "opa334/futurerestore"
+    ],
+    "iphonetunnel-usbmuxconnectbyport": [
+      "coolstar/iphonetunnel-usbmuxconnectbyport",
+      "uroboro/iphonetunnel-usbmuxconnectbyport"
+    ],
+    "libhooker-configurator": [
+      "coolstar/libhooker-configurator",
+      "elihwyma/libhooker-configurator"
+    ],
+    "libhooker-safemode": [
+      "coolstar/libhooker-safemode",
+      "elihwyma/libhooker-safemode",
+      "p0358/libhooker-safemode"
+    ],
+    "libremoteview": [
+      "coolstar/libremoteview",
+      "kylehowells/libremoteview"
+    ],
+    "mobileterminal": [
+      "coolstar/mobileterminal",
+      "ichitaso/mobileterminal",
+      "kirb/mobileterminal"
+    ],
+    "odyssey-bootstrap": [
+      "coolstar/Odyssey-bootstrap",
+      "elihwyma/Odyssey-bootstrap",
+      "p0358/Odyssey-bootstrap"
+    ],
+    "oob_events": [
+      "coolstar/oob_events",
+      "thatmarcel/oob_events"
+    ],
+    "opensn0w": [
+      "coolstar/opensn0w",
+      "ichitaso/opensn0w"
+    ],
+    "preferenceloader": [
+      "DHowett/preferenceloader",
+      "Lessica/preferenceloader",
+      "MrGcGamer/PreferenceLoader",
+      "Skittyblock/preferenceloader",
+      "coolstar/preferenceloader",
+      "ichitaso/preferenceloader",
+      "qnblackcat/preferenceloader",
+      "roothide/preferenceloader",
+      "rpetrich/preferenceloader",
+      "sbingner/preferenceloader"
+    ],
+    "recordmyscreen": [
+      "coolstar/RecordMyScreen",
+      "ichitaso/RecordMyScreen"
+    ],
+    "rocketbootstrap": [
+      "Lessica/RocketBootstrap",
+      "coolstar/RocketBootstrap",
+      "kirb/RocketBootstrap",
+      "rpetrich/RocketBootstrap"
+    ],
+    "sandblaster": [
+      "Lessica/sandblaster",
+      "coolstar/sandblaster"
+    ],
+    "sileo": [
+      "coolstar/Sileo",
+      "elihwyma/sileo",
+      "jasonw4331/sileo",
+      "kirb/Sileo",
+      "rootatsblowfr/sileo",
+      "sbingner/Sileo",
+      "zachary7829/Sileo"
+    ],
+    "substitute": [
+      "PoomSmart/substitute",
+      "coolstar/substitute",
+      "rweichler/substitute",
+      "sbingner/substitute"
+    ],
+    "uikittools-ng": [
+      "coolstar/uikittools-ng",
+      "elihwyma/uikittools-ng",
+      "opa334/uikittools-ng",
+      "roothide/uikittools-ng"
+    ],
+    "voodooi2c": [
+      "Lrdsnow/VoodooI2C",
+      "coolstar/VoodooI2C"
+    ],
+    "wifi": [
+      "coolstar/wifi",
+      "ichitaso/wifi"
+    ],
+    "xnu": [
+      "Muirey03/xnu",
+      "coolstar/xnu"
+    ],
+    "yalu102": [
+      "MTACS/yalu102",
+      "NoisyFlake/yalu102",
+      "coolstar/yalu102"
+    ],
+    "graphics": [
+      "NITDgpOS/Graphics",
+      "cormullion/graphics"
+    ],
+    "logo": [
+      "COSIMA/logo",
+      "seanpm2001/Logo",
+      "xonsh/logo"
+    ],
+    "crossoveripc": [
+      "MTACS/CrossOverIPC",
+      "crazymind90/CrossOverIPC"
+    ],
+    "lookinloader": [
+      "MTACS/LookinLoader",
+      "MrGcGamer/LookinLoader",
+      "creantan/LookinLoader"
+    ],
+    "alderis": [
+      "CreatureSurvive/Alderis",
+      "elihwyma/Alderis",
+      "hbang/Alderis",
+      "joshuaseltzer/Alderis",
+      "roothide/Alderis"
+    ],
+    "bubbles": [
+      "CreatureSurvive/bubbles",
+      "gonicus/bubbles"
+    ],
+    "cydia": [
+      "CreatureSurvive/cydia",
+      "Stiven-Gjekaj/cydia",
+      "cydiabwcx/cydia",
+      "kern0x1b/cydia",
+      "rweichler/cydia",
+      "sbingner/cydia",
+      "tetra-fox/cydia"
+    ],
+    "flexing": [
+      "CreatureSurvive/FLEXing",
+      "NSExceptional/FLEXing",
+      "PoomSmart/FLEXing",
+      "Skittyblock/FLEXing",
+      "joshuaseltzer/FLEXing",
+      "leftyfl1p/FLEXing",
+      "level3tjg/FLEXing"
+    ],
+    "hydrogen": [
+      "CreatureSurvive/Hydrogen",
+      "kirb/Hydrogen"
+    ],
+    "libcscolorpicker": [
+      "CreatureSurvive/libCSColorPicker",
+      "opa334/libCSColorPicker"
+    ],
+    "priorityhub": [
+      "CreatureSurvive/PriorityHub",
+      "ichitaso/PriorityHub",
+      "thomasfinch/PriorityHub"
+    ],
+    "rustdesk": [
+      "CreatureSurvive/rustdesk",
+      "p0358/rustdesk"
+    ],
+    "sdks": [
+      "CreatureSurvive/sdks",
+      "MTACS/sdks",
+      "elihwyma/sdks",
+      "itsnebulalol/sdks",
+      "opa334/sdks",
+      "theos/sdks"
+    ],
+    "tweakcompatible": [
+      "CreatureSurvive/tweakCompatible",
+      "jlippold/tweakCompatible"
+    ],
+    "bmtool": [
+      "Cryptiiiic/BMTool",
+      "TheRealKeto/BMTool"
+    ],
+    "choma": [
+      "Cryptiiiic/ChOma",
+      "opa334/ChOma"
+    ],
+    "ellekit": [
+      "Cryptiiiic/ellekit",
+      "Lessica/ellekit",
+      "opa334/ellekit",
+      "roothide/ellekit"
+    ],
+    "gaster": [
+      "Cryptiiiic/gaster",
+      "TheRealKeto/gaster"
+    ],
+    "jelbreklib": [
+      "Cryptiiiic/jelbrekLib",
+      "Muirey03/jelbrekLib"
+    ],
+    "libkrw": [
+      "Cryptiiiic/libkrw",
+      "sbingner/libkrw"
+    ],
+    "libplist": [
+      "Cryptiiiic/libplist",
+      "sbingner/libplist"
+    ],
+    "oldabi": [
+      "Cryptiiiic/OldABI",
+      "NightwindDev/OldABI"
+    ],
+    "patchfinder64": [
+      "Cryptiiiic/patchfinder64",
+      "Lessica/patchfinder64",
+      "sbingner/patchfinder64"
+    ],
+    "procursus": [
+      "Cryptiiiic/Procursus",
+      "ProcursusTeam/Procursus",
+      "TheRealKeto/Procursus",
+      "elihwyma/Procursus"
+    ],
+    "vieux": [
+      "Cryptiiiic/Vieux",
+      "PoomSmart/Vieux"
+    ],
+    "xpf": [
+      "Cryptiiiic/XPF",
+      "opa334/XPF",
+      "roothide/XPF"
+    ],
+    "cryptoicons": [
+      "Cryptofonts/cryptoicons",
+      "RezaOptic/CryptoIcons"
+    ],
+    "cc18": [
+      "Leeksov/CC18",
+      "dayanch96/CC18"
+    ],
+    "infuseplus": [
+      "dayanch96/InfusePlus",
+      "ichitaso/InfusePlus"
+    ],
+    "showmytouches": [
+      "Lessica/ShowMyTouches",
+      "dayanch96/ShowMyTouches"
+    ],
+    "twitchadblock": [
+      "dayanch96/TwitchAdBlock",
+      "level3tjg/TwitchAdBlock"
+    ],
+    "xnotforme": [
+      "dayanch96/XNotForMe",
+      "n3d1117/XNotForMe"
+    ],
+    "youpip": [
+      "PoomSmart/YouPiP",
+      "dayanch96/YouPiP",
+      "joshuaseltzer/YouPiP",
+      "qnblackcat/YouPiP"
+    ],
+    "youtube-native-share": [
+      "dayanch96/youtube-native-share",
+      "jkhsjdhjs/youtube-native-share"
+    ],
+    "ytmusicultimate": [
+      "Lessica/YTMusicUltimate",
+      "PoomSmart/YTMusicUltimate",
+      "dayanch96/YTMusicUltimate"
+    ],
+    "ipadscreen": [
+      "demirfirat/ipadScreen",
+      "mobdudeedits/ipadScreen"
+    ],
+    "doabarrelwall": [
+      "MrGcGamer/DoABarrelWall",
+      "denialpan/DoABarrelWall"
+    ],
+    "liquidass": [
+      "derekified/liquidass",
+      "winaviation-tweaks/liquidass"
+    ],
+    "svg-logos": [
+      "detain/svg-logos",
+      "frontendkz/svg-logos"
+    ],
+    "devicon": [
+      "devicons/devicon",
+      "qmkc/devicon"
+    ],
+    "batterybar": [
+      "DGh0st/BatteryBar",
+      "ryst/BatteryBar"
+    ],
+    "defaultpage": [
+      "DGh0st/DefaultPage",
+      "NoisyFlake/DefaultPage"
+    ],
+    "hswidgets": [
+      "DGh0st/HSWidgets",
+      "Muirey03/HSWidgets"
+    ],
+    "nobatteryicon": [
+      "DGh0st/NoBatteryIcon",
+      "pChou19/NoBatteryIcon"
+    ],
+    "shortcutenabler": [
+      "DGh0st/ShortcutEnabler",
+      "NoisyFlake/ShortcutEnabler",
+      "ryannair05/ShortcutEnabler"
+    ],
+    "tbd": [
+      "DGh0st/tbd",
+      "NightwindDev/tbd"
+    ],
+    "win10-initial-setup-script": [
+      "Disassembler0/Win10-Initial-Setup-Script",
+      "owre/Win10-Initial-Setup-Script"
+    ],
+    "depuke": [
+      "dnullptr/DePuke",
+      "qnblackcat/DePuke"
+    ],
+    "roothide": [
+      "P013onEr/RootHide",
+      "doimty/roothide"
+    ],
+    "calculatorhistory": [
+      "donato-fiore/CalculatorHistory",
+      "qnblackcat/CalculatorHistory"
+    ],
+    "trolldecrypt": [
+      "PoomSmart/TrollDecrypt",
+      "donato-fiore/TrollDecrypt",
+      "joshuaseltzer/TrollDecrypt"
+    ],
+    "dragon": [
+      "DragonBuild/dragon",
+      "MrGcGamer/dragon"
+    ],
+    "eggshell-rat": [
+      "Driftwood1488/EggShell-RAT",
+      "The404Hacking/EggShell-RAT",
+      "merlinepedra/EggShell-RAT"
+    ],
+    "open-source-tweaks": [
+      "LacertosusRepo/Open-Source-Tweaks",
+      "Sangster-5/Open-Source-Tweaks",
+      "dyarfaradj/Open-Source-Tweaks",
+      "iKilledAppl3/open-source-tweaks",
+      "jelbrek/Open-Source-Tweaks",
+      "p0358/Open-Source-Tweaks"
+    ],
+    "secretshot": [
+      "EamonTracey/SecretShot",
+      "ichitaso/SecretShot"
+    ],
+    "brand-resources": [
+      "ekgaryp/brand-resources",
+      "pronamic/brand-resources"
+    ],
+    "eeveespotifyrevivedpublic": [
+      "ElCummer/EeveeSpotifyRevivedPublic",
+      "Meeep1/EeveeSpotifyRevivedPublic"
+    ],
+    "cowabunga": [
+      "elihwyma/Cowabunga",
+      "leminlimez/Cowabunga"
+    ],
+    "girrewrite": [
+      "elihwyma/GIRRewrite",
+      "roothide/GIRRewrite"
+    ],
+    "github-readme-stats": [
+      "elihwyma/github-readme-stats",
+      "itsnebulalol/github-readme-stats"
+    ],
+    "ios.cfw.guide": [
+      "elihwyma/ios.cfw.guide",
+      "zachary7829/ios.cfw.guide"
+    ],
+    "lnpopupcontroller": [
+      "Lessica/LNPopupController",
+      "elihwyma/LNPopupController"
+    ],
+    "manifests": [
+      "Jond-ie/manifests",
+      "elihwyma/manifests"
+    ],
+    "newterm": [
+      "elihwyma/NewTerm",
+      "hbang/NewTerm",
+      "roothide/NewTerm"
+    ],
+    "presentation": [
+      "elihwyma/presentation",
+      "wstyres/Presentation"
+    ],
+    "shortlook-whatsapp": [
+      "elihwyma/ShortLook-WhatsApp",
+      "marcoroth/ShortLook-WhatsApp"
+    ],
+    "swcompression": [
+      "Lessica/SWCompression",
+      "elihwyma/SWCompression"
+    ],
+    "zebra": [
+      "MTACS/Zebra",
+      "Muirey03/Zebra",
+      "elihwyma/Zebra",
+      "opa334/Zebra",
+      "roothide/Zebra",
+      "rweichler/Zebra",
+      "thatmarcel/Zebra",
+      "zbrateam/Zebra"
+    ],
+    "ittea": [
+      "emadadeldev/ittea",
+      "hbkhamza/ittea"
+    ],
+    "cydia-repo": [
+      "emilyydev/cydia-repo",
+      "inickt/cydia-repo"
+    ],
+    "altdaemonmodern": [
+      "emp0ry/AltDaemonModern",
+      "ichitaso/AltDaemonModern"
+    ],
+    "smsninja": [
+      "emtee40/SMSNinja",
+      "iosre/SMSNinja"
+    ],
+    "windows": [
+      "TairikuOokami/Windows",
+      "equk/windows"
+    ],
+    "truecuts": [
+      "EthanRDoesMC/Truecuts",
+      "udevsharold/Truecuts"
+    ],
+    "sslbypass": [
+      "evilpenguin/SSLBypass",
+      "joshuaseltzer/SSLBypass"
+    ],
+    "docker-nginx": [
+      "Eworkssk/docker-nginx",
+      "helderco/docker-nginx",
+      "joshgordon/docker-nginx",
+      "malkab/docker-nginx",
+      "reinaertvdc/docker-nginx"
+    ],
+    "utilities": [
+      "farag2/Utilities",
+      "nitish6174/utilities"
+    ],
+    "butterflyeffect": [
+      "FreZZyBuilds/ButterflyEffect",
+      "pixelomer/ButterflyEffect"
+    ],
+    "heartlines": [
+      "FreZZyBuilds/Heartlines",
+      "waruhachi/Heartlines"
+    ],
+    "securitykit": [
+      "FuturraGroup/SecurityKit",
+      "mehrankmlf/SecurityKit"
+    ],
+    "ios-tweaks": [
+      "Liam0205/iOS-tweaks",
+      "g459416925/ios-tweaks",
+      "kfur/ios-tweaks"
+    ],
+    "isponsorblock": [
+      "Galactic-Dev/iSponsorBlock",
+      "joshuaseltzer/iSponsorBlock",
+      "qnblackcat/iSponsorBlock"
+    ],
+    "isponsorblocklegacy": [
+      "Galactic-Dev/iSponsorBlockLegacy",
+      "qnblackcat/iSponsorBlockLegacy"
+    ],
+    "kumquat": [
+      "Galactic-Dev/Kumquat",
+      "Mahishiva1234/kumquat"
+    ],
+    "website": [
+      "Galactic-Dev/website",
+      "NightwindDev/website"
+    ],
+    "kern": [
+      "MurShidM01/Kern",
+      "getkern/kern"
+    ],
+    "cccalc": [
+      "MTACS/CCCalc",
+      "Paisseon/CCCalc",
+      "gilesgc/CCCalc",
+      "qnblackcat/CCCalc"
+    ],
+    "apollo": [
+      "gilshahar7/apollo",
+      "itsnebulalol/Apollo"
+    ],
+    "reddit-v2020.4-tree-theme-": [
+      "gilshahar7/reddit-v2020.4-tree-theme-",
+      "lucianoscarpaci/reddit-v2020.4-tree-theme-"
+    ],
+    "comet": [
+      "ginsudev/Comet",
+      "roothide/Comet"
+    ],
+    "springboard": [
+      "glebec/springboard",
+      "klane/springboard",
+      "skrzym/Springboard",
+      "vishalchangrani/springboard"
+    ],
+    "dotto-": [
+      "Jond-ie/dotto-",
+      "hadobedo/dotto-"
+    ],
+    "windows-tweaks": [
+      "HakanFly/Windows-Tweaks",
+      "k206i/windows-tweaks",
+      "kubsonxtm/Windows-Tweaks"
+    ],
+    "folderblur": [
+      "hbang/FolderBlur",
+      "ichitaso/FolderBlur"
+    ],
+    "fontee": [
+      "hbang/Fontee",
+      "ichitaso/Fontee"
+    ],
+    "ios-7-css": [
+      "PoomSmart/iOS-7-CSS",
+      "hbang/iOS-7-CSS"
+    ],
+    "libopener": [
+      "hbang/libopener",
+      "ichitaso/libopener"
+    ],
+    "linkopener": [
+      "hbang/LinkOpener",
+      "ichitaso/LinkOpener"
+    ],
+    "mapsopener": [
+      "hbang/MapsOpener",
+      "ichitaso/MapsOpener"
+    ],
+    "monobar": [
+      "hbang/MonoBar",
+      "ichitaso/MonoBar"
+    ],
+    "notiquiet": [
+      "hbang/NotiQuiet",
+      "ichitaso/NotiQuiet"
+    ],
+    "stopcrashingpls": [
+      "Muirey03/StopCrashingPls",
+      "hbang/StopCrashingPls"
+    ],
+    "switchspring": [
+      "hbang/SwitchSpring",
+      "ichitaso/SwitchSpring"
+    ],
+    "toggler": [
+      "hbang/Toggler",
+      "ichitaso/Toggler"
+    ],
+    "ytopener": [
+      "hbang/YTOpener",
+      "ichitaso/YTOpener"
+    ],
+    "dylix": [
+      "Hgbao209/dylix",
+      "yangokok886/dylix"
+    ],
+    "keyboardaccio": [
+      "PoomSmart/KeyboardAccio",
+      "hirakujira/KeyboardAccio"
+    ],
+    "tv-logos": [
+      "hmlendea/tv-logos",
+      "x1ao4/tv-logos"
+    ],
+    "libre-hacktivator_ios_12-16": [
+      "i3T4AN/LIBRE-HACKTIVATOR_iOS_12-16",
+      "taruntapasi/LIBRE-HACKTIVATOR_iOS_12-16"
+    ],
+    "makutweaker": [
+      "MarkAdderly/MakuTweaker",
+      "iamhavingaseizure/MakuTweaker"
+    ],
+    "aptdate": [
+      "ichitaso/Aptdate",
+      "kirb/Aptdate"
+    ],
+    "camrotate": [
+      "PoomSmart/CamRotate",
+      "ichitaso/CamRotate"
+    ],
+    "dictation-flipswitch": [
+      "PoomSmart/Dictation-Flipswitch",
+      "ichitaso/Dictation-Flipswitch"
+    ],
+    "fastblurrednotificationcenter": [
+      "ichitaso/FastBlurredNotificationCenter",
+      "rpetrich/FastBlurredNotificationCenter"
+    ],
+    "floatingdockxvi": [
+      "ichitaso/FloatingDockXVI",
+      "nahtedetihw/FloatingDockXVI",
+      "qnblackcat/FloatingDockXVI"
+    ],
+    "githubweblegacycompat": [
+      "PoomSmart/GitHubWebLegacyCompat",
+      "ichitaso/GitHubWebLegacyCompat"
+    ],
+    "griddy": [
+      "Lessica/griddy",
+      "ichitaso/griddy",
+      "miki-fp/griddy"
+    ],
+    "hiddensettings7": [
+      "PoomSmart/HiddenSettings7",
+      "ichitaso/HiddenSettings7"
+    ],
+    "iconorder": [
+      "PoomSmart/IconOrder",
+      "ichitaso/IconOrder"
+    ],
+    "iconrotator": [
+      "ichitaso/IconRotator",
+      "rpetrich/IconRotator"
+    ],
+    "ios-headers": [
+      "Lessica/iOS-Headers",
+      "ichitaso/iOS-Headers"
+    ],
+    "libactivator": [
+      "Lessica/libactivator",
+      "ichitaso/libactivator",
+      "rpetrich/libactivator"
+    ],
+    "listening": [
+      "ichitaso/Listening",
+      "nahtedetihw/Listening"
+    ],
+    "messageswiper": [
+      "ichitaso/messageSwiper",
+      "shrugs/messageSwiper"
+    ],
+    "musicbanners": [
+      "ichitaso/MusicBanners",
+      "rpetrich/MusicBanners"
+    ],
+    "myassistive": [
+      "PoomSmart/MyAssistive",
+      "ichitaso/MyAssistive"
+    ],
+    "no-iblank-shadows": [
+      "ichitaso/No-iBlank-Shadows",
+      "kirb/No-iBlank-Shadows"
+    ],
+    "notitoggle": [
+      "ichitaso/NotiToggle",
+      "kirb/NotiToggle"
+    ],
+    "permasignerios": [
+      "ichitaso/permasigneriOS",
+      "powenn/permasigneriOS"
+    ],
+    "phototorch": [
+      "PoomSmart/PhotoTorch",
+      "ichitaso/PhotoTorch"
+    ],
+    "polyfills": [
+      "PoomSmart/Polyfills",
+      "ichitaso/Polyfills"
+    ],
+    "realcc": [
+      "ichitaso/RealCC",
+      "ryannair05/RealCC"
+    ],
+    "rotationinhibitor": [
+      "ichitaso/RotationInhibitor",
+      "rpetrich/RotationInhibitor"
+    ],
+    "searchloader": [
+      "ichitaso/SearchLoader",
+      "theiostream/SearchLoader"
+    ],
+    "spotlight-flipswitch": [
+      "PoomSmart/Spotlight-Flipswitch",
+      "ichitaso/Spotlight-Flipswitch"
+    ],
+    "switchicons": [
+      "ichitaso/SwitchIcons",
+      "rpetrich/SwitchIcons"
+    ],
+    "upsidedown": [
+      "ichitaso/UpsideDown",
+      "rpetrich/UpsideDown"
+    ],
+    "wicarrier": [
+      "ichitaso/WiCarrier",
+      "rpetrich/WiCarrier"
+    ],
+    "winterboard": [
+      "Shade-Zepheri/winterboard",
+      "ichitaso/WinterBoard"
+    ],
+    "xcode11toolchain": [
+      "ichitaso/Xcode11Toolchain",
+      "nahtedetihw/Xcode11Toolchain"
+    ],
+    "ytspeed": [
+      "PoomSmart/YTSpeed",
+      "ichitaso/YTSpeed",
+      "qnblackcat/YTSpeed"
+    ],
+    "yteta": [
+      "PoomSmart/YTETA",
+      "iCrazeiOS/YTETA"
+    ],
+    "meteora": [
+      "Skittyblock/Meteora",
+      "iKilledAppl3/Meteora"
+    ],
+    "wolftube": [
+      "Laurenselfinduced743/WolfTube",
+      "inc1x/WolfTube"
+    ],
+    "cortex": [
+      "intelseclab/cortex",
+      "ssfuisu/cortex"
+    ],
+    "about": [
+      "ionified/about",
+      "ionify/about"
+    ],
+    ".github": [
+      "Iphone-18-Jailbreak/.github",
+      "Iphone-DUO-Jailbreak/.github",
+      "Jailbreak-for-iOS-16/.github",
+      "TinkerTool-System-Tweaks/.github",
+      "iPadOS-Dopamine/.github",
+      "iPadOS-Homebrew-Tools/.github",
+      "iPadOS-customization/.github",
+      "iPhone17-Jailbreak/.github",
+      "itsnebulalol/.github",
+      "jailbreak-Dopamine/.github"
+    ],
+    "icleanerpro": [
+      "Italogc/iCleanerPro",
+      "Paisseon/iCleanerPro"
+    ],
+    "magiskonwsa": [
+      "itsnebulalol/MagiskOnWSA",
+      "joshuaseltzer/MagiskOnWSA"
+    ],
+    "theos-action": [
+      "Kc57/theos-action",
+      "Randomblock1/theos-action",
+      "itsnebulalol/theos-action",
+      "level3tjg/theos-action",
+      "qnblackcat/theos-action",
+      "waruhachi/theos-action"
+    ],
+    "dejavuln-autoroot": [
+      "jacobcxdev/dejavuln-autoroot",
+      "throwaway96/dejavuln-autoroot"
+    ],
+    "ipsw": [
+      "Lessica/ipsw",
+      "PoomSmart/ipsw",
+      "TheRealKeto/ipsw",
+      "jacobcxdev/ipsw"
+    ],
+    "say": [
+      "PoomSmart/say",
+      "jakeajames/say"
+    ],
+    "suede-brand-assets": [
+      "JasonColapietro/suede-brand-assets",
+      "Suede-AI/suede-brand-assets"
+    ],
+    "rootbridge": [
+      "Lessica/RootBridge",
+      "jjolano/RootBridge"
+    ],
+    "opaline": [
+      "Joeviocoe/Opaline",
+      "PoomSmart/Opaline"
+    ],
+    "ios-13-perfect-series-of-tweaks": [
+      "johnzaro/iOS-13-Perfect-Series-of-Tweaks",
+      "udevsharold/iOS-13-Perfect-Series-of-Tweaks"
+    ],
+    "playbook": [
+      "jointhearkanoid/playbook",
+      "meetrevision/playbook"
+    ],
+    "triggr": [
+      "Jond-ie/triggr",
+      "qnblackcat/triggr"
+    ],
+    "appstoretroller": [
+      "joshuaseltzer/appstoretroller",
+      "mineek/appstoretroller"
+    ],
+    "goodwifi": [
+      "joshuaseltzer/GoodWiFi",
+      "julioverne/GoodWiFi"
+    ],
+    "powermodule": [
+      "Muirey03/PowerModule",
+      "joshuaseltzer/PowerModule"
+    ],
+    "psheader": [
+      "PoomSmart/PSHeader",
+      "joshuaseltzer/PSHeader"
+    ],
+    "return-youtube-dislikes": [
+      "PoomSmart/Return-YouTube-Dislikes",
+      "joshuaseltzer/Return-YouTube-Dislikes"
+    ],
+    "simulator-trainer": [
+      "Lessica/simulator-trainer",
+      "PoomSmart/simulator-trainer",
+      "joshuaseltzer/simulator-trainer"
+    ],
+    "singlevpn": [
+      "joshuaseltzer/SingleVPN",
+      "owngoal-dev/SingleVPN"
+    ],
+    "theos-jailed": [
+      "joshuaseltzer/theos-jailed",
+      "kabiroberai/theos-jailed",
+      "level3tjg/theos-jailed",
+      "opa334/theos-jailed",
+      "qnblackcat/theos-jailed"
+    ],
+    "youhidetabs": [
+      "PoomSmart/YouHideTabs",
+      "joshuaseltzer/YouHideTabs"
+    ],
+    "ytvideooverlay": [
+      "PoomSmart/YTVideoOverlay",
+      "joshuaseltzer/YTVideoOverlay"
+    ],
+    "advanced-brightness-slider-tweak": [
+      "PoomSmart/advanced-brightness-slider-tweak",
+      "jschiefner/advanced-brightness-slider-tweak"
+    ],
+    "quick-settings-tweaks": [
+      "jstockdale/quick-settings-tweaks",
+      "qwreey/quick-settings-tweaks"
+    ],
+    "windowplaner": [
+      "JStraitiff/WindowPlaner",
+      "rpetrich/WindowPlaner"
+    ],
+    "iconstate": [
+      "Jubstaaa/iconstate",
+      "NepetaDev/IconState",
+      "kritanta-ios-tweaks/IconState"
+    ],
+    "football-logos": [
+      "Leo4815162342/football-logos",
+      "julianYaman/football-logos",
+      "luukhopman/football-logos"
+    ],
+    "cacheclearer": [
+      "julioverne/CacheClearer",
+      "rpetrich/CacheClearer"
+    ],
+    "safarifullurl": [
+      "julioverne/SafariFullUrl",
+      "qnblackcat/SafariFullURL"
+    ],
+    "ssl-kill-switch2": [
+      "Kc57/ssl-kill-switch2",
+      "julioverne/ssl-kill-switch2",
+      "nabla-c0d3/ssl-kill-switch2"
+    ],
+    "tweakly": [
+      "k0styli/Tweakly",
+      "mass1ve-err0r/Tweakly"
+    ],
+    "bootstrap": [
+      "Lessica/Bootstrap",
+      "kirb/bootstrap",
+      "roothide/Bootstrap"
+    ],
+    "ldid": [
+      "Lessica/ldid",
+      "TheRealKeto/ldid",
+      "kirb/ldid",
+      "opa334/ldid",
+      "rpetrich/ldid",
+      "sbingner/ldid"
+    ],
+    "eneko": [
+      "MrGcGamer/Eneko",
+      "PoomSmart/Eneko",
+      "kissalexandra/Eneko"
+    ],
+    "ve": [
+      "Skittyblock/Ve",
+      "kissalexandra/Ve"
+    ],
+    "cyanide": [
+      "kolbicz/Cyanide",
+      "sbingner/cyanide"
+    ],
+    "cylinder-reborn": [
+      "kolbicz/Cylinder-Reborn",
+      "ryannair05/Cylinder-Reborn"
+    ],
+    "lara": [
+      "kolbicz/lara",
+      "rooootdev/lara"
+    ],
+    "trollstore-ipa": [
+      "Kvnhost/TrollStore-iPA",
+      "Zeu1s/trollstore-ipa"
+    ],
+    "webipagui": [
+      "Nemesis-Surf/webipagui",
+      "laamarizineddine-max/webipagui"
+    ],
+    "preference-cell-examples": [
+      "LacertosusRepo/Preference-Cell-Examples",
+      "nahtedetihw/Preference-Cell-Examples"
+    ],
+    "agent-sandbox": [
+      "lalbers/agent-sandbox",
+      "vartiainen1/agent-sandbox"
+    ],
+    "masterrepo": [
+      "leftyfl1p/MasterRepo",
+      "rweichler/MasterRepo"
+    ],
+    "snoverlay": [
+      "leftyfl1p/Snoverlay",
+      "rpetrich/Snoverlay"
+    ],
+    "easydev": [
+      "Mac-XK/EasyDev",
+      "lemon4ex/EasyDev"
+    ],
+    "apple-runtime-headers": [
+      "LeoNatan/Apple-Runtime-Headers",
+      "MTACS/Apple-Runtime-Headers"
+    ],
+    "alertcontroller": [
+      "Lessica/AlertController",
+      "tomaszpoliszuk/AlertController"
+    ],
+    "altdeploy": [
+      "Lessica/AltDeploy",
+      "PoomSmart/AltDeploy"
+    ],
+    "bootstrap-basebin": [
+      "Lessica/Bootstrap-basebin",
+      "roothide/Bootstrap-basebin"
+    ],
+    "ios-reversed-headers": [
+      "Lessica/ios-reversed-headers",
+      "opa334/ios-reversed-headers"
+    ],
+    "libroot": [
+      "Lessica/libroot",
+      "opa334/libroot"
+    ],
+    "libsandy": [
+      "Lessica/libSandy",
+      "opa334/libSandy",
+      "roothide/libSandy"
+    ],
+    "libsparkapplist": [
+      "Lessica/libSparkAppList",
+      "SparkDev97/libSparkAppList"
+    ],
+    "rclone": [
+      "Lessica/rclone",
+      "Randy420Marsh/rclone"
+    ],
+    "safariplus": [
+      "Lessica/SafariPlus",
+      "opa334/SafariPlus"
+    ],
+    "sfsymbolspreview": [
+      "Lessica/SFSymbolsPreview",
+      "PoomSmart/SFSymbolsPreview"
+    ],
+    "surge4advanced": [
+      "Lessica/Surge4Advanced",
+      "NyaMisty/Surge4Advanced"
+    ],
+    "trolldecryptjb": [
+      "Lessica/TrollDecryptJB",
+      "xiangfeidexiaohuo/TrollDecryptJB"
+    ],
+    "volumeflex": [
+      "Lessica/VolumeFLEX",
+      "TheGithubJoshua/VolumeFLEX"
+    ],
+    "xcodeanydebug": [
+      "Lessica/XcodeAnyDebug",
+      "roothide/XcodeAnyDebug"
+    ],
+    "ytnohovercards": [
+      "PoomSmart/YTNoHoverCards",
+      "level3tjg/YTNoHoverCards"
+    ],
+    "chatgbefree": [
+      "liamschwie/ChatGBeFree",
+      "qnblackcat/ChatGBeFree"
+    ],
+    "kfd": [
+      "Lrdsnow/kfd",
+      "opa334/kfd"
+    ],
+    "eggshell": [
+      "OncePaul/EggShell",
+      "lucasjacks0n/EggShell",
+      "merlinepedra/EGGSHELL",
+      "zwb521fang/eggshell"
+    ],
+    "nita": [
+      "Luki120/Nita",
+      "waruhachi/Nita"
+    ],
+    "rose": [
+      "Luki120/Rose",
+      "sqwertyl/Rose",
+      "zSaaiq/Rose"
+    ],
+    "dsh-purge-optimized": [
+      "Lunat0c/Dsh-Purge-Optimized",
+      "lzzzz666888/dsh-purge-optimized"
+    ],
+    "rootlessjb-patcher": [
+      "M4cs/rootlessJB-Patcher",
+      "prodject/rootlessJB-patcher"
+    ],
+    "ayugram-ios": [
+      "YasinVeg/AyuGram-iOS",
+      "mapix3/AyuGram-iOS"
+    ],
+    "notrecording": [
+      "marcoroth/NotRecording",
+      "opa334/NotRecording",
+      "roothide/NotRecording"
+    ],
+    "eeveespotifyreincarnated": [
+      "Mark-Randria/EeveeSpotifyReincarnated",
+      "SideloadLabs/EeveeSpotifyReincarnated",
+      "naopen/EeveeSpotifyReincarnated"
+    ],
+    "jailbreak": [
+      "MaxLeiter/jailbreak",
+      "omic/jailbreak"
+    ],
+    "cle": [
+      "Muirey03/cle",
+      "micharbet/CLE"
+    ],
+    "shortlook-telegram": [
+      "RedenticDev/ShortLook-Telegram",
+      "mikigal/ShortLook-Telegram"
+    ],
+    "classifying-sales-calls": [
+      "MMBazel/Classifying-Sales-Calls",
+      "ShemaKevin62/Classifying-Sales-Calls"
+    ],
+    "azule": [
+      "mpelteshki/Azule",
+      "udevsharold/Azule"
+    ],
+    "rootless-patcher": [
+      "MrGcGamer/rootless-patcher",
+      "NightwindDev/rootless-patcher",
+      "roothide/rootless-patcher"
+    ],
+    "bfdecrypt": [
+      "MTACS/bfdecrypt",
+      "p0358/bfdecrypt"
+    ],
+    "capturetheflag": [
+      "MTACS/CaptureTheFlag",
+      "PoomSmart/CaptureTheFlag"
+    ],
+    "centeredlabels": [
+      "MTACS/CenteredLabels",
+      "nahtedetihw/CenteredLabels"
+    ],
+    "chromatophore": [
+      "MTACS/chromatophore",
+      "Samgisaninja/chromatophore"
+    ],
+    "cr4shed": [
+      "MTACS/Cr4shed",
+      "Muirey03/Cr4shed",
+      "PoomSmart/Cr4shed"
+    ],
+    "dockcontroller": [
+      "MTACS/DockController",
+      "tomaszpoliszuk/DockController"
+    ],
+    "filzaplus": [
+      "MTACS/FilzaPlus",
+      "Skittyblock/FilzaPlus"
+    ],
+    "libsparkcolourpicker": [
+      "MTACS/libSparkColourPicker",
+      "SparkDev97/libSparkColourPicker"
+    ],
+    "little11": [
+      "MTACS/Little11",
+      "ryannair05/Little11"
+    ],
+    "lynx": [
+      "MTACS/Lynx",
+      "Zy0x/Lynx"
+    ],
+    "rolodex": [
+      "MTACS/rolodex",
+      "nahtedetihw/rolodex"
+    ],
+    "swizzle": [
+      "MTACS/Swizzle",
+      "NSExceptional/Swizzle"
+    ],
+    "tweakguide": [
+      "MTACS/TweakGuide",
+      "ryannair05/TweakGuide"
+    ],
+    "unsub": [
+      "MTACS/UnSub",
+      "PoomSmart/UnSub"
+    ],
+    "babel": [
+      "Muirey03/babel",
+      "rpetrich/babel"
+    ],
+    "customsiri": [
+      "Muirey03/CustomSiri",
+      "ryannair05/CustomSiri",
+      "squ1dd13/CustomSiri"
+    ],
+    "learn-objective-c-in-24-days-clone": [
+      "Muirey03/Learn-Objective-C-in-24-Days-Clone",
+      "uroboro/Learn-Objective-C-in-24-Days-Clone"
+    ],
+    "libsymbolicate": [
+      "Muirey03/libsymbolicate",
+      "SparkDev97/libsymbolicate"
+    ],
+    "artworks": [
+      "muonium/artworks",
+      "xinux-org/artworks"
+    ],
+    "emojifontmanager": [
+      "PoomSmart/EmojiFontManager",
+      "nahtedetihw/EmojiFontManager"
+    ],
+    "nextup": [
+      "Nosskirneh/NextUp",
+      "nahtedetihw/NextUp"
+    ],
+    "silica": [
+      "Shugabuga/Silica",
+      "TheRealKeto/Silica",
+      "nahtedetihw/Silica"
+    ],
+    "oldabi-c": [
+      "NightwindDev/oldabi-c",
+      "roothide/oldabi-c"
+    ],
+    "oslog": [
+      "NoisyFlake/oslog",
+      "sbingner/oslog"
+    ],
+    "fishhook": [
+      "opa334/fishhook",
+      "roothide/fishhook",
+      "uroboro/fishhook"
+    ],
+    "igsideloadfix": [
+      "opa334/IGSideloadFix",
+      "qnblackcat/IGSideloadFix"
+    ],
+    "libundirect": [
+      "opa334/libundirect",
+      "roothide/libundirect"
+    ],
+    "whitepointmodule": [
+      "opa334/WhitePointModule",
+      "roothide/WhitePointModule",
+      "udevsharold/WhitePointModule"
+    ],
+    "showtouch": [
+      "p-x9/ShowTouch",
+      "roothide/ShowTouch",
+      "udevsharold/ShowTouch"
+    ],
+    "koi": [
+      "p0358/koi",
+      "woodfairy/koi"
+    ],
+    "palen1x": [
+      "palera1n/palen1x",
+      "roothide/palen1x"
+    ],
+    "devicons": [
+      "patrickpiccini/devicons",
+      "vorillaz/devicons"
+    ],
+    "donteatmycontent": [
+      "PoomSmart/DontEatMyContent",
+      "qnblackcat/DontEatMyContent",
+      "therealFoxster/DontEatMyContent"
+    ],
+    "freepip": [
+      "PoomSmart/FreePIP",
+      "sohsatoh/FreePIP"
+    ],
+    "smoothcursor": [
+      "PoomSmart/SmoothCursor",
+      "qnblackcat/SmoothCursor"
+    ],
+    "yougroupsettings": [
+      "PoomSmart/YouGroupSettings",
+      "qnblackcat/YouGroupSettings"
+    ],
+    "youmod": [
+      "PoomSmart/YouMod",
+      "Tonwalter888/YouMod"
+    ],
+    "ytuhd": [
+      "PoomSmart/YTUHD",
+      "Tonwalter888/YTUHD"
+    ],
+    "flicksforall": [
+      "Treeki/FlicksForAll",
+      "qnblackcat/FlicksForAll",
+      "ryannair05/FlicksForAll"
+    ],
+    "morecomplications": [
+      "Skittyblock/MoreComplications",
+      "qnblackcat/MoreComplications"
+    ],
+    "nyx": [
+      "rDelmotra/Nyx",
+      "urbanvietcong/nyx"
+    ],
+    "win11-toggle-rounded-corners": [
+      "rich-ayr/win11-toggle-rounded-corners",
+      "sfc9982/win11-toggle-rounded-corners"
+    ],
+    "libiosexec": [
+      "TheRealKeto/libiosexec",
+      "roothide/libiosexec"
+    ],
+    "glance": [
+      "WRVbit/glance",
+      "rpetrich/Glance"
+    ],
+    "lightmessaging": [
+      "rpetrich/LightMessaging",
+      "rweichler/LightMessaging"
+    ],
+    "lua": [
+      "rpetrich/lua",
+      "rweichler/lua"
+    ],
+    "inspectivec": [
+      "rweichler/InspectiveC",
+      "uroboro/InspectiveC"
+    ],
+    "fluidtabs": [
+      "ryannair05/FluidTabs",
+      "tomt000/FluidTabs"
+    ],
+    "mgspoof": [
+      "Tonyk7/MGSpoof",
+      "ryannair05/MGSpoof",
+      "udevsharold/MGSpoof"
+    ],
+    "notchsimulator": [
+      "SniperGER/NotchSimulator",
+      "ryannair05/NotchSimulator"
+    ],
+    "sixls": [
+      "Skittyblock/SixLS",
+      "ryannair05/SixLS"
+    ],
+    "dm.pl": [
+      "sbingner/dm.pl",
+      "theos/dm.pl"
+    ],
+    "partial-zip": [
+      "sbingner/partial-zip",
+      "uroboro/partial-zip"
+    ],
+    "pasteboard": [
+      "sbingner/Pasteboard",
+      "uroboro/Pasteboard"
+    ],
+    "reveal": [
+      "XWJACK/Reveal",
+      "shiedless/Reveal"
+    ],
+    "autoalerts": [
+      "shiftcmdk/AutoAlerts",
+      "udevsharold/AutoAlerts"
+    ],
+    "lumenboard": [
+      "Skittyblock/LumenBoard",
+      "xsxs18-dev/LumenBoard"
+    ],
+    "notations": [
+      "Skittyblock/notations",
+      "tale/notations"
+    ],
+    "badapplesb": [
+      "slax122/BadAppleSB",
+      "yyyywaiwai/BadAppleSB"
+    ],
+    "iosre": [
+      "XLsn0w/iosre",
+      "slimshadysssss/iosre"
+    ],
+    "transparentdock": [
+      "Tr1Fecta-7/TransparentDock",
+      "sourcelocation/transparentdock"
+    ],
+    "wol-listener": [
+      "teshan11/wol-listener",
+      "uroboro/WOL-Listener"
+    ],
+    "burritosoftware.github.io": [
+      "thatmarcel/burritosoftware.github.io",
+      "zachary7829/burritosoftware.github.io"
+    ],
+    "iosspect": [
+      "thecybersandeep/iosspect",
+      "vivjvh2668/iosspect"
+    ],
+    "dim": [
+      "thomasfinch/Dim",
+      "udevsharold/Dim"
+    ],
+    "dsh-jailbreak": [
+      "vexisrwa-a11y/dsh-jailbreak",
+      "xqpsec/dsh-jailbreak"
+    ],
+    "frame": [
+      "waruhachi/Frame",
+      "zeruic/Frame"
+    ]
+  },
+  "forks": {
+    "acquitelol/bufo-fork": null,
+    "acquitelol/catpuccin-zed": null,
+    "acquitelol/chxry-nea": null,
+    "acquitelol/enable-staging": null,
+    "acquitelol/enmity": null,
+    "acquitelol/enmity-badges": null,
+    "acquitelol/enmity-debug": null,
+    "acquitelol/enmity-plugins": null,
+    "acquitelol/floem": null,
+    "acquitelol/latex-rust": null,
+    "acquitelol/no_color": null,
+    "acquitelol/raylib-fork": null,
+    "acquitelol/Slopify": null,
+    "acquitelol/tokei": null,
+    "acquitelol/tsoding-b": null,
+    "acquitelol/tweak": null,
+    "acquitelol/unbound-fork": null,
+    "acquitelol/zed-extensions": null,
+    "acquitelol/zed-themes": null,
+    "akemin-dayo/BlueMap": null,
+    "akemin-dayo/Debugify": null,
+    "akemin-dayo/extra-sounds": null,
+    "akemin-dayo/GeyserUpdater": null,
+    "akemin-dayo/In-Game-Account-Switcher": null,
+    "akemin-dayo/iphone-dataprotection": null,
+    "akemin-dayo/MidnightControls": null,
+    "akemin-dayo/OBS": null,
+    "akemin-dayo/safestrat": null,
+    "akemin-dayo/shared": null,
+    "akemin-dayo/StackXI": null,
+    "akemin-dayo/tigerbrew": null,
+    "akemin-dayo/totalfinder-web": null,
+    "akemin-dayo/ViaVersion": null,
+    "akemin-dayo/ViaVersionStatus": null,
+    "akemin-dayo/VirtualApple": null,
+    "akemin-dayo/windhawk-repo": null,
+    "AnthoPakPak/ChromaColorPicker": null,
+    "AnthoPakPak/chrome-control": null,
+    "AnthoPakPak/Echo": null,
+    "AnthoPakPak/ezviz_hp7": null,
+    "AnthoPakPak/FLEX": null,
+    "AnthoPakPak/flutter_jailbreak_detection": null,
+    "AnthoPakPak/flutter_linkify": null,
+    "AnthoPakPak/FontAwesome.swift": null,
+    "AnthoPakPak/Form": null,
+    "AnthoPakPak/Instructions": null,
+    "AnthoPakPak/iOS-Runtime-Headers": null,
+    "AnthoPakPak/Reflex": null,
+    "AnthoPakPak/SCRecorder": null,
+    "AnthoPakPak/sox": null,
+    "AnthoPakPak/UIOnboarding": null,
+    "AnthoPakPak/uYouPlus": null,
+    "AnthoPakPak/YTLite": null,
+    "Baw-Appie/accent": null,
+    "Baw-Appie/AEXML": null,
+    "Baw-Appie/AlamofireXMLRPC": null,
+    "Baw-Appie/Auction-House": null,
+    "Baw-Appie/b6t": null,
+    "Baw-Appie/BatteryBuddy": null,
+    "Baw-Appie/BetterTwitFix": null,
+    "Baw-Appie/bitsdojo_window": null,
+    "Baw-Appie/blueboat": null,
+    "Baw-Appie/body-parser": null,
+    "Baw-Appie/cachet": null,
+    "Baw-Appie/carplay-cast": null,
+    "Baw-Appie/ChatHeads-Extensions": null,
+    "Baw-Appie/chatwoot": null,
+    "Baw-Appie/content": null,
+    "Baw-Appie/ContextMenuForWindows11": null,
+    "Baw-Appie/country-flags": null,
+    "Baw-Appie/CustomStructures": null,
+    "Baw-Appie/deno-arm64": null,
+    "Baw-Appie/Dobby": null,
+    "Baw-Appie/docs": null,
+    "Baw-Appie/docs-next": null,
+    "Baw-Appie/docuseal": null,
+    "Baw-Appie/DW-GAN": null,
+    "Baw-Appie/exchange-api": null,
+    "Baw-Appie/fairplay-decrypt": null,
+    "Baw-Appie/flexdecrypt": null,
+    "Baw-Appie/flutter": null,
+    "Baw-Appie/flutter_inappwebview": null,
+    "Baw-Appie/FlyJB-X": null,
+    "Baw-Appie/Fugu14": null,
+    "Baw-Appie/Goodges": null,
+    "Baw-Appie/googleDriveTransferOwnership": null,
+    "Baw-Appie/Hikari": null,
+    "Baw-Appie/Hikari-LLVM15": null,
+    "Baw-Appie/Hikari-LLVM19": null,
+    "Baw-Appie/Hikari-LLVM24-Core": null,
+    "Baw-Appie/Hikari-LLVM24-Headers": null,
+    "Baw-Appie/Hikari-Swift": null,
+    "Baw-Appie/HikariCore": null,
+    "Baw-Appie/homebrew-cask": null,
+    "Baw-Appie/Japson": null,
+    "Baw-Appie/kener": null,
+    "Baw-Appie/KernBypass-Public": null,
+    "Baw-Appie/krunker.io-translations": null,
+    "Baw-Appie/ktor-rate-limit": null,
+    "Baw-Appie/llvm-project": null,
+    "Baw-Appie/lyrs": null,
+    "Baw-Appie/macinfo": null,
+    "Baw-Appie/macos-usb-tether-android": null,
+    "Baw-Appie/MagicSpells": null,
+    "Baw-Appie/MBProgressHUD-OSX": null,
+    "Baw-Appie/MCAuthLib": null,
+    "Baw-Appie/md-editor-extension": null,
+    "Baw-Appie/md-editor-v3": null,
+    "Baw-Appie/meiliNG.js": null,
+    "Baw-Appie/minecraft-protocol-chat-parser": null,
+    "Baw-Appie/MinecraftColorCodes": null,
+    "Baw-Appie/MinePing": null,
+    "Baw-Appie/mojang-api": null,
+    "Baw-Appie/MRYIPC": null,
+    "Baw-Appie/msix": null,
+    "Baw-Appie/node-kakao": null,
+    "Baw-Appie/node-samlp": null,
+    "Baw-Appie/node-xenapi": null,
+    "Baw-Appie/noVNC": null,
+    "Baw-Appie/nuxt-cli": null,
+    "Baw-Appie/nuxt-ui": null,
+    "Baw-Appie/obfuscator": null,
+    "Baw-Appie/OpenInTerminal": null,
+    "Baw-Appie/opine": null,
+    "Baw-Appie/OvenMediaEngine": null,
+    "Baw-Appie/PackSquash": null,
+    "Baw-Appie/peerjs": null,
+    "Baw-Appie/perseus": null,
+    "Baw-Appie/plugins": null,
+    "Baw-Appie/polr": null,
+    "Baw-Appie/pug-tmbundle": null,
+    "Baw-Appie/PullOver-Pro": null,
+    "Baw-Appie/push-receiver-v2": null,
+    "Baw-Appie/recaptcha-module": null,
+    "Baw-Appie/Reveil": null,
+    "Baw-Appie/RootHideBootstrap": null,
+    "Baw-Appie/roundcubemail": null,
+    "Baw-Appie/SDK": null,
+    "Baw-Appie/searchtify": null,
+    "Baw-Appie/shadow": null,
+    "Baw-Appie/Skungee": null,
+    "Baw-Appie/Skungee-2.0.0": null,
+    "Baw-Appie/SneakyShot": null,
+    "Baw-Appie/SnowBoardLocalisation": null,
+    "Baw-Appie/SongodaCore": null,
+    "Baw-Appie/squirreldisk": null,
+    "Baw-Appie/sslip.io": null,
+    "Baw-Appie/strapi-docker": null,
+    "Baw-Appie/SuperiorSkyblock2": null,
+    "Baw-Appie/SwiftTerm": null,
+    "Baw-Appie/swiftui-toasts": null,
+    "Baw-Appie/swot": null,
+    "Baw-Appie/tailwindcss-ghost-typography": null,
+    "Baw-Appie/theos": null,
+    "Baw-Appie/TriggerTool2": null,
+    "Baw-Appie/TrollDecryptor": null,
+    "Baw-Appie/TrollRecorder": null,
+    "Baw-Appie/TrollStore": null,
+    "Baw-Appie/Twideo": null,
+    "Baw-Appie/TypeStatus": null,
+    "Baw-Appie/Ultrasound": null,
+    "Baw-Appie/uncrypt11": null,
+    "Baw-Appie/v8go-polyfills": null,
+    "Baw-Appie/valiktor": null,
+    "Baw-Appie/vnodebypass": null,
+    "Baw-Appie/VolumeMixer": null,
+    "Baw-Appie/Waterfall": null,
+    "Baw-Appie/zed-extensions": null,
+    "Baw-Appie/Zero": null,
+    "brendonjkding/AlienFxLite": null,
+    "brendonjkding/AltList": null,
+    "brendonjkding/AppList": null,
+    "brendonjkding/AW1517-mac-codeless-kext": null,
+    "brendonjkding/BLWebSocketsServer": null,
+    "brendonjkding/CCSupport": null,
+    "brendonjkding/Choicy": null,
+    "brendonjkding/ClockView": null,
+    "brendonjkding/danmu": null,
+    "brendonjkding/FGOAssistant": null,
+    "brendonjkding/firefox-better-history": null,
+    "brendonjkding/headers": null,
+    "brendonjkding/iLrcOverlay": null,
+    "brendonjkding/iOS-Simulator-With-Trackpad": null,
+    "brendonjkding/Kingfisher": null,
+    "brendonjkding/Konban": null,
+    "brendonjkding/lib": null,
+    "brendonjkding/libcephei": null,
+    "brendonjkding/libcolorpicker": null,
+    "brendonjkding/logos": null,
+    "brendonjkding/Logos-Xcode11": null,
+    "brendonjkding/lyricsmaster": null,
+    "brendonjkding/MachOView": null,
+    "brendonjkding/Mos": null,
+    "brendonjkding/PongoBRIX": null,
+    "brendonjkding/preferenceloader-sim": null,
+    "brendonjkding/Qv2ray": null,
+    "brendonjkding/SwipeSelection": null,
+    "brendonjkding/templates": null,
+    "brendonjkding/theos": null,
+    "conradev/access": null,
+    "conradev/Bolts-iOS": null,
+    "conradev/clikt": null,
+    "conradev/cocoa-rs": null,
+    "conradev/CocoaHTTPServer": null,
+    "conradev/compute-shader": null,
+    "conradev/copypasta": null,
+    "conradev/curl": null,
+    "conradev/django": null,
+    "conradev/django-haystack": null,
+    "conradev/dolphin": null,
+    "conradev/dumpdecrypted": null,
+    "conradev/evernote-cloud-sdk-ios": null,
+    "conradev/execution-apis": null,
+    "conradev/FFmpeg": null,
+    "conradev/ggml": null,
+    "conradev/ghostty": null,
+    "conradev/graphene": null,
+    "conradev/homebrew-core": null,
+    "conradev/jsnes": null,
+    "conradev/JXHTTP": null,
+    "conradev/kotlin-logging": null,
+    "conradev/kotlinx-cli": null,
+    "conradev/lazuli": null,
+    "conradev/libqrencode": null,
+    "conradev/linux": null,
+    "conradev/mordant": null,
+    "conradev/nixpkgs": null,
+    "conradev/palera1n": null,
+    "conradev/pgx": null,
+    "conradev/PrefixedJSONKit": null,
+    "conradev/rust-objc": null,
+    "conradev/SAMTextView": null,
+    "conradev/SQLiter": null,
+    "conradev/SwiftLint": null,
+    "conradev/TMTumblrSDK": null,
+    "conradev/WeeLoader": null,
+    "conradev/x1e-nixos-config": null,
+    "conradev/xcresulttool": null,
+    "conradev/xenia": null,
+    "coolstar/AFNetworking": null,
+    "coolstar/ALCPlugFix": null,
+    "coolstar/Anemone-OSS": null,
+    "coolstar/AppleALC": null,
+    "coolstar/async_awake-fun": null,
+    "coolstar/axle": null,
+    "coolstar/birdie": null,
+    "coolstar/blanket": null,
+    "coolstar/bnetd": null,
+    "coolstar/BOZPongRefreshControl": null,
+    "coolstar/BrowserChooser": null,
+    "coolstar/CC-Tweaked": null,
+    "coolstar/cctools-port": null,
+    "coolstar/cicuta_virosa": null,
+    "coolstar/classdump-dyld": null,
+    "coolstar/ClassyLock": null,
+    "coolstar/Condor": null,
+    "coolstar/coreboot": null,
+    "coolstar/coreboot-blobs": null,
+    "coolstar/CoreSymbolication": null,
+    "coolstar/cylinder": null,
+    "coolstar/darwin-xnu-1": null,
+    "coolstar/dimentio": null,
+    "coolstar/documentation": null,
+    "coolstar/dolphin": null,
+    "coolstar/Down": null,
+    "coolstar/edk2": null,
+    "coolstar/edk2-rk3588": null,
+    "coolstar/efi_samples": null,
+    "coolstar/FingerMgmt": null,
+    "coolstar/Fugu14": null,
+    "coolstar/futurerestore": null,
+    "coolstar/HexGL": null,
+    "coolstar/iCarousel": null,
+    "coolstar/idevicerestore": null,
+    "coolstar/inbox2_desktop": null,
+    "coolstar/iOS-bootstrap": null,
+    "coolstar/iOS-Header": null,
+    "coolstar/ircd.js": null,
+    "coolstar/JailbreakQA-Mobile-App": null,
+    "coolstar/libipodimport": null,
+    "coolstar/libremoteview": null,
+    "coolstar/libressl-portable-stripped": null,
+    "coolstar/linux": null,
+    "coolstar/llvm-project": null,
+    "coolstar/logos": null,
+    "coolstar/MacOSX-IOKit-Hooker": null,
+    "coolstar/mastodon": null,
+    "coolstar/NetAdapter-Cx-Driver-Samples": null,
+    "coolstar/netbsd-ports-ios": null,
+    "coolstar/nyancat": null,
+    "coolstar/oob_events": null,
+    "coolstar/oob_timestamp": null,
+    "coolstar/opensn0w": null,
+    "coolstar/opus-apps": null,
+    "coolstar/OS-X-ALPS-DRIVER": null,
+    "coolstar/OS-X-Voodoo-PS2-Controller": null,
+    "coolstar/preferenceloader": null,
+    "coolstar/ra1npoc": null,
+    "coolstar/REActivityViewController": null,
+    "coolstar/Rockchip-Windows-Drivers": null,
+    "coolstar/RocketBootstrap": null,
+    "coolstar/rtl_bsd_drv": null,
+    "coolstar/safestrat": null,
+    "coolstar/sandblaster": null,
+    "coolstar/scripts": null,
+    "coolstar/sharedinstance.github.io": null,
+    "coolstar/Sileo": null,
+    "coolstar/sof": null,
+    "coolstar/substitute": null,
+    "coolstar/theos": null,
+    "coolstar/time_waste": null,
+    "coolstar/TQ-pre-jailbreak": null,
+    "coolstar/tsschecker": null,
+    "coolstar/Unplug": null,
+    "coolstar/vmulti": null,
+    "coolstar/Voodoo80211": null,
+    "coolstar/VoodooI2C": null,
+    "coolstar/VoodooI2C-Rewrite": null,
+    "coolstar/VoodooI2CELAN": null,
+    "coolstar/wifi": null,
+    "coolstar/xfce4-whiskermenu-plugin": null,
+    "coolstar/xnu": null,
+    "coolstar/yalu102": null,
+    "CreatureSurvive/Alderis": null,
+    "CreatureSurvive/App-Installer": null,
+    "CreatureSurvive/Backdroppr": null,
+    "CreatureSurvive/BetterSettings": null,
+    "CreatureSurvive/Codeman": null,
+    "CreatureSurvive/consolation": null,
+    "CreatureSurvive/cydia": null,
+    "CreatureSurvive/DLSFTPClient": null,
+    "CreatureSurvive/ElectraTweakInstaller": null,
+    "CreatureSurvive/extra_recipe": null,
+    "CreatureSurvive/FCFileManager": null,
+    "CreatureSurvive/FLEXing": null,
+    "CreatureSurvive/FormatterKit": null,
+    "CreatureSurvive/ghostium": null,
+    "CreatureSurvive/happier": null,
+    "CreatureSurvive/HighlighterSwift": null,
+    "CreatureSurvive/Hydrogen": null,
+    "CreatureSurvive/In-Tweak-Purchase": null,
+    "CreatureSurvive/iOS-Runtime-Headers": null,
+    "CreatureSurvive/iOSOpenDev": null,
+    "CreatureSurvive/joinlemmy-site": null,
+    "CreatureSurvive/Kingfisher": null,
+    "CreatureSurvive/libghostty-spm": null,
+    "CreatureSurvive/Maccy": null,
+    "CreatureSurvive/NavigationKit": null,
+    "CreatureSurvive/PackageList": null,
+    "CreatureSurvive/PriorityHub": null,
+    "CreatureSurvive/Project-Cygnus": null,
+    "CreatureSurvive/rustdesk": null,
+    "CreatureSurvive/rustdesk-server": null,
+    "CreatureSurvive/Screen-Shooter": null,
+    "CreatureSurvive/sdks": null,
+    "CreatureSurvive/Shout": null,
+    "CreatureSurvive/smart-cache": null,
+    "CreatureSurvive/Splash": null,
+    "CreatureSurvive/SVGKit": null,
+    "CreatureSurvive/swift-cmark": null,
+    "CreatureSurvive/swift-log-file": null,
+    "CreatureSurvive/swift-markdown": null,
+    "CreatureSurvive/SwiftyOpenGraph": null,
+    "CreatureSurvive/tweakCompatible": null,
+    "CreatureSurvive/Twitter-Signature": null,
+    "CreatureSurvive/UDID-protected-cydia-repo": null,
+    "CreatureSurvive/UniRx": null,
+    "CreatureSurvive/Unity-FPS-Counter": null,
+    "CreatureSurvive/unitycsharp6": null,
+    "CreatureSurvive/UnitySkyboxShaders": null,
+    "CreatureSurvive/URLSessionWrapper": null,
+    "CreatureSurvive/VSCode": null,
+    "CreatureSurvive/YouTubeKit": null,
+    "Cryptiiiic/ChOma": null,
+    "Cryptiiiic/dimentio": null,
+    "Cryptiiiic/Dopamine": null,
+    "Cryptiiiic/dropbear": null,
+    "Cryptiiiic/ellekit": null,
+    "Cryptiiiic/engineowning": null,
+    "Cryptiiiic/eyepatch": null,
+    "Cryptiiiic/fuck-csgo-hack": null,
+    "Cryptiiiic/Fugu": null,
+    "Cryptiiiic/gaster": null,
+    "Cryptiiiic/iBoot64Patcher": null,
+    "Cryptiiiic/IOKernelRW": null,
+    "Cryptiiiic/ios-tools": null,
+    "Cryptiiiic/iw4x-client": null,
+    "Cryptiiiic/jelbrekLib": null,
+    "Cryptiiiic/libgeneral": null,
+    "Cryptiiiic/libipatcher": null,
+    "Cryptiiiic/libkrw": null,
+    "Cryptiiiic/libpatchfinder": null,
+    "Cryptiiiic/libplist": null,
+    "Cryptiiiic/OldABI": null,
+    "Cryptiiiic/patchfinder64": null,
+    "Cryptiiiic/pongo-flash": null,
+    "Cryptiiiic/Procursus": null,
+    "Cryptiiiic/ReProvision": null,
+    "Cryptiiiic/sepsplit-rs": null,
+    "Cryptiiiic/Trident": null,
+    "Cryptiiiic/Undecimus": null,
+    "Cryptiiiic/v0rtex": null,
+    "Cryptiiiic/v0rtex-S": null,
+    "Cryptiiiic/Vieux": null,
+    "Cryptiiiic/XPF": null,
+    "dayanch96/BHTikTok-Plus": null,
+    "dayanch96/ffmpeg-kit": null,
+    "dayanch96/ffmpeg-kit-test": null,
+    "dayanch96/Hikari-LLVM15": null,
+    "dayanch96/slowmo": null,
+    "dayanch96/TwitchAdBlock": null,
+    "dayanch96/uYouLocalization": null,
+    "dayanch96/XNotForMe": null,
+    "dayanch96/YouPiP": null,
+    "dayanch96/youtube-native-share": null,
+    "DGh0st/BlinkBadge": null,
+    "DGh0st/Dungeon_of_Ooze": null,
+    "DGh0st/EasyRespring": null,
+    "DGh0st/Mafia-Game-Manager": null,
+    "DGh0st/RandomProgramGenerator": null,
+    "DGh0st/Reposi3": null,
+    "DGh0st/ShortcutEnabler": null,
+    "DGh0st/Sublime-Logos": null,
+    "DGh0st/SuperMonsterEscaper703": null,
+    "DGh0st/tbd": null,
+    "DGh0st/The_Gallant_Gauntlet": null,
+    "DGh0st/theos": null,
+    "elihwyma/2023": null,
+    "elihwyma/accord": null,
+    "elihwyma/Alderis": null,
+    "elihwyma/AppInspect": null,
+    "elihwyma/AUPickerCell": null,
+    "elihwyma/BigSurface": null,
+    "elihwyma/bonzibuddy-ios": null,
+    "elihwyma/chimera.coolstar.org": null,
+    "elihwyma/citra": null,
+    "elihwyma/Cowabunga": null,
+    "elihwyma/darknet": null,
+    "elihwyma/docker-github-backup": null,
+    "elihwyma/Down": null,
+    "elihwyma/DragonBuild": null,
+    "elihwyma/EscapeRoom-Briefcase": null,
+    "elihwyma/featuredpage": null,
+    "elihwyma/fibre-cpp": null,
+    "elihwyma/flappybird": null,
+    "elihwyma/FLEX": null,
+    "elihwyma/fluent-mongo-driver": null,
+    "elihwyma/GIRRewrite": null,
+    "elihwyma/github-readme-stats": null,
+    "elihwyma/GPUImage2": null,
+    "elihwyma/Hazmat": null,
+    "elihwyma/Hazmat-Tweak": null,
+    "elihwyma/http": null,
+    "elihwyma/ida_kernelcache": null,
+    "elihwyma/Important-games": null,
+    "elihwyma/ios.cfw.guide": null,
+    "elihwyma/JamWiFi": null,
+    "elihwyma/K2_Custom_Macros": null,
+    "elihwyma/lib": null,
+    "elihwyma/libc": null,
+    "elihwyma/libhooker-configurator": null,
+    "elihwyma/libhooker-safemode": null,
+    "elihwyma/LNPopupController": null,
+    "elihwyma/LNZTreeView": null,
+    "elihwyma/Macaw": null,
+    "elihwyma/MachObfuscator": null,
+    "elihwyma/Macinabox": null,
+    "elihwyma/macmon": null,
+    "elihwyma/manifests": null,
+    "elihwyma/MongoKitten": null,
+    "elihwyma/moonraker": null,
+    "elihwyma/MPU6050_tockn": null,
+    "elihwyma/NewTerm": null,
+    "elihwyma/ODrive": null,
+    "elihwyma/Odyssey": null,
+    "elihwyma/Odyssey-bootstrap": null,
+    "elihwyma/OrcaSlicer": null,
+    "elihwyma/palera1n": null,
+    "elihwyma/presentation": null,
+    "elihwyma/Procursus": null,
+    "elihwyma/PyAPNs2": null,
+    "elihwyma/qoi": null,
+    "elihwyma/Reciept-contorller": null,
+    "elihwyma/Repository": null,
+    "elihwyma/RetroShaderFix": null,
+    "elihwyma/sansfight": null,
+    "elihwyma/SarahH12099.github.io": null,
+    "elihwyma/sdks": null,
+    "elihwyma/SecLists": null,
+    "elihwyma/SerializedSwift": null,
+    "elihwyma/SevenZipSharp": null,
+    "elihwyma/ShortLook-WhatsApp": null,
+    "elihwyma/sileo": null,
+    "elihwyma/sileorepo": null,
+    "elihwyma/speed-comparison": null,
+    "elihwyma/SQLite.swift": null,
+    "elihwyma/steps-github-release": null,
+    "elihwyma/sunst0rm-guide": null,
+    "elihwyma/SWCompression": null,
+    "elihwyma/swift-protobuf-lite": null,
+    "elihwyma/SwiftStomp": null,
+    "elihwyma/SwiftTryCatch": null,
+    "elihwyma/Sword": null,
+    "elihwyma/tart": null,
+    "elihwyma/Test-Programs": null,
+    "elihwyma/tflite2tensorflow": null,
+    "elihwyma/theos": null,
+    "elihwyma/Tower-Programs": null,
+    "elihwyma/trans.fish": null,
+    "elihwyma/uikittools-ng": null,
+    "elihwyma/undynefight": null,
+    "elihwyma/unxip": null,
+    "elihwyma/WatchUtils": null,
+    "elihwyma/wordle-list": null,
+    "elihwyma/XDiscord": null,
+    "elihwyma/ytdown": null,
+    "elihwyma/Zebra": null,
+    "ethn/card-mods": null,
+    "ethn/cardname": null,
+    "ethn/decko": null,
+    "ethn/decko-heroku": null,
+    "ethn/decko-seed": null,
+    "ethn/mods": null,
+    "ethn/transparency-tool": null,
+    "ethn/wikirate": null,
+    "Galactic-Dev/iPadSwitcher": null,
+    "Galactic-Dev/x1c6-hackintosh": null,
+    "gilshahar7/DuplexClockX": null,
+    "gilshahar7/esp8266-yeelight-switch": null,
+    "gilshahar7/ESP8266-YeelightSwitch": null,
+    "gilshahar7/reddit-v2020.4-tree-theme-": null,
+    "gilshahar7/typetab": null,
+    "gilshahar7/VolumeSongSkipper113": null,
+    "hbang/Condor": null,
+    "hbang/publish-jazzy-docs": null,
+    "hbang/RuntimeBrowser": null,
+    "hbang/SwiftTerm": null,
+    "ichitaso/AirFloat": null,
+    "ichitaso/airscan": null,
+    "ichitaso/Almpoum": null,
+    "ichitaso/AltDaemonModern": null,
+    "ichitaso/AltList": null,
+    "ichitaso/amiitool": null,
+    "ichitaso/ApolloPatcher": null,
+    "ichitaso/AppList": null,
+    "ichitaso/Aptdate": null,
+    "ichitaso/Auxo3": null,
+    "ichitaso/Backgrounder": null,
+    "ichitaso/BlockAppUpdates": null,
+    "ichitaso/BottomControlX": null,
+    "ichitaso/Brightness-Activator-Action": null,
+    "ichitaso/BrowserChooser": null,
+    "ichitaso/CamRotate": null,
+    "ichitaso/CamTime": null,
+    "ichitaso/CattleGrid": null,
+    "ichitaso/CCSupport": null,
+    "ichitaso/ClassicMap": null,
+    "ichitaso/CloakStatus": null,
+    "ichitaso/ColorBanners": null,
+    "ichitaso/CopyNote": null,
+    "ichitaso/cylinder": null,
+    "ichitaso/DebBkup": null,
+    "ichitaso/Dictation-Flipswitch": null,
+    "ichitaso/Dictator": null,
+    "ichitaso/donato-fiore": null,
+    "ichitaso/DylibDisabler": null,
+    "ichitaso/FakeClockUp": null,
+    "ichitaso/FastBlurredNotificationCenter": null,
+    "ichitaso/FLEXing-for-simject": null,
+    "ichitaso/Flipswitch": null,
+    "ichitaso/FloatingDockXVI": null,
+    "ichitaso/foldalbum": null,
+    "ichitaso/FolderBlur": null,
+    "ichitaso/FolderSwipe": null,
+    "ichitaso/Fontee": null,
+    "ichitaso/FreeLoader": null,
+    "ichitaso/GitHubWebLegacyCompat": null,
+    "ichitaso/griddy": null,
+    "ichitaso/GTrendsWidget": null,
+    "ichitaso/Helius": null,
+    "ichitaso/helloworld": null,
+    "ichitaso/HiddenSettings7": null,
+    "ichitaso/IconRotator": null,
+    "ichitaso/InfusePlus": null,
+    "ichitaso/iNoRotate": null,
+    "ichitaso/iOS-9.3-Runtime-Headers": null,
+    "ichitaso/iOS-Headers": null,
+    "ichitaso/iOS-NoBlurryCalls": null,
+    "ichitaso/iOS-SDK-4.3-Framework-Header-Dump": null,
+    "ichitaso/iTap": null,
+    "ichitaso/joycontrol-plugins": null,
+    "ichitaso/KernBypass-Unofficial": null,
+    "ichitaso/KillBackground7": null,
+    "ichitaso/KTouchPointerWindow": null,
+    "ichitaso/LastApp": null,
+    "ichitaso/libactivator": null,
+    "ichitaso/libcolorpicker": null,
+    "ichitaso/libopener": null,
+    "ichitaso/LinkOpener": null,
+    "ichitaso/Listening": null,
+    "ichitaso/Localization": null,
+    "ichitaso/LockKeyboardSettings": null,
+    "ichitaso/maphys": null,
+    "ichitaso/MapsOpener": null,
+    "ichitaso/MarketplaceEnabler": null,
+    "ichitaso/messageSwiper": null,
+    "ichitaso/mobileterminal": null,
+    "ichitaso/MobileTerminal-1": null,
+    "ichitaso/MobileTerminal8": null,
+    "ichitaso/MonoBar": null,
+    "ichitaso/MultiCleaner": null,
+    "ichitaso/MusicBanners": null,
+    "ichitaso/MyAssistive": null,
+    "ichitaso/NCColors": null,
+    "ichitaso/No-iBlank-Shadows": null,
+    "ichitaso/normalize.css": null,
+    "ichitaso/NotiQuiet": null,
+    "ichitaso/NotiToggle": null,
+    "ichitaso/onebyone-safari": null,
+    "ichitaso/online-markdown-editor": null,
+    "ichitaso/Open": null,
+    "ichitaso/Open-in-Chrome": null,
+    "ichitaso/opensn0w": null,
+    "ichitaso/permasigneriOS": null,
+    "ichitaso/PhotoTorch": null,
+    "ichitaso/Polyfills": null,
+    "ichitaso/preferenceloader": null,
+    "ichitaso/PriorityHub": null,
+    "ichitaso/Provision": null,
+    "ichitaso/pythech-repo": null,
+    "ichitaso/quicklock46": null,
+    "ichitaso/RaiseLight": null,
+    "ichitaso/RealCC": null,
+    "ichitaso/RecordMyScreen": null,
+    "ichitaso/Remove-Background-SBSettings": null,
+    "ichitaso/RemoveRecents": null,
+    "ichitaso/Reset-Safari-for-SBSettings": null,
+    "ichitaso/ResetIcons": null,
+    "ichitaso/ReturnDismiss": null,
+    "ichitaso/RotationInhibitor": null,
+    "ichitaso/SBSettings-Autolock-Toggle": null,
+    "ichitaso/SBSettings-Toggle-NIC-Template": null,
+    "ichitaso/ScreenshotExtender": null,
+    "ichitaso/searchamplius": null,
+    "ichitaso/SearchLoader": null,
+    "ichitaso/SecretShot": null,
+    "ichitaso/SectionableTable-for-PreferenceLoader": null,
+    "ichitaso/Sensible": null,
+    "ichitaso/ShowCase": null,
+    "ichitaso/siieo.github.io": null,
+    "ichitaso/SnooScreens": null,
+    "ichitaso/SpaceRepeat": null,
+    "ichitaso/splatoon-hackers.github.io": null,
+    "ichitaso/Spotlight-Flipswitch": null,
+    "ichitaso/statusgoogle": null,
+    "ichitaso/superdb": null,
+    "ichitaso/SwipeSelection": null,
+    "ichitaso/SwitchIcons": null,
+    "ichitaso/SwitchSpring": null,
+    "ichitaso/Tallscreen": null,
+    "ichitaso/TerminalActivator": null,
+    "ichitaso/TextTime": null,
+    "ichitaso/theos": null,
+    "ichitaso/TimerAlarms": null,
+    "ichitaso/Toggler": null,
+    "ichitaso/tweaks": null,
+    "ichitaso/Tweaks-1": null,
+    "ichitaso/twMediaDownloader": null,
+    "ichitaso/TypeStatus": null,
+    "ichitaso/UI7Kit": null,
+    "ichitaso/ultrasn0w": null,
+    "ichitaso/UpsideDown": null,
+    "ichitaso/uYouPlus-for-JB": null,
+    "ichitaso/Velox-plugin--theos-": null,
+    "ichitaso/vnodebypass": null,
+    "ichitaso/vnodebypass-App": null,
+    "ichitaso/WeeLoader": null,
+    "ichitaso/WiCarrier": null,
+    "ichitaso/wifi": null,
+    "ichitaso/WinterBoard": null,
+    "ichitaso/WiPi": null,
+    "ichitaso/Xcode11Toolchain": null,
+    "ichitaso/YTLite": null,
+    "ichitaso/YTOpener": null,
+    "ichitaso/YTSpeed": null,
+    "itsnebulalol/albyhub-startos": null,
+    "itsnebulalol/ansible-role-unbound": null,
+    "itsnebulalol/bifrost": null,
+    "itsnebulalol/fast-colorthief": null,
+    "itsnebulalol/github-readme-stats": null,
+    "itsnebulalol/gopine-client": null,
+    "itsnebulalol/last.fm-discord": null,
+    "itsnebulalol/lidarr-deemix": null,
+    "itsnebulalol/MagiskOnWSA": null,
+    "itsnebulalol/models.dev": null,
+    "itsnebulalol/NitrolessStockStickers": null,
+    "itsnebulalol/nixos-superbird": null,
+    "itsnebulalol/nixpkgs": null,
+    "itsnebulalol/nvchad-config": null,
+    "itsnebulalol/oh-my-opencode": null,
+    "itsnebulalol/opencode": null,
+    "itsnebulalol/piru": null,
+    "itsnebulalol/procursus-action": null,
+    "itsnebulalol/rdtclient": null,
+    "itsnebulalol/register": null,
+    "itsnebulalol/rose-pine-discord": null,
+    "itsnebulalol/rosetta-linux-asahi": null,
+    "itsnebulalol/SupportServerModerationBot": null,
+    "itsnebulalol/tiny-dfr": null,
+    "jacobcxdev/Alamofire": null,
+    "jacobcxdev/async-channel": null,
+    "jacobcxdev/BambuStudio": null,
+    "jacobcxdev/combine-schedulers": null,
+    "jacobcxdev/crush-forensics": null,
+    "jacobcxdev/custom-screensaver": null,
+    "jacobcxdev/dejavuln-autoroot": null,
+    "jacobcxdev/discrub-ext": null,
+    "jacobcxdev/duo-workspace": null,
+    "jacobcxdev/event-listener": null,
+    "jacobcxdev/event-listener-strategy": null,
+    "jacobcxdev/FanControl.CorsairLink": null,
+    "jacobcxdev/FLEX": null,
+    "jacobcxdev/fluent-kit": null,
+    "jacobcxdev/gemini-mcp-tool": null,
+    "jacobcxdev/get-shit-done": null,
+    "jacobcxdev/go-apfs": null,
+    "jacobcxdev/GRDB.swift": null,
+    "jacobcxdev/Ice": null,
+    "jacobcxdev/idevice": null,
+    "jacobcxdev/ipsw": null,
+    "jacobcxdev/libimobiledevice": null,
+    "jacobcxdev/LigaSFMonoNerdFont": null,
+    "jacobcxdev/mac-mouse-fix": null,
+    "jacobcxdev/marketplace": null,
+    "jacobcxdev/pointfreeco": null,
+    "jacobcxdev/powershell-profile": null,
+    "jacobcxdev/profilarr": null,
+    "jacobcxdev/qbit_manage": null,
+    "jacobcxdev/qBittorrent": null,
+    "jacobcxdev/renodx": null,
+    "jacobcxdev/restylers": null,
+    "jacobcxdev/SaneBar": null,
+    "jacobcxdev/skip": null,
+    "jacobcxdev/skip-android-bridge": null,
+    "jacobcxdev/skip-fuse": null,
+    "jacobcxdev/skip-fuse-ui": null,
+    "jacobcxdev/skip-ui": null,
+    "jacobcxdev/skipapp-showcase": null,
+    "jacobcxdev/skipapp-showcase-fuse": null,
+    "jacobcxdev/skipstone": null,
+    "jacobcxdev/sqlite-data": null,
+    "jacobcxdev/swift": null,
+    "jacobcxdev/swift-case-paths": null,
+    "jacobcxdev/swift-clocks": null,
+    "jacobcxdev/swift-composable-architecture": null,
+    "jacobcxdev/swift-concurrency-extras": null,
+    "jacobcxdev/swift-custom-dump": null,
+    "jacobcxdev/swift-dependencies": null,
+    "jacobcxdev/swift-identified-collections": null,
+    "jacobcxdev/swift-issue-reporting": null,
+    "jacobcxdev/swift-macro-testing": null,
+    "jacobcxdev/swift-navigation": null,
+    "jacobcxdev/swift-perception": null,
+    "jacobcxdev/swift-sharing": null,
+    "jacobcxdev/swift-snapshot-testing": null,
+    "jacobcxdev/swift-structured-queries": null,
+    "jacobcxdev/theos": null,
+    "jacobcxdev/Upload-Assistant": null,
+    "jacobcxdev/vapor": null,
+    "jacobcxdev/video2x": null,
+    "jacobcxdev/winget-pkgs": null,
+    "jacobcxdev/xcl": null,
+    "jacobcxdev/XcodesApp": null,
+    "Jond-ie/CCSupport": null,
+    "Jond-ie/dotto-": null,
+    "Jond-ie/manifests": null,
+    "Jond-ie/MaterialYou": null,
+    "joshuaseltzer/ALCPlugFix": null,
+    "joshuaseltzer/Alderis": null,
+    "joshuaseltzer/appstoretroller": null,
+    "joshuaseltzer/BypassMonkey": null,
+    "joshuaseltzer/EAPD-Codec-Commander": null,
+    "joshuaseltzer/FLEXing": null,
+    "joshuaseltzer/FLEXLoader": null,
+    "joshuaseltzer/GoodWiFi": null,
+    "joshuaseltzer/iSponsorBlock": null,
+    "joshuaseltzer/joshuaseltzer.github.io": null,
+    "joshuaseltzer/Lenovo-Thinkpad-T440S": null,
+    "joshuaseltzer/LPCB-Volume": null,
+    "joshuaseltzer/MagiskOnWSA": null,
+    "joshuaseltzer/overcast-sonos": null,
+    "joshuaseltzer/PowerModule": null,
+    "joshuaseltzer/PSHeader": null,
+    "joshuaseltzer/Return-YouTube-Dislikes": null,
+    "joshuaseltzer/simforge": null,
+    "joshuaseltzer/simulator-trainer": null,
+    "joshuaseltzer/SingleVPN": null,
+    "joshuaseltzer/ssh_decrypt_automation_tool": null,
+    "joshuaseltzer/SSLBypass": null,
+    "joshuaseltzer/SugarCane": null,
+    "joshuaseltzer/SwiftyYTDL": null,
+    "joshuaseltzer/theos-jailed": null,
+    "joshuaseltzer/TrollDecrypt": null,
+    "joshuaseltzer/Truestcuts": null,
+    "joshuaseltzer/UAProgressView": null,
+    "joshuaseltzer/VolumeFade": null,
+    "joshuaseltzer/vphone-cli": null,
+    "joshuaseltzer/YouHideTabs": null,
+    "joshuaseltzer/YouPiP": null,
+    "joshuaseltzer/YouTimeStamp": null,
+    "joshuaseltzer/YouTubeNativeShare": null,
+    "joshuaseltzer/YTVideoOverlay": null,
+    "julioverne/BigShotJb": null,
+    "julioverne/CacheClearer": null,
+    "julioverne/CirDock": null,
+    "julioverne/CrashReporter": null,
+    "julioverne/Epicentre": null,
+    "julioverne/exsto": null,
+    "julioverne/iOS-RaiseToAnswer": null,
+    "julioverne/ModernXI": null,
+    "julioverne/QuickUnlock": null,
+    "julioverne/screendump": null,
+    "julioverne/ssl-kill-switch2": null,
+    "julioverne/uYouPlus": null,
+    "Kc57/awesome-pentest-1": null,
+    "Kc57/Casper-Kc57": null,
+    "Kc57/cowrie": null,
+    "Kc57/cve-2019-19781": null,
+    "Kc57/frida-compile": null,
+    "Kc57/frida-fs": null,
+    "Kc57/github-release-notes": null,
+    "Kc57/lldb-trace": null,
+    "Kc57/packer-plugin-proxmox": null,
+    "Kc57/ptf": null,
+    "Kc57/pycall": null,
+    "Kc57/REF1845B-NDS-Action-Replay": null,
+    "Kc57/ssl-kill-switch2": null,
+    "Kc57/theos-action": null,
+    "Kc57/Zoinks": null,
+    "kirb/apt": null,
+    "kirb/Avalonia": null,
+    "kirb/bootstrap": null,
+    "kirb/bsky-social-app": null,
+    "kirb/fastclick": null,
+    "kirb/FlashBack": null,
+    "kirb/homebridge-wiser": null,
+    "kirb/ImageOptim": null,
+    "kirb/internetarchivebot": null,
+    "kirb/irccloud-colornicks": null,
+    "kirb/ldid": null,
+    "kirb/Marlin-H32": null,
+    "kirb/oh-my-zsh": null,
+    "kirb/ondeviceconsole": null,
+    "kirb/pleeease": null,
+    "kirb/pleeease-cli": null,
+    "kirb/powerlevel10k": null,
+    "kirb/preact-material-components": null,
+    "kirb/RocketBootstrap": null,
+    "kirb/select2-bootstrap4-theme": null,
+    "kirb/Sileo": null,
+    "kirb/SlackTextViewController": null,
+    "kirb/Spotify-Notifications": null,
+    "kirb/SublimeAutoItScript": null,
+    "kirb/SwipeSelection": null,
+    "kirb/theos": null,
+    "kirb/ts-node": null,
+    "kirb/twitter-text": null,
+    "kirb/wikiproxy": null,
+    "kirb/winfile": null,
+    "kirb/wsuspect-proxy": null,
+    "kirb/xcodereleases-data": null,
+    "kolbicz/Cylinder-Reborn": null,
+    "kolbicz/Dopamine": null,
+    "kolbicz/impactor": null,
+    "kolbicz/lara": null,
+    "kolbicz/Movian": null,
+    "LacertosusRepo/headers": null,
+    "leftyfl1p/bstormps3": null,
+    "leftyfl1p/CanvasKit": null,
+    "leftyfl1p/carplay-cast": null,
+    "leftyfl1p/entities": null,
+    "leftyfl1p/FLEXing": null,
+    "leftyfl1p/iOS-Runtime-Headers": null,
+    "leftyfl1p/JMSlider": null,
+    "leftyfl1p/JMTabView": null,
+    "leftyfl1p/MasterRepo": null,
+    "Lessica/Aibmoe": null,
+    "Lessica/AlertController": null,
+    "Lessica/AliyunCertRenew": null,
+    "Lessica/AltDeploy": null,
+    "Lessica/AltList": null,
+    "Lessica/ambiguous-png-packer": null,
+    "Lessica/AntiProfilesRevoke": null,
+    "Lessica/AppList": null,
+    "Lessica/attach-and-detach": null,
+    "Lessica/bagbak": null,
+    "Lessica/Barmoji": null,
+    "Lessica/Battman": null,
+    "Lessica/Bootstrap": null,
+    "Lessica/Bootstrap-basebin": null,
+    "Lessica/bpylist2": null,
+    "Lessica/CaptchaCracker": null,
+    "Lessica/CaseStudies": null,
+    "Lessica/Choicy": null,
+    "Lessica/chomper": null,
+    "Lessica/Ciao": null,
+    "Lessica/cli-highlight": null,
+    "Lessica/ColorfulX": null,
+    "Lessica/ColorKit": null,
+    "Lessica/compress-nio": null,
+    "Lessica/content": null,
+    "Lessica/CotEditor": null,
+    "Lessica/create-dmg": null,
+    "Lessica/CVE-2025-24204": null,
+    "Lessica/decaptcha-textcaptcha": null,
+    "Lessica/django-admin-model-list-order": null,
+    "Lessica/django-admin-two-factor-auth": null,
+    "Lessica/django-photologue": null,
+    "Lessica/django-rq-scheduler": null,
+    "Lessica/django-simple-history": null,
+    "Lessica/django-threadedcomments": null,
+    "Lessica/Dopamine": null,
+    "Lessica/Down": null,
+    "Lessica/dragLine": null,
+    "Lessica/drawio-tools": null,
+    "Lessica/easynfc-ios": null,
+    "Lessica/EeveeSpotify": null,
+    "Lessica/ellekit": null,
+    "Lessica/exif-py": null,
+    "Lessica/FLEX": null,
+    "Lessica/fouldecrypt": null,
+    "Lessica/framebuffer_write": null,
+    "Lessica/frida": null,
+    "Lessica/frida-core": null,
+    "Lessica/frida-gum": null,
+    "Lessica/frida-objc-bridge": null,
+    "Lessica/frida-swift": null,
+    "Lessica/FrontBoardAppLauncher": null,
+    "Lessica/GCDWebServer": null,
+    "Lessica/GDFileManagerKit": null,
+    "Lessica/glib": null,
+    "Lessica/GlobalWebInspect": null,
+    "Lessica/griddy": null,
+    "Lessica/Havoc-DRM-Middleman": null,
+    "Lessica/HexFiend": null,
+    "Lessica/homebrew-formulae": null,
+    "Lessica/HookKit": null,
+    "Lessica/ICTextView": null,
+    "Lessica/ImageDiff": null,
+    "Lessica/insert_dylib": null,
+    "Lessica/ios-reversed-headers": null,
+    "Lessica/iOS-Security-Guides": null,
+    "Lessica/ipatool-py": null,
+    "Lessica/ipsw": null,
+    "Lessica/iqemu64": null,
+    "Lessica/JailbreakDetector": null,
+    "Lessica/JHDownloadManager": null,
+    "Lessica/JVFloatingDrawer": null,
+    "Lessica/KernInfra": null,
+    "Lessica/ldid": null,
+    "Lessica/LGAlertView": null,
+    "Lessica/libactivator": null,
+    "Lessica/libexif": null,
+    "Lessica/libgrabkernel2": null,
+    "Lessica/libroot": null,
+    "Lessica/libSandy": null,
+    "Lessica/libSparkAppList": null,
+    "Lessica/LNPopupController": null,
+    "Lessica/LNPropertyListEditor": null,
+    "Lessica/LNTouchVisualizer": null,
+    "Lessica/MachOKit": null,
+    "Lessica/MachXPC": null,
+    "Lessica/maloader": null,
+    "Lessica/MASPreferences": null,
+    "Lessica/MessagePack": null,
+    "Lessica/mine": null,
+    "Lessica/MirageTankGo": null,
+    "Lessica/MiscellaneousWWDC24": null,
+    "Lessica/Modulous": null,
+    "Lessica/MRYIPC": null,
+    "Lessica/mrz": null,
+    "Lessica/MSDisplayLink": null,
+    "Lessica/MWPhotoBrowser": null,
+    "Lessica/myyearwithgit": null,
+    "Lessica/NeonBoard": null,
+    "Lessica/NetworkSniffer": null,
+    "Lessica/NoCShare": null,
+    "Lessica/nopecha-extension": null,
+    "Lessica/Notchification": null,
+    "Lessica/objsee-ios": null,
+    "Lessica/Onigmo-swift-build": null,
+    "Lessica/open-gpu-kernel-modules": null,
+    "Lessica/OpenAI": null,
+    "Lessica/patchfinder64": null,
+    "Lessica/pisight": null,
+    "Lessica/PotatoCardApp": null,
+    "Lessica/preferenceloader": null,
+    "Lessica/PTFakeTouch": null,
+    "Lessica/PullOver-Pro": null,
+    "Lessica/pyserial": null,
+    "Lessica/QuartzInternal": null,
+    "Lessica/Rayon": null,
+    "Lessica/rclone": null,
+    "Lessica/readme-with-video": null,
+    "Lessica/RocketBootstrap": null,
+    "Lessica/RootBridge": null,
+    "Lessica/rsync": null,
+    "Lessica/Runestone": null,
+    "Lessica/SafariPlus": null,
+    "Lessica/sandblaster": null,
+    "Lessica/SDDownloadManager": null,
+    "Lessica/SFSymbolsPreview": null,
+    "Lessica/shadow": null,
+    "Lessica/ShakeShield": null,
+    "Lessica/ShowMyTouches": null,
+    "Lessica/simject": null,
+    "Lessica/simulator-trainer": null,
+    "Lessica/SlowQuitApps": null,
+    "Lessica/SneakyShot": null,
+    "Lessica/socpowerbud": null,
+    "Lessica/ssl-kill-switch3": null,
+    "Lessica/StatusMagic": null,
+    "Lessica/strongarm": null,
+    "Lessica/super-tart-vphone": null,
+    "Lessica/Surge4Advanced": null,
+    "Lessica/SWCompression": null,
+    "Lessica/swift-create-xcframework": null,
+    "Lessica/swift-protobuf": null,
+    "Lessica/SwiftExif": null,
+    "Lessica/SwiftSH": null,
+    "Lessica/SwiftTerm": null,
+    "Lessica/SwiftUIListSeparator": null,
+    "Lessica/SyntaxKit": null,
+    "Lessica/ThemeEngine": null,
+    "Lessica/theos": null,
+    "Lessica/TMSyntax": null,
+    "Lessica/TOWebViewController": null,
+    "Lessica/TPInAppReceipt": null,
+    "Lessica/TreeNewBee": null,
+    "Lessica/TrollDecryptJB": null,
+    "Lessica/UnrarKit": null,
+    "Lessica/upload-artifact-as-is": null,
+    "Lessica/VolumeFLEX": null,
+    "Lessica/VYNFCKit": null,
+    "Lessica/WiCellSwitcher": null,
+    "Lessica/XcodeAnyDebug": null,
+    "Lessica/XcodeRootDebug": null,
+    "Lessica/YAML.framework": null,
+    "Lessica/YTMusicUltimate": null,
+    "Lessica/ZipArchive": null,
+    "level3tjg/FLEXing": null,
+    "level3tjg/orion": null,
+    "level3tjg/pyzule": null,
+    "level3tjg/RedditUndoScrollUp": null,
+    "level3tjg/theos-action": null,
+    "level3tjg/theos-jailed": null,
+    "level3tjg/TwitchAdSolutions": null,
+    "level3tjg/VideoAdBlockForTwitch": null,
+    "level3tjg/vnodebypass": null,
+    "Lrdsnow/.well-known": null,
+    "Lrdsnow/battery-webhook": null,
+    "Lrdsnow/Chicken-Butt": null,
+    "Lrdsnow/dopamine_cmd": null,
+    "Lrdsnow/gattlib": null,
+    "Lrdsnow/JASON": null,
+    "Lrdsnow/kfd": null,
+    "Lrdsnow/KFDFontOverwrite": null,
+    "Lrdsnow/Nyxian": null,
+    "Lrdsnow/OpenCore-Install-Guide": null,
+    "Lrdsnow/purplpkg": null,
+    "Lrdsnow/Root-My-Galaxy-Payloads": null,
+    "Lrdsnow/sshcattttttttt": null,
+    "Lrdsnow/swift-markdown-ui-compat": null,
+    "Lrdsnow/SwiftSerial": null,
+    "Lrdsnow/Viccyware": null,
+    "Lrdsnow/VoodooI2C": null,
+    "Lrdsnow/Zip": null,
+    "MrGcGamer/Aidoku-Sources": null,
+    "MrGcGamer/DoABarrelWall": null,
+    "MrGcGamer/dragon": null,
+    "MrGcGamer/Eneko": null,
+    "MrGcGamer/Geometry_Sequence_Player_Package": null,
+    "MrGcGamer/Klangbild": null,
+    "MrGcGamer/lapjv": null,
+    "MrGcGamer/LookinLoader": null,
+    "MrGcGamer/PreferenceLoader": null,
+    "MrGcGamer/rootless-patcher": null,
+    "MrGcGamer/Unity_Geometry_Sequence_Player": null,
+    "MrGcGamer/yet-another-anime-game-launcher": null,
+    "MTACS/Apple-Runtime-Headers": null,
+    "MTACS/async_awake-fun": null,
+    "MTACS/Axon": null,
+    "MTACS/ayakurume": null,
+    "MTACS/bfdecrypt": null,
+    "MTACS/BundleIDsXIII": null,
+    "MTACS/CacheClearerX": null,
+    "MTACS/CCCalc": null,
+    "MTACS/CCX-Localisations": null,
+    "MTACS/CenteredLabels": null,
+    "MTACS/chromatophore": null,
+    "MTACS/corellium-toolkit": null,
+    "MTACS/Cr4shed": null,
+    "MTACS/CrossOverIPC": null,
+    "MTACS/Croutons": null,
+    "MTACS/CydiaXI": null,
+    "MTACS/DockController": null,
+    "MTACS/Dress": null,
+    "MTACS/FilzaPlus": null,
+    "MTACS/Fingertips": null,
+    "MTACS/flat.icns": null,
+    "MTACS/ipwndfu": null,
+    "MTACS/libs-gui": null,
+    "MTACS/libSparkColourPicker": null,
+    "MTACS/Little11": null,
+    "MTACS/LookinLoader": null,
+    "MTACS/MaxOS": null,
+    "MTACS/MobileHeaders": null,
+    "MTACS/MRYIPC": null,
+    "MTACS/MTerminal": null,
+    "MTACS/Orion": null,
+    "MTACS/sdks": null,
+    "MTACS/Swizzle": null,
+    "MTACS/Theos-Examples": null,
+    "MTACS/UnSub": null,
+    "MTACS/uYouPlus": null,
+    "MTACS/Zebra": null,
+    "MTACS/ziVA": null,
+    "Muirey03/AutoBlue": null,
+    "Muirey03/babel": null,
+    "Muirey03/BAFluidView": null,
+    "Muirey03/bindiff": null,
+    "Muirey03/binexport": null,
+    "Muirey03/cle": null,
+    "Muirey03/codechecker": null,
+    "Muirey03/CustomSiri": null,
+    "Muirey03/darwin-xnu": null,
+    "Muirey03/DyldExtractor": null,
+    "Muirey03/HSWidgets": null,
+    "Muirey03/iometa": null,
+    "Muirey03/jelbrekLib": null,
+    "Muirey03/Learn-Objective-C-in-24-Days-Clone": null,
+    "Muirey03/libcephei": null,
+    "Muirey03/libkernutils": null,
+    "Muirey03/libsymbolicate": null,
+    "Muirey03/llvm-project": null,
+    "Muirey03/llvm-project-revng": null,
+    "Muirey03/logos": null,
+    "Muirey03/myTimetableConverter": null,
+    "Muirey03/quackle": null,
+    "Muirey03/retdec": null,
+    "Muirey03/RFQuiltLayout": null,
+    "Muirey03/sillyo-installer": null,
+    "Muirey03/StackXI": null,
+    "Muirey03/StopCrashingPls": null,
+    "Muirey03/stremio-core": null,
+    "Muirey03/TFDidThatSay": null,
+    "Muirey03/transformers": null,
+    "Muirey03/vex": null,
+    "Muirey03/xnu": null,
+    "Muirey03/Zebra": null,
+    "nahtedetihw/CVE-2022-22639": null,
+    "nahtedetihw/DeadRinger": null,
+    "nahtedetihw/EmojiFontManager": null,
+    "nahtedetihw/Fugu14": null,
+    "nahtedetihw/FullPlay": null,
+    "nahtedetihw/IOMFB_integer_overflow_poc": null,
+    "nahtedetihw/main": null,
+    "nahtedetihw/NextUp": null,
+    "nahtedetihw/Preference-Cell-Examples": null,
+    "nahtedetihw/rolodex": null,
+    "nahtedetihw/Silica": null,
+    "NightwindDev/ellekit-official": null,
+    "NightwindDev/NightwindDev.github.io": null,
+    "NightwindDev/OldABI": null,
+    "NightwindDev/tbd": null,
+    "NoisyFlake/DefaultPage": null,
+    "NoisyFlake/FRLG-Plus": null,
+    "NoisyFlake/FullSafari": null,
+    "NoisyFlake/Goodges": null,
+    "NoisyFlake/kwin-move-window": null,
+    "NoisyFlake/oslog": null,
+    "NoisyFlake/palera1n": null,
+    "NoisyFlake/pokefirered": null,
+    "NoisyFlake/Semantic-UI": null,
+    "NoisyFlake/yalu102": null,
+    "opa334/Copypasta": null,
+    "opa334/ellekit": null,
+    "opa334/fishhook": null,
+    "opa334/FLEX": null,
+    "opa334/FlyJB-X": null,
+    "opa334/futurerestore": null,
+    "opa334/ios-reversed-headers": null,
+    "opa334/keepassxc": null,
+    "opa334/KernelPatchfinder": null,
+    "opa334/kfd": null,
+    "opa334/ldid": null,
+    "opa334/libCSColorPicker": null,
+    "opa334/libfragmentzip": null,
+    "opa334/plist_parser": null,
+    "opa334/rootlessJB3": null,
+    "opa334/sdks": null,
+    "opa334/theos": null,
+    "opa334/theos-jailed": null,
+    "opa334/theos-lib": null,
+    "opa334/theos_headers": null,
+    "opa334/uikittools-ng": null,
+    "opa334/Zebra": null,
+    "p0358/Aestea": null,
+    "p0358/ananicy-rules": null,
+    "p0358/anime-launcher-sdk": null,
+    "p0358/autopxls": null,
+    "p0358/Dopamine": null,
+    "p0358/facebook-page-post-scraper": null,
+    "p0358/FakePDB": null,
+    "p0358/fireshare": null,
+    "p0358/Five-Percent-Alert": null,
+    "p0358/FiveDock13": null,
+    "p0358/flathub": null,
+    "p0358/getmic.ro": null,
+    "p0358/glabels-qt": null,
+    "p0358/hubot-mail-notifier": null,
+    "p0358/irclog2html": null,
+    "p0358/jellyfin": null,
+    "p0358/jellyfin-media-player": null,
+    "p0358/jellyfin-web": null,
+    "p0358/jellyfin.org": null,
+    "p0358/Kassy": null,
+    "p0358/koi": null,
+    "p0358/kpm": null,
+    "p0358/language-data": null,
+    "p0358/lc87-toolchain-wine": null,
+    "p0358/learncpp-download": null,
+    "p0358/leysourceengineclient-1": null,
+    "p0358/libass": null,
+    "p0358/libhooker-safemode": null,
+    "p0358/Maxima": null,
+    "p0358/mitigationview": null,
+    "p0358/miui7media": null,
+    "p0358/mod_cloudflare": null,
+    "p0358/mpk-ttss": null,
+    "p0358/NorthstarLauncher": null,
+    "p0358/npp-plugins-x64": null,
+    "p0358/nppPluginList": null,
+    "p0358/nyaadownloader": null,
+    "p0358/Odyssey-bootstrap": null,
+    "p0358/Open-Source-Tweaks": null,
+    "p0358/PasteAndGo2": null,
+    "p0358/premake-core": null,
+    "p0358/premake-ninja": null,
+    "p0358/rainbowcctoggles": null,
+    "p0358/rustdesk": null,
+    "p0358/sentry": null,
+    "p0358/souin": null,
+    "p0358/TapMe": null,
+    "p0358/theos.dev": null,
+    "p0358/titanfall_map_converter": null,
+    "p0358/tldr": null,
+    "p0358/TTF2SDK": null,
+    "p0358/tubearchivist": null,
+    "p0358/TVLock": null,
+    "p0358/WebCore": null,
+    "p0358/webkit-webinspector": null,
+    "p0358/webui": null,
+    "p0358/x64dbg": null,
+    "Paisseon/CCCalc": null,
+    "PoomSmart/advanced-brightness-slider-tweak": null,
+    "PoomSmart/afc2d-arm64": null,
+    "PoomSmart/AltDeploy": null,
+    "PoomSmart/AltList": null,
+    "PoomSmart/AppLibraryEnabler": null,
+    "PoomSmart/BlurBar": null,
+    "PoomSmart/CaptureTheFlag": null,
+    "PoomSmart/carryseed": null,
+    "PoomSmart/Cr4shed": null,
+    "PoomSmart/DontEatMyContent": null,
+    "PoomSmart/dsc_fix": null,
+    "PoomSmart/emjc-decoder": null,
+    "PoomSmart/Eneko": null,
+    "PoomSmart/FLEX": null,
+    "PoomSmart/FLEXing": null,
+    "PoomSmart/fonttools": null,
+    "PoomSmart/ForceInPicture": null,
+    "PoomSmart/FreePIP": null,
+    "PoomSmart/FullSafari": null,
+    "PoomSmart/headers": null,
+    "PoomSmart/HiddenSettings7": null,
+    "PoomSmart/IconOrder": null,
+    "PoomSmart/iOS-7-CSS": null,
+    "PoomSmart/iphonetunnel-mac": null,
+    "PoomSmart/ipsw": null,
+    "PoomSmart/jetsamctl": null,
+    "PoomSmart/KeyboardAccio": null,
+    "PoomSmart/libcephei": null,
+    "PoomSmart/libnotifications": null,
+    "PoomSmart/MatchInMusic-Flipswitch": null,
+    "PoomSmart/MinimalCamera": null,
+    "PoomSmart/MuffinStore": null,
+    "PoomSmart/Opaline": null,
+    "PoomSmart/OSAnalytics": null,
+    "PoomSmart/preferenceloader-sim": null,
+    "PoomSmart/PyBoot": null,
+    "PoomSmart/say": null,
+    "PoomSmart/SBShortcutMenuSimulator": null,
+    "PoomSmart/SFSymbolsPreview": null,
+    "PoomSmart/simulator-trainer": null,
+    "PoomSmart/SlidesDownloader": null,
+    "PoomSmart/SSGestures": null,
+    "PoomSmart/storybook-multi-toolbar": null,
+    "PoomSmart/substitute": null,
+    "PoomSmart/SwipeSelection": null,
+    "PoomSmart/theos": null,
+    "PoomSmart/top-github-users": null,
+    "PoomSmart/TrollDecrypt": null,
+    "PoomSmart/UnSub": null,
+    "PoomSmart/Vieux": null,
+    "PoomSmart/WDBFontOverwrite": null,
+    "PoomSmart/YouMod": null,
+    "PoomSmart/YTETA": null,
+    "PoomSmart/YTLite": null,
+    "PoomSmart/YTMusicUltimate": null,
+    "PoomSmart/YTNoHoverCards": null,
+    "PoomSmart/YTSpeed": null,
+    "qnblackcat/action-gh-release": null,
+    "qnblackcat/action-ipadown": null,
+    "qnblackcat/AutoPickUp": null,
+    "qnblackcat/BHTwitter-Plus_Sideloaded": null,
+    "qnblackcat/CalculatorHistory": null,
+    "qnblackcat/CCCalc": null,
+    "qnblackcat/CCDNDTimer": null,
+    "qnblackcat/ChatGBeFree": null,
+    "qnblackcat/cleanyourtv": null,
+    "qnblackcat/DarkerDarkMode": null,
+    "qnblackcat/DateLyrics": null,
+    "qnblackcat/DePuke": null,
+    "qnblackcat/DontEatMyContent": null,
+    "qnblackcat/dst-crossplay-mobile-pc": null,
+    "qnblackcat/FlicksForAll": null,
+    "qnblackcat/FloatingDockXVI": null,
+    "qnblackcat/github-action-create-pr-parent-submodule": null,
+    "qnblackcat/github-markdown-toc": null,
+    "qnblackcat/IGSideloadFix": null,
+    "qnblackcat/iOSVersionSpoofer": null,
+    "qnblackcat/iSponsorBlock": null,
+    "qnblackcat/iSponsorBlockLegacy": null,
+    "qnblackcat/Microsoft-E5-Auto-Renewal": null,
+    "qnblackcat/MoreComplications": null,
+    "qnblackcat/neofreebird-tweak": null,
+    "qnblackcat/NotificationsGroupCount": null,
+    "qnblackcat/PassBy-roothide": null,
+    "qnblackcat/preferenceloader": null,
+    "qnblackcat/RedditFilter_Sideloaded": null,
+    "qnblackcat/ReProvision-Reborn-Again": null,
+    "qnblackcat/SlideCut": null,
+    "qnblackcat/SmoothCursor": null,
+    "qnblackcat/SpringArtworkReborn": null,
+    "qnblackcat/theos-action": null,
+    "qnblackcat/theos-jailed": null,
+    "qnblackcat/triggr": null,
+    "qnblackcat/uYouPlus": null,
+    "qnblackcat/Windows10Debloater": null,
+    "qnblackcat/YouGroupSettings": null,
+    "qnblackcat/YouPiP": null,
+    "qnblackcat/YTLite": null,
+    "qnblackcat/YTSpeed": null,
+    "qnblackcat/zalo-tg": null,
+    "Randy420Marsh/8812au": null,
+    "Randy420Marsh/8812au-20210820": null,
+    "Randy420Marsh/a1111-sd-webui-haku-img": null,
+    "Randy420Marsh/a1111-sd-webui-lycoris": null,
+    "Randy420Marsh/a1111-sd-webui-tagcomplete": null,
+    "Randy420Marsh/ab-av1": null,
+    "Randy420Marsh/adetailer": null,
+    "Randy420Marsh/ai-toolkit": null,
+    "Randy420Marsh/ardour": null,
+    "Randy420Marsh/arduino-esp32fs-plugin": null,
+    "Randy420Marsh/arduino-esp8266fs-plugin": null,
+    "Randy420Marsh/batch-face-swap": null,
+    "Randy420Marsh/blender-wiggle-2": null,
+    "Randy420Marsh/BLIP": null,
+    "Randy420Marsh/CapFrameX": null,
+    "Randy420Marsh/ccache": null,
+    "Randy420Marsh/civitai": null,
+    "Randy420Marsh/civitai-image-scraper": null,
+    "Randy420Marsh/claude-code-rust-implementation": null,
+    "Randy420Marsh/comfy-image-saver": null,
+    "Randy420Marsh/comfy-kitchen": null,
+    "Randy420Marsh/Comfy-WaveSpeed": null,
+    "Randy420Marsh/comfy_controlnet_preprocessors": null,
+    "Randy420Marsh/comfy_desktop": null,
+    "Randy420Marsh/comfy_mtb": null,
+    "Randy420Marsh/ComfyUI": null,
+    "Randy420Marsh/ComfyUI-Advanced-ControlNet": null,
+    "Randy420Marsh/ComfyUI-Allor": null,
+    "Randy420Marsh/ComfyUI-AnimateDiff-Evolved": null,
+    "Randy420Marsh/ComfyUI-BiRefNet-Hugo": null,
+    "Randy420Marsh/ComfyUI-Chibi-Nodes": null,
+    "Randy420Marsh/ComfyUI-CLIPSeg": null,
+    "Randy420Marsh/ComfyUI-Crystools": null,
+    "Randy420Marsh/ComfyUI-Custom-Scripts": null,
+    "Randy420Marsh/ComfyUI-DepthAnythingV3": null,
+    "Randy420Marsh/comfyui-dynamicprompts": null,
+    "Randy420Marsh/ComfyUI-Easy-Use": null,
+    "Randy420Marsh/ComfyUI-extension-tutorials": null,
+    "Randy420Marsh/ComfyUI-FramePackWrapper": null,
+    "Randy420Marsh/ComfyUI-FramePackWrapper_Plus": null,
+    "Randy420Marsh/ComfyUI-FramePackWrapper_PlusOne": null,
+    "Randy420Marsh/ComfyUI-GeometryPack": null,
+    "Randy420Marsh/ComfyUI-GGUF": null,
+    "Randy420Marsh/ComfyUI-IC-Light": null,
+    "Randy420Marsh/ComfyUI-Image-Captioner": null,
+    "Randy420Marsh/ComfyUI-Image-Filters": null,
+    "Randy420Marsh/ComfyUI-Impact-Pack": null,
+    "Randy420Marsh/ComfyUI-Impact-Subpack": null,
+    "Randy420Marsh/ComfyUI-Inpaint-CropAndStitch": null,
+    "Randy420Marsh/ComfyUI-InpaintEasy": null,
+    "Randy420Marsh/ComfyUI-Inspire-Pack": null,
+    "Randy420Marsh/ComfyUI-JDCN": null,
+    "Randy420Marsh/ComfyUI-JoyCaption": null,
+    "Randy420Marsh/ComfyUI-KJNodes": null,
+    "Randy420Marsh/ComfyUI-Llama": null,
+    "Randy420Marsh/ComfyUI-LLaVA-Captioner": null,
+    "Randy420Marsh/ComfyUI-LogicUtils": null,
+    "Randy420Marsh/ComfyUI-Lotus": null,
+    "Randy420Marsh/ComfyUI-MagicAnimate": null,
+    "Randy420Marsh/ComfyUI-Manager": null,
+    "Randy420Marsh/ComfyUI-ModelQuantizer": null,
+    "Randy420Marsh/ComfyUI-Multiband": null,
+    "Randy420Marsh/ComfyUI-OllamaGemini": null,
+    "Randy420Marsh/comfyui-openai-api": null,
+    "Randy420Marsh/ComfyUI-QualityOfLifeSuit_Omar92": null,
+    "Randy420Marsh/ComfyUI-QwenVL": null,
+    "Randy420Marsh/comfyui-replicate": null,
+    "Randy420Marsh/ComfyUI-RMBG": null,
+    "Randy420Marsh/ComfyUI-SAM3": null,
+    "Randy420Marsh/ComfyUI-SAM3DBody": null,
+    "Randy420Marsh/ComfyUI-SAM3DObjects": null,
+    "Randy420Marsh/ComfyUI-Stable-Video-Diffusion": null,
+    "Randy420Marsh/ComfyUI-TeaCache": null,
+    "Randy420Marsh/comfyui-toml-prompt": null,
+    "Randy420Marsh/ComfyUI-UniRig": null,
+    "Randy420Marsh/ComfyUI-VAE-Utils": null,
+    "Randy420Marsh/ComfyUI-Video-Matting": null,
+    "Randy420Marsh/ComfyUI-VideoHelperSuite": null,
+    "Randy420Marsh/comfyui-wanv2v-video-stitcher": null,
+    "Randy420Marsh/ComfyUI-WD14-Tagger": null,
+    "Randy420Marsh/ComfyUI-YOLO": null,
+    "Randy420Marsh/ComfyUI-Yolo-World-EfficientSAM": null,
+    "Randy420Marsh/ComfyUI-Z-Engineer": null,
+    "Randy420Marsh/ComfyUI_ADV_CLIP_emb": null,
+    "Randy420Marsh/ComfyUI_Comfyroll_CustomNodes": null,
+    "Randy420Marsh/comfyui_controlnet_aux": null,
+    "Randy420Marsh/ComfyUI_essentials": null,
+    "Randy420Marsh/ComfyUI_experiments": null,
+    "Randy420Marsh/ComfyUI_Fill-Nodes": null,
+    "Randy420Marsh/ComfyUI_FizzNodes": null,
+    "Randy420Marsh/ComfyUI_frontend": null,
+    "Randy420Marsh/ComfyUI_IPAdapter_plus": null,
+    "Randy420Marsh/ComfyUI_LayerStyle": null,
+    "Randy420Marsh/ComfyUI_Mira": null,
+    "Randy420Marsh/Comfyui_Object_Migration": null,
+    "Randy420Marsh/ComfyUI_smZNodes": null,
+    "Randy420Marsh/ComfyUI_TensorRT": null,
+    "Randy420Marsh/ComfyUI_TiledKSampler": null,
+    "Randy420Marsh/ComfyUI_UltimateSDUpscale": null,
+    "Randy420Marsh/CompactGUI": null,
+    "Randy420Marsh/continue": null,
+    "Randy420Marsh/ControlNet-LLLite-ComfyUI": null,
+    "Randy420Marsh/cover-agent": null,
+    "Randy420Marsh/cpython": null,
+    "Randy420Marsh/cuda-samples": null,
+    "Randy420Marsh/dataset-tag-editor-standalone": null,
+    "Randy420Marsh/dbxtool": null,
+    "Randy420Marsh/Derfuu_ComfyUI_ModdedNodes": null,
+    "Randy420Marsh/DiffusionToolkit": null,
+    "Randy420Marsh/dnscrypt-proxy": null,
+    "Randy420Marsh/droidcam-obs-plugin": null,
+    "Randy420Marsh/efficiency-nodes-comfyui": null,
+    "Randy420Marsh/efivar": null,
+    "Randy420Marsh/failfast-comfyui-extensions": null,
+    "Randy420Marsh/fast-near-duplicate-image-search": null,
+    "Randy420Marsh/fastdup": null,
+    "Randy420Marsh/feh": null,
+    "Randy420Marsh/FFmpeg": null,
+    "Randy420Marsh/ffmpeg-autobuild": null,
+    "Randy420Marsh/ffmpeg-stable-autobuild": null,
+    "Randy420Marsh/ffmpeg-windows-build-helpers": null,
+    "Randy420Marsh/flowframes": null,
+    "Randy420Marsh/fragattacks": null,
+    "Randy420Marsh/gamescope": null,
+    "Randy420Marsh/generative-models": null,
+    "Randy420Marsh/gif2gif": null,
+    "Randy420Marsh/gitdiagram": null,
+    "Randy420Marsh/goverlay": null,
+    "Randy420Marsh/gpu-unlock": null,
+    "Randy420Marsh/GRBL-28byj-48": null,
+    "Randy420Marsh/GRBL-28byj-48-Servo": null,
+    "Randy420Marsh/grok-build-vscode": null,
+    "Randy420Marsh/HashCheck": null,
+    "Randy420Marsh/haxm": null,
+    "Randy420Marsh/human-parser-comfyui-node-in-pure-python": null,
+    "Randy420Marsh/index-tts": null,
+    "Randy420Marsh/iperf": null,
+    "Randy420Marsh/iperf3-win-builds": null,
+    "Randy420Marsh/jemalloc": null,
+    "Randy420Marsh/k-diffusion": null,
+    "Randy420Marsh/kilocode": null,
+    "Randy420Marsh/KlakNDI": null,
+    "Randy420Marsh/kohya_ss": null,
+    "Randy420Marsh/lf-widgets": null,
+    "Randy420Marsh/linux": null,
+    "Randy420Marsh/llama-cpp-python": null,
+    "Randy420Marsh/llama.cpp": null,
+    "Randy420Marsh/lora-info": null,
+    "Randy420Marsh/MangoHud": null,
+    "Randy420Marsh/masquerade-nodes-comfyui": null,
+    "Randy420Marsh/media-autobuild_suite": null,
+    "Randy420Marsh/model-keyword": null,
+    "Randy420Marsh/multi-subject-render": null,
+    "Randy420Marsh/multidiffusion-upscaler-for-automatic1111": null,
+    "Randy420Marsh/ninfer": null,
+    "Randy420Marsh/Nsm": null,
+    "Randy420Marsh/nui-suite": null,
+    "Randy420Marsh/obs-localvocal": null,
+    "Randy420Marsh/obs-rust-map-hotkey": null,
+    "Randy420Marsh/obs-urlsource": null,
+    "Randy420Marsh/OfflineQRCodeGenerator": null,
+    "Randy420Marsh/OneTrainer": null,
+    "Randy420Marsh/opencv-python": null,
+    "Randy420Marsh/openOutpaint": null,
+    "Randy420Marsh/openOutpaint-webUI-extension": null,
+    "Randy420Marsh/pipreqs": null,
+    "Randy420Marsh/private-gpt": null,
+    "Randy420Marsh/PyNifly": null,
+    "Randy420Marsh/pyspeed": null,
+    "Randy420Marsh/qemu": null,
+    "Randy420Marsh/rclone": null,
+    "Randy420Marsh/rd-usb": null,
+    "Randy420Marsh/ReActor-UI": null,
+    "Randy420Marsh/RES4LYF": null,
+    "Randy420Marsh/rgthree-comfy": null,
+    "Randy420Marsh/Safe-and-Stable-Ckpt2Safetensors-Conversion-Tool-GUI": null,
+    "Randy420Marsh/safetensors_util": null,
+    "Randy420Marsh/scrcpy": null,
+    "Randy420Marsh/sd-dynamic-prompts": null,
+    "Randy420Marsh/sd-dynamic-thresholding": null,
+    "Randy420Marsh/sd-extension-steps-animation": null,
+    "Randy420Marsh/sd-extension-system-info": null,
+    "Randy420Marsh/SD-latent-mirroring": null,
+    "Randy420Marsh/sd-scripts": null,
+    "Randy420Marsh/sd-webui-3d-open-pose-editor": null,
+    "Randy420Marsh/sd-webui-ar": null,
+    "Randy420Marsh/sd-webui-controlnet": null,
+    "Randy420Marsh/sd-webui-gelbooru-prompt": null,
+    "Randy420Marsh/sd-webui-llul": null,
+    "Randy420Marsh/sd-webui-model-converter": null,
+    "Randy420Marsh/sd-webui-nsfw-filter": null,
+    "Randy420Marsh/sd-webui-openpose-editor": null,
+    "Randy420Marsh/sd-webui-reactor": null,
+    "Randy420Marsh/sd-webui-stablesr": null,
+    "Randy420Marsh/sd-webui-supermerger": null,
+    "Randy420Marsh/sd3.5": null,
+    "Randy420Marsh/sd_civitai_extension": null,
+    "Randy420Marsh/sd_dreambooth_extension": null,
+    "Randy420Marsh/sd_save_intermediate_images": null,
+    "Randy420Marsh/sdxl_prompt_styler": null,
+    "Randy420Marsh/SeargeSDXL": null,
+    "Randy420Marsh/SensitivityMatcher": null,
+    "Randy420Marsh/ShibikoAI-ComfyUI-Tools": null,
+    "Randy420Marsh/Skimmed_CFG": null,
+    "Randy420Marsh/Speed-Test": null,
+    "Randy420Marsh/squirreldisk": null,
+    "Randy420Marsh/stable-diffusion-pickle-scanner": null,
+    "Randy420Marsh/Stable-Diffusion-Pickle-Scanner-GUI": null,
+    "Randy420Marsh/stable-diffusion-training-docker": null,
+    "Randy420Marsh/stable-diffusion-webui": null,
+    "Randy420Marsh/stable-diffusion-webui-aesthetic-image-scorer": null,
+    "Randy420Marsh/stable-diffusion-webui-assets": null,
+    "Randy420Marsh/stable-diffusion-webui-dataset-tag-editor": null,
+    "Randy420Marsh/stable-diffusion-webui-docker": null,
+    "Randy420Marsh/stable-diffusion-webui-rembg": null,
+    "Randy420Marsh/stable-diffusion-webui-sonar": null,
+    "Randy420Marsh/stable-diffusion-webui-wildcards": null,
+    "Randy420Marsh/stablediffusion": null,
+    "Randy420Marsh/three.js": null,
+    "Randy420Marsh/tiny11builder": null,
+    "Randy420Marsh/tracker-yolov8-sort-python": null,
+    "Randy420Marsh/TrRebootModTools": null,
+    "Randy420Marsh/ultimate-upscale-for-automatic1111": null,
+    "Randy420Marsh/ultimatevocalremovergui": null,
+    "Randy420Marsh/UniRig": null,
+    "Randy420Marsh/Vane": null,
+    "Randy420Marsh/Veyra-NRVideo": null,
+    "Randy420Marsh/video_loopback_for_webui": null,
+    "Randy420Marsh/VideoX-Fun": null,
+    "Randy420Marsh/vmaf": null,
+    "Randy420Marsh/was-node-suite-comfyui": null,
+    "Randy420Marsh/wavespeed-comfyui": null,
+    "Randy420Marsh/WC-SDVN": null,
+    "Randy420Marsh/webui-stability-api": null,
+    "Randy420Marsh/wintile": null,
+    "Randy420Marsh/wlsh_nodes": null,
+    "Randy420Marsh/xformers": null,
+    "Randy420Marsh/yt-dlp-gui": null,
+    "Randy420Marsh/Zoo-Code": null,
+    "roothide/3DAppVersionSpoofer": null,
+    "roothide/Alderis": null,
+    "roothide/AltList": null,
+    "roothide/Anouk": null,
+    "roothide/CCSupport": null,
+    "roothide/Choicy": null,
+    "roothide/Comet": null,
+    "roothide/Dobby": null,
+    "roothide/Dopamine-roothide": null,
+    "roothide/Dopamine1.x-roothide": null,
+    "roothide/ellekit": null,
+    "roothide/fishhook": null,
+    "roothide/GIRRewrite": null,
+    "roothide/headers": null,
+    "roothide/launchctl": null,
+    "roothide/lib": null,
+    "roothide/libcephei": null,
+    "roothide/libiosexec": null,
+    "roothide/libSandy": null,
+    "roothide/libundirect": null,
+    "roothide/meson": null,
+    "roothide/MobileSubstrate": null,
+    "roothide/NewTerm": null,
+    "roothide/NotRecording": null,
+    "roothide/oldabi-c": null,
+    "roothide/orion": null,
+    "roothide/palen1x": null,
+    "roothide/PongoOS": null,
+    "roothide/preferenceloader": null,
+    "roothide/Procursus-roothide": null,
+    "roothide/RootHidePatcher": null,
+    "roothide/rootless-patcher": null,
+    "roothide/ShowTouch": null,
+    "roothide/Sileo-roothide": null,
+    "roothide/stopAutoLaunchApps": null,
+    "roothide/theos": null,
+    "roothide/uikittools-ng": null,
+    "roothide/WhitePointModule": null,
+    "roothide/XPF": null,
+    "roothide/Zebra": null,
+    "rpetrich/AQGridView": null,
+    "rpetrich/babel": null,
+    "rpetrich/beautify-with-words": null,
+    "rpetrich/BEDistributedMessagingCenter": null,
+    "rpetrich/canabalt-ios": null,
+    "rpetrich/CCTimerCountdown": null,
+    "rpetrich/civetweb": null,
+    "rpetrich/concat-with-sourcemaps": null,
+    "rpetrich/CrashReporter": null,
+    "rpetrich/css": null,
+    "rpetrich/css-modules-loader-core-sync": null,
+    "rpetrich/cssnano": null,
+    "rpetrich/express-ws": null,
+    "rpetrich/Fraise": null,
+    "rpetrich/Frank": null,
+    "rpetrich/Hype-PerformanceBenchmarks": null,
+    "rpetrich/incubator-cordova-weinre": null,
+    "rpetrich/Induction": null,
+    "rpetrich/iOS9-Runtime-Headers": null,
+    "rpetrich/iphoneheaders": null,
+    "rpetrich/iReddit": null,
+    "rpetrich/LameSwitcher": null,
+    "rpetrich/libzip": null,
+    "rpetrich/lua": null,
+    "rpetrich/Maize": null,
+    "rpetrich/MGSplitViewController": null,
+    "rpetrich/nan": null,
+    "rpetrich/newsyc": null,
+    "rpetrich/node": null,
+    "rpetrich/node-ancient": null,
+    "rpetrich/node-sqlite3": null,
+    "rpetrich/osv-offline": null,
+    "rpetrich/patchelf": null,
+    "rpetrich/Pickup2Silence": null,
+    "rpetrich/poison-theme": null,
+    "rpetrich/PonyDebugger": null,
+    "rpetrich/preact": null,
+    "rpetrich/preferenceloader": null,
+    "rpetrich/program_options": null,
+    "rpetrich/proguard": null,
+    "rpetrich/PullToRefresh": null,
+    "rpetrich/rollup": null,
+    "rpetrich/rollup-plugin-typescript2": null,
+    "rpetrich/SDURLCache": null,
+    "rpetrich/skeletor": null,
+    "rpetrich/tapkulibrary": null,
+    "rpetrich/theos": null,
+    "rpetrich/typedoc": null,
+    "rpetrich/TypeScript": null,
+    "rpetrich/typescript-json-schema": null,
+    "rpetrich/VENSnowOverlayView": null,
+    "rpetrich/ViewDeck": null,
+    "rpetrich/weak_classdump": null,
+    "rpetrich/WeeLoader": null,
+    "rpetrich/WindowPlaner": null,
+    "rweichler/beagle.lua": null,
+    "rweichler/carve": null,
+    "rweichler/cffi-lua": null,
+    "rweichler/demos": null,
+    "rweichler/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee": null,
+    "rweichler/fbcli": null,
+    "rweichler/FRIEND": null,
+    "rweichler/InspectiveC": null,
+    "rweichler/lapis": null,
+    "rweichler/libste": null,
+    "rweichler/LightMessaging": null,
+    "rweichler/love3d": null,
+    "rweichler/lua-nginx-module": null,
+    "rweichler/MasterRepo": null,
+    "rweichler/mgba": null,
+    "rweichler/novocaine": null,
+    "rweichler/NVDSP": null,
+    "rweichler/objc.lua": null,
+    "rweichler/OpenGL-3D-scene": null,
+    "rweichler/Piston-Tutorials": null,
+    "rweichler/pokered": null,
+    "rweichler/qu3e": null,
+    "rweichler/substitute": null,
+    "rweichler/sysDowngrader": null,
+    "rweichler/tpwn": null,
+    "rweichler/TrenchBroom": null,
+    "rweichler/WebMConverter": null,
+    "rweichler/Zebra": null,
+    "ryannair05/Apollo-Reborn": null,
+    "ryannair05/Cask-2": null,
+    "ryannair05/chatwall": null,
+    "ryannair05/CustomSiri": null,
+    "ryannair05/cylinder": null,
+    "ryannair05/cylinder-scripts": null,
+    "ryannair05/FastUnlockX": null,
+    "ryannair05/firebase-ios-sdk": null,
+    "ryannair05/FlicksForAll": null,
+    "ryannair05/FluidTabs": null,
+    "ryannair05/GitHubGraduation-2022": null,
+    "ryannair05/iDroid": null,
+    "ryannair05/LastLocked": null,
+    "ryannair05/MGSpoof": null,
+    "ryannair05/NotchSimulator": null,
+    "ryannair05/Peek-a-Boo": null,
+    "ryannair05/Poseidon-Rounded": null,
+    "ryannair05/ProudLock2": null,
+    "ryannair05/RealCC": null,
+    "ryannair05/Roman": null,
+    "ryannair05/ShortcutEnabler": null,
+    "ryannair05/ShyLabels13": null,
+    "ryannair05/SixLS": null,
+    "ryannair05/SmallSiri": null,
+    "ryannair05/StatusViz": null,
+    "ryannair05/TapTapFlip": null,
+    "ryannair05/task-killer-recoded-1": null,
+    "ryannair05/Textyle-2": null,
+    "ryannair05/TinyStorage": null,
+    "ryannair05/TweakGuide": null,
+    "ryannair05/Tweaks": null,
+    "sbingner/cctools-port": null,
+    "sbingner/corellium-api-contrib-python": null,
+    "sbingner/CSS-Exchange": null,
+    "sbingner/cyanide": null,
+    "sbingner/dm.pl": null,
+    "sbingner/document-management-system": null,
+    "sbingner/express-jsdoc-swagger": null,
+    "sbingner/headers": null,
+    "sbingner/Lab-Measurement": null,
+    "sbingner/lcdproc": null,
+    "sbingner/ldid": null,
+    "sbingner/lib": null,
+    "sbingner/libarchive": null,
+    "sbingner/libkrw": null,
+    "sbingner/liboffsetfinder64": null,
+    "sbingner/libplist": null,
+    "sbingner/llvm-project": null,
+    "sbingner/logos": null,
+    "sbingner/lsdtrip": null,
+    "sbingner/lzfse": null,
+    "sbingner/machswap": null,
+    "sbingner/machswap2": null,
+    "sbingner/node-fetch": null,
+    "sbingner/open-and-shut": null,
+    "sbingner/optool": null,
+    "sbingner/oslog": null,
+    "sbingner/partial-zip": null,
+    "sbingner/Pasteboard": null,
+    "sbingner/patchfinder64": null,
+    "sbingner/pisg": null,
+    "sbingner/ppsspp": null,
+    "sbingner/preferenceloader": null,
+    "sbingner/qsw-tools-arm64": null,
+    "sbingner/Shelly10": null,
+    "sbingner/Sileo": null,
+    "sbingner/substitute": null,
+    "sbingner/tbdump": null,
+    "sbingner/theos": null,
+    "sbingner/Tunnelblick": null,
+    "sbingner/tvOSPreferenceLoader": null,
+    "sbingner/unlocker": null,
+    "Shiny-Hunter/IBM-Project-40862-1660636795": null,
+    "Shiny-Hunter/IBM-Project-6842-1658839745": null,
+    "Skittyblock/Chimera13": null,
+    "Skittyblock/cwasm3": null,
+    "Skittyblock/FLEXing": null,
+    "Skittyblock/hoshidicts": null,
+    "Skittyblock/koreader": null,
+    "Skittyblock/LumenBoard": null,
+    "Skittyblock/Meteora": null,
+    "Skittyblock/preferenceloader": null,
+    "Skittyblock/Texture": null,
+    "Skittyblock/wasm-interpreter-apple": null,
+    "SparkDev97/CrashReporter": null,
+    "SparkDev97/iOS-Runtime-Headers": null,
+    "SparkDev97/iphone-private-frameworks": null,
+    "SparkDev97/libcrashreport": null,
+    "SparkDev97/libpackageinfo": null,
+    "SparkDev97/libsymbolicate": null,
+    "SparkDev97/simject": null,
+    "SparkDev97/TechSupport": null,
+    "thatmarcel/AirConnect": null,
+    "thatmarcel/ANCS-Library": null,
+    "thatmarcel/aria2": null,
+    "thatmarcel/bullet-train-api": null,
+    "thatmarcel/BulletinBoard": null,
+    "thatmarcel/burritosoftware.github.io": null,
+    "thatmarcel/cobalt": null,
+    "thatmarcel/color-lsp": null,
+    "thatmarcel/ComplimentaryGradientView": null,
+    "thatmarcel/CoolAdmin": null,
+    "thatmarcel/customize-icons": null,
+    "thatmarcel/dashlane-homebrew-tap": null,
+    "thatmarcel/EMTNeumorphicView": null,
+    "thatmarcel/express-brute": null,
+    "thatmarcel/FancyScrollView": null,
+    "thatmarcel/faunadb-python": null,
+    "thatmarcel/FontAwesome.swift": null,
+    "thatmarcel/freebind.js": null,
+    "thatmarcel/ghost-theme-edge-modified": null,
+    "thatmarcel/HexColors": null,
+    "thatmarcel/homebrew-krun": null,
+    "thatmarcel/Hue": null,
+    "thatmarcel/iOS-WebP": null,
+    "thatmarcel/LightingKit": null,
+    "thatmarcel/mac-local-rtmp-server": null,
+    "thatmarcel/MarkyMark-Android": null,
+    "thatmarcel/mc-query": null,
+    "thatmarcel/MKBHD-Bot": null,
+    "thatmarcel/Networking": null,
+    "thatmarcel/node-spotify-token-swap": null,
+    "thatmarcel/node-webshot": null,
+    "thatmarcel/oob_events": null,
+    "thatmarcel/phone-registration-provider": null,
+    "thatmarcel/proxy2": null,
+    "thatmarcel/PTSDTools": null,
+    "thatmarcel/qobuz-dl": null,
+    "thatmarcel/RustPython": null,
+    "thatmarcel/samgisaninja.github.io": null,
+    "thatmarcel/search-bar-swiftui": null,
+    "thatmarcel/Shoyu": null,
+    "thatmarcel/SingleLineShakeAnimation": null,
+    "thatmarcel/SPM-VLCKit": null,
+    "thatmarcel/spotify-token-swap-service": null,
+    "thatmarcel/spotify_token_swap": null,
+    "thatmarcel/spotipy": null,
+    "thatmarcel/touchdesigner-plugins": null,
+    "thatmarcel/TrustMeAlready": null,
+    "thatmarcel/TwicketSegmentedControl": null,
+    "thatmarcel/UserEngage-iOS-SDK": null,
+    "thatmarcel/usque": null,
+    "thatmarcel/wgcf": null,
+    "thatmarcel/WinkLoadingView": null,
+    "thatmarcel/YPImagePicker": null,
+    "thatmarcel/Zebra": null,
+    "TheRealKeto/BMTool": null,
+    "TheRealKeto/gaster": null,
+    "TheRealKeto/go-plist": null,
+    "TheRealKeto/homebrew-core": null,
+    "TheRealKeto/ipsw": null,
+    "TheRealKeto/ldid": null,
+    "TheRealKeto/libiosexec": null,
+    "TheRealKeto/macports-ports": null,
+    "TheRealKeto/mad": null,
+    "TheRealKeto/newosxbook-tools": null,
+    "TheRealKeto/nixpkgs": null,
+    "TheRealKeto/pam-biometrics": null,
+    "TheRealKeto/pasteboard-utils": null,
+    "TheRealKeto/PongoBRIX": null,
+    "TheRealKeto/Procursus": null,
+    "TheRealKeto/repology-rules": null,
+    "TheRealKeto/Silica": null,
+    "TheRealKeto/sl": null,
+    "TheRealKeto/xpc-connection-rs": null,
+    "udevsharold/AppData": null,
+    "udevsharold/AutoAlerts": null,
+    "udevsharold/Azule": null,
+    "udevsharold/Dim": null,
+    "udevsharold/iOS-13-Perfect-Series-of-Tweaks": null,
+    "udevsharold/iOS-Runtime-Headers": null,
+    "udevsharold/MGSpoof": null,
+    "udevsharold/NFCActivator": null,
+    "udevsharold/NFCBackground": null,
+    "udevsharold/NFCBackgroundEnabler": null,
+    "udevsharold/nslogify": null,
+    "udevsharold/PerfectTimeXS": null,
+    "udevsharold/ShowTouch": null,
+    "udevsharold/TrollStore": null,
+    "udevsharold/Truecuts": null,
+    "udevsharold/WhitePointModule": null,
+    "uroboro/bootwrap": null,
+    "uroboro/classdump-dyld": null,
+    "uroboro/fishhook": null,
+    "uroboro/IconSupport": null,
+    "uroboro/img4tool": null,
+    "uroboro/InspectiveC": null,
+    "uroboro/libbulletin": null,
+    "uroboro/partial-zip": null,
+    "uroboro/simject": null,
+    "uroboro/spectre": null,
+    "uroboro/WeeLoader": null,
+    "uroboro/workspace": null,
+    "zachary7829/appledb": null,
+    "zachary7829/burritosoftware.github.io": null,
+    "zachary7829/ios.cfw.guide": null,
+    "zachary7829/openpwnage-1": null,
+    "zachary7829/p0laris": null,
+    "zachary7829/papercuts-repo": null,
+    "zachary7829/shortcuts-js": null,
+    "zachary7829/Sileo": null,
+    "zachary7829/SiriShortcuts": null,
+    "zachary7829/WebKit-RegEx-Exploit": null,
+    "zachary7829/YouTube-Reborn": null
+  }
+}

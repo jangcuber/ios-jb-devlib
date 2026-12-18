@@ -1,0 +1,147 @@
+{
+  "id": "xyaman/cucu",
+  "platform": "ios",
+  "curated": {
+    "name": "Cucu",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "Banner dismiss delay, countdown ring/fill progress on banners, accidental-tap guard, test bulletin via BBServer (iOS 13-14).",
+    "summary_ko": "알림 배너 표시 시간 변경, 카운트다운 링/채움 표시, 표시 직후 오터치 방지, BBServer 테스트 알림 (iOS 13-14).",
+    "categories": [
+      "notifications"
+    ],
+    "ios_min": "13.0",
+    "ios_max": "14.x",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.xyaman.cucu"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.xyaman.libkuro",
+      "com.mrgcgamer.libgcuniversal",
+      "ws.hbang.common"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 14.5 SDK"
+    ],
+    "buildable": "unknown",
+    "related": [
+      "kissalexandra/Liddell",
+      "belubruh123/Velvet3"
+    ],
+    "features": [
+      "IOS-NOTIFICATIONS-CUCU-BANNER-001",
+      "IOS-NOTIFICATIONS-CUCU-TAPGUARD-002",
+      "IOS-NOTIFICATIONS-CUCU-TESTBULLETIN-003"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "e134c4ea09d97e5acce316f150e8a3a5417df982"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/xyaman/cucu",
+      "owner": "xyaman",
+      "description": "A jailbreak tweak that allows you to customize your notifications banners",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 17,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2021-09-09T22:42:39Z",
+      "created_at": "2021-08-10T21:00:29Z",
+      "default_branch": "main",
+      "size_kb": 34,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "e134c4ea09d97e5acce316f150e8a3a5417df982",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 123,
+      "Objective-C": 113,
+      "Logos": 325
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.xyaman.cucu"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.mrgcgamer.libgcuniversal",
+        "com.xyaman.libkuro",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "GcUniversal",
+      "Kuro",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "BBServer",
+      "NCNotificationShortLookView",
+      "SBNotificationBannerDestination"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "notifications"
+    ],
+    "category_scores": {
+      "notifications": 8
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

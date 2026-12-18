@@ -1,0 +1,155 @@
+{
+  "id": "r-plus/SwipeShiftCaret",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "features": [
+      "IOS-KEYBOARD-SWIPESHIFTCARET-CARET-001"
+    ],
+    "categories": [
+      "keyboard",
+      "gestures"
+    ],
+    "ios_min": "5.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "5.0-?",
+        "evidence": "source_analysis",
+        "source": "layout/DEBIAN/control Depends firmware (>= 5.0); code gates iOS 7/9 groups; uses rootless.h ROOT_PATH so later rootless builds were intended. No upper bound evidence."
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "package_ids": [
+      "jp.r-plus.swipeshiftcaret"
+    ],
+    "archs": [
+      "arm64",
+      "arm64e",
+      "armv7"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "verification": "source_analysis",
+    "buildable": "unknown",
+    "name": "SwipeShiftCaret",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "maintenance": "stale (last push 2024-02)",
+    "code_quality": "medium",
+    "summary": "Swipe on the focused text view to shift caret; handles IME marked text (Japanese conversion). No license.",
+    "summary_ko": "텍스트 뷰 스와이프로 커서 이동, 일본어 IME 변환 구간 처리. 라이선스 없음 → 참고 전용.",
+    "related": [
+      "burc334/SwipeSelectionReborn"
+    ],
+    "alternatives": [
+      "burc334/SwipeSelectionReborn"
+    ],
+    "notes": "IME handling is unique.",
+    "keywords": [],
+    "devices": "iPhone, iPad"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/r-plus/SwipeShiftCaret",
+      "owner": "r-plus",
+      "description": "Caret micromanager shift the caret via swipe.",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 41,
+      "forks": 10,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-02-18T05:30:55Z",
+      "created_at": "2012-01-31T16:20:46Z",
+      "default_branch": "master",
+      "size_kb": 166,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "0cd674e234304fc5b2b747d815bc6ec09c25c82b",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 591
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "jp.r-plus.swipeshiftcaret"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:15.0 iphone:clang::5.0"
+      ],
+      "min_ios_from_target": [
+        "15.0 iphone"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UIDragRecognizer",
+      "UIKeyboardLayoutStar",
+      "UIView"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 9,
+    "categories_auto": [
+      "keyboard",
+      "gestures"
+    ],
+    "category_scores": {
+      "gestures": 1,
+      "keyboard": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

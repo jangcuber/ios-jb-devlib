@@ -1,0 +1,125 @@
+{
+  "id": "thatmarcel/writingwatcher",
+  "platform": "ios",
+  "curated": {
+    "name": "WritingWatcher",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "summary": "Notification when someone starts/stops typing in iMessage: imagent hook (IMDServiceSession) -> SpringBoard BBServer bulletin.",
+    "summary_ko": "iMessage 상대가 입력 시작/중단하면 알림 (imagent 훅 → SpringBoard 알림).",
+    "categories": [
+      "notifications",
+      "phone_messages"
+    ],
+    "code_quality": "medium",
+    "verification": "static_analysis",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "AGPL-3.0. Uses typing indicators already delivered to the user (not hidden data).",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "10067b5e114775964767e351ec80aa912e63f533"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/thatmarcel/writingwatcher",
+      "owner": "thatmarcel",
+      "description": "Jailbreak tweak that sends a notification when someone starts/stops typing on iMessage",
+      "language": "Logos",
+      "license": "AGPL-3.0",
+      "stars": 1,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-04-01T11:35:47Z",
+      "created_at": "2024-03-04T21:23:59Z",
+      "default_branch": "main",
+      "size_kb": 18,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "AGPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "10067b5e114775964767e351ec80aa912e63f533",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 36,
+      "Logos": 302,
+      "Objective-C": 14
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.thatmarcel.tweaks.writingwatcher"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.imagent",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "BulletinBoard"
+    ],
+    "hooked_classes": [
+      "BBServer",
+      "IMDServiceSession",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 11,
+    "categories_auto": [
+      "notifications",
+      "phone_messages",
+      "springboard",
+      "keyboard",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "notifications": 3,
+      "keyboard": 1,
+      "phone_messages": 3,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

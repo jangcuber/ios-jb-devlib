@@ -1,0 +1,139 @@
+{
+  "id": "mbucc9000/QRScanner",
+  "platform": "ios",
+  "curated": {
+    "name": "QRScanner",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "iOS 6 QR scanner app using quirc; reads from camera or photo.",
+    "summary_ko": "iOS 6용 QR 스캐너 앱 (quirc).",
+    "categories": [
+      "camera",
+      "app_dev"
+    ],
+    "notes": "Standalone app, iOS 6; quirc is ISC-licensed. Not a tweak.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/mbucc9000/QRScanner",
+      "owner": "mbucc9000",
+      "description": "A simple QR code scanner for iOS 6. Point the camera at a code and it's read right away: open the link, call the number, or copy the text or Wi-Fi password. Everything happens on the phone.",
+      "language": "C",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-05T00:50:04Z",
+      "created_at": "2026-11-05T00:49:53Z",
+      "default_branch": "main",
+      "size_kb": 81,
+      "topics": [
+        "camera",
+        "cydia",
+        "ios6",
+        "jailbreak",
+        "jailbreak-tweak",
+        "legacy-ios",
+        "qr-code",
+        "qr-scanner",
+        "quirc",
+        "theos"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT",
+      "app/quirc/LICENSE": "ISC",
+      "app/Resources/LICENSE-quirc.txt": "ISC"
+    },
+    "source_available": true,
+    "analyzed_commit": "ba6cf6aa6b061427738212d8211668bf56f44e1e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 2757,
+      "Objective-C": 1087,
+      "Header": 406
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbucc9000.qrscanner"
+      ],
+      "theos_targets": [
+        "iphone:clang:6.1:6.0"
+      ],
+      "min_ios_from_target": [
+        "6.0"
+      ],
+      "sdk_from_target": [
+        "6.1"
+      ],
+      "archs": [
+        "armv7"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "application"
+      ],
+      "dependencies": [
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AudioToolbox",
+      "CoreGraphics",
+      "CoreVideo",
+      "ImageIO",
+      "QuartzCore",
+      "UIKit",
+      "libkern"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "camera",
+      "files_packages",
+      "phone_messages",
+      "homescreen",
+      "actions_automation",
+      "multitasking"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "actions_automation": 1,
+      "multitasking": 1,
+      "theming": 1,
+      "camera": 2,
+      "safari": 1,
+      "photos": 1,
+      "files_packages": 2,
+      "phone_messages": 2,
+      "connectivity": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

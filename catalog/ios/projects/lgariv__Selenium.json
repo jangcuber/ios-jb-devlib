@@ -1,0 +1,180 @@
+{
+  "id": "lgariv/Selenium",
+  "platform": "ios",
+  "curated": {
+    "name": "Selenium",
+    "tier": "reference-only",
+    "reuse_value": 3,
+    "code_quality": "low",
+    "summary": "Snooze notifications (time, date, location) by hiding and re-publishing bulletins with PCSimpleTimer; quiet delivery while media plays (iOS 13-14).",
+    "summary_ko": "알림 스누즈(시간/날짜/위치): 숨긴 뒤 PCSimpleTimer로 BBServer 재발행. 음악 재생 중 조용히 전달. 잠금 상태에서 인증 상태를 강제로 바꾸는 코드가 있어 그 부분 재사용 금지.",
+    "categories": [
+      "notifications"
+    ],
+    "ios_min": "13.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.miwix.selenium"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "ws.hbang.common"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 14.4 SDK"
+    ],
+    "buildable": "unknown",
+    "risk": "didTapSnooze: calls _setAuthState:3 on the user auth controller while locked (security-weakening side effect). Tiered reference-only for that reason and for code quality.",
+    "related": [
+      "dakotadawolfe/axon-ios16-compatibility"
+    ],
+    "features": [
+      "IOS-NOTIFICATIONS-SELENIUM-SNOOZE-001",
+      "IOS-NOTIFICATIONS-SELENIUM-QUIETMEDIA-002"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "a5c925b5ad78dc1d3862740b8ef516b33d57bf57"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/lgariv/Selenium",
+      "owner": "lgariv",
+      "description": "Snooze Notifications. Focus on what matters.",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 18,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2022-11-28T09:37:32Z",
+      "created_at": "2020-05-12T14:27:42Z",
+      "default_branch": "main",
+      "size_kb": 2689,
+      "topics": [
+        "jailbreak",
+        "jailbreak-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "a5c925b5ad78dc1d3862740b8ef516b33d57bf57",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 540,
+      "Objective-C": 1154,
+      "Logos": 2861
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.miwix.selenium"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "firmware",
+        "mobilesubstrate",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.Preferences",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "Cephei",
+      "CepheiPrefs",
+      "Contacts",
+      "CoreLocation",
+      "MapKit",
+      "Preferences",
+      "UIKit",
+      "UserNotifications",
+      "WebKit",
+      "objc"
+    ],
+    "hooked_classes": [
+      "AXNManager",
+      "BBServer",
+      "CCUIContentModuleContainerViewController",
+      "CCUILabeledRoundButton",
+      "CCUISeleniumButton",
+      "CLSeleniumCircularRegion",
+      "CSCoverSheetViewController",
+      "CSNotificationDispatcher",
+      "DNDState",
+      "NCNotificationListCellActionButtonsView",
+      "NCNotificationListCoalescingHeaderCell",
+      "NCNotificationRequest",
+      "NCNotificationStructuredListViewController",
+      "PUILocationServicesAuthLevelCell",
+      "SBDashBoardIdleTimerProvider",
+      "SBNCNotificationDispatcher",
+      "SBNCScreenController",
+      "SBNCSoundController",
+      "SBNotificationBannerDestination",
+      "SpringBoard",
+      "WFLocationValue"
+    ],
+    "hooked_class_count": 21,
+    "hook_method_count": 70,
+    "categories_auto": [
+      "notifications",
+      "controlcenter",
+      "lockscreen",
+      "location_time",
+      "springboard",
+      "photos"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "lockscreen": 4,
+      "controlcenter": 6,
+      "notifications": 19,
+      "display": 1,
+      "animations": 1,
+      "theming": 1,
+      "photos": 2,
+      "shortcuts": 2,
+      "system_utility": 2,
+      "location_time": 4
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

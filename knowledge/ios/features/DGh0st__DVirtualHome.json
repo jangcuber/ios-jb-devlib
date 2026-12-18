@@ -1,0 +1,238 @@
+[
+  {
+    "id": "IOS-HWBTN-DVIRTUALHOME-TOUCHID-001",
+    "name_ko": "Touch ID 센서 탭/더블탭/길게/탭후홀드 제스처 추가 (가상 홈버튼) + 손 닿으면 진동",
+    "name_en": "Touch ID sensor tap / double / long / tap-and-hold recognizers (virtual home button) with touch vibration",
+    "category": "hardware_buttons",
+    "subcategories": [
+      "haptics",
+      "gestures"
+    ],
+    "keywords": [
+      "Touch ID virtual home",
+      "터치ID 가상 홈버튼",
+      "홈버튼 탭 제스처",
+      "SBHomeHardwareButton _createGestureRecognizersWithConfiguration",
+      "SBHomeHardwareButtonGestureRecognizerConfiguration",
+      "SBHBDoubleTapUpGestureRecognizer",
+      "FBSystemGestureManager addGestureRecognizer:toDisplayWithIdentity:",
+      "AudioServicesPlaySystemSoundWithVibration VibePattern",
+      "hasBlankedScreen notify"
+    ],
+    "summary": "Adds %property recognizers to SBHomeHardwareButtonGestureRecognizerConfiguration and creates them in -[SBHomeHardwareButton _createGestureRecognizersWithConfiguration:] / setGestureRecognizerConfiguration:: a single-tap SBHBDoubleTapUpGestureRecognizer (clickCount 1, same allowedPressTypes as the system double-tap, requires long/tap-hold/double/initial-down to fail), UILongPressGestureRecognizers for long-tap, tap-and-hold and a 'vibration' recognizer that fires as soon as a finger rests on the sensor; registered with FBSystemGestureManager addGestureRecognizer:toDisplayWithIdentity: (ivar _displayIdentity) or _UISystemGestureManager. Delegate methods allow simultaneous recognition and block all when com.apple.springboard.hasBlankedScreen state != 0; actions are suppressed during biometric matching (handleBiometricEvent: / _SBTransientOverlayPresentedEntity setDisableAutoUnlockAssertion:). Vibration via AudioServicesPlaySystemSoundWithVibration with VibePattern/Intensity dict.",
+    "call_flow": "-[SBHomeHardwareButton _createGestureRecognizersWithConfiguration:] -> create recognizers -> FBSystemGestureManager add -> singleTapUp:/longTap:/tapAndHold: -> performAction:",
+    "project": "DGh0st/DVirtualHome",
+    "commit": "feacb38268e7b888b7c6867761c48b10e926f925",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "35-76",
+        "role": "vibration + biometric gating"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "87-101",
+        "role": "reset recognizers"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "124-141",
+        "role": "config properties"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "290-493",
+        "role": "handlers, recognizer creation, delegate"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "507-521",
+        "role": "ctor, blanked-screen notify"
+      }
+    ],
+    "classes": [
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonGestureRecognizerConfiguration",
+      "SBHBDoubleTapUpGestureRecognizer",
+      "UIHBClickGestureRecognizer",
+      "FBSystemGestureManager",
+      "_UISystemGestureManager",
+      "SBDashBoardViewController",
+      "_SBTransientOverlayPresentedEntity"
+    ],
+    "methods": [
+      "-_createGestureRecognizersWithConfiguration:",
+      "-setGestureRecognizerConfiguration:",
+      "-gestureRecognizerShouldBegin:",
+      "-gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:",
+      "-addGestureRecognizer:toDisplayWithIdentity:",
+      "-setAllowedPressTypes:",
+      "-setClickCount:",
+      "-handleBiometricEvent:",
+      "-setDisableAutoUnlockAssertion:"
+    ],
+    "functions": [
+      "AudioServicesPlaySystemSoundWithVibration",
+      "notify_register_dispatch",
+      "notify_get_state"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "AudioToolbox"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences com.dgh0st.dvirtualhome (or plist file in sandbox), Darwin settings-changed notification.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:13.0:10.0; iOS 10-12 biometric hooks and iOS13plus group."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No licence file: reference-only, re-implement.",
+    "reuse_value": 4,
+    "disable_method": "isEnabled pref.",
+    "test_method": "iPhone 7/8: rest finger on Touch ID -> vibration; tap -> configured action.",
+    "known_issues": "MRC code; Touch ID devices only.",
+    "alternatives": [
+      "IOS-HWBTN-TRIGGR-HOME-014",
+      "IOS-HWBTN-TRIGGR-TOUCHID-019",
+      "IOS-HAPTICS-HAPTIX-ENGINE-001",
+      "IOS-HAPTICS-AHFL-LISTENERS-001",
+      "IOS-MULTITASK-WITCHER-KILLAPPS-002"
+    ],
+    "comparison": "DVirtualHome adds real gesture recognizers to the home button system gesture pipeline (precise, supports rest-finger detection); Triggr hooks SBHomeHardwareButton actions / biometric events - simpler and current (iOS 15+). Haptic implementations: UIImpactFeedbackGenerator / UINotificationFeedbackGenerator / UISelectionFeedbackGenerator (public; HaptiX with 50 ms debounce and per-trigger style, Activator listener, Witcher, ding) vs. private AudioServicesPlaySystemSoundWithVibration(kSystemSoundID_Vibrate, nil, {VibePattern, Intensity}) (DVirtualHome: custom duration/intensity, also works on non-Taptic devices, but private and deprecated behaviour). Prefer UIFeedbackGenerator on the main queue; create once and call prepare ahead for latency-sensitive triggers; add a debounce like HaptiX when hooking high-frequency events.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-ACTIONS-DVIRTUALHOME-PERFORMACTION-002",
+    "name_ko": "시스템 동작 디스패처 (홈/잠금/앱전환기/한손모드/Siri/스크린샷/제어센터/알림센터/이전앱/회전잠금), iOS 10-13 분기",
+    "name_en": "System action dispatcher (home, lock, switcher, reachability, Siri, screenshot, CC, NC, last app, rotation lock) with iOS 10-13 fallbacks",
+    "category": "actions_automation",
+    "subcategories": [
+      "multitasking",
+      "siri_search",
+      "controlcenter"
+    ],
+    "keywords": [
+      "action dispatcher",
+      "시스템 동작 실행",
+      "_simulateHomeButtonPress",
+      "_simulateLockButtonPress",
+      "toggleSwitcherNoninteractivelyWithSource",
+      "SBReachabilityManager toggleReachability",
+      "SBAssistantController handleSiriButtonDownEventFromSource",
+      "SiriPresentationOptions",
+      "takeScreenshot",
+      "SBControlCenterController presentAnimated",
+      "SBCoverSheetSlidingViewController _presentCoverSheetAnimated",
+      "last app",
+      "이전 앱 전환",
+      "frontDisplayDidChange"
+    ],
+    "summary": "%new -[SBHomeHardwareButton performAction:] switches on an Action enum: home (_simulateHomeButtonPress or ...WithCompletion:), lock (_simulateLockButtonPress), switcher (toggleSwitcherNoninteractively / ...WithSource: / toggleMainSwitcherNoninteractivelyWithSource:animated:), reachability (toggleReachability, with +reachabilitySupported forced), Siri (SBAssistantController button down/up or iOS 13 SiriPresentation with SASRequestOptions), screenshot (takeScreenshot or screenshotManager saveScreenshotsWithCompletion:), CC/NC toggle (SBControlCenterController / SBCoverSheetSlidingViewController / SBNotificationCenterController), last app (tracked from SpringBoard frontDisplayDidChange:, credited to LastApp), rotation lock. Each guarded against power-down/lock screen top displays.",
+    "project": "DGh0st/DVirtualHome",
+    "commit": "feacb38268e7b888b7c6867761c48b10e926f925",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "78-122",
+        "role": "orientation helper, last-app tracking"
+      },
+      {
+        "path": "Tweak.xm",
+        "lines": "143-289",
+        "role": "performAction:"
+      },
+      {
+        "path": "DVirtualHome.h",
+        "lines": "6-19",
+        "role": "Action enum"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "SBMainSwitcherViewController",
+      "SBReachabilityManager",
+      "SBAssistantController",
+      "SiriPresentationOptions",
+      "SASRequestOptions",
+      "SBControlCenterController",
+      "SBCoverSheetPresentationManager",
+      "SBCoverSheetSlidingViewController",
+      "SBNotificationCenterController",
+      "SBOrientationLockManager",
+      "SBApplicationController"
+    ],
+    "methods": [
+      "-_simulateHomeButtonPress",
+      "-_simulateLockButtonPress",
+      "-toggleSwitcherNoninteractivelyWithSource:",
+      "-toggleMainSwitcherNoninteractivelyWithSource:animated:",
+      "-toggleReachability",
+      "-handleSiriButtonDownEventFromSource:activationEvent:",
+      "-takeScreenshot",
+      "-presentAnimated:",
+      "-_presentCoverSheetAnimated:withCompletion:",
+      "-frontDisplayDidChange:",
+      "-_accessibilityTopDisplay"
+    ],
+    "functions": [],
+    "frameworks": [
+      "SpringBoard",
+      "SiriUI",
+      "AssistantServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "CFPreferences com.dgh0st.dvirtualhome (or plist file in sandbox), Darwin settings-changed notification.",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:13.0:10.0; iOS 10-12 biometric hooks and iOS13plus group."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No licence file: reference-only, re-implement.",
+    "reuse_value": 4,
+    "disable_method": "isEnabled pref.",
+    "test_method": "Assign each action to a gesture and trigger.",
+    "known_issues": "Many selectors legacy (iOS 10-13).",
+    "alternatives": [
+      "IOS-ACTIONS-TRIGGR-ACTIONTABLE-005",
+      "IOS-ACTIONS-TRIGGR-DISPATCH-004"
+    ],
+    "comparison": "DVirtualHome's respondsToSelector chains document how the same action moved across iOS 10-13; Triggr's action table is the iOS 15-18 equivalent - consult both when porting.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

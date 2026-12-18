@@ -1,0 +1,136 @@
+{
+  "id": "iCrazeiOS/Gestures-13",
+  "platform": "ios",
+  "curated": {
+    "name": "Gestures-13",
+    "summary": "Minimal iPhone X gestures enabler for iOS 13.",
+    "summary_ko": "iOS 13 홈버튼 기기용 제스처 활성화 최소 구현(GPL-3.0).",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "low",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "ios_max": "13.99",
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "com.icraze.gestures13"
+    ],
+    "categories": [
+      "gestures",
+      "hardware_buttons"
+    ],
+    "features": [
+      "IOS-GESTURES-GESTURES13-ENABLE-001"
+    ],
+    "alternatives": [
+      "duraidabdul/Neptune",
+      "midnightchip/HomeGesture-Full"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iCrazeiOS/Gestures-13",
+      "owner": "iCrazeiOS",
+      "description": "Gestures 13 Tweak",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 7,
+      "forks": 4,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-06-02T13:08:37Z",
+      "created_at": "2019-11-14T20:31:15Z",
+      "default_branch": "master",
+      "size_kb": 113,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "6880a8b47265f8ba7c6eed8ac0ed39ec9cdb7e54",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 97
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.icraze.gestures13"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "BSPlatform",
+      "CCUIModularControlCenterOverlayViewController",
+      "CCUIOverlayStatusBarPresentationProvider",
+      "CSQuickActionsViewController",
+      "MTLumaDodgePillSettings",
+      "SBClickGestureRecognizer",
+      "SBHomeHardwareButton",
+      "SBHomeHardwareButtonActions",
+      "SBLockHardwareButtonActions",
+      "SBPressGestureRecognizer",
+      "SpringBoard",
+      "UIKeyboardImpl"
+    ],
+    "hooked_class_count": 12,
+    "hook_method_count": 13,
+    "categories_auto": [
+      "hardware_buttons",
+      "gestures",
+      "controlcenter",
+      "springboard",
+      "lockscreen",
+      "statusbar"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "lockscreen": 2,
+      "statusbar": 2,
+      "controlcenter": 4,
+      "gestures": 5,
+      "hardware_buttons": 10,
+      "keyboard": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

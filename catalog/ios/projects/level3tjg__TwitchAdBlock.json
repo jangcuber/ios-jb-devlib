@@ -1,0 +1,113 @@
+{
+  "id": "level3tjg/TwitchAdBlock",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/level3tjg/TwitchAdBlock",
+      "owner": "level3tjg",
+      "description": "Ad blocker for Twitch iOS app",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 435,
+      "forks": 97,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-08-31T07:20:09Z",
+      "created_at": "2022-04-28T15:36:06Z",
+      "default_branch": "master",
+      "size_kb": 65,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "41aada77936fdfd058ec3eb654f58948c5bdbdaa",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 272,
+      "Objective-C": 136,
+      "Logos": 773
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.level3tjg.twitchadblock"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:12.4"
+      ],
+      "min_ios_from_target": [
+        "12.4"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "tv.twitch"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "AmazonIVSPlayer",
+      "CoreServices",
+      "Twitch",
+      "TwitchCoreUI",
+      "TwitchKit",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AVPlayer",
+      "AVURLAsset",
+      "NSBundle",
+      "NSFileManager",
+      "NSURLSession",
+      "TWAdBlockSettingsTextField",
+      "TWAdBlockSettingsTextFieldTableViewCell",
+      "TWAdBlockSettingsViewController",
+      "TWAppUpdatePrompt",
+      "_TtC6Twitch23FollowingViewController",
+      "_TtC6Twitch25AccountMenuViewController",
+      "_TtC6Twitch27AssetResourceLoaderDelegate",
+      "_TtC6Twitch27HeadlinerFollowingAdManager",
+      "_TtC6Twitch27SettingsSwitchTableViewCell",
+      "_TtC9TwitchKit18TKURLSessionClient"
+    ],
+    "hooked_class_count": 15,
+    "hook_method_count": 46,
+    "categories_auto": [],
+    "category_scores": {},
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,85 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-TOPICPROMINENT-SUBTITLE-001",
+    "name_ko": "알림 제목(content.title)을 잠금화면·배너에 부제/제목으로 표시",
+    "name_en": "Show the notification content title as subtitle/primary text on lock screen and banners",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen"
+    ],
+    "keywords": [
+      "알림 제목 표시",
+      "알림 부제",
+      "notification subtitle",
+      "BBBulletin content title",
+      "SBLockScreenBulletinCell",
+      "SBDefaultBannerTextView",
+      "SBBannerContainerViewController setBannerContext:withReplaceReason:completion:",
+      "iOS 9"
+    ],
+    "summary": "Lock screen: SBLockScreenNotificationListView -tableView:willDisplayCell:forRowAtIndexPath: fetches -_activeBulletinForIndexPath: and pushes bulletin.content.title into SBLockScreenBulletinCell (%property savedTitle, re-applied in -layoutSubviews, cleared in -prepareForReuse) as subtitleText (mode 2) or primaryText (mode 3). Banners: SBBannerContainerViewController -setBannerContext:withReplaceReason:completion: reaches SBDefaultBannerTextView via MSHookIvar _contentView/_textView. Messages (com.apple.MobileSMS) skipped.",
+    "call_flow": "willDisplayCell -> bulletin.content.title -> cell doodlockscreen: -> subtitleText; banner context set -> text view doodbullet:",
+    "project": "gilshahar7/TopicProminent",
+    "commit": "8ba1b648830c9c98a4bdf78ee6d77135e9727a48",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-181",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "SBLockScreenNotificationListView",
+      "SBLockScreenBulletinCell",
+      "SBBannerContainerViewController",
+      "SBDefaultBannerTextView",
+      "BBBulletin",
+      "BBContent"
+    ],
+    "methods": [
+      "-tableView:willDisplayCell:forRowAtIndexPath:",
+      "-_activeBulletinForIndexPath:",
+      "-setBannerContext:withReplaceReason:completion:",
+      "-layoutSubviews",
+      "-prepareForReuse"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "BulletinBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "/var/mobile/Library/Preferences/com.gilshahar7.topicprominentprefs.plist (lockscreen / banners mode, disablebundled).",
+    "ios_versions": {
+      "min": "9.0",
+      "max": null,
+      "notes": "TARGET :clang:11.2:9.0; hooks iOS 8/9 classes (SBLockScreenBulletinCell, SBBannerContainerViewController); code branches on systemVersion < 9.0.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 2,
+    "disable_method": "Mode 0 in prefs; uninstall.",
+    "test_method": "iOS 9: receive a mail notification; the subject (title) appears as subtitle.",
+    "known_issues": null,
+    "alternatives": [],
+    "comparison": "Cell-reuse safe pattern: store data in %property, re-apply in layoutSubviews, clear in prepareForReuse.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

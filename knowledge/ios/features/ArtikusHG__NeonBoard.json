@@ -1,0 +1,805 @@
+[
+  {
+    "project": "ArtikusHG/NeonBoard",
+    "commit": "668c27badd24048550a383e62b5e0bcdff9e89b9",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [
+      "IOS-THEMING-NEONBOARD-ASSETS-002",
+      "IOS-THEMING-ANEMONE-BUNDLEREDIRECT-001",
+      "IOS-THEMING-ANEMONE-CGIMAGE-002"
+    ],
+    "comparison": "Icon/asset theming engines: Anemone (iOS 7-10, GPL) redirects NSBundle pathForResource and CGImageSource file loads into /Library/Themes; NeonBoard (iOS 7-14, GPL) redirects LaunchServices icon resolution (_LSBoundIconInfo) and _UIAssetManager lookups, which also covers asset-catalog (.car) icons - more robust from iOS 11 on. Neither is maintained for iOS 15+ (see Hmmzzz/MarkTheme triage for a modern engine).",
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit processes",
+      "iconservicesagent / IconServices clients"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.artikus.neonboardprefs.plist read once in NeonEngine %ctor (enabledThemes array in priority order, overrideThemes per bundle ID, kGlyphMode, kDockY, kDockScale, kMaskRendered). Theme assets under /Library/Themes/<name>.theme/. Changes need respring (and icon cache clear, see Makefile after-install).",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:14.4:7.0; control description 'iOS 7 - 14'; kCFCoreFoundationVersionNumber gates (847.20 iOS 7, 1348 iOS 10, 1443 iOS 11, 1665.15 iOS 13, 1740 iOS 14). Newer iOS not handled."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.rpetrich.rocketbootstrap"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL-3.0. Use 'adapt' only if your project is GPL; otherwise re-implement from the described mechanism. Hard-coded rootful paths (/Library/Themes, /Library/MobileSubstrate) need jbroot/rootless patching.",
+    "disable_method": "Disable all themes in Settings > NeonBoard (enabledThemes empty -> hooks are not %init'ed), respring and clear icon caches; or uninstall com.artikus.neonboard; safe mode.",
+    "id": "IOS-THEMING-NEONBOARD-ICONBUNDLES-001",
+    "name_ko": "테마 아이콘 교체 (LaunchServices 아이콘 정보 후킹, IconBundles)",
+    "name_en": "Icon theme replacement by redirecting LaunchServices icon resources (IconBundles)",
+    "category": "theming",
+    "keywords": [
+      "icon theme",
+      "theme engine",
+      "아이콘 테마",
+      "아이콘 바꾸기",
+      "테마 엔진",
+      "IconBundles",
+      "_LSBoundIconInfo",
+      "LSApplicationProxy",
+      "bundleIconsDictionary",
+      "resourcesDirectoryURL",
+      "iconsDictionary",
+      "SnowBoard",
+      "Anemone"
+    ],
+    "summary": "Instead of hooking SpringBoard icon views, NeonBoard lies to LaunchServices about where an app's icon files are: _LSBoundIconInfo -resourcesDirectoryURL returns the theme's IconBundles directory and -bundleIconsDictionary returns {CFBundlePrimaryIcon:{CFBundleIconFiles:[<bundleID>.png]}} (iOS 13+); on 11/12 the same on LSApplicationProxy -_boundResourcesDirectoryURL/-iconsDictionary, on <=10 boundResourcesDirectoryURL/resourcesDirectoryURL/iconsDictionary/boundIconsDictionary with UIPrerenderedIcon. IconServices then renders and caches the themed icon system-wide (SpringBoard, Settings, share sheets). Lookup order: pre-rendered cache (icon effects) -> per-app override theme -> enabled themes in priority order, filename variants (-large, @2x/@3x, ~iphone/~ipad). Glyph mode forces options=8 in -[ISIconCacheClient iconBitmapDataWithResourceLocator:variant:options:] to drop the black background.",
+    "call_flow": "IconServices/SpringBoard requests icon -> _LSBoundIconInfo -resourcesDirectoryURL (hook) -> +[Neon iconPathForBundleID:] -> /Library/Themes/X.theme/IconBundles/<id>.png dir ; -bundleIconsDictionary (hook) -> CFBundleIconFiles=[file] -> IconServices renders + caches",
+    "files": [
+      {
+        "path": "neoncore/Icons.x",
+        "lines": "1-106",
+        "role": "LaunchServices hooks per iOS version + glyph mode"
+      },
+      {
+        "path": "neoncore/NeonCore.plist",
+        "lines": "1-8",
+        "role": "filter: UIKit + IconServices processes"
+      },
+      {
+        "path": "neonengine/Neon.x",
+        "lines": "68-157",
+        "role": "theme file lookup, overrides, prefs"
+      }
+    ],
+    "classes": [
+      "_LSBoundIconInfo",
+      "LSApplicationProxy",
+      "ISIconCacheClient"
+    ],
+    "methods": [
+      "-resourcesDirectoryURL",
+      "-bundleIconsDictionary",
+      "-_boundResourcesDirectoryURL",
+      "-iconsDictionary",
+      "-boundResourcesDirectoryURL",
+      "-boundIconsDictionary",
+      "-iconBitmapDataWithResourceLocator:variant:options:",
+      "-iconDataForVariant:preferredIconName:withOptions:"
+    ],
+    "frameworks": [
+      "CoreServices (LaunchServices)",
+      "IconServices"
+    ],
+    "version_differences": "iOS 13+: _LSBoundIconInfo; iOS 11-12: LSApplicationProxy _bound* methods; iOS <=10: LSApplicationProxy bound*/iconsDictionary (Icons.x 96-105).",
+    "reuse_value": 5,
+    "test_method": "Install a theme with IconBundles/com.apple.mobilesafari.png, enable it, clear icon cache (Makefile after-install command) and respring; Safari icon changes on Home Screen and in Settings.",
+    "known_issues": "Icon cache (com.apple.IconsCache, MappedImageCache) must be cleared or old icons persist; hooking setters breaks Safari 'open in app' banner (comment Icons.x 11)."
+  },
+  {
+    "project": "ArtikusHG/NeonBoard",
+    "commit": "668c27badd24048550a383e62b5e0bcdff9e89b9",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "app_tweaks_social"
+    ],
+    "alternatives": [
+      "IOS-THEMING-NEONBOARD-ICONBUNDLES-001",
+      "IOS-THEMING-ANEMONE-BUNDLEREDIRECT-001",
+      "IOS-THEMING-ANEMONE-CGIMAGE-002"
+    ],
+    "comparison": "Icon/asset theming engines: Anemone (iOS 7-10, GPL) redirects NSBundle pathForResource and CGImageSource file loads into /Library/Themes; NeonBoard (iOS 7-14, GPL) redirects LaunchServices icon resolution (_LSBoundIconInfo) and _UIAssetManager lookups, which also covers asset-catalog (.car) icons - more robust from iOS 11 on. Neither is maintained for iOS 15+ (see Hmmzzz/MarkTheme triage for a modern engine).",
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps",
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.artikus.neonboardprefs.plist read once in NeonEngine %ctor (enabledThemes array in priority order, overrideThemes per bundle ID, kGlyphMode, kDockY, kDockScale, kMaskRendered). Theme assets under /Library/Themes/<name>.theme/. Changes need respring (and icon cache clear, see Makefile after-install).",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:14.4:7.0; control description 'iOS 7 - 14'; kCFCoreFoundationVersionNumber gates (847.20 iOS 7, 1348 iOS 10, 1443 iOS 11, 1665.15 iOS 13, 1740 iOS 14). Newer iOS not handled."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.rpetrich.rocketbootstrap"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL-3.0. Use 'adapt' only if your project is GPL; otherwise re-implement from the described mechanism. Hard-coded rootful paths (/Library/Themes, /Library/MobileSubstrate) need jbroot/rootless patching.",
+    "disable_method": "Disable all themes in Settings > NeonBoard (enabledThemes empty -> hooks are not %init'ed), respring and clear icon caches; or uninstall com.artikus.neonboard; safe mode.",
+    "id": "IOS-THEMING-NEONBOARD-ASSETS-002",
+    "name_ko": "앱/시스템 UI 이미지(에셋 카탈로그·SF 심볼) 테마 적용",
+    "name_en": "Theme UIImage assets and SF Symbols via _UIAssetManager / CUINamedVectorGlyph",
+    "category": "theming",
+    "keywords": [
+      "UI theming",
+      "asset catalog",
+      "UI 이미지 테마",
+      "SF 심볼 바꾸기",
+      "시스템 아이콘 테마",
+      "_UIAssetManager",
+      "imageNamed:configuration:cachingOptions:attachCatalogImage:",
+      "CUINamedVectorGlyph",
+      "UIImages folder",
+      "Bundles/<bundleID>"
+    ],
+    "summary": "Hooks every imageNamed: variant of _UIAssetManager in all UIKit processes and swaps the result for a PNG from /Library/Themes/<theme>/Bundles/<bundleID>/, /UIImages/ or /Folders/<bundle>/ (SpringBoard also maps to com.apple.springboard). Found/unthemed names are cached via NeonCacheManager; templated UIKit/CoreGlyphs images keep template rendering and symbol configuration (imageWithConfiguration/imageByApplyingSymbolConfiguration). A few glyphs that iOS 13+ caches internally are themed instead at -[CUINamedVectorGlyph initWithName:…] by storing a customPath and overriding -image.",
+    "call_flow": "[UIImage imageNamed:] -> _UIAssetManager -imageNamed:configuration:cachingOptions:attachCatalogImage: (hook) -> -neonImageNamed:originalImage:configuration: -> customPathForName -> cache -> configureUIImage",
+    "files": [
+      {
+        "path": "neonkit/Assets.xm",
+        "lines": "1-182",
+        "role": "asset manager + vector glyph hooks"
+      },
+      {
+        "path": "neonkit/NeonKit.plist",
+        "lines": "1-1",
+        "role": "filter com.apple.UIKit"
+      }
+    ],
+    "classes": [
+      "_UIAssetManager",
+      "CUINamedVectorGlyph",
+      "UIImage"
+    ],
+    "methods": [
+      "-imageNamed:withTrait:",
+      "-imageNamed:idiom:",
+      "-imageNamed:idiom:subtype:",
+      "-imageNamed:scale:idiom:subtype:",
+      "-imageNamed:configuration:cachingOptions:attachCatalogImage:",
+      "-initWithName:scaleFactor:deviceIdiom:pointSize:fromCatalog:usingRenditionKey:fromTheme:",
+      "-image"
+    ],
+    "frameworks": [
+      "UIKit",
+      "CoreUI"
+    ],
+    "reuse_value": 4,
+    "test_method": "Theme with Bundles/com.apple.springboard/<assetName>.png; respring; target asset changes. Check apps for crashes (names nil guarded).",
+    "known_issues": "Runs in every app; scaling issues noted for CoreUI path; some cached glyphs required the CUINamedVectorGlyph special-case."
+  },
+  {
+    "project": "ArtikusHG/NeonBoard",
+    "commit": "668c27badd24048550a383e62b5e0bcdff9e89b9",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "homescreen",
+      "folders"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.artikus.neonboardprefs.plist read once in NeonEngine %ctor (enabledThemes array in priority order, overrideThemes per bundle ID, kGlyphMode, kDockY, kDockScale, kMaskRendered). Theme assets under /Library/Themes/<name>.theme/. Changes need respring (and icon cache clear, see Makefile after-install).",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:14.4:7.0; control description 'iOS 7 - 14'; kCFCoreFoundationVersionNumber gates (847.20 iOS 7, 1348 iOS 10, 1443 iOS 11, 1665.15 iOS 13, 1740 iOS 14). Newer iOS not handled."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.rpetrich.rocketbootstrap"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL-3.0. Use 'adapt' only if your project is GPL; otherwise re-implement from the described mechanism. Hard-coded rootful paths (/Library/Themes, /Library/MobileSubstrate) need jbroot/rootless patching.",
+    "disable_method": "Disable all themes in Settings > NeonBoard (enabledThemes empty -> hooks are not %init'ed), respring and clear icon caches; or uninstall com.artikus.neonboard; safe mode.",
+    "id": "IOS-THEMING-NEONBOARD-MASKS-003",
+    "name_ko": "아이콘 모양(마스크) 변경 및 폴더 아이콘 마스크",
+    "name_en": "Custom icon shape masks (app, bookmark, folder icons)",
+    "category": "theming",
+    "keywords": [
+      "icon mask",
+      "icon shape",
+      "아이콘 모양",
+      "아이콘 마스크",
+      "둥근 아이콘",
+      "SBIconImageView _currentOverlayImage",
+      "SBIconImageCrossfadeView _updateCornerMask",
+      "SBFolderIconImageView setBackgroundView",
+      "iconImageWithInfo",
+      "com.apple.mobileicons.framework"
+    ],
+    "summary": "When a theme ships com.apple.mobileicons.framework masks, NeonBoard: returns its mask from -[SBIconImageView _currentOverlayImage] (iOS 13+), replaces the corner mask in -[SBIconImageCrossfadeView _updateCornerMask] (launch/close animation, iOS 11+), applies a CALayer mask to the folder icon background in -[SBFolderIconImageView setBackgroundView:] (13+) or initWithFrame (7-12), and re-masks -[SBBookmarkIcon iconImageWithInfo:] / -[SBApplicationIcon iconImageWithInfo:] (iOS 14 workaround) using maskedImageWithBlackBackground:homescreenIcon:.",
+    "call_flow": "SpringBoard draws icon -> SBApplicationIcon -iconImageWithInfo: (hook, iOS14) -> themed/orig image -> maskedImageWithBlackBackground: ; SBIconImageView -_currentOverlayImage -> mask ; launch animation -> SBIconImageCrossfadeView -_updateCornerMask -> CALayer mask",
+    "files": [
+      {
+        "path": "MasksSB.xm",
+        "lines": "1-122",
+        "role": "mask hooks and version gating"
+      }
+    ],
+    "classes": [
+      "SBIconImageView",
+      "SBIconImageCrossfadeView",
+      "SBFolderIconImageView",
+      "SBBookmarkIcon",
+      "SBApplicationIcon"
+    ],
+    "methods": [
+      "-_currentOverlayImage",
+      "-_updateCornerMask",
+      "-setMasksCorners:",
+      "-setBackgroundView:",
+      "-hasCustomBackgroundView",
+      "-iconImageWithInfo:",
+      "-unmaskedIconImageWithInfo:"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "SpringBoardHome"
+    ],
+    "reuse_value": 3,
+    "test_method": "Theme with a circular mask in Bundles/com.apple.mobileicons.framework; respring; icons, folders and launch animation use circle.",
+    "known_issues": "Crossfade mask frame hard-coded 60x60 (MasksSB.xm 71)."
+  },
+  {
+    "project": "ArtikusHG/NeonBoard",
+    "commit": "668c27badd24048550a383e62b5e0bcdff9e89b9",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-NOLABELSX-HIDE-001",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003",
+      "IOS-HOMESCREEN-COZYBADGES-LABELBADGE-001",
+      "IOS-THEMING-MATCHLABELS-AVGCOLOR-001",
+      "IOS-THEMING-COZYBADGES-DOMINANT-002"
+    ],
+    "comparison": "Icon labels: _labelImageParameters/SBIconLabelImageParameters hooks (CozyBadges subclass, MatchingIconLabels textColor, NeonBoard rendering) are the clean way to restyle labels; setLabelHidden:/iconLabelAlpha hooks (Springlicious, RemoveWidgetBackground for widgets) are the clean way to hide them; NoLabelsX's recursive class-name walk works across versions but is brute-force. MatchingIconLabels (MIT, 1x1 bitmap average) is the smallest reusable color sampler; CozyBadges adds dominant-color + cache.",
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.artikus.neonboardprefs.plist read once in NeonEngine %ctor (enabledThemes array in priority order, overrideThemes per bundle ID, kGlyphMode, kDockY, kDockScale, kMaskRendered). Theme assets under /Library/Themes/<name>.theme/. Changes need respring (and icon cache clear, see Makefile after-install).",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:14.4:7.0; control description 'iOS 7 - 14'; kCFCoreFoundationVersionNumber gates (847.20 iOS 7, 1348 iOS 10, 1443 iOS 11, 1665.15 iOS 13, 1740 iOS 14). Newer iOS not handled."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.rpetrich.rocketbootstrap"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL-3.0. Use 'adapt' only if your project is GPL; otherwise re-implement from the described mechanism. Hard-coded rootful paths (/Library/Themes, /Library/MobileSubstrate) need jbroot/rootless patching.",
+    "disable_method": "Disable all themes in Settings > NeonBoard (enabledThemes empty -> hooks are not %init'ed), respring and clear icon caches; or uninstall com.artikus.neonboard; safe mode.",
+    "id": "IOS-HOMESCREEN-NEONBOARD-LABELS-004",
+    "name_ko": "아이콘 레이블 글꼴/색상/그림자 커스터마이즈 (레이블 이미지 직접 렌더링)",
+    "name_en": "Custom icon label font/color/shadow by rendering SBIconLabelImage",
+    "category": "homescreen",
+    "keywords": [
+      "icon label color",
+      "label font",
+      "아이콘 이름 색",
+      "레이블 글꼴",
+      "아이콘 글자 색상",
+      "SBIconLabelImage",
+      "checkoutLabelImageForParameters",
+      "imageWithParameters:pool:legibilityPool:",
+      "IconLabelSettings"
+    ],
+    "summary": "SpringBoard draws icon labels as images. NeonBoard replaces +[SBIconLabelImage imageWithParameters:pool:legibilityPool:] and +checkoutLabelImageForParameters: with its own renderer: draws parameters.text into a maxSize context using the theme's IconLabelSettings (FontName/FontSize/TextColor CSS/ShadowColor) and wraps it via the private _initWithCGImage:scale:orientation:parameters:alignmentRectInsets:baselineOffsetFromBottom: (iOS 13+) or …maxSizeOffset: initialiser. Results are cached in an NSCache keyed by text.",
+    "call_flow": "SBIconView label update -> +[SBIconLabelImage checkoutLabelImageForParameters:] (hook) -> customImageWithParameters -> drawStringInContextWithSettingsDict -> -[SBIconLabelImage _initWithCGImage:…]",
+    "files": [
+      {
+        "path": "IconLabels.x",
+        "lines": "1-61",
+        "role": "label image hooks"
+      }
+    ],
+    "classes": [
+      "SBIconLabelImage",
+      "SBIconLabelImageParameters"
+    ],
+    "methods": [
+      "+imageWithParameters:pool:legibilityPool:",
+      "+checkoutLabelImageForParameters:",
+      "-_initWithCGImage:scale:orientation:parameters:alignmentRectInsets:baselineOffsetFromBottom:",
+      "-_initWithCGImage:scale:orientation:parameters:maxSizeOffset:"
+    ],
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "reuse_value": 3,
+    "test_method": "Theme Info.plist IconLabelSettings {TextColor: red}; respring; labels red.",
+    "known_issues": "Cache keyed only by text: same name with different parameters (dock vs page, dark mode) reuses the first image."
+  },
+  {
+    "project": "ArtikusHG/NeonBoard",
+    "commit": "668c27badd24048550a383e62b5e0bcdff9e89b9",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming",
+      "notifications"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-COZYBADGES-LABELBADGE-001"
+    ],
+    "comparison": "Badges: NeonBoard themes the badge image (<=14, GPL); CozyBadges (iOS 13+, MIT) removes the badge accessory (allowsLabelAccessoryView NO) and moves the count into the label. See also w1tu/ntfy (triaged, MIT) for dot-style badges.",
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.artikus.neonboardprefs.plist read once in NeonEngine %ctor (enabledThemes array in priority order, overrideThemes per bundle ID, kGlyphMode, kDockY, kDockScale, kMaskRendered). Theme assets under /Library/Themes/<name>.theme/. Changes need respring (and icon cache clear, see Makefile after-install).",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:14.4:7.0; control description 'iOS 7 - 14'; kCFCoreFoundationVersionNumber gates (847.20 iOS 7, 1348 iOS 10, 1443 iOS 11, 1665.15 iOS 13, 1740 iOS 14). Newer iOS not handled."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.rpetrich.rocketbootstrap"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL-3.0. Use 'adapt' only if your project is GPL; otherwise re-implement from the described mechanism. Hard-coded rootful paths (/Library/Themes, /Library/MobileSubstrate) need jbroot/rootless patching.",
+    "disable_method": "Disable all themes in Settings > NeonBoard (enabledThemes empty -> hooks are not %init'ed), respring and clear icon caches; or uninstall com.artikus.neonboard; safe mode.",
+    "id": "IOS-HOMESCREEN-NEONBOARD-BADGES-005",
+    "name_ko": "알림 배지 배경 이미지/글꼴 테마",
+    "name_en": "Themed notification badge background and text",
+    "category": "homescreen",
+    "keywords": [
+      "badge theme",
+      "badge color",
+      "배지 테마",
+      "알림 배지 모양",
+      "배지 색상",
+      "SBIconBadgeView",
+      "_checkoutBackgroundImage",
+      "_checkoutImageForText:font:highlighted:",
+      "SBHIconAccessoryCountedMapImageTuple",
+      "SBBadgeBG"
+    ],
+    "summary": "Returns a theme-provided SBBadgeBG image from SBIconBadgeView _checkoutBackgroundImage (class & instance) or, on iOS 14+ (CF >= 1740), -_checkoutBackgroundImageTuple wrapped in SBHIconAccessoryCountedMapImageTuple with a counted-map key; text is rendered from BadgeSettings into an image returned by +_checkoutImageForText:font:highlighted: (or …:highlighted:). Ported from Anemone-OSS.",
+    "call_flow": "badge update -> SBIconBadgeView -_checkoutBackgroundImageTuple (hook) -> customBackgroundImage() ; +_checkoutImageForText:font:highlighted: (hook) -> imageForText -> SBHIconAccessoryCountedMapImageTuple",
+    "files": [
+      {
+        "path": "Badges.x",
+        "lines": "1-81",
+        "role": "badge hooks"
+      }
+    ],
+    "classes": [
+      "SBIconBadgeView",
+      "SBIconAccessoryImage",
+      "SBHIconAccessoryCountedMapImageTuple"
+    ],
+    "methods": [
+      "-_checkoutBackgroundImage",
+      "+_checkoutBackgroundImage",
+      "-_checkoutBackgroundImageTuple",
+      "+_checkoutImageForText:font:highlighted:",
+      "+_checkoutImageForText:highlighted:",
+      "-initWithImage:countedMapKey:"
+    ],
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "version_differences": "iOS 14 (CF>=1740) requires SBHIconAccessoryCountedMapImageTuple instead of SBIconAccessoryImage.",
+    "reuse_value": 3,
+    "test_method": "Theme with Bundles/com.apple.springboard/SBBadgeBG.png; respring; badges use image.",
+    "known_issues": "SBBadgeBG loaded via [UIImage imageNamed:] relies on asset theming being active."
+  },
+  {
+    "project": "ArtikusHG/NeonBoard",
+    "commit": "668c27badd24048550a383e62b5e0bcdff9e89b9",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-SBTWEAKER-PAGEDOTS-011",
+      "IOS-HOMESCREEN-SEARCHDOTS-PILL-001",
+      "IOS-HOMESCREEN-SEARCHDOTS-TAP-002",
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003"
+    ],
+    "comparison": "Page dots: SBTweaker offsets dots/Search pill via transform (iOS 15+, MIT); NeonBoard swaps dot images (theme, <=14); SearchDots (GPL) rebuilds SBIconListPageControl into a Search pill with tap actions on 15.0-15.7 (native on 16+); Springlicious only hides dots (setHidden YES).",
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.artikus.neonboardprefs.plist read once in NeonEngine %ctor (enabledThemes array in priority order, overrideThemes per bundle ID, kGlyphMode, kDockY, kDockScale, kMaskRendered). Theme assets under /Library/Themes/<name>.theme/. Changes need respring (and icon cache clear, see Makefile after-install).",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:14.4:7.0; control description 'iOS 7 - 14'; kCFCoreFoundationVersionNumber gates (847.20 iOS 7, 1348 iOS 10, 1443 iOS 11, 1665.15 iOS 13, 1740 iOS 14). Newer iOS not handled."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.rpetrich.rocketbootstrap"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL-3.0. Use 'adapt' only if your project is GPL; otherwise re-implement from the described mechanism. Hard-coded rootful paths (/Library/Themes, /Library/MobileSubstrate) need jbroot/rootless patching.",
+    "disable_method": "Disable all themes in Settings > NeonBoard (enabledThemes empty -> hooks are not %init'ed), respring and clear icon caches; or uninstall com.artikus.neonboard; safe mode.",
+    "id": "IOS-HOMESCREEN-NEONBOARD-PAGEDOTS-006",
+    "name_ko": "홈 화면 페이지 점 이미지 교체",
+    "name_en": "Custom Home Screen page dot images",
+    "category": "homescreen",
+    "keywords": [
+      "page dots",
+      "page indicator image",
+      "페이지 점 바꾸기",
+      "페이지 인디케이터 테마",
+      "SBIconListPageControl",
+      "_iconListIndicatorImage:",
+      "_UIInteractivePageControlVisualProvider",
+      "indicatorImageForPage:",
+      "ANEMPageDots"
+    ],
+    "summary": "Loads Dot_Pages(SB)/Dot_Current(SB) PNGs from a theme's ANEMPageDots or Bundles/com.magicdots.images folder when SBIconListPageControl initialises and returns them from -_iconListIndicatorImage:(enabled); on iOS 14 (UIPageControl rewrite) also returns the dot from -[_UIInteractivePageControlVisualProvider indicatorImageForPage:].",
+    "call_flow": "SBIconListPageControl -initWithFrame: (hook loads images) -> -_iconListIndicatorImage: (hook) ; iOS 14 -> _UIInteractivePageControlVisualProvider -indicatorImageForPage: (hook)",
+    "files": [
+      {
+        "path": "PageDots.x",
+        "lines": "1-53",
+        "role": "page dot hooks"
+      }
+    ],
+    "classes": [
+      "SBIconListPageControl",
+      "_UIInteractivePageControlVisualProvider"
+    ],
+    "methods": [
+      "-_iconListIndicatorImage:",
+      "-initWithFrame:",
+      "-indicatorImageForPage:"
+    ],
+    "frameworks": [
+      "SpringBoardHome",
+      "UIKit"
+    ],
+    "reuse_value": 3,
+    "test_method": "Theme with ANEMPageDots/Dot_Pages@2x.png; respring; page dots change.",
+    "known_issues": "iOS 14 path returns non-current dot image for all pages (current state indicated by tint only)."
+  },
+  {
+    "project": "ArtikusHG/NeonBoard",
+    "commit": "668c27badd24048550a383e62b5e0bcdff9e89b9",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "MSHookIvar"
+    ],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-DOCK-DOCKCTRL-BACKGROUND-006",
+      "IOS-DOCK-SPRINGLICIOUS-DOCKBG-001",
+      "IOS-DOCK-FLOATINGDOCK7-ROUNDED-001"
+    ],
+    "comparison": "Dock background: DockController (GPL, iOS 11+) is the most complete (hide, color, force light/dark material, floating dock aware); Springlicious (MIT) hides via setBackgroundAlpha: 0 / colors via setBackgroundView: but sets alpha inside -frame getter; NeonBoard applies theme images (<=14); floatingDock7 is iOS 7 cosmetic layer styling only.",
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.artikus.neonboardprefs.plist read once in NeonEngine %ctor (enabledThemes array in priority order, overrideThemes per bundle ID, kGlyphMode, kDockY, kDockScale, kMaskRendered). Theme assets under /Library/Themes/<name>.theme/. Changes need respring (and icon cache clear, see Makefile after-install).",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:14.4:7.0; control description 'iOS 7 - 14'; kCFCoreFoundationVersionNumber gates (847.20 iOS 7, 1348 iOS 10, 1443 iOS 11, 1665.15 iOS 13, 1740 iOS 14). Newer iOS not handled."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.rpetrich.rocketbootstrap"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL-3.0. Use 'adapt' only if your project is GPL; otherwise re-implement from the described mechanism. Hard-coded rootful paths (/Library/Themes, /Library/MobileSubstrate) need jbroot/rootless patching.",
+    "disable_method": "Disable all themes in Settings > NeonBoard (enabledThemes empty -> hooks are not %init'ed), respring and clear icon caches; or uninstall com.artikus.neonboard; safe mode.",
+    "id": "IOS-DOCK-NEONBOARD-DOCKBG-007",
+    "name_ko": "독 배경 이미지 오버레이/마스크 테마",
+    "name_en": "Themed dock background (overlay image or mask) incl. floating dock",
+    "category": "dock",
+    "keywords": [
+      "dock background",
+      "dock theme",
+      "독 배경",
+      "독 배경 이미지",
+      "독 투명",
+      "SBDockView",
+      "SBFloatingDockPlatterView",
+      "_backgroundView",
+      "ModernDockOverlay",
+      "SBDockBG",
+      "displayCornerRadius"
+    ],
+    "summary": "If a theme ships ModernDockOverlay/SBDockBG/SBDock, a CALayer with that image is inserted at index 0 of SBDockView / SBFloatingDockPlatterView and the stock _backgroundView (MSHookIvar) is hidden; with only ModernDockMask/SBDockMask the image becomes the _backgroundView's layer mask. Frames are recomputed in -layoutSubviews (aspect fit, kDockScale, kDockY offset). _highlightView is hidden. A theme's FloatyDockBackgroundRadius is applied by hooking -[UITraitCollection displayCornerRadius].",
+    "call_flow": "SBDockView -initWithDockListView:forSnapshot: (hook) -> addCustomBackgroundToInstance -> insert overlay CALayer / mask _backgroundView ; -layoutSubviews -> fixupFramesForInstance",
+    "files": [
+      {
+        "path": "Dock.xm",
+        "lines": "1-148",
+        "role": "dock hooks"
+      }
+    ],
+    "classes": [
+      "SBDockView",
+      "SBFloatingDockPlatterView",
+      "UITraitCollection"
+    ],
+    "methods": [
+      "-initWithDockListView:forSnapshot:",
+      "-initWithReferenceHeight:maximumContinuousCornerRadius:",
+      "-initWithFrame:",
+      "-layoutSubviews",
+      "-displayCornerRadius"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "reuse_value": 3,
+    "test_method": "Theme with Bundles/com.apple.springboard/ModernDockOverlay.png; respring; dock shows image instead of blur.",
+    "known_issues": "UITraitCollection -displayCornerRadius hook is global (affects every corner radius consumer in SpringBoard)."
+  },
+  {
+    "project": "ArtikusHG/NeonBoard",
+    "commit": "668c27badd24048550a383e62b5e0bcdff9e89b9",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [],
+    "subcategories": [
+      "theming"
+    ],
+    "alternatives": [
+      "IOS-HOMESCREEN-SPRINGLICIOUS-MISC-003",
+      "IOS-FOLDERS-BOLDERS-ICONSCALE-005"
+    ],
+    "comparison": "Folder backgrounds: NeonBoard themes folder icon/open-folder backgrounds with images (<=14); Springlicious scales SBFloatyFolderView backgroundAlpha (iOS 13-14); Bolders hides the folder icon background and removes the open-folder platter (full-screen mode) on iOS 14+.",
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.artikus.neonboardprefs.plist read once in NeonEngine %ctor (enabledThemes array in priority order, overrideThemes per bundle ID, kGlyphMode, kDockY, kDockScale, kMaskRendered). Theme assets under /Library/Themes/<name>.theme/. Changes need respring (and icon cache clear, see Makefile after-install).",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:14.4:7.0; control description 'iOS 7 - 14'; kCFCoreFoundationVersionNumber gates (847.20 iOS 7, 1348 iOS 10, 1443 iOS 11, 1665.15 iOS 13, 1740 iOS 14). Newer iOS not handled."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.rpetrich.rocketbootstrap"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL-3.0. Use 'adapt' only if your project is GPL; otherwise re-implement from the described mechanism. Hard-coded rootful paths (/Library/Themes, /Library/MobileSubstrate) need jbroot/rootless patching.",
+    "disable_method": "Disable all themes in Settings > NeonBoard (enabledThemes empty -> hooks are not %init'ed), respring and clear icon caches; or uninstall com.artikus.neonboard; safe mode.",
+    "id": "IOS-FOLDERS-NEONBOARD-FOLDERBG-008",
+    "name_ko": "폴더 아이콘 배경 및 열린 폴더 배경 이미지 테마",
+    "name_en": "Themed folder icon background and opened-folder background",
+    "category": "folders",
+    "keywords": [
+      "folder icon background",
+      "folder background",
+      "폴더 배경",
+      "폴더 아이콘 배경",
+      "폴더 테마",
+      "SBFolderIconImageView",
+      "SBFolderIconBackgroundView",
+      "SBFolderBackgroundView",
+      "ANEMFolderIconBG",
+      "ANEMFolderBackground"
+    ],
+    "summary": "iOS 13+: -[SBFolderIconImageView setBackgroundView:] is fed a UIImageView with ANEMFolderIconBG (kept in a %property and re-applied in layoutSubviews); iOS 7-12: a CALayer is inserted into SBFolderIconBackgroundView -initWithDefaultSize and -wantsBlur: returns NO, with per-folder images ANEMFolderIconBG-<displayName> set in -[SBFolderIconView setIcon:]. The opened folder's SBFolderBackgroundView has its subviews (blur) removed and an ANEMFolderBackground layer inserted.",
+    "call_flow": "SBFolderIconImageView -setBackgroundView: (hook) -> UIImageView(ANEMFolderIconBG) ; SBFolderBackgroundView -initWithFrame: (hook) -> remove blur subviews -> insert image layer",
+    "files": [
+      {
+        "path": "Folders.xm",
+        "lines": "1-160",
+        "role": "folder hooks per iOS version"
+      }
+    ],
+    "classes": [
+      "SBFolderIconImageView",
+      "SBFolderIconBackgroundView",
+      "SBFolderIconView",
+      "SBFolderBackgroundView"
+    ],
+    "methods": [
+      "-setBackgroundView:",
+      "-layoutSubviews",
+      "-initWithDefaultSize",
+      "-wantsBlur:",
+      "-setIcon:",
+      "-initWithFrame:"
+    ],
+    "frameworks": [
+      "SpringBoardHome"
+    ],
+    "reuse_value": 3,
+    "test_method": "Theme with ANEMFolderIconBG.png and ANEMFolderBackground.png; respring; folder icon and opened folder show images.",
+    "known_issues": "Adds -[UIImageView blurView] stub to avoid crash with the Folded tweak (Folders.xm 34-38)."
+  },
+  {
+    "project": "ArtikusHG/NeonBoard",
+    "commit": "668c27badd24048550a383e62b5e0bcdff9e89b9",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g2-homescreen-theming",
+    "analyzed_at": "2026-12-18",
+    "functions": [
+      "CGContextClipToMask",
+      "UIGraphicsBeginImageContextWithOptions"
+    ],
+    "subcategories": [
+      "homescreen"
+    ],
+    "alternatives": [],
+    "comparison": null,
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.Preferences"
+    ],
+    "prefs": "Plist /var/mobile/Library/Preferences/com.artikus.neonboardprefs.plist read once in NeonEngine %ctor (enabledThemes array in priority order, overrideThemes per bundle ID, kGlyphMode, kDockY, kDockScale, kMaskRendered). Theme assets under /Library/Themes/<name>.theme/. Changes need respring (and icon cache clear, see Makefile after-install).",
+    "ios_versions": {
+      "min": "7.0",
+      "max": "14.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:14.4:7.0; control description 'iOS 7 - 14'; kCFCoreFoundationVersionNumber gates (847.20 iOS 7, 1348 iOS 10, 1443 iOS 11, 1665.15 iOS 13, 1740 iOS 14). Newer iOS not handled."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.rpetrich.rocketbootstrap"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copying code makes your tweak GPL-3.0. Use 'adapt' only if your project is GPL; otherwise re-implement from the described mechanism. Hard-coded rootful paths (/Library/Themes, /Library/MobileSubstrate) need jbroot/rootless patching.",
+    "disable_method": "Disable all themes in Settings > NeonBoard (enabledThemes empty -> hooks are not %init'ed), respring and clear icon caches; or uninstall com.artikus.neonboard; safe mode.",
+    "id": "IOS-THEMING-NEONBOARD-ICONFX-009",
+    "name_ko": "아이콘 효과(언더레이/오버레이) 사전 렌더링 캐시",
+    "name_en": "Pre-rendered icon effects (underlay/overlay) cache",
+    "category": "theming",
+    "keywords": [
+      "icon effects",
+      "icon overlay",
+      "아이콘 효과",
+      "아이콘 오버레이",
+      "아이콘 그림자 테두리",
+      "AnemoneEffects",
+      "_iconForResourceProxy:variant:options:variantsScale:",
+      "_applicationIconImageForBundleIdentifier:format:scale:",
+      "NeonRenderCache"
+    ],
+    "summary": "The Settings pane triggers +[NeonRenderService renderIconWithApplicationProxy:] per app: it fetches the current icon (+[UIImage _iconForResourceProxy:variant:32 options:8 variantsScale:] on 11+, _applicationIconImageForBundleIdentifier:format:scale: earlier), optionally clips to the mask, composes theme AnemoneEffects iPhone/iPad Underlay + icon + Overlay and writes <bundleID>.png into /Library/Themes/.NeonRenderCache (iOS 10+). Neon iconPathForBundleID: checks this cache first, so the composed image flows through the LaunchServices redirection.",
+    "call_flow": "Prefs (NBPShared) -> NeonRenderService +renderIconWithApplicationProxy: -> UIGraphics compose underlay/icon/overlay -> PNG in renderDir ; later -> Neon iconPathForBundleID: -> render cache hit -> IOS-THEMING-NEONBOARD-ICONBUNDLES-001",
+    "files": [
+      {
+        "path": "neonrenderservice/NeonRenderService.x",
+        "lines": "1-74",
+        "role": "renderer"
+      },
+      {
+        "path": "neonengine/Neon.x",
+        "lines": "36-43",
+        "role": "render cache dir"
+      },
+      {
+        "path": "neonengine/Neon.x",
+        "lines": "101-126",
+        "role": "cache-first lookup"
+      }
+    ],
+    "classes": [
+      "UIImage",
+      "LSApplicationProxy"
+    ],
+    "methods": [
+      "+_iconForResourceProxy:variant:options:variantsScale:",
+      "+_applicationIconImageForBundleIdentifier:format:scale:"
+    ],
+    "frameworks": [
+      "UIKit",
+      "MobileCoreServices"
+    ],
+    "reuse_value": 3,
+    "test_method": "Theme with AnemoneEffects/iPhoneOverlay@2x.png; render icons in pane; respring after cache clear.",
+    "known_issues": "Render must be re-run after app updates or theme changes."
+  }
+]

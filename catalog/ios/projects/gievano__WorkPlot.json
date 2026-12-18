@@ -1,0 +1,91 @@
+{
+  "id": "gievano/WorkPlot",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/gievano/WorkPlot",
+      "owner": "gievano",
+      "description": "On-device MobileGestalt editor for iOS 27 — no PC required. Experimental Swift app.",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 25,
+      "forks": 6,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-28T21:03:04Z",
+      "created_at": "2026-08-21T08:11:50Z",
+      "default_branch": "main",
+      "size_kb": 21683,
+      "topics": [
+        "ios",
+        "ios27",
+        "jailbreak",
+        "mobilegestalt",
+        "swift",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "0efe6e3f8740d213905afa5cee14846ed9bb91bf",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Swift": 9871,
+      "Header": 72,
+      "C": 207,
+      "Objective-C": 208
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "sys",
+      "xpc"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "display",
+      "theming",
+      "backup_restore",
+      "app_dev"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "display": 1,
+      "theming": 1,
+      "backup_restore": 1,
+      "app_dev": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

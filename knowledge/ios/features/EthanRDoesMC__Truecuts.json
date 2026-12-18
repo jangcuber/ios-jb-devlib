@@ -1,0 +1,75 @@
+[
+  {
+    "id": "IOS-SHORTCUTS-TRUECUTS-AUTORUN-001",
+    "name_ko": "단축어 개인 자동화를 확인 없이 실행 + 단축어 파일 공유 허용 (iOS 13)",
+    "name_en": "Let all Shortcuts personal automations run without asking + enable shortcut file sharing (iOS 13)",
+    "category": "shortcuts",
+    "subcategories": [
+      "actions_automation"
+    ],
+    "keywords": [
+      "shortcuts automation run without asking",
+      "단축어 자동화 묻지 않고 실행",
+      "WFTrigger isAllowedToRunAutomatically",
+      "WFSharingSettings shortcutFileSharingEnabled",
+      "personal automation"
+    ],
+    "summary": "Two class-method overrides in the Shortcuts/WorkflowKit processes: +[WFTrigger isAllowedToRunAutomatically] -> YES (every trigger type may run without the confirmation notification) and +[WFSharingSettings shortcutFileSharingEnabled] -> YES.",
+    "project": "EthanRDoesMC/Truecuts",
+    "commit": "6344a2f9ea80d44d6710f38aa5039383007431fc",
+    "files": [
+      {
+        "path": "Tweak.xm",
+        "lines": "1-19",
+        "role": "whole tweak"
+      }
+    ],
+    "classes": [
+      "WFTrigger",
+      "WFSharingSettings"
+    ],
+    "methods": [
+      "+isAllowedToRunAutomatically",
+      "+shortcutFileSharingEnabled"
+    ],
+    "functions": [],
+    "frameworks": [
+      "WorkflowKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.shortcuts",
+      "WorkflowKit clients"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "control firmware >= 13.0; iOS 14+ already allows 'Ask Before Running' off for many triggers."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT: keep copyright notice.",
+    "reuse_value": 2,
+    "disable_method": "Uninstall.",
+    "test_method": "Create an NFC/app automation: runs without tapping notification.",
+    "known_issues": "Applies to all triggers unconditionally.",
+    "alternatives": [
+      "IOS-SHORTCUTS-SHARECUTS-SHARING-001",
+      "IOS-SHORTCUTS-TRIGGR-RUNSHORTCUT-011"
+    ],
+    "comparison": "Truecuts/Sharecuts change WorkflowKit policy class methods; Triggr runs shortcuts from triggers via shortcuts://run-shortcut URL. Combine: Triggr trigger -> shortcut, with Truecuts-style policy only if needed.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  }
+]

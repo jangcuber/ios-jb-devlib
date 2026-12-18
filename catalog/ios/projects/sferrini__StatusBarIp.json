@@ -1,0 +1,113 @@
+{
+  "id": "sferrini/StatusBarIp",
+  "platform": "ios",
+  "curated": {
+    "name": "StatusBarIp",
+    "summary": "Tap the data icon to show Wi-Fi IP (legacy).",
+    "summary_ko": "상태바 네트워크 아이콘을 탭하면 IP 표시(MIT, 구형 상태바).",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "code_quality": "low",
+    "verification": "source_analysis",
+    "rootful": true,
+    "rootless": false,
+    "roothide": null,
+    "package_ids": [
+      "com.sferrini.statusbarip"
+    ],
+    "categories": [
+      "statusbar",
+      "connectivity"
+    ],
+    "features": [
+      "IOS-STATUSBAR-STATUSBARIP-TAPIP-001"
+    ],
+    "notes": "Legacy status bar only.",
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/sferrini/StatusBarIp",
+      "owner": "sferrini",
+      "description": "An iOS tweak that shows your IP address on the status bar.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 4,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2018-02-28T11:36:46Z",
+      "created_at": "2015-03-05T00:49:26Z",
+      "default_branch": "master",
+      "size_kb": 843,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "a44bbddf3d3fde4db7c9393ee9a807e4fddc7021",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 109
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.sferrini.statusbarip"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "arpa",
+      "objc"
+    ],
+    "hooked_classes": [
+      "UIStatusBarDataNetworkItemView"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "statusbar",
+      "homescreen",
+      "connectivity"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 4,
+      "connectivity": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

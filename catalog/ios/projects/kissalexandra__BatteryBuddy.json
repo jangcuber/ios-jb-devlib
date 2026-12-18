@@ -1,0 +1,146 @@
+{
+  "id": "kissalexandra/BatteryBuddy",
+  "platform": "ios",
+  "curated": {
+    "name": "BatteryBuddy",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Replaces the status-bar battery and lock-screen charging battery with cute face images; Logos-free tweak using MSHookMessageEx and runtime-added properties.",
+    "summary_ko": "상태바 배터리와 잠금화면 충전 배터리를 표정 이미지로 교체. Logos 없이 MSHookMessageEx와 런타임 프로퍼티 추가로 구현.",
+    "ios_min": "13.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "dev.traurige.batterybuddy"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 14.4 SDK"
+    ],
+    "categories": [
+      "statusbar",
+      "battery_charging",
+      "lockscreen"
+    ],
+    "keywords": [
+      "BatteryBuddy",
+      "배터리 아이콘",
+      "CSBatteryFillView",
+      "MSHookMessageEx"
+    ],
+    "known_conflicts": "love.litten.batterybuddy (declared Conflicts)",
+    "notes": "GPL-3.0 → reference-only reuse for non-GPL projects.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-STATUSBAR-BBUDDY-ICON-001",
+      "IOS-LOCKSCREEN-BBUDDY-CHARGE-002"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/kissalexandra/BatteryBuddy",
+      "owner": "kissalexandra",
+      "description": "Battery indicator, but cute",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 92,
+      "forks": 24,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2025-04-08T07:41:13Z",
+      "created_at": "2021-04-25T18:09:27Z",
+      "default_branch": "main",
+      "size_kb": 6674,
+      "topics": [
+        "battery-indicator",
+        "ios",
+        "jailbreak-tweak",
+        "objective-c"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "COPYING": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "ddbea467e544d076f3b5bf12b8bbb6143a8a7d65",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 131,
+      "Objective-C": 586
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.traurige.batterybuddy"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CSBatteryFillView",
+      "_UIBatteryView"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "battery_charging",
+      "ipados",
+      "system_utility",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "battery_charging": 5,
+      "ipados": 3,
+      "system_utility": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

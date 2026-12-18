@@ -1,0 +1,121 @@
+{
+  "id": "mikaelbo/WeChatEnvelope",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "WeChatEnvelope",
+    "summary": "Auto-open WeChat red envelopes (MIT)",
+    "summary_ko": "위챗 홍바오(돈 봉투) 자동 열기(MIT).",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "categories": [
+      "app_tweaks_social"
+    ],
+    "notes": "Policy: automated grabbing of money envelopes (unfair/financial automation).",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "MIT",
+    "exclusion_reason": "Policy: automated grabbing of money envelopes (unfair/financial automation).",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/mikaelbo/WeChatEnvelope",
+      "owner": "mikaelbo",
+      "description": "UI based iOS tweak that opens red envelopes in WeChat (微信)",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 5,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2017-08-01T15:57:27Z",
+      "created_at": "2017-03-17T13:13:40Z",
+      "default_branch": "master",
+      "size_kb": 58,
+      "topics": [
+        "ios",
+        "jailbreak",
+        "theos",
+        "tweak",
+        "wechat",
+        "weixin"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ae27a8dc9b59d8a6ba716089e263594681004145",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 270,
+      "Header": 98,
+      "Logos": 326
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.mbo42.WeChatEnvelope"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.tencent.xin"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreLocation",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "BaseMsgContentViewController",
+      "MicroMessengerAppDelegate",
+      "NewSettingViewController",
+      "UIAlertView",
+      "WCPayC2CMessageCellView",
+      "WCRedEnvelopesReceiveHomeView",
+      "WCRedEnvelopesRedEnvelopesDetailViewController"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 16,
+    "categories_auto": [
+      "settings_app",
+      "siri_search",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "settings_app": 1,
+      "siri_search": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

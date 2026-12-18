@@ -1,0 +1,99 @@
+[
+  {
+    "project": "therealFoxster/DontEatMyContent",
+    "commit": "176adb9a163741c3cf74d9ad66d55e6643589b30",
+    "license": "MIT",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-APPTWEAK-DEMC-SAFEAREA-001",
+    "name_ko": "YouTube 전체화면 영상이 노치/다이내믹 아일랜드에 가리지 않게 (safe area 제약)",
+    "name_en": "Keep fullscreen video below the notch/Dynamic Island via safe-area constraints (YouTube)",
+    "category": "app_tweaks_social",
+    "subcategories": [
+      "display",
+      "dynamic_island",
+      "audio_media"
+    ],
+    "keywords": [
+      "notch",
+      "노치 가림 방지",
+      "다이내믹 아일랜드",
+      "safeAreaLayoutGuide",
+      "YTPlayerViewController",
+      "renderingView",
+      "setPlayerViewLayout:",
+      "video aspect ratio",
+      "NSLayoutConstraint",
+      "2:1 video"
+    ],
+    "summary": "Reusable video-player pattern: in -[YTPlayerViewController viewDidAppear:] width/height/center constraints are created binding the player's renderingView to its _renderingViewContainer.safeAreaLayoutGuide; they are activated only in fullscreen (-setPlayerViewLayout: 3), when the video aspect ratio (captured in YTPlayerView -setAspectRatio:) is 2:1 or wider, not zoomed-to-fill (YTVideoFreeZoomOverlayView / YTVideoZoomOverlayView pinch + showLabelForSnapState:) and no engagement panel is visible (YTMainAppEngagementPanelViewController / YTEngagementPanelContainerViewController hooks); deactivated on mini-bar dismiss or layout change. Ambient-mode background toggle and debug colour views included. Not a paid-feature unlock.",
+    "call_flow": "fullscreen -> setPlayerViewLayout:3 (hooked) -> DEMC_activateConstraints -> renderingView pinned to safe area; pinch zoom-to-fill -> deactivate",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-229",
+        "role": "constraints + state hooks"
+      },
+      {
+        "path": "Settings.x",
+        "lines": "1-174",
+        "role": "in-app YouTube settings section"
+      }
+    ],
+    "classes": [
+      "YTPlayerViewController",
+      "YTPlayerView",
+      "YTVideoFreeZoomOverlayView",
+      "YTVideoZoomOverlayView",
+      "YTWatchMiniBarViewController",
+      "YTMainAppEngagementPanelViewController",
+      "YTEngagementPanelContainerViewController",
+      "YTMainAppVideoPlayerOverlayViewController"
+    ],
+    "methods": [
+      "-viewDidAppear:",
+      "-playbackController:didActivateVideo:withPlaybackData:",
+      "-setPlayerViewLayout:",
+      "-setAspectRatio:",
+      "-didRecognizePinch:",
+      "-showLabelForSnapState:",
+      "-dismissMiniBarWithVelocity:gestureType:",
+      "-removeEngagementPanelViewControllerWithIdentifier:"
+    ],
+    "frameworks": [
+      "UIKit",
+      "YouTube app (private)"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.google.ios.youtube"
+    ],
+    "prefs": "In-app YouTube settings section (Settings.x, YTSettingsSectionItem pattern) stored in NSUserDefaults.",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 14.0); TARGET latest:14.0; depends on YouTube app version.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "full",
+    "reuse_notes": "MIT (LICENSE.md).",
+    "reuse_value": 4,
+    "disable_method": "YouTube > Settings > DontEatMyContent > Enabled off.",
+    "test_method": "Play a 21:9 video fullscreen on an iPhone with notch: whole frame visible; pinch to zoom-to-fill restores stock.",
+    "known_issues": "Tied to YouTube private class names.",
+    "alternatives": [
+      "IOS-APPTWEAK-YTSETEX-INJECT-001"
+    ],
+    "comparison": "Settings.x follows the YTSettingsExamples in-app settings pattern.",
+    "functions": []
+  }
+]

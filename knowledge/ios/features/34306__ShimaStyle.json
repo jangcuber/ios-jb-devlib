@@ -1,0 +1,194 @@
+[
+  {
+    "id": "IOS-DYNAMIC_ISLAND-SHIMASTYLE-NOTIFOVERLAY-001",
+    "name_ko": "모든 알림을 다이내믹 아일랜드 모양 오버레이로 표시 (시스템 배너 대체)",
+    "name_en": "Show every notification as a Dynamic-Island-style overlay instead of the system banner",
+    "category": "dynamic_island",
+    "subcategories": [
+      "notifications"
+    ],
+    "keywords": [
+      "다이내믹 아일랜드 알림",
+      "아일랜드 배너",
+      "dynamic island notifications",
+      "NCNotificationDispatcher postNotificationWithRequest:",
+      "launchApplicationWithIdentifier:suspended:",
+      "UIWindow overlay pill",
+      "알림 오버레이",
+      "LSApplicationProxy"
+    ],
+    "summary": "NCNotificationDispatcher -postNotificationWithRequest: does NOT call %orig when enabled: it reads content title/message, app name (SBApplicationController / LSApplicationProxy) and icon, then DINOverlayManager shows an own UIWindow (non-key, hitTest passthrough) animating from a 126x37.33 pill at y=11 to an expanded card (spring animations), auto-dismiss timer, tap -> -[UIApplication launchApplicationWithIdentifier:suspended:]. A throttle drops notifications arriving within kMinNotificationInterval.",
+    "call_flow": "NCNotificationDispatcher -postNotificationWithRequest: -> (no %orig) -> DINOverlayManager showWithTitle:message:appName:icon:bundleIdentifier: -> UIWindow pill -> expand -> dismissTimer",
+    "project": "34306/ShimaStyle",
+    "commit": "02359aa18d61c698f1a2592076d020be31887988",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "50-160",
+        "role": "throttle, icon helpers"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "200-522",
+        "role": "overlay window manager"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "523-581",
+        "role": "dispatcher hook"
+      },
+      {
+        "path": "DINNotificationView.m",
+        "lines": "1-159",
+        "role": "card view"
+      }
+    ],
+    "classes": [
+      "NCNotificationDispatcher",
+      "NCNotificationRequest",
+      "NCNotificationContent",
+      "SBApplicationController",
+      "LSApplicationProxy",
+      "UIWindow"
+    ],
+    "methods": [
+      "-postNotificationWithRequest:",
+      "-applicationWithBundleIdentifier:",
+      "+applicationProxyForIdentifier:",
+      "-launchApplicationWithIdentifier:suspended:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsKit",
+      "SpringBoard",
+      "AVFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "DINPreferences singleton (enabled, notificationEnabled, custom background colour/image/video path, opacity, duration).",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "notes": "control: 'Supports iOS 16-26', firmware (>= 16.0); TARGET latest:16.0.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file -> reference only.",
+    "reuse_value": 3,
+    "disable_method": "enabled / notificationEnabled switches; uninstall.",
+    "test_method": "Send a notification while unlocked: pill expands at the island position; tap opens the app.",
+    "known_issues": "Skipping %orig removes notifications from Notification Center/history entirely and drops throttled ones — data loss for the user; opens apps without going through the notification's default action (no deep link).",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-VELVET3-BANNER-001",
+      "IOS-DYNAMIC_ISLAND-ISLANDSWIPE-SWIPEHIDE-001"
+    ],
+    "comparison": "Fake overlay window (works on non-DI devices) versus real SystemAperture elements; suppressing %orig is the simplest but loses NC history — Velvet3 restyles the real banner instead.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-DYNAMIC_ISLAND-SHIMASTYLE-CUSTOMBG-002",
+    "name_ko": "실제 다이내믹 아일랜드 배경을 이미지/영상/색상으로 + 테두리",
+    "name_en": "Custom image/video/colour background and border for the real Dynamic Island",
+    "category": "dynamic_island",
+    "subcategories": [
+      "theming"
+    ],
+    "keywords": [
+      "다이내믹 아일랜드 배경",
+      "아일랜드 테두리",
+      "dynamic island background",
+      "SBSystemApertureContainerView initWithInterfaceElementIdentifier:",
+      "CAShapeLayer mask",
+      "AVPlayerLooper",
+      "objc_setAssociatedObject",
+      "island border"
+    ],
+    "summary": "SBSystemApertureContainerView -initWithInterfaceElementIdentifier: inserts a background view at index 0 (UIImageView aspect-fill, looping video view, or colour) with Auto Layout and stores it plus a CAShapeLayer border via objc_setAssociatedObject. -layoutSubviews copies the container's layer.mask path (pill/expanded shape) to the background mask, or falls back to continuous corner radius, and updates the border path.",
+    "call_flow": "SBSystemApertureContainerView init -> add bg + border (associated objects) -> layoutSubviews -> mask path sync",
+    "project": "34306/ShimaStyle",
+    "commit": "02359aa18d61c698f1a2592076d020be31887988",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "160-200",
+        "role": "video bg helper"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "583-708",
+        "role": "container hooks"
+      }
+    ],
+    "classes": [
+      "SBSystemApertureContainerView",
+      "CAShapeLayer",
+      "AVPlayerLayer"
+    ],
+    "methods": [
+      "-initWithInterfaceElementIdentifier:",
+      "-layoutSubviews"
+    ],
+    "functions": [
+      "objc_setAssociatedObject",
+      "objc_getAssociatedObject"
+    ],
+    "frameworks": [
+      "UIKit",
+      "UserNotificationsKit",
+      "SpringBoard",
+      "AVFoundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "DINPreferences singleton (enabled, notificationEnabled, custom background colour/image/video path, opacity, duration).",
+    "ios_versions": {
+      "min": "16.0",
+      "max": null,
+      "notes": "control: 'Supports iOS 16-26', firmware (>= 16.0); TARGET latest:16.0.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "license": "NONE",
+    "reuse": "reference-only",
+    "reuse_notes": "No license file -> reference only.",
+    "reuse_value": 4,
+    "disable_method": "enabled / notificationEnabled switches; uninstall.",
+    "test_method": "Pick a background image, start a timer: island shows the image clipped to its shape.",
+    "known_issues": null,
+    "alternatives": [
+      "IOS-DYNAMIC_ISLAND-MINELAND-POSITION-001",
+      "IOS-DYNAMIC_ISLAND-VISIBLEISLAND-FIX-001"
+    ],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

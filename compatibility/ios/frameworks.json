@@ -1,0 +1,539 @@
+[
+  {
+    "id": "IOS-FW-UIKITCORE-001",
+    "topic": "framework",
+    "subject": "UIKit implementation lives in UIKitCore.framework (iOS 12+)",
+    "versions": {
+      "from": "12.0",
+      "to": null
+    },
+    "summary": "In the iOS 12.0 runtime dump the Frameworks/UIKit.framework folder has no classes while PrivateFrameworks/UIKitCore.framework holds ~2700 headers, including UIStatusBar_Modern/_UIStatusBar and _UIBatteryView. dlopen/dlsym and symbol lookups for private UIKit functions should target /System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore.",
+    "details": "Introduction exactly at 12.0 is inferred from this being the only dump checked (earlier versions not compared).",
+    "symbols": [
+      "UIKitCore",
+      "UIKit",
+      "_UIStatusBar",
+      "_SetUIAnimationDragCoefficient"
+    ],
+    "keywords": [
+      "UIKitCore",
+      "UIKit private",
+      "유아이킷 코어",
+      "private UIKit symbol"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/UIKitCore.framework/_UIBatteryView.h"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:README.md"
+      },
+      {
+        "type": "repo",
+        "ref": "pcpcbang035-cmd/AnimSpeed@1d95a9722af7f4024bafc04021b46ac709a04345:drag_discovery.h:133"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-SBHOME-002",
+    "topic": "framework",
+    "subject": "SpringBoardHome.framework (iOS 13+): home screen icons, grid, App Library",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "Home-screen classes (SBIconListGridLayoutConfiguration, SBHIconGridSize, SBHIconManager, SBHLibraryViewController, SBHWidgetStackViewController) live in SpringBoardHome.framework. It is absent from the iOS 12.0 dump; Theos's SpringBoardHome headers are annotated iOS 13.0+. Processes other than SpringBoard (e.g. Spotlight) must dlopen it before using SBLeafIcon etc.",
+    "details": "SB* names stayed the same when code moved, so hooks by class name keep working; only dlopen paths and header imports change.",
+    "symbols": [
+      "SpringBoardHome",
+      "SBIconListGridLayoutConfiguration",
+      "SBHIconManager",
+      "SBHLibraryViewController",
+      "SBLeafIcon"
+    ],
+    "keywords": [
+      "SpringBoardHome",
+      "홈 화면 프레임워크",
+      "home screen framework"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoardHome/SBIconListGridLayoutConfiguration.h:4"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:README.md"
+      },
+      {
+        "type": "repo",
+        "ref": "rpocpab-spec/OldWallpaper15@e11f64eebe69faa10837e52cdb27bd62cb7461fb:Names.x:95"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-COVERSHEET-003",
+    "topic": "framework",
+    "subject": "CoverSheet.framework (CS* lock screen classes, iOS 13+)",
+    "versions": {
+      "from": "13.0",
+      "to": null
+    },
+    "summary": "The CS-prefixed lock screen classes (CSCoverSheetViewController, CSMainPageContentViewController, CSProminentSubtitleDateView, ...) come with CoverSheet.framework; it is absent from the iOS 12.0 dump, where the lock screen is SBDashBoard* inside SpringBoard. MacStatusBarAndDock loads resources from /System/Library/PrivateFrameworks/CoverSheet.framework on iPadOS 15-18.",
+    "details": "Framework existence at 13.0 inferred from class prefix change + absence in 12.0 dump; not opened in a 13.x dump.",
+    "symbols": [
+      "CoverSheet",
+      "CSCoverSheetViewController",
+      "CSProminentSubtitleDateView"
+    ],
+    "keywords": [
+      "CoverSheet framework",
+      "커버시트 프레임워크",
+      "lock screen framework",
+      "잠금화면 프레임워크"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:macsettings/MacLockScreen.x:1956"
+      },
+      {
+        "type": "repo",
+        "ref": "Skittyblock/SixLS@674562e132beaba474efd5f82acef5e16afa6696:tweak/Tweak.x:564"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-SYSSTATUSUI-004",
+    "topic": "framework",
+    "subject": "SystemStatusUI.framework (STUI* SpringBoard status bar, iOS 17+)",
+    "versions": {
+      "from": "17.0",
+      "to": null
+    },
+    "summary": "SpringBoard's status bar classes move to /System/Library/PrivateFrameworks/SystemStatusUI.framework on iOS/iPadOS 17 (STUIStatusBar, STUIStatusBar_Wrapper, STUIStatusBar*Item, STUIStatusBarVisualProvider_*). The name is SystemStatusUI - there is no 'StatusBarUI' framework in this evidence.",
+    "details": "Absent from the iOS 12.0 dump. See IOS-CLASS-STATUSBAR-002/004.",
+    "symbols": [
+      "SystemStatusUI",
+      "STUIStatusBar",
+      "STUIStatusBar_Wrapper"
+    ],
+    "keywords": [
+      "SystemStatusUI",
+      "상태바 프레임워크",
+      "status bar framework"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDMenuBar.x:397"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-PAPERBOARD-005",
+    "topic": "framework",
+    "subject": "PaperBoardUI.framework (PBUI* wallpaper views, iOS 16+) and PosterKit (iOS 16 lock-screen posters)",
+    "versions": {
+      "from": "16.0",
+      "to": null
+    },
+    "summary": "Wallpaper rendering classes move from SpringBoardFoundation (SBF*Wallpaper*) to PaperBoardUI.framework (PBUI*) in iOS 16. The iOS 16 lock-screen customization/poster UI uses PosterKit (e.g. PRUIModalController, PRUIModalEntryPointGallery used by OldWallpaper15).",
+    "details": "PosterKit class roles not analysed in depth; PaperBoardUI path verified in code that runs on iOS 16.",
+    "symbols": [
+      "PaperBoardUI",
+      "PBUIStaticWallpaperView",
+      "PBUIWallpaperParallaxSettings",
+      "PosterKit",
+      "PRUIModalController"
+    ],
+    "keywords": [
+      "wallpaper framework",
+      "배경화면 프레임워크",
+      "PosterKit",
+      "lock screen customization",
+      "잠금화면 꾸미기"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:LSRWallpaperPane.xm:98"
+      },
+      {
+        "type": "repo",
+        "ref": "rpocpab-spec/OldWallpaper15@e11f64eebe69faa10837e52cdb27bd62cb7461fb:HideApps.x:209"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-CC-006",
+    "topic": "framework",
+    "subject": "ControlCenterUIKit (module API, iOS 11+), ControlCenterUI (CC implementation), ControlCenterServices (defaults)",
+    "versions": {
+      "from": "11.0",
+      "to": null
+    },
+    "summary": "ControlCenterUIKit = classes/protocols a module bundle uses (CCUIContentModule, CCUIToggleModule, CCUIRoundButton; Theos iOS 11.0+). ControlCenterUI = SpringBoard-side implementation (CCUIModuleInstanceManager, CCUIModularControlCenterViewController; still there on iPadOS 18). ControlCenterServices holds DefaultModuleOrder~<device>.plist. MediaControls and FocusUI frameworks provide media/focus modules.",
+    "details": "All three present in the iOS 12.0 dump.",
+    "symbols": [
+      "ControlCenterUIKit",
+      "ControlCenterUI",
+      "ControlCenterServices",
+      "MediaControls",
+      "FocusUI",
+      "CCUIModuleInstanceManager"
+    ],
+    "keywords": [
+      "control center framework",
+      "제어센터 프레임워크"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/ControlCenterUIKit.framework/CCUIToggleModule.h"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/ControlCenterUI.framework/CCUIModuleInstanceManager.h"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Defines.h:5"
+      },
+      {
+        "type": "repo",
+        "ref": "rpocpab-spec/OldWallpaper15@e11f64eebe69faa10837e52cdb27bd62cb7461fb:CC13.x:3204"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-NOTIF-007",
+    "topic": "framework",
+    "subject": "UserNotificationsKit (NC* model) vs UserNotificationsUIKit (NC* views/controllers)",
+    "versions": {
+      "from": "12.0",
+      "to": null
+    },
+    "summary": "NCNotificationRequest, NCNotificationContent, NCNotificationAction, NCNotificationDispatcher are model classes in UserNotificationsKit; list/short-look views and controllers (NCNotificationListViewController, NCNotificationShortLookView, ...) live in UserNotificationsUIKit. Both in the iOS 12.0 dump; class renames in 13 are in springboard_classes.json.",
+    "details": "BulletinBoard (BBServer/BBBulletin) remains the delivery backend.",
+    "symbols": [
+      "UserNotificationsKit",
+      "UserNotificationsUIKit",
+      "NCNotificationRequest",
+      "NCNotificationShortLookView",
+      "BulletinBoard"
+    ],
+    "keywords": [
+      "notification framework",
+      "알림 프레임워크"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/UserNotificationsKit.framework/NCNotificationDispatcher.h"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/UserNotificationsUIKit.framework/NCNotificationShortLookView.h"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:UserNotificationsKit/NCNotificationRequest.h"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-SBF-008",
+    "topic": "framework",
+    "subject": "SpringBoardFoundation (SBF*): lock screen date views, wallpaper (until 16), metrics",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "SpringBoardFoundation holds SBFLockScreenDateView / SubtitleView, SBFLockScreenMetrics, legibility, and (through iOS 15) wallpaper views/parallax settings. iOS 13 moved the date view controller here (SBFLockScreenDateViewController); iOS 16 moved wallpaper to PaperBoardUI.",
+    "details": "Present in iOS 12.0 dump; LockScreenRestore reads SBFLockScreenMetrics on iOS 16.",
+    "symbols": [
+      "SpringBoardFoundation",
+      "SBFLockScreenDateView",
+      "SBFLockScreenMetrics",
+      "SBFStaticWallpaperView"
+    ],
+    "keywords": [
+      "SpringBoardFoundation",
+      "스프링보드 파운데이션"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/SpringBoardFoundation.framework/SBFLockScreenDateView.h"
+      },
+      {
+        "type": "repo",
+        "ref": "aronsz26/LockScreenRestore@1a2ae21d47f17a70b879c0345b490241aa994427:Tweak.xm:182"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-BOARD-009",
+    "topic": "framework",
+    "subject": "FrontBoard / FrontBoardServices / BackBoardServices / BaseBoard / SpringBoardServices: process & scene IPC layer",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Stable private layer used for app launching, scenes and system actions: FBSSystemService (-reboot/-shutdown iOS 8+, open/activate apps), FBScene/FBProcessManager (FrontBoard, SpringBoard side), BKSSystemService (BackBoardServices, iOS 7+), BSAction/BSSettings (BaseBoard), SBS* C functions (SpringBoardServices). All present in iOS 12.0 dump and widely dlopened by modern tweaks (SpringBoardServices 25, FrontBoardServices 17, BackBoardServices 16 references in this KB).",
+    "details": "Individual method changes are tracked per API (e.g. IOS-API-SCENE-005).",
+    "symbols": [
+      "FrontBoard",
+      "FrontBoardServices",
+      "FBSSystemService",
+      "BackBoardServices",
+      "BKSSystemService",
+      "BaseBoard",
+      "SpringBoardServices",
+      "SBSCopyFrontmostApplicationDisplayIdentifier"
+    ],
+    "keywords": [
+      "FrontBoard",
+      "프론트보드",
+      "BackBoard",
+      "백보드",
+      "reboot device",
+      "재부팅",
+      "open app programmatically"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:FrontBoardServices/FBSSystemService.h:20"
+      },
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:BackBoardServices/BKSSystemService.h:3"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/BaseBoard.framework/BSSettings.h"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-MEDIAREMOTE-010",
+    "topic": "framework",
+    "subject": "MediaRemote.framework (now playing / media commands)",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "MediaRemote C functions (MRMediaRemoteGetNowPlayingInfo, MRMediaRemoteSendCommand, ...) are the standard private API for now-playing tweaks; dlopened by 23 references in this KB. Present in the iOS 12.0 dump (281 headers). SpringBoard-side SBMediaController (nowPlayingApplication) is the ObjC alternative inside SpringBoard.",
+    "details": "No version change verified in this KB; behaviour on the newest iOS (entitlement restrictions for non-SpringBoard processes) is not verified.",
+    "symbols": [
+      "MediaRemote",
+      "MRMediaRemoteGetNowPlayingInfo",
+      "MRMediaRemoteSendCommand",
+      "SBMediaController",
+      "nowPlayingApplication"
+    ],
+    "keywords": [
+      "now playing",
+      "재생 중인 음악",
+      "media control",
+      "미디어 제어",
+      "MediaRemote"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/MediaRemote.framework"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:691"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-MATERIAL-011",
+    "topic": "framework",
+    "subject": "MaterialKit (MTMaterialView) and PlatterKit (PLPlatterView)",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Blur materials (MTMaterialView) are in MaterialKit and notification/widget platters (PLPlatterView) in PlatterKit; both present in the iOS 12.0 dump. Factory method signatures changed across iOS (see IOS-API-MATERIAL-001).",
+    "details": "Theos ships MaterialKit headers.",
+    "symbols": [
+      "MaterialKit",
+      "MTMaterialView",
+      "PlatterKit",
+      "PLPlatterView"
+    ],
+    "keywords": [
+      "blur",
+      "블러",
+      "platter",
+      "플래터"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/MaterialKit.framework/MTMaterialView.h"
+      },
+      {
+        "type": "repo",
+        "ref": "nst/iOS-Runtime-Headers@fbb634c78269b0169efdead80955ba64eaaa2f21:PrivateFrameworks/PlatterKit.framework/PLPlatterView.h"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-SBFRAMEWORK-012",
+    "topic": "framework",
+    "subject": "SpringBoard.framework (SpringBoard code as a private framework)",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Modern SpringBoard code is loadable from /System/Library/PrivateFrameworks/SpringBoard.framework/SpringBoard: MacStatusBarAndDock dlopens it with RTLD_NOLOAD to dlsym SpringBoard functions (iPadOS 15-18), and SpringBoardTS loads it (with SpringBoardHome) to run SpringBoard as an app.",
+    "details": "The iOS version where SpringBoard's code moved into this framework is NOT verified here.",
+    "symbols": [
+      "SpringBoard.framework",
+      "dlsym",
+      "RTLD_NOLOAD"
+    ],
+    "keywords": [
+      "SpringBoard framework",
+      "스프링보드 프레임워크",
+      "dlsym springboard function"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDStageDesktops.x:999"
+      },
+      {
+        "type": "repo",
+        "ref": "khanhduytran0/SpringBoardTS@34bc62bd41c27da2c5a8bf3bdbc2bb3c12ff2656:main.m:60"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-LOWPOWER-013",
+    "topic": "framework",
+    "subject": "LowPowerMode.framework (_PMLowPowerMode, iOS 15+)",
+    "versions": {
+      "from": "15.0",
+      "to": null
+    },
+    "summary": "Toggling Low Power Mode on iOS 15+ goes through private LowPowerMode.framework (_PMLowPowerMode, Theos API_AVAILABLE(ios(15.0))). Absent from the iOS 12.0 dump (older tweaks used _CDBatterySaver from CoreDuet).",
+    "details": "Triggr comment: 'Private LowPowerMode.framework (iOS 15+, the call behind SpringBoard's own...)'. MacStatusBarAndDock probes both _PMLowPowerMode and _CDBatterySaver.",
+    "symbols": [
+      "_PMLowPowerMode",
+      "_CDBatterySaver",
+      "LowPowerMode",
+      "CoreDuet"
+    ],
+    "keywords": [
+      "low power mode",
+      "저전력 모드",
+      "battery saver",
+      "배터리 절약"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:LowPowerMode/_PMLowPowerMode.h:12"
+      },
+      {
+        "type": "repo",
+        "ref": "Jond-ie/triggr@80b4816571247cc8040c722eac8b03611edc3336:Tweak/Tweak.x:441"
+      },
+      {
+        "type": "repo",
+        "ref": "BesiktasliSeba/MacStatusBarAndDock@3a1ef9ccc7673bb6c0aea4133b5d3cfb4bb8b573:statusbar/MSBDSystemMenus.m:3137"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-DND-014",
+    "topic": "framework",
+    "subject": "DoNotDisturbKit DNDToggleManager (iOS 14) / Focus (iOS 15)",
+    "versions": {
+      "from": "14.0",
+      "to": null
+    },
+    "summary": "Theos marks DNDToggleManager (DoNotDisturbKit) as iOS 14.0+. iOS 15 Focus adds com.apple.FocusUIModule in Control Center (CCSupport inserts it on iOS 15 only).",
+    "details": "Focus-mode private APIs beyond these are not analysed.",
+    "symbols": [
+      "DoNotDisturbKit",
+      "DNDToggleManager",
+      "FocusUI",
+      "com.apple.FocusUIModule"
+    ],
+    "keywords": [
+      "do not disturb",
+      "방해금지 모드",
+      "focus mode",
+      "집중 모드"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:DoNotDisturbKit/DNDToggleManager.h:3"
+      },
+      {
+        "type": "repo",
+        "ref": "opa334/CCSupport@60acdd5b60995c401d3127af716eaeb4831c92d2:Tweak.xm:502"
+      }
+    ]
+  },
+  {
+    "id": "IOS-FW-SBUISERVICES-015",
+    "topic": "framework",
+    "subject": "SpringBoardUIServices (passcode keypads, SBUI* functions)",
+    "versions": {
+      "from": null,
+      "to": null
+    },
+    "summary": "Passcode UI classes (SBUIPasscodeLockNumberPad, SBUIPasscodeLockViewSimple4DigitKeypad, SBPasscodeNumberPadButton) and functions like SBUICurrentPasscodeStyleForUser live in SpringBoardUIServices; FakepassReborn dlsyms SBUICurrentPasscodeStyleForUser on iOS 16.5.1.",
+    "details": "Present in iOS 12.0 dump.",
+    "symbols": [
+      "SpringBoardUIServices",
+      "SBUIPasscodeLockNumberPad",
+      "SBUICurrentPasscodeStyleForUser",
+      "SBPasscodeNumberPadButton"
+    ],
+    "keywords": [
+      "passcode keypad",
+      "암호 키패드",
+      "passcode UI",
+      "잠금 암호 화면"
+    ],
+    "evidence": "source_analysis",
+    "sources": [
+      {
+        "type": "repo",
+        "ref": "theos/headers@f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0:SpringBoardUIServices/SBUIPasscodeLockNumberPad.h"
+      },
+      {
+        "type": "repo",
+        "ref": "skfallin/FakepassReborn@a690748da0b51809b63dd816ff22d28f50faf436:Tweak.xm:555"
+      }
+    ]
+  }
+]

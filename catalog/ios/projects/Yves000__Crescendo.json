@@ -1,0 +1,186 @@
+{
+  "id": "Yves000/Crescendo",
+  "platform": "ios",
+  "curated": {
+    "name": "Crescendo",
+    "tier": "valuable",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "buildable": "unknown",
+    "summary": "Restores the lock-screen media volume slider on iOS 16-26 by re-enabling Apple's dormant showVolumeControlsView, adds one to the Dynamic Island player, and suppresses the duplicate system volume HUD via notify_set_state cross-process flags.",
+    "summary_ko": "iOS 16~26 잠금화면 미디어 볼륨 슬라이더 복원(Apple 숨김 플래그 재활성화), 다이내믹 아일랜드 플레이어에 슬라이더 추가, notify_set_state 프로세스 간 플래그로 시스템 볼륨 HUD 중복 억제.",
+    "ios_min": "16.0",
+    "ios_max": "26.x",
+    "ios_support": [
+      {
+        "range": "16.0-26.x",
+        "evidence": "source_analysis",
+        "source": "control + version branches"
+      },
+      {
+        "range": "16-26",
+        "evidence": "developer_claim",
+        "source": "README badge"
+      }
+    ],
+    "rootful": true,
+    "rootless": true,
+    "roothide": true,
+    "dependencies": [
+      "ellekit | mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "Xcode (arm64e)"
+    ],
+    "categories": [
+      "audio_media",
+      "lockscreen",
+      "dynamic_island"
+    ],
+    "keywords": [
+      "Crescendo",
+      "잠금화면 볼륨",
+      "MRUNowPlayingView",
+      "notify_set_state"
+    ],
+    "related": [
+      "Yves000/NextUp3",
+      "midkin/SmartVolumeControl3"
+    ],
+    "notes": "Very well commented. GPL-3.0 → reference-only for non-GPL projects.",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-AUDIO-CRESCENDO-LSVOLUME-001",
+      "IOS-AUDIO-CRESCENDO-HUDSUPPRESS-002",
+      "IOS-DYNISLAND-CRESCENDO-DIVOLUME-003"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/Yves000/Crescendo",
+      "owner": "Yves000",
+      "description": "Jailbreak tweak that brings back the Lock Screen volume slider on iOS 16 – 26",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 12,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-18T20:25:40Z",
+      "created_at": "2026-08-12T01:44:11Z",
+      "default_branch": "main",
+      "size_kb": 8919,
+      "topics": [
+        "dynamic-island",
+        "ios",
+        "jailbreak",
+        "lock-screen",
+        "theos",
+        "tweak",
+        "volume-control",
+        "volume-slider"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "33c60a69d76454c268709b381ad987832403e534",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 341,
+      "Objective-C": 1028,
+      "Logos": 966
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.yves.crescendo"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "ellekit",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.MediaRemoteUI",
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "objc",
+      "os"
+    ],
+    "hooked_classes": [
+      "MRUActivityNowPlayingView",
+      "MRUActivityNowPlayingViewController",
+      "MRULockscreenView",
+      "MRULockscreenViewController",
+      "MRUNowPlayingView",
+      "MRUNowPlayingViewController",
+      "MRUNowPlayingVolumeControlsView",
+      "MRUSessionNowPlayingView",
+      "MRUSessionNowPlayingViewController",
+      "MRUSlider",
+      "SBSystemApertureLongPressGestureRecognizer",
+      "SBSystemApertureResizeGestureRecognizer",
+      "SBVolumeControl"
+    ],
+    "hooked_class_count": 13,
+    "hook_method_count": 42,
+    "categories_auto": [
+      "audio_media",
+      "music",
+      "controlcenter",
+      "dynamic_island",
+      "gestures",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 2,
+      "lockscreen": 1,
+      "controlcenter": 7,
+      "gestures": 4,
+      "hardware_buttons": 2,
+      "audio_media": 25,
+      "music": 15,
+      "settings_app": 1,
+      "dynamic_island": 5
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

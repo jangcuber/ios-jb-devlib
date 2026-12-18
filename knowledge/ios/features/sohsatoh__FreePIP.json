@@ -1,0 +1,87 @@
+[
+  {
+    "project": "sohsatoh/FreePIP",
+    "commit": "20319aa7090d86be823253d8502a24640590b2d0",
+    "license": "GPL-3.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-FLOAT-FREEPIP-UNSNAP-001",
+    "name_ko": "PiP 창 자유 위치/무제한 확대 (스냅 해제)",
+    "name_en": "Un-snap and freely scale the Picture-in-Picture window",
+    "category": "floating_windows",
+    "subcategories": [
+      "audio_media",
+      "gestures"
+    ],
+    "keywords": [
+      "picture in picture",
+      "PiP",
+      "PIP 창 크기",
+      "PiP 자유 이동",
+      "unsnap pip",
+      "SBPIPContainerViewController",
+      "SBPIPInteractionController",
+      "_handlePanGesture:",
+      "handlePinchGesture:",
+      "setContentViewPadding:",
+      "CGAffineTransform"
+    ],
+    "summary": "SpringBoard's PiP window snaps to corners via NSLayoutConstraints kept in ivars, so instead of fighting constraints the tweak applies CGAffineTransform on the PiP content view. iOS 13: SBPIPContainerViewController -_handlePanGesture: / -_handlePinchGesture: translate/scale pictureInPictureViewController.view.transform and reset the recognizer; -_handleRotationGesture: and -setContentViewPadding:animationDuration:animationOptions: become no-ops when unlocked. iOS 14+: same logic in SBPIPInteractionController -handlePanGesture:/-handlePinchGesture: on -targetView; -setContentViewPadding: forced to zero. A long-press recognizer added in -loadView toggles 'locked' (stock snapping) and draws a red border when locked.",
+    "call_flow": "pan/pinch on PiP -> SBPIPInteractionController handlePanGesture: (hook) -> !locked -> view.transform = translate/scale -> recognizer reset; long-press -> toggle locked -> setupBorder",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-147",
+        "role": "all hooks"
+      }
+    ],
+    "classes": [
+      "SBPIPContainerViewController",
+      "SBPIPInteractionController"
+    ],
+    "methods": [
+      "-loadView",
+      "-_handlePanGesture:",
+      "-_handlePinchGesture:",
+      "-_handleRotationGesture:",
+      "-setContentViewPadding:animationDuration:animationOptions:",
+      "-setContentViewPadding:",
+      "-handlePanGesture:",
+      "-handlePinchGesture:",
+      "-handleRotationGesture:",
+      "-targetView"
+    ],
+    "frameworks": [
+      "SpringBoard",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "none (long-press toggle at runtime, global static)",
+    "ios_versions": {
+      "min": "13.0",
+      "max": "14.x",
+      "notes": "README: tested on iOS 13.7 device and iOS 14 simulator only; code has iOS13 and iOS14 hook variants; no version gates. Makefile only shows simulator TARGET 13.7:8.0.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; the transform-instead-of-constraints trick is easy to re-implement.",
+    "reuse_value": 3,
+    "disable_method": "Long-press PiP to return to stock snapping; uninstall.",
+    "test_method": "Start PiP (Safari/TV), drag it to screen middle and pinch beyond normal max size; long-press -> red border -> stock snapping resumes.",
+    "known_issues": "Author notes the transform approach is hacky; transforms persist across PiP sessions of the same controller; rotation gestures disabled while unlocked.",
+    "functions": [],
+    "alternatives": []
+  }
+]

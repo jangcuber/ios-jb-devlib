@@ -1,0 +1,209 @@
+{
+  "id": "NoisyFlake/MagmaEvo",
+  "platform": "ios",
+  "curated": {
+    "name": "Magma Evo",
+    "tier": "core",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "buildable": "unknown",
+    "summary": "Full Control Center theming engine (iOS 12-14): global CALayer color interception keyed by module identifier, connectivity button colors/order, slider & volume HUD colors, media controls colors, CC background/alignment and light/dark presets.",
+    "summary_ko": "제어 센터 전체 테마 엔진(iOS 12~14). 모듈 식별자 기반으로 CALayer 색상 setter를 가로채 토글 색 변경, 연결성 버튼 색·순서, 슬라이더/볼륨 HUD 색, 미디어 컨트롤 색, CC 배경/정렬, 라이트/다크 프리셋.",
+    "ios_min": "12.0",
+    "ios_max": "14.x",
+    "ios_support": [
+      {
+        "range": "12.0-14.x",
+        "evidence": "source_analysis",
+        "source": "control + class branches"
+      }
+    ],
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.noisyflake.magmaevo"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "com.opa334.ccsupport",
+      "com.spark.libsparkcolourpicker"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "controlcenter",
+      "theming",
+      "connectivity",
+      "audio_media"
+    ],
+    "keywords": [
+      "Magma",
+      "제어센터 테마",
+      "CC colors",
+      "CALayer hook"
+    ],
+    "known_conflicts": "com.noisyflake.magma, com.noisyflake.magmapro (declared). Integrates with Prysm, QuickCC, WeatherVane, Noctis.",
+    "related": [
+      "opa334/CCSupport",
+      "NightwindDev/MusicPlayerControlsColor"
+    ],
+    "notes": "Rootful paths only. MEPrysm.x themes the Prysm CC replacement (not analysed in detail).",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "verification": "source_analysis",
+    "features": [
+      "IOS-CONTROLCENTER-MAGMAEVO-LAYERCOLOR-001",
+      "IOS-CONNECTIVITY-MAGMAEVO-CONNMODULE-002",
+      "IOS-CONTROLCENTER-MAGMAEVO-BACKGROUND-003",
+      "IOS-CONTROLCENTER-MAGMAEVO-SLIDERS-004",
+      "IOS-AUDIO-MAGMAEVO-NOWPLAYING-005"
+    ]
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NoisyFlake/MagmaEvo",
+      "owner": "NoisyFlake",
+      "description": "Your Control Center. Redefined.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 16,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-06-29T12:16:06Z",
+      "created_at": "2019-12-12T11:03:51Z",
+      "default_branch": "master",
+      "size_kb": 1716,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "86035b89b492f863235847204eb149798694ba28",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 1177,
+      "Header": 558,
+      "Logos": 2067
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.noisyflake.magmaevo"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.opa334.ccsupport",
+        "com.spark.libsparkcolourpicker",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "sparkcolourpicker"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "AXCCIconViewController",
+      "CALayer",
+      "CAShapeLayer",
+      "CCUIButtonModuleView",
+      "CCUIConnectivityModuleViewController",
+      "CCUIContentModuleContentContainerView",
+      "CCUIMenuModuleViewController",
+      "CCUIModularControlCenterOverlayViewController",
+      "CCUIRoundButton",
+      "HUCCHomeButton",
+      "MRUNowPlayingLabelView",
+      "MRUNowPlayingRoutingButton",
+      "MRUNowPlayingTimeControlsView",
+      "MRUNowPlayingTransportControlsView",
+      "MRUNowPlayingView",
+      "MediaControlsHeaderView",
+      "MediaControlsMaterialView",
+      "MediaControlsTimeControl",
+      "MediaControlsTransportStackView",
+      "MediaControlsVolumeSliderView",
+      "NCTToggleModule",
+      "NextUpMediaHeaderView",
+      "PrysmBatteryModuleViewController",
+      "PrysmButtonView",
+      "PrysmCalendarModuleViewController",
+      "PrysmCardBackgroundViewController",
+      "PrysmConnectivityModuleViewController",
+      "PrysmMainPageViewController",
+      "PrysmMediaModuleViewController",
+      "PrysmPowerModuleViewController",
+      "PrysmRemindersModuleViewController",
+      "PrysmSliderModuleViewController",
+      "PrysmWeatherModuleViewController",
+      "SliderClass",
+      "UILabel",
+      "UIRootSceneWindow",
+      "WAWeatherPlatterViewController",
+      "_UIStatusBar"
+    ],
+    "hooked_class_count": 38,
+    "hook_method_count": 79,
+    "categories_auto": [
+      "controlcenter",
+      "audio_media",
+      "music",
+      "statusbar",
+      "notifications",
+      "battery_charging"
+    ],
+    "category_scores": {
+      "statusbar": 2,
+      "controlcenter": 23,
+      "notifications": 2,
+      "battery_charging": 2,
+      "audio_media": 12,
+      "music": 10,
+      "location_time": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

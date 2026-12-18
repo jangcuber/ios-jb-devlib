@@ -1,0 +1,395 @@
+[
+  {
+    "id": "IOS-BACKUP-IAMLAZY-REBUILDDEBS-001",
+    "name_ko": "설치된 트윅을 dpkg status/info에서 .deb로 재구성해 tar.gz 백업",
+    "name_en": "Back up installed tweaks by rebuilding .debs from dpkg status/info lists into a tar.gz",
+    "category": "backup_restore",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "트윅 백업",
+      "tweak backup",
+      "dpkg status",
+      "/var/lib/dpkg/info/*.list",
+      "rebuild deb",
+      "libarchive ar",
+      "control.tar.gz data.tar.gz",
+      "패키지 백업 복원",
+      "IAmLazy",
+      "tar.gz backup"
+    ],
+    "summary": "makeBackupWithFilter: reads $(jbroot)/var/lib/dpkg/status, splits it into per-package control stanzas, keeps non-'required' packages (getAllPackages) or only user packages (getUserPackages, Canister filter). For each package it reads info/<pkg>.list, strips symlink targets, keeps only leaf entries (a line is a directory if the next line has it as prefix + '/'), splits files vs dirs, writes DEBIAN/control without the Status line (only 'install|hold ok installed' packages), and copies files plus maintainer scripts (info/<pkg>.{preinst,postinst,prerm,postrm,...}) as root to keep ownership. The root helper then builds control.tar.gz and data.tar.gz with libarchive (pax, gzip) and an ar archive (debian-binary, control, data) per package; the backup is marked with .made_on_<bootstrap> and .rootless and packed to <date>[u].tar.gz in the backup dir, then verified.",
+    "call_flow": "IALBackupManager -makeBackupWithFilter: -> getControlFiles(dpkg status) -> getAllPackages|getUserPackages -> gatherFilesForPackages(info/*.list) -> makeControlForPackage -> executeCommandAsRoot(cpGFiles/cpDFiles) -> buildDebs (AndSoAreYou buildDeb -> write_archive x2 + write_deb_archive) -> markBackupAs -> makeTarball(write_archive)",
+    "project": "L1ghtmann/IAmLazy",
+    "commit": "53aa190557328028791e8a90b3b11924ae0670a1",
+    "files": [
+      {
+        "path": "Shared/Managers/IALBackupManager.m",
+        "lines": "15-206",
+        "role": "backup flow + package selection"
+      },
+      {
+        "path": "Shared/Managers/IALBackupManager.m",
+        "lines": "335-753",
+        "role": "file gathering, control, debs, tarball"
+      },
+      {
+        "path": "AndSoAreYou/AndSoAreYou.m",
+        "lines": "174-340",
+        "role": "root copy + buildDeb"
+      },
+      {
+        "path": "Shared/Compression/libarchive.c",
+        "lines": "1-220",
+        "role": "ar/tar.gz writers"
+      }
+    ],
+    "classes": [
+      "IALBackupManager",
+      "IALGeneralManager"
+    ],
+    "methods": [
+      "-makeBackupWithFilter:andCompletion:",
+      "-getControlFiles",
+      "-getAllPackages",
+      "-gatherFilesForPackages",
+      "-makeControlForPackage:inDirectory:",
+      "-buildDebs",
+      "-makeTarball"
+    ],
+    "functions": [
+      "write_archive",
+      "write_deb_archive",
+      "archive_write_set_format_ar_bsd",
+      "archive_write_add_filter_gzip"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "IAmLazy.app / ial CLI",
+      "AndSoAreYou (setuid helper)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); Makefile TARGET iphone:clang:14.5:13.0 (rootful) / 14.5:15.0 (rootless, THEOS_PACKAGE_SCHEME=rootless default ROOTLESS=1). Uses ROOT_PATH macros (libroot-style) for /var/jb.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "uikittools",
+      "libarchive"
+    ],
+    "license": "ISC",
+    "reuse": "full",
+    "reuse_notes": "ISC (permissive; keep copyright notice). Bundled Reachability is Apple sample code (separate license file).",
+    "reuse_value": 4,
+    "disable_method": "n/a (user-run app/CLI).",
+    "test_method": "Create a backup, list the tar.gz contents: one .deb per package + .made_on_procursus/.rootless markers; `dpkg-deb -I` each.",
+    "known_issues": "Config files modified by the user are backed up as current on-disk state (not the original package). Large installs take time; packages with missing files are skipped and reported.",
+    "alternatives": [
+      "IOS-BACKUP-ZEBRA-SOURCES-005"
+    ],
+    "comparison": "Zebra only exports repo lists; IAmLazy reproduces installable debs so restore works offline/without repos.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-BACKUP-IAMLAZY-RESTORE-002",
+    "name_ko": "백업 복원: 부트스트랩/rootless 일치 검증 후 dpkg -i 순차 설치와 apt -f 정리",
+    "name_en": "Restore: verify bootstrap/rootless match, then dpkg -i each deb and apt-get -f / dpkg --configure -a",
+    "category": "backup_restore",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "백업 복원",
+      "restore tweaks",
+      "dpkg -i",
+      "apt-get install -f",
+      "dpkg --configure -a",
+      "made_on_procursus",
+      "rootless backup check",
+      "extract_archive",
+      "트윅 복원"
+    ],
+    "summary": "restoreFromBackup:withCompletion: extracts the archive with libarchive (extract_archive, tar+gzip, preserves perms), refuses mismatched backups (verifyBootstrapForBackup: .made_on_procursus vs elucubratus; verifyTypeForBackup: .rootless marker vs compile-time THEOS_PACKAGE_INSTALL_PREFIX), optionally updates apt sources, then asks the root helper to install debs one by one with `dpkg -i` (deleting each after install, aborting if the app process died), finishing with `apt-get install -fy --allow-unauthenticated` and `dpkg --configure -a` to fix dependency order issues.",
+    "call_flow": "IALRestoreManager -restoreFromBackup: -> extractArchive -> verifyBootstrapForBackup / verifyTypeForBackup -> updateAPT -> installDebs -> AndSoAreYou installDebs: loop task(dpkg -i deb) -> apt-get install -fy -> dpkg --configure -a",
+    "project": "L1ghtmann/IAmLazy",
+    "commit": "53aa190557328028791e8a90b3b11924ae0670a1",
+    "files": [
+      {
+        "path": "Shared/Managers/IALRestoreManager.m",
+        "lines": "15-231",
+        "role": "restore flow + checks"
+      },
+      {
+        "path": "AndSoAreYou/AndSoAreYou.m",
+        "lines": "340-477",
+        "role": "installDebs as root"
+      },
+      {
+        "path": "Shared/Compression/libarchive.c",
+        "lines": "222-301",
+        "role": "extraction"
+      }
+    ],
+    "classes": [
+      "IALRestoreManager"
+    ],
+    "methods": [
+      "-restoreFromBackup:withCompletion:",
+      "-extractArchive:",
+      "-verifyBootstrapForBackup",
+      "-verifyTypeForBackup",
+      "-installDebs"
+    ],
+    "functions": [
+      "extract_archive",
+      "task",
+      "archive_read_extract"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "IAmLazy.app / ial CLI",
+      "AndSoAreYou (setuid helper)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); Makefile TARGET iphone:clang:14.5:13.0 (rootful) / 14.5:15.0 (rootless, THEOS_PACKAGE_SCHEME=rootless default ROOTLESS=1). Uses ROOT_PATH macros (libroot-style) for /var/jb.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "uikittools",
+      "libarchive"
+    ],
+    "license": "ISC",
+    "reuse": "full",
+    "reuse_notes": "ISC (permissive; keep copyright notice). Bundled Reachability is Apple sample code (separate license file).",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Restore a small backup on a test device (needs explicit approval; installs packages).",
+    "known_issues": "updateAPT passes --allow-insecure-repositories/--allow-unauthenticated and the fixup uses --allow-unauthenticated — tighten if reused. Restoring runs maintainer scripts of every backed-up package.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-SYSUTIL-IAMLAZY-SETUIDHELPER-003",
+    "name_ko": "부모 프로세스 inode 검증하는 setuid root 헬퍼 (명령 서브커맨드 고정)",
+    "name_en": "setuid-root helper that verifies the parent binary by st_dev/st_ino and only runs fixed subcommands",
+    "category": "system_utility",
+    "subcategories": [
+      "files_packages"
+    ],
+    "keywords": [
+      "setuid helper",
+      "proc_pidpath",
+      "st_ino st_dev",
+      "parent process check",
+      "root helper",
+      "AndSoAreYou",
+      "root 권한 헬퍼",
+      "posix_spawn task",
+      "platform-application"
+    ],
+    "summary": "AndSoAreYou (installed setuid root by a postinst) accepts exactly one argv: it lstat()s the app binary (/Applications/IAmLazy.app/IAmLazy or /usr/local/bin/ial in the CLI build), resolves the parent's executable via proc_pidpath(getppid()) and refuses unless st_dev/st_ino match, then setuid(0)/setgid(0) and dispatches a fixed verb (unlockDpkg, cleanTmp, updateAPT, cpGFiles, cpDFiles, buildDeb, installDebs). Subprocesses use task(): posix_spawn + waitpid with stderr optionally appended to /tmp/ial.log. The app calls it through executeCommandAsRoot:.",
+    "call_flow": "IALGeneralManager -executeCommandAsRoot:@\"buildDeb\" -> task([AndSoAreYou, buildDeb]) -> helper: parent inode == app binary -> setuid(0) -> strcmp(argv[1]) -> action",
+    "project": "L1ghtmann/IAmLazy",
+    "commit": "53aa190557328028791e8a90b3b11924ae0670a1",
+    "files": [
+      {
+        "path": "AndSoAreYou/AndSoAreYou.m",
+        "lines": "67-173",
+        "role": "parent check + verbs"
+      },
+      {
+        "path": "AndSoAreYou/postinst/postinst.c",
+        "lines": "1-22",
+        "role": "chown/chmod setuid"
+      },
+      {
+        "path": "Shared/Task.c",
+        "lines": "1-65",
+        "role": "posix_spawn wrapper"
+      },
+      {
+        "path": "AndSoAreYou/entitlements.plist",
+        "lines": "1-9",
+        "role": "entitlements"
+      },
+      {
+        "path": "Shared/Managers/IALGeneralManager.m",
+        "lines": "261-279",
+        "role": "executeCommandAsRoot"
+      }
+    ],
+    "classes": [
+      "IALGeneralManager"
+    ],
+    "methods": [
+      "-executeCommandAsRoot:"
+    ],
+    "functions": [
+      "proc_pidpath",
+      "lstat",
+      "setuid",
+      "posix_spawn",
+      "waitpid"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "IAmLazy.app / ial CLI",
+      "AndSoAreYou (setuid helper)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); Makefile TARGET iphone:clang:14.5:13.0 (rootful) / 14.5:15.0 (rootless, THEOS_PACKAGE_SCHEME=rootless default ROOTLESS=1). Uses ROOT_PATH macros (libroot-style) for /var/jb.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "uikittools",
+      "libarchive"
+    ],
+    "license": "ISC",
+    "reuse": "full",
+    "reuse_notes": "ISC (permissive; keep copyright notice). Bundled Reachability is Apple sample code (separate license file).",
+    "reuse_value": 4,
+    "disable_method": "n/a",
+    "test_method": "Run the helper from a shell: it must print the refusal message (parent mismatch).",
+    "known_issues": "Fixed verbs (no arbitrary command passthrough) make it safer than generic helpers, but the inode check can be satisfied by any process exec'ing that exact binary.",
+    "alternatives": [
+      "IOS-SYSUTIL-ZEBRA-ROOTCMD-001",
+      "IOS-SYSUTIL-SILEO-ROOTSPAWN-005"
+    ],
+    "comparison": "Same inode technique as Zebra's supersling, but with a whitelist of verbs instead of executing argv.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-FILESPKG-IAMLAZY-DPKGLOCK-004",
+    "name_ko": "중단된 dpkg 감지(updates/tmp.i)와 잠금 해제·--configure -a 복구",
+    "name_en": "Detect an interrupted dpkg (updates/tmp.i) and recover: kill dpkg, dpkg --configure -a",
+    "category": "files_packages",
+    "subcategories": [
+      "system_utility"
+    ],
+    "keywords": [
+      "dpkg lock",
+      "lock-frontend",
+      "dpkg interrupted",
+      "dpkg --configure -a",
+      "/var/lib/dpkg/updates/tmp.i",
+      "dpkg 잠금 해제",
+      "proc_listpids",
+      "패키지 매니저 복구"
+    ],
+    "summary": "ensureUsableDpkgLock checks $(jbroot)/var/lib/dpkg/updates/tmp.i; if it exists with content dpkg was interrupted, so the root helper verb unlockDpkg enumerates processes with proc_listpids/proc_pidpath, SIGTERMs any running $(jbroot)/usr/bin/dpkg, and runs `dpkg --configure -a`.",
+    "call_flow": "IALGeneralManager -ensureUsableDpkgLock -> tmp.i non-empty -> executeCommandAsRoot(unlockDpkg) -> kill(dpkg pids, SIGTERM) -> task(dpkg --configure -a)",
+    "project": "L1ghtmann/IAmLazy",
+    "commit": "53aa190557328028791e8a90b3b11924ae0670a1",
+    "files": [
+      {
+        "path": "Shared/Managers/IALGeneralManager.m",
+        "lines": "155-184",
+        "role": "detection"
+      },
+      {
+        "path": "AndSoAreYou/AndSoAreYou.m",
+        "lines": "116-150",
+        "role": "unlockDpkg verb"
+      }
+    ],
+    "classes": [
+      "IALGeneralManager"
+    ],
+    "methods": [
+      "-ensureUsableDpkgLock"
+    ],
+    "functions": [
+      "proc_listpids",
+      "proc_pidpath",
+      "kill"
+    ],
+    "frameworks": [
+      "Foundation",
+      "UIKit"
+    ],
+    "api_visibility": "public",
+    "target_processes": [
+      "IAmLazy.app / ial CLI",
+      "AndSoAreYou (setuid helper)"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "13.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 13.0); Makefile TARGET iphone:clang:14.5:13.0 (rootful) / 14.5:15.0 (rootless, THEOS_PACKAGE_SCHEME=rootless default ROOTLESS=1). Uses ROOT_PATH macros (libroot-style) for /var/jb.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "apt",
+      "uikittools",
+      "libarchive"
+    ],
+    "license": "ISC",
+    "reuse": "full",
+    "reuse_notes": "ISC (permissive; keep copyright notice). Bundled Reachability is Apple sample code (separate license file).",
+    "reuse_value": 3,
+    "disable_method": "n/a",
+    "test_method": "Create a non-empty updates/tmp.i in a test env and confirm recovery path runs.",
+    "known_issues": "Killing an active dpkg run from a package manager can corrupt that transaction; only use when no package manager is running.",
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18"
+  }
+]

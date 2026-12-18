@@ -1,0 +1,126 @@
+{
+  "id": "level3tjg/AirPodsGlyph",
+  "platform": "ios",
+  "curated": {
+    "name": "AirPodsGlyph",
+    "summary": "AirPods-model glyph in place of the Bluetooth status bar icon.",
+    "summary_ko": "상태바 블루투스 아이콘을 에어팟 모델 아이콘으로(MIT).",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.level3tjg.airpodsglyph"
+    ],
+    "categories": [
+      "statusbar",
+      "audio_media"
+    ],
+    "features": [
+      "IOS-STATUSBAR-AIRPODSGLYPH-BTGLYPH-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/level3tjg/AirPodsGlyph",
+      "owner": "level3tjg",
+      "description": "Tweak to change the headphones icon in the status bar to airpods when they're connected",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 16,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2025-08-31T07:17:28Z",
+      "created_at": "2019-05-18T14:45:07Z",
+      "default_branch": "master",
+      "size_kb": 25,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "95dbd0ec2696eac6b8bf938bbc2355dc884ffe8d",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 91,
+      "Header": 71,
+      "Logos": 117
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.level3tjg.airpodsglyph"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "MediaPlayer",
+      "MediaRemote",
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "MPAVOutputDeviceRoute",
+      "MPAVRoute",
+      "MediaControlsVolumeViewController",
+      "_UIStatusBarBluetoothItem"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 8,
+    "categories_auto": [
+      "statusbar",
+      "audio_media",
+      "homescreen",
+      "theming"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 3,
+      "theming": 1,
+      "audio_media": 2
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

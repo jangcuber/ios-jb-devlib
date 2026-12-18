@@ -1,0 +1,137 @@
+{
+  "id": "owngoal-dev/SingleVPN",
+  "platform": "ios",
+  "curated": {
+    "name": "SingleVPN",
+    "summary": "Indicates VPN by tinting Wi-Fi/cellular glyphs instead of a VPN badge; optional 5GA.",
+    "summary_ko": "VPN 연결을 와이파이/셀룰러 아이콘 색으로 표시(MIT). iOS 16/17 상태바 아이템 훅 예시.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "high",
+    "verification": "source_analysis",
+    "ios_min": "14.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.82flex.singlevpn"
+    ],
+    "categories": [
+      "statusbar",
+      "connectivity"
+    ],
+    "features": [
+      "IOS-STATUSBAR-SINGLEVPN-TINT-001"
+    ],
+    "alternatives": [
+      "owngoal-dev/SingleMute"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/owngoal-dev/SingleVPN",
+      "owner": "owngoal-dev",
+      "description": "Combine VPN state and wireless state into one icon.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 24,
+      "forks": 12,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-04T13:44:53Z",
+      "created_at": "2024-10-05T15:30:56Z",
+      "default_branch": "main",
+      "size_kb": 267,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "37ab60fd4a6b8649cadf1d73b1298cd312d71a6c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 268,
+      "Logos": 387,
+      "Header": 89,
+      "Swift": 120
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.82flex.singlevpn"
+      ],
+      "theos_targets": [
+        "simulator:clang:latest:14.0 iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0 iphone"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e",
+        "x86_64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [
+      "STUIStatusBar",
+      "STUIStatusBarCellularNetworkTypeView",
+      "STUIStatusBarStringView",
+      "STUIStatusBarWifiSignalView",
+      "_UIStatusBarCellularItem",
+      "_UIStatusBarStringView",
+      "_UIStatusBarWifiItem"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 13,
+    "categories_auto": [
+      "statusbar",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "statusbar": 14
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

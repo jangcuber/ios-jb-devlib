@@ -1,0 +1,158 @@
+{
+  "id": "chxhua2k7/IslandSwipe",
+  "platform": "ios",
+  "curated": {
+    "name": "IslandSwipe",
+    "tier": "valuable",
+    "reuse_value": 5,
+    "code_quality": "high",
+    "summary": "Swipe-to-hide any Dynamic Island element (incl. system pills and non-dismissible Live Activities), right-swipe restore, auto-hide rules, idle black-area hiding; reverse-engineering notes for iOS 16.5.1.",
+    "summary_ko": "다이내믹 아일랜드 모든 요소를 스와이프로 숨기고 오른쪽 스와이프로 복원, 자동 숨김 규칙, 비어 있을 때 검은 영역 숨김. iOS 16.5.1 리버싱 주석 포함.",
+    "categories": [
+      "dynamic_island"
+    ],
+    "ios_min": "16.1",
+    "ios_max": null,
+    "rootful": null,
+    "rootless": true,
+    "roothide": null,
+    "package_ids": [
+      "com.c3x14n.islandswipe"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "toolchain": [
+      "theos",
+      "iOS 16.5 SDK"
+    ],
+    "buildable": "unknown",
+    "features": [
+      "IOS-DYNAMIC_ISLAND-ISLANDSWIPE-SWIPEHIDE-001",
+      "IOS-DYNAMIC_ISLAND-ISLANDSWIPE-IDLEHIDE-002"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "77cc7c2809350374e5e7016550a112282a78ba1c"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/chxhua2k7/IslandSwipe",
+      "owner": "chxhua2k7",
+      "description": "Swipe away any Dynamic Island element and swipe right to bring it back (iOS 16 jailbreak tweak)",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-28T01:56:37Z",
+      "created_at": "2026-09-21T02:13:08Z",
+      "default_branch": "main",
+      "size_kb": 266,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "77cc7c2809350374e5e7016550a112282a78ba1c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 524,
+      "Swift": 29,
+      "Objective-C": 271
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.c3x14n.islandswipe"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:16.1"
+      ],
+      "min_ios_from_target": [
+        "16.1"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences",
+      "UIKit",
+      "libprefs",
+      "objc"
+    ],
+    "hooked_classes": [
+      "SAUILayoutSpecifyingOverrider",
+      "SBSystemApertureContainerView",
+      "SBSystemApertureController",
+      "SBSystemApertureSceneElement",
+      "SBSystemApertureStatusBarPillElementProvider",
+      "SBSystemApertureViewController",
+      "SpringBoard",
+      "_SBGainMapView",
+      "_SBSystemApertureMagiciansCurtainView"
+    ],
+    "hooked_class_count": 9,
+    "hook_method_count": 17,
+    "categories_auto": [
+      "dynamic_island",
+      "springboard",
+      "statusbar",
+      "gestures",
+      "actions_automation",
+      "animations"
+    ],
+    "category_scores": {
+      "springboard": 3,
+      "statusbar": 2,
+      "gestures": 1,
+      "actions_automation": 1,
+      "animations": 1,
+      "settings_app": 1,
+      "tweak_prefs": 1,
+      "dynamic_island": 16,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

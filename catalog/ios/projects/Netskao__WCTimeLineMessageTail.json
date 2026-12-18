@@ -1,0 +1,93 @@
+{
+  "id": "Netskao/WCTimeLineMessageTail",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/Netskao/WCTimeLineMessageTail",
+      "owner": "Netskao",
+      "description": "WeChat Time Line Message Tail Custom Text (Theos Tweak)",
+      "language": "Logos",
+      "license": "NONE",
+      "stars": 50,
+      "forks": 19,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2025-01-17T17:44:24Z",
+      "created_at": "2025-01-17T17:44:21Z",
+      "default_branch": "main",
+      "size_kb": 13,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "e9b8fac79a9651dfac541e9f710f3a2262e35ba5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 33,
+      "Logos": 56
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.netskao.wctimelinemessagetail"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "WeChat"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "WCNewCommitViewController",
+      "WCUploadTask"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 3,
+    "categories_auto": [
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

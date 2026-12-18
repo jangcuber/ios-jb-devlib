@@ -1,0 +1,77 @@
+{
+  "id": "overlay-window",
+  "platform": "ios",
+  "name": "Overlay window + floating button",
+  "name_ko": "오버레이 UI (패스스루 UIWindow + 드래그 가능한 플로팅 버튼)",
+  "summary": "DLOverlayWindow: UIWindow subclass created on the foreground UIWindowScene (iOS 13+), windowLevel UIWindowLevelAlert-1, pass-through hitTest (background touches fall to the window below), never key, optional private _isSecure override for the lock screen. DLFloatingButton: draggable round button snapping to the nearest edge, optional persisted position.",
+  "keywords": [
+    "overlay",
+    "오버레이",
+    "UIWindow",
+    "windowLevel",
+    "hitTest",
+    "passthrough",
+    "UIWindowScene",
+    "connectedScenes",
+    "floating button",
+    "플로팅 버튼",
+    "_isSecure",
+    "SBSecureWindow",
+    "lock screen"
+  ],
+  "language": "Objective-C",
+  "files": [
+    "src/DLOverlayWindow.h",
+    "src/DLOverlayWindow.m"
+  ],
+  "depends_on": [
+    "UIKit"
+  ],
+  "license": "MIT",
+  "provenance": [
+    {
+      "project": "FLEXTool/FLEX",
+      "commit": "dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff",
+      "path": "Classes/ExplorerInterface/FLEXWindow.m",
+      "relation": "inspired-by",
+      "license": "BSD-3-Clause",
+      "notes": "UIWindowLevelAlert-1 choice and pointInside-based pass-through idea"
+    },
+    {
+      "project": "Jond-ie/pulloverpro",
+      "commit": "076da8f07e707453bc58ed9baadeefb40f0e93e4",
+      "path": "Tweak/PullOverWindow.m:27,44,76",
+      "relation": "inspired-by",
+      "license": "GPL-3.0",
+      "notes": "scene lookup + hitTest pass-through in SpringBoard (studied only)"
+    },
+    {
+      "project": "theos/headers",
+      "commit": "f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0",
+      "path": "UIKit/UIWindow+Private.h:17, SpringBoard/SBSecureWindow.h",
+      "relation": "inspired-by",
+      "license": "see repo",
+      "notes": "_isSecure property / SBSecureWindow +_isSecure declarations"
+    }
+  ],
+  "provenance_note": "original code written for devlib (MIT). GPL/AGPL projects listed are studied for mechanism/facts only; nothing copied.",
+  "private_api": [
+    {
+      "symbol": "-[UIWindow _isSecure]",
+      "evidence": "static_analysis",
+      "source": "theos/headers UIKit/UIWindow+Private.h:17 (declaration only); behaviour on the lock screen not verified",
+      "ios": null
+    }
+  ],
+  "build_status": "build_verified",
+  "build_check": "compiled (-Werror, arm64+arm64e, rootless, TARGET iphone:clang:16.5:15.0) inside templates common-library; .deb produced on 2026-12-18; not run on a device",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3",
+    "archs": "arm64 arm64e",
+    "scheme": "rootless"
+  },
+  "date": "2026-12-18",
+  "usage": "DLOverlayWindow *w=[DLOverlayWindow overlayWindow]; [w addOverlayView:[DLFloatingButton buttonWithTitle:@\"*\" handler:^{...}]]; w.hidden=NO;"
+}

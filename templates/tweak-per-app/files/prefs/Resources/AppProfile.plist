@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>App</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Off: this app follows the global profile.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>useCustomProfile</string>
+			<key>default</key>
+			<false/>
+			<key>label</key>
+			<string>Custom profile</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Profile</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>tint</string>
+			<key>default</key>
+			<integer>0</integer>
+			<key>label</key>
+			<string>Tint colour</string>
+			<key>validTitles</key>
+			<array>
+				<string>System</string>
+				<string>Red</string>
+				<string>Green</string>
+				<string>Blue</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>defaults</key>
+			<string>__BUNDLE_ID__</string>
+			<key>key</key>
+			<string>slowAnimations</string>
+			<key>default</key>
+			<false/>
+			<key>label</key>
+			<string>Slow animations (0.5x)</string>
+		</dict>
+	</array>
+</dict>
+</plist>

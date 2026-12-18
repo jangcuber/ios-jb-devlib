@@ -1,0 +1,275 @@
+[
+  {
+    "id": "IOS-MUSIC-LYRICATION-SYNCLYRICS-001",
+    "name_ko": "재생 위치에 맞춘 실시간 가사 줄 계산·브로드캐스트 (MediaRemote 타이밍)",
+    "name_en": "Live synced lyric line from MediaRemote playback timing, broadcast to UI",
+    "category": "music",
+    "subcategories": [
+      "audio_media"
+    ],
+    "keywords": [
+      "실시간 가사",
+      "live lyrics",
+      "synced lyrics",
+      "MRMediaRemoteGetNowPlayingInfo",
+      "kMRMediaRemoteNowPlayingInfoElapsedTime",
+      "kMRMediaRemoteNowPlayingInfoTimestamp",
+      "NSDistributedNotificationCenter",
+      "SBMediaController nowPlayingApplication",
+      "AVRoutingSessionManager",
+      "가사 동기화"
+    ],
+    "summary": "LXLyricsFetcher runs in SpringBoard on a 0.2 s NSTimer (skipped while the screen is off: SBLockScreenManager _isScreenOn ivar unless LastLook is active). Playback progress = (now - kMRMediaRemoteNowPlayingInfoTimestamp) + ElapsedTime; title/artist/rate from MRMediaRemoteGetNowPlayingInfo; when the song changes, timed lyrics are fetched over NSURLSession and parsed into {lyrics, seconds}. The current line is the last entry with seconds <= progress, sent via NSDistributedNotificationCenter 'com.thatmarcel.tweaks.lyrication/updateLine'. Spotify + AirPlay latency (AVRoutingSessionManager longFormVideoRoutingSessionManager) is compensated by 1.5 s.",
+    "call_flow": "NSTimer 0.2s -> fire -> MRMediaRemoteGetNowPlayingInfo -> progress -> (song changed? fetch lyrics JSON) -> updateLyricsForProgress -> NSDistributedNotificationCenter post updateLine",
+    "project": "thatmarcel/lyrication",
+    "commit": "ab0847742cb67384d4b30839fb55ceef2c8261c5",
+    "files": [
+      {
+        "path": "FetchingAgent/LXLyricsFetcher.xm",
+        "lines": "1-225",
+        "role": "fetcher"
+      }
+    ],
+    "classes": [
+      "SBMediaController",
+      "SBLockScreenManager",
+      "LastLookManager",
+      "AVRoutingSessionManager",
+      "NSDistributedNotificationCenter",
+      "NSURLSession"
+    ],
+    "methods": [
+      "-nowPlayingApplication",
+      "+sharedInstanceIfExists",
+      "+longFormVideoRoutingSessionManager",
+      "-currentRoutingSession",
+      "-postNotificationName:object:userInfo:"
+    ],
+    "functions": [
+      "MRMediaRemoteGetNowPlayingInfo",
+      "MSHookIvar"
+    ],
+    "frameworks": [
+      "MediaRemote",
+      "AVRouting",
+      "Foundation"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei prefs bundle (Prefs/).",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile: rootless TARGET iphone:clang:latest:15.0, otherwise deployment 10.0. LS hooks cover MPUArtworkView (older) and MRUArtworkView (iOS 14+ MediaRemoteUI); presenter has iOS 16 windowScene path. Upper bound not stated."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.ccsupport",
+      "ws.hbang.common"
+    ],
+    "license": "AGPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "AGPL-3.0: strong copyleft; reference-only for a non-AGPL project. Lyrics come from a third-party web API (prv.textyl.co): song title + artist are sent there.",
+    "reuse_value": 4,
+    "disable_method": "Remove the CC module / uninstall.",
+    "test_method": "Play a popular song; open the CC module: the current line updates in time.",
+    "known_issues": "Depends on an external lyrics API (availability/privacy); 0.2 s polling timer.",
+    "alternatives": [
+      "IOS-AUDIO-SUSHI-MRCONTROLS-002"
+    ],
+    "comparison": "Same elapsed-time formula (timestamp + stored elapsed) as Sushi's progress view.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-CONTROLCENTER-LYRICATION-CCMODULE-002",
+    "name_ko": "CCSupport 제어 센터 모듈 (2x4)에 현재 가사 줄 표시",
+    "name_en": "CCSupport Control Center module (2x4) showing the current lyric line",
+    "category": "controlcenter",
+    "subcategories": [
+      "music"
+    ],
+    "keywords": [
+      "제어센터 모듈",
+      "CC module",
+      "CCUIContentModule",
+      "moduleSizeForOrientation:",
+      "CCUILayoutSize",
+      "preferredExpandedContentHeight",
+      "_canShowWhileLocked",
+      "CCSupport",
+      "가사 위젯"
+    ],
+    "summary": "Minimal CCUIContentModule bundle: principal class Lyrication returns an LXUIModuleContentViewController and a fixed CCUILayoutSize {2,4} from -moduleSizeForOrientation:; the content VC lays out a centered UILabel, sets expanded size (_preferredExpandedContentWidth/Height), allows showing while locked (-_canShowWhileLocked YES) and updates the label from the distributed notification posted by SpringBoard.",
+    "call_flow": "CCSupport loads bundle -> Lyrication init -> contentViewController -> setupReceiver -> NSDistributedNotificationCenter updateLine -> label text",
+    "project": "thatmarcel/lyrication",
+    "commit": "ab0847742cb67384d4b30839fb55ceef2c8261c5",
+    "files": [
+      {
+        "path": "ControlCenterModule/Lyrication.m",
+        "lines": "1-16",
+        "role": "module class"
+      },
+      {
+        "path": "ControlCenterModule/LXUIModuleContentViewController.xm",
+        "lines": "1-70",
+        "role": "content VC"
+      },
+      {
+        "path": "ControlCenterModule/Resources/Info.plist",
+        "lines": "1-20",
+        "role": "bundle Info.plist"
+      }
+    ],
+    "classes": [
+      "NSDistributedNotificationCenter"
+    ],
+    "methods": [
+      "-moduleSizeForOrientation:",
+      "-contentViewController",
+      "-_canShowWhileLocked",
+      "-viewWillTransitionToSize:withTransitionCoordinator:",
+      "-controlCenterWillPresent"
+    ],
+    "functions": [],
+    "frameworks": [
+      "ControlCenterUIKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei prefs bundle (Prefs/).",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "[crossval] CC module API (CCUIContentModule) exists from iOS 11; package depends on CCSupport. Non-rootless deployment target 10.0 is not a functional minimum."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.ccsupport",
+      "ws.hbang.common"
+    ],
+    "license": "AGPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "AGPL-3.0: strong copyleft; reference-only for a non-AGPL project. Lyrics come from a third-party web API (prv.textyl.co): song title + artist are sent there.",
+    "reuse_value": 3,
+    "disable_method": "Remove the CC module / uninstall.",
+    "test_method": "Add 'Lyrication' in Settings > Control Center (CCSupport).",
+    "alternatives": [
+      "IOS-CONTROLCENTER-THEOSTPL-CCMODULE-001",
+      "IOS-CONTROLCENTER-CCSUPPORT-SIZE-004"
+    ],
+    "comparison": "Fixed module size via -moduleSizeForOrientation: (CCSupport API) vs theos template default 1x1.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-LOCKSCREEN-LYRICATION-ARTWORKPRESS-003",
+    "name_ko": "잠금화면 아트워크 길게 눌러 전체 가사 오버레이 표시",
+    "name_en": "Long-press lock screen artwork to present a full lyrics overlay",
+    "category": "lockscreen",
+    "subcategories": [
+      "music",
+      "gestures"
+    ],
+    "keywords": [
+      "잠금화면 가사",
+      "lock screen lyrics",
+      "MRUArtworkView",
+      "MPUArtworkView",
+      "UILongPressGestureRecognizer",
+      "SBLockStateAggregator lockState",
+      "secure window",
+      "com.apple.springboard.hasBlankedScreen",
+      "아트워크 길게 누르기"
+    ],
+    "summary": "MRUArtworkView (iOS 14+) and MPUArtworkView (older) -initWithFrame: are hooked to add %property long-press (0.5 s) and tap recognizers; long-press presents LXScrollingLyricsViewController through a presenter that, when locked (SBLockStateAggregator lockState > 1), creates a secure overlay window (iOS 16 initWithWindowScene:...) so it shows above the cover sheet, and dismisses it on the 'com.apple.springboard.hasBlankedScreen' notify event. Tap forwards to MRUNowPlayingViewController -didSelectHeaderView:. Also hooks for Spotify, Quart and Juin players.",
+    "call_flow": "long-press artwork -> lxLongPressRecognized: -> presenter present -> overlay window (secure when locked) -> scrolling lyrics VC ; screen blank -> notify -> dismiss",
+    "project": "thatmarcel/lyrication",
+    "commit": "ab0847742cb67384d4b30839fb55ceef2c8261c5",
+    "files": [
+      {
+        "path": "LockscreenButton/LockscreenButton.xm",
+        "lines": "337-420",
+        "role": "artwork gesture hooks"
+      },
+      {
+        "path": "ScrollingLyricsViewController/LXScrollingLyricsViewControllerPresenter.xm",
+        "lines": "1-120",
+        "role": "presenter + secure window"
+      }
+    ],
+    "classes": [
+      "MRUArtworkView",
+      "MPUArtworkView",
+      "MRUNowPlayingViewController",
+      "SBLockStateAggregator",
+      "CSCoverSheetView"
+    ],
+    "methods": [
+      "-initWithFrame:",
+      "-setUserInteractionEnabled:",
+      "-didSelectHeaderView:",
+      "-lockState",
+      "-_viewControllerForAncestor"
+    ],
+    "functions": [
+      "notify_register_dispatch"
+    ],
+    "frameworks": [
+      "MediaRemoteUI",
+      "SpringBoard"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Cephei prefs bundle (Prefs/).",
+    "ios_versions": {
+      "min": "10.0",
+      "max": null,
+      "evidence": "source_analysis",
+      "notes": "Makefile: rootless TARGET iphone:clang:latest:15.0, otherwise deployment 10.0. LS hooks cover MPUArtworkView (older) and MRUArtworkView (iOS 14+ MediaRemoteUI); presenter has iOS 16 windowScene path. Upper bound not stated."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "com.opa334.ccsupport",
+      "ws.hbang.common"
+    ],
+    "license": "AGPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "AGPL-3.0: strong copyleft; reference-only for a non-AGPL project. Lyrics come from a third-party web API (prv.textyl.co): song title + artist are sent there.",
+    "reuse_value": 3,
+    "disable_method": "Remove the CC module / uninstall.",
+    "test_method": "Lock device while playing; long-press the artwork on the LS player.",
+    "alternatives": [
+      "IOS-LOCKSCREEN-KUMQUAT-PLAYERLAYOUT-001"
+    ],
+    "comparison": "",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

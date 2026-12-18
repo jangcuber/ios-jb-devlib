@@ -1,0 +1,124 @@
+{
+  "id": "skfallin/ShortcutsNoConfirm",
+  "platform": "ios",
+  "curated": {
+    "summary": "Auto-confirms Shortcuts runner dialogs (App Intent / SiriKit confirmations, Shut Down, and WFSecureConfirmationAlert 'requestUnlock' for secure accessories).",
+    "summary_ko": "단축어 확인창 자동 승인. 보안 확인(잠금 해제 요구) 우회 포함 → 정책상 제외.",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "shortcuts"
+    ],
+    "notes": "RESTRICTED reference (skips Shortcuts secure confirmation on own device (weakens a local safeguard)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "verification": null,
+    "features": [],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18",
+    "restricted": "skips Shortcuts secure confirmation on own device (weakens a local safeguard)",
+    "policy_history": "POLICY: hooks -[WFDialogTransformer presentAlert:] to call WFSecureConfirmationAlert successHandler, skipping the device-unlock requirement for secure Home accessory / shutdown actions = auth-confirmation bypass. No feature records written."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/skfallin/ShortcutsNoConfirm",
+      "owner": "skfallin",
+      "description": "Rootless tweak for iOS 16.5.1 that lets Shortcuts automations run without confirmation prompts",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-12T13:42:41Z",
+      "created_at": "2026-11-16T17:13:41Z",
+      "default_branch": "main",
+      "size_kb": 265,
+      "topics": [
+        "dopamine",
+        "ios",
+        "jailbreak",
+        "rootless",
+        "shortcuts",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "d61323386fdaca8108bfba7a78c821bf51dbe404",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 112
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.skfallin.shortcutsnoconfirm"
+      ],
+      "theos_targets": [
+        "iphone:clang:16.5:16.5"
+      ],
+      "min_ios_from_target": [
+        "16.5"
+      ],
+      "sdk_from_target": [
+        "16.5"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.WorkflowKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [
+      "WFAction",
+      "WFDialogTransformer",
+      "WFShortcutsSecuritySettings"
+    ],
+    "hooked_class_count": 3,
+    "hook_method_count": 7,
+    "categories_auto": [
+      "shortcuts",
+      "actions_automation",
+      "files_packages"
+    ],
+    "category_scores": {
+      "actions_automation": 3,
+      "files_packages": 1,
+      "shortcuts": 7
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

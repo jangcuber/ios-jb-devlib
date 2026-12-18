@@ -1,0 +1,150 @@
+{
+  "id": "lwlsw/BluetoothBatteryInfo",
+  "platform": "ios",
+  "curated": {
+    "name": "BluetoothBatteryInfo",
+    "summary": "Bluetooth device battery overlay near the status bar.",
+    "summary_ko": "상태바 근처에 블루투스 기기 배터리 표시(GPL-3.0). 오버레이 창 방식.",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "medium",
+    "verification": "source_analysis",
+    "ios_min": "13.0",
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.johnzaro.bluetoothbatteryinfo"
+    ],
+    "categories": [
+      "statusbar",
+      "battery_charging"
+    ],
+    "features": [
+      "IOS-STATUSBAR-BBI-OVERLAY-001"
+    ],
+    "analyzed_by": "agent:g1_input_actions",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/lwlsw/BluetoothBatteryInfo",
+      "owner": "lwlsw",
+      "description": "状态栏显示蓝牙设备电量，iOS 13 Tweak - Adds BlueTooth Battery Info Module, Dynamic Status Bar Headphones Icon",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 3,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2020-05-31T02:14:06Z",
+      "created_at": "2020-04-19T01:18:33Z",
+      "default_branch": "master",
+      "size_kb": 74,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "a3fbfd3dcd88f7d7e35f46ccfbf80f0faa362137",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 127,
+      "Logos": 1005,
+      "Objective-C++": 37,
+      "Objective-C": 50
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.johnzaro.bluetoothbatteryinfo"
+      ],
+      "theos_targets": [
+        "iphone:clang:11.2:11.2",
+        "iphone:clang:13.2:13.2"
+      ],
+      "min_ios_from_target": [
+        "11.2",
+        "13.2"
+      ],
+      "sdk_from_target": [
+        "11.2",
+        "13.2"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "com.spark.libsparkapplist",
+        "com.spark.libsparkcolourpicker",
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "sparkapplist",
+        "sparkcolourpicker",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "CepheiPrefs",
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "BCBatteryDevice",
+      "SBCoverSheetPresentationManager",
+      "SpringBoard",
+      "UIImage",
+      "UIStatusBarIndicatorItemView",
+      "_UIStatusBar",
+      "_UIStatusBarImageView"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 12,
+    "categories_auto": [
+      "statusbar",
+      "battery_charging",
+      "springboard",
+      "homescreen",
+      "connectivity"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 1,
+      "statusbar": 7,
+      "battery_charging": 3,
+      "connectivity": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

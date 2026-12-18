@@ -1,0 +1,40 @@
+{
+  "id": "tweak-gesture",
+  "platform": "ios",
+  "summary": "Gesture tweak: two-finger double-tap on the SpringBoard home screen runs a pluggable action block (log / flash / Darwin notify); notes on gesture conflicts",
+  "summary_ko": "제스처 트윅: 홈 화면 두 손가락 더블탭 → 교체 가능한 액션 블록 실행. 제스처 충돌 회피 노트 포함",
+  "keywords": [
+    "gesture",
+    "UITapGestureRecognizer",
+    "UIScreenEdgePanGestureRecognizer",
+    "double tap",
+    "springboard",
+    "home screen",
+    "requireGestureRecognizerToFail",
+    "SBSystemGestureManager",
+    "action block",
+    "darwin notification"
+  ],
+  "language": "Logos/Objective-C",
+  "package_scheme": "rootless",
+  "theos_target": "iphone:clang:16.5:15.0",
+  "archs": "arm64 arm64e",
+  "based_on": "theos NIC iphone/tweak",
+  "components": [
+    "jb-paths",
+    "safe-mode",
+    "local-log",
+    "version-compat"
+  ],
+  "license": "MIT",
+  "build_status": "build_verified",
+  "build_log": "ld: warning: -multiply_defined is obsolete\ndm.pl: building package `com.devlib.probegesture:iphoneos-arm64' in `./packages/com.devlib.probegesture_0.0.1_iphoneos-arm64.deb'\nBuilt OK (rootless, arm64+arm64e). Not run on a device.",
+  "toolchain": {
+    "theos": "13c2237",
+    "sdk": "iPhoneOS16.5",
+    "xcode": "Xcode 27.3"
+  },
+  "date": "2026-12-18",
+  "instantiate": "python3 -I tools/new_project.py tweak-gesture <dest> --name MyTweak",
+  "next_steps": "cd <dest> && make package (THEOS must be set)"
+}

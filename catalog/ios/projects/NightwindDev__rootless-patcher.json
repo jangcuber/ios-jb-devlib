@@ -1,0 +1,156 @@
+{
+  "id": "NightwindDev/rootless-patcher",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "rootless-patcher",
+    "summary": "CLI that converts rootful .debs to rootless by binary-patching Mach-O path strings (new segment + xref rebasing), rewriting load commands to @rpath and converting control/plists/scripts.",
+    "summary_ko": "rootful .deb를 rootless로 변환하는 CLI. Mach-O 경로 문자열을 새 세그먼트로 옮겨 참조 재지정, 로드 커맨드 @rpath 변경, control/plist/스크립트 경로 변환.",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "maintenance": "active (2026-08)",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "build_notes": "Theos; TARGET_OS=ios|macos, THEOS_PACKAGE_SCHEME=rootless for the rootless build.",
+    "verification": "source_analysis",
+    "ios_min": null,
+    "ios_max": null,
+    "ios_support": [],
+    "rootful": true,
+    "rootless": true,
+    "roothide": null,
+    "archs": [
+      "arm64"
+    ],
+    "package_ids": [
+      "com.nightwind.rootless-patcher"
+    ],
+    "dependencies": [
+      "odcctools",
+      "ldid"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "categories": [
+      "dev_runtime",
+      "files_packages"
+    ],
+    "features": [
+      "IOS-DEVRUNTIME-RPATCHER-STRINGREBASE-001",
+      "IOS-FILESPKG-RPATCHER-RULESET-002",
+      "IOS-DEVRUNTIME-RPATCHER-LOADCMDS-003",
+      "IOS-DEVRUNTIME-RPATCHER-OLDABI-004"
+    ],
+    "keywords": [
+      "rootless-patcher",
+      "rootless 변환",
+      "porting",
+      "포팅",
+      "Mach-O patch"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "risk": "Patched binaries may misbehave if strings are missed; prefer rebuilding from source.",
+    "related": [
+      "Sileo/Sileo"
+    ],
+    "alternatives": [],
+    "notes": "Useful reference for /ios-port when source is unavailable. Only use on packages you are entitled to modify."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/NightwindDev/rootless-patcher",
+      "owner": "NightwindDev",
+      "description": "A CLI rootful to rootless patcher. Utilizes a technique that does not require Xina-style symlinks.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 75,
+      "forks": 11,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-08-27T02:18:53Z",
+      "created_at": "2024-08-06T02:18:05Z",
+      "default_branch": "main",
+      "size_kb": 137,
+      "topics": [
+        "converter",
+        "ios",
+        "jailbreak",
+        "patcher",
+        "rootful",
+        "rootless"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "dc564b613421908bde2dd3d16ac120876adf3aeb",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 1861,
+      "Header": 235,
+      "C": 39
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.nightwind.rootless-patcher"
+      ],
+      "theos_targets": [
+        "macosx:clang:11.3:11.0 iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "11.0 iphone"
+      ],
+      "sdk_from_target": [
+        "11.3"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool"
+      ],
+      "dependencies": [
+        "ldid",
+        "odcctools"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "gestures",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "gestures": 1,
+      "files_packages": 3,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

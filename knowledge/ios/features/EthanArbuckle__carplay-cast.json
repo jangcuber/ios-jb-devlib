@@ -1,0 +1,614 @@
+[
+  {
+    "project": "EthanArbuckle/carplay-cast",
+    "commit": "696bc72bfd0df9bea80a333e7c3307cd410f6156",
+    "license": "Apache-2.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "BAIL_IF_UNSUPPORTED_IOS (common.h) returns from %ctor below 14.0; control Depends firmware (>= 14.0); no upper bound in code. README: iOS 14+.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "FrontBoardServices",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "full",
+    "reuse_value": 5,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse_notes": "Apache-2.0: copy/adapt with NOTICE + license; author asks (non-binding) to open-source derived projects. Uses objcInvoke helpers (runtime calls, no headers).",
+    "prefs": "CRPreferences reads com.carplayenable prefs; changes broadcast via NSDistributedNotificationCenter (PREFERENCES_CHANGED_NOTIFICATION).",
+    "disable_method": "Uninstall com.cortex.carplayenable (postrm kills SpringBoard/CarPlay); SpringBoard safe mode. Hosted window closes via its dock Home button or when the app process dies (FBSceneMonitor).",
+    "id": "IOS-FLOAT-CARPLAYCAST-SCENEHOST-001",
+    "name_ko": "앱 씬을 별도 윈도우/외부 디스플레이에 라이브로 호스팅",
+    "name_en": "Host a live app scene in a custom SpringBoard window (any display)",
+    "category": "floating_windows",
+    "subcategories": [
+      "springboard",
+      "multitasking"
+    ],
+    "keywords": [
+      "scene hosting",
+      "앱 창 띄우기",
+      "플로팅 앱",
+      "windowed app",
+      "외부 디스플레이",
+      "SBAppViewController",
+      "SBDeviceApplicationSceneEntity",
+      "fetchOrCreateApplicationSceneHandleForRequest:",
+      "UIRootSceneWindow",
+      "FBSDisplayConfiguration",
+      "SBApplicationSceneHandleRequest"
+    ],
+    "summary": "From inside SpringBoard, CRCarPlayWindow builds the same object graph SpringBoard uses for normal app presentation: SBSceneManagerCoordinator.mainDisplaySceneManager -> _sceneIdentityForApplication:createPrimaryIfRequired: -> SBApplicationSceneHandleRequest defaultRequestForApplication:sceneIdentity:displayIdentity: -> fetchOrCreateApplicationSceneHandleForRequest: -> SBDeviceApplicationSceneEntity -> SBAppViewController initWithIdentifier:andApplicationSceneEntity:. It sets _currentMode=2, runs _createSceneUpdateTransactionForApplicationSceneEntity:deliveringActions: (launches the process), creates the scene view controller and sets appView displayMode 4 (live). The view is placed in a UIRootSceneWindow created with FBSDisplayConfiguration initWithCADisplay: for the CarPlay CADisplay (or a plain UIWindow on the main screen for debugging). An FBSceneMonitor delegate dismisses the window when the app dies. This is the core recipe for floating/windowed-app tweaks.",
+    "call_flow": "SpringBoard -launchAppOnCarplay: -> CRCarPlayWindow initWithBundleIdentifier: -> UIRootSceneWindow(FBSDisplayConfiguration(CADisplay)) -> setupLiveAppView -> scene handle request -> SBAppViewController -> scene update transaction begin -> _createSceneViewController -> appView setDisplayMode:4 -> addSubview",
+    "files": [
+      {
+        "path": "src/CRCarplayWindow.mm",
+        "lines": "1-128,260-366",
+        "role": "display lookup, window creation, scene hosting"
+      },
+      {
+        "path": "src/hooks/SpringBoard.xm",
+        "lines": "43-77",
+        "role": "launch entry point in SpringBoard"
+      }
+    ],
+    "classes": [
+      "SBSceneManagerCoordinator",
+      "SBMainDisplaySceneManager",
+      "SBApplicationSceneHandleRequest",
+      "SBDeviceApplicationSceneEntity",
+      "SBAppViewController",
+      "UIRootSceneWindow",
+      "FBSDisplayConfiguration",
+      "CADisplay",
+      "AVExternalDevice",
+      "FBSceneMonitor"
+    ],
+    "methods": [
+      "+mainDisplaySceneManager",
+      "-_sceneIdentityForApplication:createPrimaryIfRequired:",
+      "+defaultRequestForApplication:sceneIdentity:displayIdentity:",
+      "-fetchOrCreateApplicationSceneHandleForRequest:",
+      "-initWithIdentifier:andApplicationSceneEntity:",
+      "-_createSceneUpdateTransactionForApplicationSceneEntity:deliveringActions:",
+      "-_createSceneViewController",
+      "-setDisplayMode:animationFactory:completion:",
+      "-initWithDisplayConfiguration:",
+      "+currentCarPlayExternalDevice"
+    ],
+    "test_method": "Connect CarPlay (or set _drawOnMainScreen for main-screen debug), launch an app from the dashboard: the live, interactive app appears in the rounded window with dock; killing it in the switcher closes the window.",
+    "known_issues": "All calls are via objcInvoke without type checks except assertGotExpectedObject; iOS 15/16 renamed parts of scene layout (untested in code). Main-screen counterpart shows a placeholder (SBDeviceApplicationSceneView hook).",
+    "alternatives": [
+      "IOS-FLOAT-MILKYWAY-WINDOW-001"
+    ],
+    "comparison": "carplay-cast builds a real SBAppViewController per app (same as SpringBoard), which survives app relaunches and supports touches; MilkyWay-style tweaks re-parent the existing SBSceneView/layout instead.",
+    "functions": []
+  },
+  {
+    "project": "EthanArbuckle/carplay-cast",
+    "commit": "696bc72bfd0df9bea80a333e7c3307cd410f6156",
+    "license": "Apache-2.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "BAIL_IF_UNSUPPORTED_IOS (common.h) returns from %ctor below 14.0; control Depends firmware (>= 14.0); no upper bound in code. README: iOS 14+.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "FrontBoardServices",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "full",
+    "reuse_value": 5,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse_notes": "Apache-2.0: copy/adapt with NOTICE + license; author asks (non-binding) to open-source derived projects. Uses objcInvoke helpers (runtime calls, no headers).",
+    "prefs": "CRPreferences reads com.carplayenable prefs; changes broadcast via NSDistributedNotificationCenter (PREFERENCES_CHANGED_NOTIFICATION).",
+    "disable_method": "Uninstall com.cortex.carplayenable (postrm kills SpringBoard/CarPlay); SpringBoard safe mode. Hosted window closes via its dock Home button or when the app process dies (FBSceneMonitor).",
+    "id": "IOS-FLOAT-CARPLAYCAST-SCALE-001",
+    "name_ko": "호스팅된 앱 화면 크기 조정/스케일 (창 크기, 가로·세로)",
+    "name_en": "Scale a hosted app scene to arbitrary window size and orientation",
+    "category": "floating_windows",
+    "subcategories": [
+      "display"
+    ],
+    "keywords": [
+      "resize app window",
+      "앱 창 크기 조절",
+      "scale scene",
+      "_sceneContentContainerView",
+      "CGAffineTransformMakeScale",
+      "boundsForOrientation",
+      "fullscreen toggle",
+      "창 회전"
+    ],
+    "summary": "resizeAppViewForOrientation:fullscreen:forceUpdate: takes the hosted SBSceneView (_deviceAppViewController -> _sceneView) and applies CGAffineTransformMakeScale to its _sceneContentContainerView so the app keeps rendering at main-screen size (UIScreen boundsForOrientation:, a %new on UIScreen) while visually fitting the target rect; portrait apps are drawn at half width and centered. The dock width is removed in fullscreen. SBSceneView -_updateReferenceSize:andOrientation: is hooked to coerce face-up/down (>4) orientations to landscape to avoid an exception.",
+    "call_flow": "dock button (fullscreen/rotate) -> resizeAppViewForOrientation:fullscreen:forceUpdate: -> getIvar(_sceneView)._sceneContentContainerView setTransform(scale) -> appViewController.view setFrame",
+    "files": [
+      {
+        "path": "src/CRCarplayWindow.mm",
+        "lines": "501-586",
+        "role": "scaling + rotate"
+      },
+      {
+        "path": "src/hooks/SpringBoard.xm",
+        "lines": "160-178,388-410",
+        "role": "orientation guard + UIScreen boundsForOrientation"
+      }
+    ],
+    "classes": [
+      "SBSceneView",
+      "SBAppViewController",
+      "UIScreen"
+    ],
+    "methods": [
+      "-_updateReferenceSize:andOrientation:",
+      "-boundsForOrientation:",
+      "-resizeAppViewForOrientation:fullscreen:forceUpdate:"
+    ],
+    "test_method": "Tap the fullscreen and rotate buttons in the hosted window; content scales without re-layout and touches still map correctly.",
+    "known_issues": "Scaling (not real resize) means the app renders at phone resolution; text can look small on large target rects.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "EthanArbuckle/carplay-cast",
+    "commit": "696bc72bfd0df9bea80a333e7c3307cd410f6156",
+    "license": "Apache-2.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "BAIL_IF_UNSUPPORTED_IOS (common.h) returns from %ctor below 14.0; control Depends firmware (>= 14.0); no upper bound in code. README: iOS 14+.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "FrontBoardServices",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "full",
+    "reuse_value": 5,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse_notes": "Apache-2.0: copy/adapt with NOTICE + license; author asks (non-binding) to open-source derived projects. Uses objcInvoke helpers (runtime calls, no headers).",
+    "prefs": "CRPreferences reads com.carplayenable prefs; changes broadcast via NSDistributedNotificationCenter (PREFERENCES_CHANGED_NOTIFICATION).",
+    "disable_method": "Uninstall com.cortex.carplayenable (postrm kills SpringBoard/CarPlay); SpringBoard safe mode. Hosted window closes via its dock Home button or when the app process dies (FBSceneMonitor).",
+    "id": "IOS-MULTI-CARPLAYCAST-KEEPALIVE-001",
+    "name_ko": "백그라운드/잠금 시에도 앱을 포그라운드로 유지",
+    "name_en": "Keep an app scene foreground while another app is frontmost or the device locks",
+    "category": "multitasking",
+    "subcategories": [
+      "floating_windows",
+      "lockscreen"
+    ],
+    "keywords": [
+      "keep app alive",
+      "앱 백그라운드 방지",
+      "잠금 시 앱 유지",
+      "FBScene updateSettings",
+      "SBSuspendedUnderLockManager",
+      "_shouldBeBackgroundUnderLockForScene:withSettings:",
+      "isForeground",
+      "scene settings",
+      "백그라운드 일시정지 방지"
+    ],
+    "summary": "SpringBoard keeps an associated array of bundle ids with a 'lock assertion'. -[FBScene updateSettings:withTransitionContext:completion:] is hooked: if the scene's client process bundle id is in that list and the new settings are not foreground, the update is dropped, so the app is never backgrounded when the user opens another app. -[SBSuspendedUnderLockManager _shouldBeBackgroundUnderLockForScene:withSettings:] returns NO for those apps so they stay active under the lock screen.",
+    "call_flow": "other app launch / lock -> FBScene updateSettings:(isForeground=NO) -> hook: bundle in lockAssertions -> return (skip) ; lock -> SBSuspendedUnderLockManager _shouldBeBackgroundUnderLockForScene: -> NO",
+    "files": [
+      {
+        "path": "src/hooks/SpringBoard.xm",
+        "lines": "11-40,180-205",
+        "role": "background prevention"
+      },
+      {
+        "path": "src/CRCarplayWindow.mm",
+        "lines": "260-266",
+        "role": "register lock assertion"
+      }
+    ],
+    "classes": [
+      "FBScene",
+      "SBSuspendedUnderLockManager"
+    ],
+    "methods": [
+      "-updateSettings:withTransitionContext:completion:",
+      "-_shouldBeBackgroundUnderLockForScene:withSettings:"
+    ],
+    "test_method": "Host an app (video playing), press Home and open another app: video keeps playing; lock the device: still playing.",
+    "known_issues": "Dropping all non-foreground FBScene updates is blunt (also blocks legit deactivation); must remove the bundle id when the window closes or the app is stuck foreground. Battery cost.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "EthanArbuckle/carplay-cast",
+    "commit": "696bc72bfd0df9bea80a333e7c3307cd410f6156",
+    "license": "Apache-2.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "BAIL_IF_UNSUPPORTED_IOS (common.h) returns from %ctor below 14.0; control Depends firmware (>= 14.0); no upper bound in code. README: iOS 14+.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "BackBoardServices"
+    ],
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse_notes": "Apache-2.0: copy/adapt with NOTICE + license; author asks (non-binding) to open-source derived projects. Uses objcInvoke helpers (runtime calls, no headers).",
+    "prefs": "CRPreferences reads com.carplayenable prefs; changes broadcast via NSDistributedNotificationCenter (PREFERENCES_CHANGED_NOTIFICATION).",
+    "disable_method": "Uninstall com.cortex.carplayenable (postrm kills SpringBoard/CarPlay); SpringBoard safe mode. Hosted window closes via its dock Home button or when the app process dies (FBSceneMonitor).",
+    "id": "IOS-DISPLAY-CARPLAYCAST-BLANK-001",
+    "name_ko": "화면 꺼짐 상태에서도 애니메이션/동영상 렌더링 유지 (BKSDisplayServicesSetScreenBlanked)",
+    "name_en": "Keep rendering while the screen is off by re-unblanking via BKSDisplayServicesSetScreenBlanked",
+    "category": "display",
+    "subcategories": [
+      "lockscreen",
+      "multitasking"
+    ],
+    "keywords": [
+      "screen blanked",
+      "화면 꺼짐 렌더링",
+      "BKSDisplayServicesSetScreenBlanked",
+      "BackBoardServices",
+      "MSHookFunction",
+      "dlsym",
+      "잠금 후 영상 재생",
+      "display off rendering"
+    ],
+    "summary": "The C function BKSDisplayServicesSetScreenBlanked (BackBoardServices) is located with dlsym(RTLD_DEFAULT) and hooked with MSHookFunction in SpringBoard. When the screen is being blanked while an app is hosted, it calls the original with 1, then after 1 s calls the original with 0 — which unblanks the rendering pipeline without lighting the physical screen, so CoreAnimation keeps compositing for the external display. The window init also calls orig(0) once.",
+    "call_flow": "lock -> BKSDisplayServicesSetScreenBlanked(1) -> hook -> orig(1) -> dispatch_after 1s -> orig(0) -> animations continue",
+    "files": [
+      {
+        "path": "src/hooks/SpringBoard.xm",
+        "lines": "11,410-458",
+        "role": "function hook + ctor install"
+      },
+      {
+        "path": "src/CRCarplayWindow.mm",
+        "lines": "88-91",
+        "role": "initial unblank"
+      }
+    ],
+    "classes": [
+      "SpringBoard",
+      "CRCarplayWindow"
+    ],
+    "methods": [
+      "-launchAppOnCarplay:"
+    ],
+    "functions": [
+      "BKSDisplayServicesSetScreenBlanked",
+      "MSHookFunction",
+      "dlsym"
+    ],
+    "test_method": "Host an app, lock the phone: main screen stays dark but the external display keeps animating.",
+    "known_issues": "Timing-based (1 s); semantics undocumented and may change across iOS releases.",
+    "alternatives": []
+  },
+  {
+    "project": "EthanArbuckle/carplay-cast",
+    "commit": "696bc72bfd0df9bea80a333e7c3307cd410f6156",
+    "license": "Apache-2.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "BAIL_IF_UNSUPPORTED_IOS (common.h) returns from %ctor below 14.0; control Depends firmware (>= 14.0); no upper bound in code. README: iOS 14+.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "FrontBoardServices",
+      "UIKit"
+    ],
+    "target_processes": [
+      "third-party apps (UIKit filter)",
+      "com.apple.springboard"
+    ],
+    "reuse": "full",
+    "reuse_value": 4,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse_notes": "Apache-2.0: copy/adapt with NOTICE + license; author asks (non-binding) to open-source derived projects. Uses objcInvoke helpers (runtime calls, no headers).",
+    "prefs": "CRPreferences reads com.carplayenable prefs; changes broadcast via NSDistributedNotificationCenter (PREFERENCES_CHANGED_NOTIFICATION).",
+    "disable_method": "Uninstall com.cortex.carplayenable (postrm kills SpringBoard/CarPlay); SpringBoard safe mode. Hosted window closes via its dock Home button or when the app process dies (FBSceneMonitor).",
+    "id": "IOS-DISPLAY-CARPLAYCAST-ORIENT-001",
+    "name_ko": "다른 앱의 화면 방향 강제 지정 (분산 알림 + _setRotatableViewOrientation)",
+    "name_en": "Force another app's interface orientation via distributed notification",
+    "category": "display",
+    "subcategories": [
+      "floating_windows"
+    ],
+    "keywords": [
+      "force orientation",
+      "화면 방향 강제",
+      "가로 모드 강제",
+      "landscape",
+      "_setRotatableViewOrientation:duration:force:",
+      "NSDistributedNotificationCenter",
+      "UIWindow",
+      "orientation override"
+    ],
+    "summary": "A UIKit-filtered part of the dylib is %init'ed only in third-party apps (bundle path contains .app and id not com.apple.). -[UIApplication init] registers for the distributed notification com.carplayenable.orientation with object=own bundle id; the handler stores orientationOverride and calls keyWindow -_setRotatableViewOrientation:duration:force:. The UIWindow hook replaces any later rotation request with the override. SpringBoard posts the notification after the hosted app finishes launching.",
+    "call_flow": "SpringBoard postNotificationName:com.carplayenable.orientation object:bundleID -> app UIApplication handleRotationRequest: -> keyWindow _setRotatableViewOrientation:(override) duration:0 force:1 -> UIWindow hook keeps override",
+    "files": [
+      {
+        "path": "src/hooks/UIApplication.xm",
+        "lines": "1-76",
+        "role": "in-app rotation receiver"
+      },
+      {
+        "path": "src/CRCarplayWindow.mm",
+        "lines": "333-336",
+        "role": "sender"
+      }
+    ],
+    "classes": [
+      "UIApplication",
+      "UIWindow",
+      "NSDistributedNotificationCenter"
+    ],
+    "methods": [
+      "-init",
+      "-_setRotatableViewOrientation:duration:force:",
+      "-addObserver:selector:name:object:"
+    ],
+    "test_method": "Host a portrait-only app and press rotate: app re-lays out in landscape.",
+    "known_issues": "NSDistributedNotificationCenter is private on iOS; scene-based apps may also need UIWindowScene geometry requests on iOS 16+.",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "EthanArbuckle/carplay-cast",
+    "commit": "696bc72bfd0df9bea80a333e7c3307cd410f6156",
+    "license": "Apache-2.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "BAIL_IF_UNSUPPORTED_IOS (common.h) returns from %ctor below 14.0; control Depends firmware (>= 14.0); no upper bound in code. README: iOS 14+.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "FrontBoardServices",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.CarPlayApp",
+      "com.apple.springboard"
+    ],
+    "reuse": "full",
+    "reuse_value": 3,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse_notes": "Apache-2.0: copy/adapt with NOTICE + license; author asks (non-binding) to open-source derived projects. Uses objcInvoke helpers (runtime calls, no headers).",
+    "prefs": "CRPreferences reads com.carplayenable prefs; changes broadcast via NSDistributedNotificationCenter (PREFERENCES_CHANGED_NOTIFICATION).",
+    "disable_method": "Uninstall com.cortex.carplayenable (postrm kills SpringBoard/CarPlay); SpringBoard safe mode. Hosted window closes via its dock Home button or when the app process dies (FBSceneMonitor).",
+    "id": "IOS-SB-CARPLAYCAST-DASHAPPS-001",
+    "name_ko": "모든 앱을 CarPlay 대시보드에 표시 (가짜 CarPlay 선언)",
+    "name_en": "Show all apps on the CarPlay dashboard by injecting fake CarPlay declarations",
+    "category": "springboard",
+    "subcategories": [
+      "homescreen",
+      "connectivity"
+    ],
+    "keywords": [
+      "carplay",
+      "카플레이",
+      "모든 앱 카플레이",
+      "CRCarPlayAppDeclaration",
+      "FBSApplicationLibrary",
+      "_newApplicationLibrary",
+      "CARApplication",
+      "_carPlayDeclaration",
+      "CARApplicationLaunchInfo"
+    ],
+    "summary": "In the CarPlay process (com.apple.CarPlayApp), +[CARApplication _newApplicationLibrary] is replaced: it builds an FBSApplicationLibrary with an unfiltered FBSApplicationLibraryConfiguration (only skips 'hidden' tags), then for each app lacking _carPlayDeclaration sets a fresh CRCarPlayAppDeclaration (supportsTemplates=0 to avoid template-host crash loops, supportsMaps=1) plus a 'CarPlayEnable' tag. +[CARApplicationLaunchInfo launchInfoForApplication:withActivationSettings:] detects the tag and, instead of launching on CarPlay, posts NSDistributedNotification com.carplayenable to SpringBoard which hosts the app. Grid columns/icon sizes are tuned via SBIconListGridLayoutConfiguration in CarPlay.",
+    "call_flow": "CarPlay dashboard -> +[CARApplication _newApplicationLibrary] (hook) -> addCarplayDeclarationsToAppLibrary -> icon tap -> CARApplicationLaunchInfo launchInfoForApplication: -> distributed notif -> SpringBoard handleCarPlayLaunchNotification: -> CRCarPlayWindow",
+    "files": [
+      {
+        "path": "src/hooks/CarPlay.xm",
+        "lines": "15-170",
+        "role": "library + launch redirect"
+      },
+      {
+        "path": "src/hooks/SpringBoard.xm",
+        "lines": "43-133",
+        "role": "SpringBoard receiver"
+      }
+    ],
+    "classes": [
+      "CARApplication",
+      "FBSApplicationLibrary",
+      "FBSApplicationLibraryConfiguration",
+      "CRCarPlayAppDeclaration",
+      "CARApplicationLaunchInfo",
+      "SBIconListGridLayoutConfiguration"
+    ],
+    "methods": [
+      "+_newApplicationLibrary",
+      "+launchInfoForApplication:withActivationSettings:",
+      "-setInstalledApplicationFilter:",
+      "-numberOfPortraitColumns",
+      "-iconImageInfoForGridSizeClass:"
+    ],
+    "test_method": "Connect CarPlay: user apps (e.g. YouTube) appear on the dashboard; tapping launches the hosted window.",
+    "known_issues": "Stock apps excluded by id heuristic; CarPlay UI changed in iOS 17/18 (untested).",
+    "functions": [],
+    "alternatives": []
+  },
+  {
+    "project": "EthanArbuckle/carplay-cast",
+    "commit": "696bc72bfd0df9bea80a333e7c3307cd410f6156",
+    "license": "Apache-2.0",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "ios_versions": {
+      "min": "14.0",
+      "max": null,
+      "notes": "BAIL_IF_UNSUPPORTED_IOS (common.h) returns from %ctor below 14.0; control Depends firmware (>= 14.0); no upper bound in code. README: iOS 14+.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "api_visibility": "private",
+    "frameworks": [
+      "SpringBoard",
+      "FrontBoard",
+      "FrontBoardServices",
+      "UIKit"
+    ],
+    "target_processes": [
+      "com.apple.springboard",
+      "com.apple.Preferences"
+    ],
+    "reuse": "full",
+    "reuse_value": 3,
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse_notes": "Apache-2.0: copy/adapt with NOTICE + license; author asks (non-binding) to open-source derived projects. Uses objcInvoke helpers (runtime calls, no headers).",
+    "prefs": "CRPreferences reads com.carplayenable prefs; changes broadcast via NSDistributedNotificationCenter (PREFERENCES_CHANGED_NOTIFICATION).",
+    "disable_method": "Uninstall com.cortex.carplayenable (postrm kills SpringBoard/CarPlay); SpringBoard safe mode. Hosted window closes via its dock Home button or when the app process dies (FBSceneMonitor).",
+    "id": "IOS-PREFS-CARPLAYCAST-APPLIST-001",
+    "name_ko": "설정 번들이 SpringBoard에 설치 앱 목록+아이콘 요청 (분산 알림 IPC)",
+    "name_en": "Prefs bundle requests installed-app list with icons from SpringBoard over distributed notifications",
+    "category": "tweak_prefs",
+    "subcategories": [
+      "springboard"
+    ],
+    "keywords": [
+      "app list",
+      "앱 목록 가져오기",
+      "앱 아이콘",
+      "NSDistributedNotificationCenter",
+      "SBApplicationController allInstalledApplications",
+      "_applicationIconImageForBundleIdentifier:format:scale:",
+      "IPC",
+      "프로세스 간 통신"
+    ],
+    "summary": "Instead of AltList/AppList, the preference bundle posts a distributed notification (object=kPrefsAppDataRequesting); SpringBoard, observing on a background NSOperationQueue since -applicationDidFinishLaunching:, enumerates SBApplicationController -allInstalledApplications (skipping stock and native-CarPlay apps), renders icons with +[UIImage _applicationIconImageForBundleIdentifier:format:scale:] to PNG data and replies with userInfo {appList:[{name,bundleID,iconImage}]} (object=kPrefsAppDataReceiving).",
+    "call_flow": "CPAppListController -> post PREFERENCES_APP_DATA_NOTIFICATION(requesting) -> SpringBoard block -> enumerate apps + PNG icons -> post (receiving, userInfo) -> prefs table reload",
+    "files": [
+      {
+        "path": "src/hooks/SpringBoard.xm",
+        "lines": "82-133",
+        "role": "SpringBoard responder"
+      },
+      {
+        "path": "carplayenableprefs/CRERootListController.m",
+        "lines": "12-35",
+        "role": "prefs requester/receiver"
+      }
+    ],
+    "classes": [
+      "NSDistributedNotificationCenter",
+      "SBApplicationController",
+      "UIImage"
+    ],
+    "methods": [
+      "-allInstalledApplications",
+      "+_applicationIconImageForBundleIdentifier:format:scale:",
+      "-addObserverForName:object:queue:usingBlock:",
+      "-postNotification:"
+    ],
+    "test_method": "Open the tweak's app blacklist page: list with icons appears after SpringBoard replies.",
+    "known_issues": "Sends PNG data for every app through a distributed notification (large payload); Settings shows nothing if SpringBoard hook isn't loaded.",
+    "alternatives": [],
+    "functions": []
+  }
+]

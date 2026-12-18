@@ -1,0 +1,117 @@
+{
+  "id": "burc334/CopyLogFix18",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/burc334/CopyLogFix18",
+      "owner": "burc334",
+      "description": "Fix the CopyLog 1.7.x pasted crash on iOS 18.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-11-08T10:34:04Z",
+      "created_at": "2026-11-07T16:11:36Z",
+      "default_branch": "main",
+      "size_kb": 72,
+      "topics": [
+        "copylog",
+        "ios",
+        "ios18",
+        "jailbreak",
+        "roothide",
+        "rootless",
+        "sileo",
+        "theos",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "9ea4057582a528d08d848cced6722d2f95cfd062",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 99
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.burc334.copylogfix18"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:16.0"
+      ],
+      "min_ios_from_target": [
+        "16.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "firmware",
+        "me.tomt000.copylog",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "pasted"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "dispatch",
+      "objc",
+      "os"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "homescreen",
+      "notifications",
+      "system_utility",
+      "debugging",
+      "phone_messages",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "notifications": 1,
+      "system_utility": 1,
+      "debugging": 1,
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

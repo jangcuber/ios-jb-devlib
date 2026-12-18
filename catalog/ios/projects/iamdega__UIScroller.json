@@ -1,0 +1,114 @@
+{
+  "id": "iamdega/UIScroller",
+  "platform": "ios",
+  "curated": {
+    "name": "UIScroller",
+    "tier": "reference-only",
+    "reuse_value": 2,
+    "summary": "Auto-scrolling for any scroll view in apps.",
+    "summary_ko": "앱 스크롤 뷰 자동 스크롤.",
+    "categories": [
+      "gestures",
+      "system_utility"
+    ],
+    "notes": "Out of g4 scope. MIT, 272-line Tweak.xm.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/iamdega/UIScroller",
+      "owner": "iamdega",
+      "description": "Rest your fingers, automate scrolling any pages on iOS!",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 44,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-12-12T15:30:52Z",
+      "created_at": "2023-08-06T06:50:38Z",
+      "default_branch": "main",
+      "size_kb": 6,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "4a941f7ad7299e4d4a78637ba5199707bc2d374e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 273
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.iamdega.uiscroller"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [
+        "roothide"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tweak"
+      ],
+      "dependencies": [
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": true,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "UIScrollView",
+      "UIWindow"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 10,
+    "categories_auto": [
+      "audio_media",
+      "app_tweaks_social",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "audio_media": 1,
+      "app_tweaks_social": 1,
+      "phone_messages": 1
+    },
+    "reuse_value_auto": 4,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

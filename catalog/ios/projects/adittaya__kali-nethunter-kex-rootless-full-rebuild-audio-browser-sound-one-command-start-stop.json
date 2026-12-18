@@ -1,0 +1,108 @@
+{
+  "id": "adittaya/kali-nethunter-kex-rootless-full-rebuild-audio-browser-sound-one-command-start-stop",
+  "platform": "ios",
+  "curated": {
+    "name": "kali-nethunter-kex-rootless-full-rebuild-audio-browser-sound-one-command-start-stop",
+    "tier": "excluded",
+    "reuse_value": 0,
+    "summary": "README-only guide for Kali NetHunter KeX on Android.",
+    "summary_ko": "Android용 Kali NetHunter KeX 설치 안내 (README만).",
+    "categories": [
+      "dev_runtime"
+    ],
+    "notes": "Policy: excluded — not iOS (Android pentest environment guide), no code.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18",
+    "hard_excluded": true
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/adittaya/kali-nethunter-kex-rootless-full-rebuild-audio-browser-sound-one-command-start-stop",
+      "owner": "adittaya",
+      "description": "Complete Kali NetHunter KeX Rootless Setup for Android with Working Audio & Browser Sound | Mobile Penetration Testing Environment | Termux",
+      "language": null,
+      "license": "MIT",
+      "stars": 55,
+      "forks": 9,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-02-04T21:30:19Z",
+      "created_at": "2026-02-04T20:44:58Z",
+      "default_branch": "main",
+      "size_kb": 12,
+      "topics": [
+        "android",
+        "audio-fix",
+        "browser-sound",
+        "chroimum",
+        "cybersecurity",
+        "ethical-hacking",
+        "kali-linux",
+        "kex",
+        "linux-on-android",
+        "mobile-pentesting",
+        "mobile-security",
+        "nethunter",
+        "penetration-testing",
+        "pentesting",
+        "pulseaudio",
+        "rootless",
+        "security",
+        "security-tools",
+        "termux",
+        "xfce"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "589e2e535bdb5989c9ad55d92833098697d35874",
+    "remote_status": "ok",
+    "languages_loc": {},
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "audio_media",
+      "battery_charging",
+      "safari",
+      "files_packages"
+    ],
+    "category_scores": {
+      "battery_charging": 1,
+      "audio_media": 2,
+      "safari": 1,
+      "files_packages": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

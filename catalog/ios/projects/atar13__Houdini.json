@@ -1,0 +1,167 @@
+{
+  "id": "atar13/Houdini",
+  "platform": "ios",
+  "curated": {
+    "name": "Houdini",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "code_quality": "low",
+    "summary": "Hides lock screen clock/date, notifications, quick actions, unlock text and Face ID glyph until tap/long-press; optional auto-hide timer.",
+    "summary_ko": "잠금화면 시계·알림·퀵액션·잠금해제 문구·Face ID 아이콘을 숨기고 탭/길게 눌러 표시. 자동 재숨김 타이머.",
+    "categories": [
+      "lockscreen",
+      "gestures"
+    ],
+    "ios_min": "13.0",
+    "ios_max": null,
+    "rootful": true,
+    "rootless": null,
+    "roothide": null,
+    "package_ids": [
+      "com.atar13.houdini"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader",
+      "ws.hbang.common"
+    ],
+    "toolchain": [
+      "theos"
+    ],
+    "buildable": "unknown",
+    "notes": "Messy code (globals, commented code) but clear list of CoverSheet controllers to capture.",
+    "features": [
+      "IOS-LOCKSCREEN-HOUDINI-HIDE-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "e7c3683bd02962d6b8e556bc18b1519531bf3c76"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/atar13/Houdini",
+      "owner": "atar13",
+      "description": "iOS jailbreak tweak that hides the lock screen clock/date and other lock screen elements until the user manually taps/holds down on the lock screen.",
+      "language": "Logos",
+      "license": "MIT",
+      "stars": 15,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-07-09T18:22:35Z",
+      "created_at": "2020-05-23T09:55:34Z",
+      "default_branch": "master",
+      "size_kb": 999,
+      "topics": [
+        "cephei",
+        "ios-jailbreak-tweak",
+        "jailbreak",
+        "jailbreak-tweak",
+        "logos",
+        "objective-c"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "e7c3683bd02962d6b8e556bc18b1519531bf3c76",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 533,
+      "Header": 88,
+      "Objective-C": 120
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.atar13.houdini"
+      ],
+      "theos_targets": [
+        "iphone:clang:13.0:latest",
+        "iphone:clang:14.3:latest"
+      ],
+      "min_ios_from_target": [
+        "latest"
+      ],
+      "sdk_from_target": [
+        "13.0",
+        "14.3"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "mobilesubstrate",
+        "preferenceloader",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Cephei",
+      "Preferences",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CSCoverSheetViewController",
+      "CSQuickActionsViewController",
+      "CSTeachableMomentsContainerViewController",
+      "NCNotificationListView",
+      "NCNotificationStructuredListViewController",
+      "SBFLockScreenDateView",
+      "SBFLockScreenDateViewController",
+      "SBUIProudLockContainerViewController"
+    ],
+    "hooked_class_count": 8,
+    "hook_method_count": 17,
+    "categories_auto": [
+      "lockscreen",
+      "notifications",
+      "theming",
+      "files_packages",
+      "controlcenter",
+      "gestures"
+    ],
+    "category_scores": {
+      "lockscreen": 13,
+      "controlcenter": 1,
+      "notifications": 5,
+      "gestures": 1,
+      "actions_automation": 1,
+      "display": 1,
+      "theming": 2,
+      "files_packages": 2
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

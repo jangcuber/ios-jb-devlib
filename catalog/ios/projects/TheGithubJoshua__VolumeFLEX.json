@@ -1,0 +1,146 @@
+{
+  "id": "TheGithubJoshua/VolumeFLEX",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "summary": "Load FLEX by pressing both volume buttons.",
+    "summary_ko": "볼륨 버튼 동시 누르기로 FLEX 실행",
+    "tier": "candidate",
+    "reuse_value": 3,
+    "categories": [
+      "debugging",
+      "hardware_buttons"
+    ],
+    "license_verified": "MIT (LICENSE)",
+    "verification": "triage: GitHub metadata + README/LICENSE inspection only (no source_analysis)",
+    "keywords": [
+      "FLEX",
+      "volume buttons"
+    ],
+    "risk": "",
+    "notes": "",
+    "features": []
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/TheGithubJoshua/VolumeFLEX",
+      "owner": "TheGithubJoshua",
+      "description": "Load FLEX by pressing down both volume buttons.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 15,
+      "forks": 7,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-04-30T18:25:12Z",
+      "created_at": "2024-01-20T15:04:10Z",
+      "default_branch": "main",
+      "size_kb": 568,
+      "topics": [
+        "cydia",
+        "cydia-tweak",
+        "dev-tools",
+        "flex",
+        "flex-loader",
+        "flex-tweak",
+        "flexloader",
+        "flextweak",
+        "flipboard-explorer",
+        "flipboard-flex",
+        "jailbreak",
+        "jailbreak-tweak",
+        "jb-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "ef337d6657ce9f16cb08eeabef9ccaa4609597e5",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 638,
+      "Logos": 165,
+      "Objective-C": 23
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.joshua.volumeflex"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:12.0",
+        "iphone:clang:latest:7.0"
+      ],
+      "min_ios_from_target": [
+        "12.0",
+        "7.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [
+        "rootless"
+      ],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "libflex",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AudioToolbox",
+      "Preferences",
+      "UIKit",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [
+      "SpringBoard"
+    ],
+    "hooked_class_count": 1,
+    "hook_method_count": 1,
+    "categories_auto": [
+      "springboard",
+      "hardware_buttons",
+      "audio_media",
+      "debugging"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "hardware_buttons": 1,
+      "audio_media": 1,
+      "debugging": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

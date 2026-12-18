@@ -1,0 +1,103 @@
+{
+  "id": "pr0crustes/SmoothTable",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/pr0crustes/SmoothTable",
+      "owner": "pr0crustes",
+      "description": "A mobilesubstrate tweak to make TableViews great and smooth!",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 6,
+      "forks": 3,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2019-10-05T13:12:35Z",
+      "created_at": "2018-07-22T15:08:21Z",
+      "default_branch": "master",
+      "size_kb": 148,
+      "topics": [
+        "cydia-tweak",
+        "logos",
+        "theos-tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "265d110c619be3e5212a0e73189973a047db4df3",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 18,
+      "Objective-C": 17,
+      "Logos": 106
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "me.pr0crustes.smoothtable"
+      ],
+      "theos_targets": [
+        "iphone:11.2:10.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "10.0"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "applist",
+        "com.rpetrich.rocketbootstrap",
+        "firmware",
+        "mobilesubstrate"
+      ],
+      "target_bundles": [
+        "com.apple.UIKit"
+      ],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Preferences"
+    ],
+    "hooked_classes": [
+      "UITableView",
+      "UITableViewCell"
+    ],
+    "hooked_class_count": 2,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "dev_runtime": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "id": "hbang/libcephei",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g6-infra",
+    "analyzed_at": "2026-12-18",
+    "name": "Cephei (libcephei)",
+    "summary": "HASHBANG's tweak support framework: HBPreferences (typed, live-reloading prefs incl. sandboxed apps via a cfprefsd hook), CepheiPrefs list controllers/cells/appearance, respring controller, hbprefs CLI.",
+    "summary_ko": "트윅 개발 지원 라이브러리. HBPreferences(타입별 등록·실시간 반영·샌드박스 앱 지원 cfprefsd 훅), CepheiPrefs 설정 UI 컨트롤러/셀/테마, 리스프링 컨트롤러, hbprefs CLI 제공.",
+    "tier": "core",
+    "reuse_value": 5,
+    "maintenance": "slow (last push 2023-06)",
+    "code_quality": "high",
+    "buildable": "unknown",
+    "build_notes": "Theos aggregate (main/ui/prefs/cfprefsd/defaults), rootless TARGET iphone:latest:15.0, mixes ObjC+Swift; needs Swift toolchain.",
+    "verification": "source_analysis",
+    "ios_min": "15.0",
+    "ios_max": null,
+    "ios_support": [
+      {
+        "range": "15.0+",
+        "evidence": "source_analysis",
+        "source": "control Depends firmware (>= 15.0), Makefile TARGET"
+      }
+    ],
+    "rootful": false,
+    "rootless": true,
+    "roothide": null,
+    "devices": "iPhone, iPad",
+    "archs": [
+      "arm64",
+      "arm64e"
+    ],
+    "package_ids": [
+      "ws.hbang.common"
+    ],
+    "dependencies": [
+      "firmware (>= 15.0)"
+    ],
+    "toolchain": [
+      "theos",
+      "Swift 5"
+    ],
+    "categories": [
+      "tweak_prefs",
+      "settings_app",
+      "system_utility"
+    ],
+    "features": [
+      "IOS-TWEAKPREFS-CEPHEI-HBPREFS-001",
+      "IOS-TWEAKPREFS-CEPHEI-CONTAINER-002",
+      "IOS-TWEAKPREFS-CEPHEI-CFPREFSD-003",
+      "IOS-TWEAKPREFS-CEPHEI-HBLIST-004",
+      "IOS-SYSUTIL-CEPHEI-RESPRING-005",
+      "IOS-THEMING-CEPHEI-APPEARANCE-006",
+      "IOS-FILESPKG-CEPHEI-PKGCELL-007",
+      "IOS-TWEAKPREFS-CEPHEI-SUPPORT-008",
+      "IOS-TWEAKPREFS-CEPHEI-SLIDER-009",
+      "IOS-DEBUG-CEPHEI-HBPREFSCLI-010"
+    ],
+    "keywords": [
+      "Cephei",
+      "HBPreferences",
+      "CepheiPrefs",
+      "HBListController",
+      "HBRespringController",
+      "트윅 설정 라이브러리"
+    ],
+    "license_verified": "Apache-2.0 (LICENSE.md full text; GitHub metadata says NOASSERTION because the file is prefixed with an Apache-2.0 Mastodon icon attribution note)",
+    "risk": "cfprefsd hook relaxes preference-domain sandbox checks for non-Apple domains.",
+    "related": [
+      "opa334/AltList",
+      "MTACS/TweakGuide"
+    ],
+    "alternatives": [
+      "opa334/AltList"
+    ],
+    "notes": "Tweaks integrate with `<TWEAK>_EXTRA_FRAMEWORKS = Cephei CepheiPrefs` and control `Depends: ws.hbang.common (>= 2.0)`."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/hbang/libcephei",
+      "owner": "hbang",
+      "description": "Useful functions for tweak developers",
+      "language": "Objective-C",
+      "license": "NOASSERTION",
+      "stars": 226,
+      "forks": 41,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-06-04T09:33:28Z",
+      "created_at": "2014-01-28T19:10:28Z",
+      "default_branch": "main",
+      "size_kb": 7449,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "NOASSERTION",
+    "license_class": "unknown",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "7ad69a903cffa0b8240f8eb1a9afb27c15d8fe57",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 1598,
+      "Logos": 463,
+      "Swift": 1844,
+      "Objective-C": 1541
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "ws.hbang.common"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [
+        "$(filter-out",
+        "arm64e,$(ARCHS))"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "framework",
+        "tool",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CydiaSubstrate",
+        "MobileGestalt",
+        "bsm",
+        "firmware"
+      ],
+      "target_bundles": [],
+      "target_executables": [
+        "cfprefsd"
+      ],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CepheiUI",
+      "CoreGraphics",
+      "FrontBoardServices",
+      "MobileGestalt",
+      "MobileIcons",
+      "Preferences",
+      "SpringBoardServices",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "NSBundle",
+      "PSListController",
+      "UINavigationBar",
+      "UINavigationController",
+      "UINavigationItem",
+      "UISlider"
+    ],
+    "hooked_class_count": 6,
+    "hook_method_count": 14,
+    "categories_auto": [
+      "tweak_prefs",
+      "settings_app",
+      "homescreen",
+      "ipados",
+      "dev_runtime"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "settings_app": 3,
+      "tweak_prefs": 4,
+      "ipados": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 3,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

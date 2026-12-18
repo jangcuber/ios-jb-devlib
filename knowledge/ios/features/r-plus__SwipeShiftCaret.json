@@ -1,0 +1,97 @@
+[
+  {
+    "project": "r-plus/SwipeShiftCaret",
+    "commit": "0cd674e234304fc5b2b747d815bc6ec09c25c82b",
+    "license": "NONE",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "id": "IOS-KEYBOARD-SWIPESHIFTCARET-CARET-001",
+    "name_ko": "텍스트 뷰 스와이프로 커서 한 칸씩 이동 (일본어 IME 변환 대응)",
+    "name_en": "Swipe on the focused text view to shift the caret (IME marked-text aware)",
+    "category": "keyboard",
+    "subcategories": [
+      "gestures"
+    ],
+    "keywords": [
+      "swipe caret",
+      "커서 이동",
+      "스와이프 커서",
+      "becomeFirstResponder",
+      "UISwipeGestureRecognizer",
+      "WKContentView _moveLeft:withHistory:",
+      "setMarkedText:selectedRange:inputString:searchString:",
+      "UIKeyboardImpl",
+      "markedTextRange",
+      "IME"
+    ],
+    "summary": "-[UIView becomeFirstResponder] is hooked: if the new first responder supports text selection, it is stored and left/right SCSwipeGestureRecognizers (or one SCPanGestureRecognizer with velocity-based speed and optional vertical-scroll lock) are attached to it; -resignFirstResponder clears it. Caret moves use WKContentView -_moveLeft:withHistory:/-_moveRight:withHistory: for WebKit, otherwise UITextInput positionFromPosition:inDirection:offset:. If Japanese/Chinese IME marked text is active, it clamps the range inside the marked text and calls UIKeyboardImpl -setMarkedText:selectedRange:inputString:searchString: + -generateCandidates so the conversion segment moves. Swiping from mode keys (ABC/123/あいう) on UIKeyboardLayoutStar (keyHitTest:) switches to selection mode; UIMenuController is shown afterwards. Custom recognizer subclasses override canPrevent/canBePrevented to coexist with SwipeNav.",
+    "call_flow": "text field becomeFirstResponder -> install SCSwipe/SCPan recognizers -> swipe -> leftSwipeShiftCaret: -> ShiftCaretToLeft -> _moveLeft:withHistory: / positionFromPosition: -> UpdateCaretAndCandidateIfNecessary (marked text) -> revealSelection",
+    "files": [
+      {
+        "path": "SwipeShiftCaret.x",
+        "lines": "93-265",
+        "role": "recognizers + caret logic"
+      },
+      {
+        "path": "SwipeShiftCaret.x",
+        "lines": "268-364",
+        "role": "hooks (keyboard key detection, first responder)"
+      }
+    ],
+    "classes": [
+      "UIView",
+      "UIKeyboardLayoutStar",
+      "UIKeyboardImpl",
+      "WKContentView",
+      "UIFieldEditor",
+      "UIDragRecognizer",
+      "UIMenuController"
+    ],
+    "methods": [
+      "-becomeFirstResponder",
+      "-resignFirstResponder",
+      "-touchesBegan:withEvent:",
+      "-keyHitTest:",
+      "-_moveLeft:withHistory:",
+      "-_moveRight:withHistory:",
+      "-setMarkedText:selectedRange:inputString:searchString:",
+      "-generateCandidates",
+      "-canBeginDrag"
+    ],
+    "frameworks": [
+      "UIKit",
+      "WebKit"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "all UIKit apps"
+    ],
+    "prefs": "/var/mobile/Library/Preferences/jp.r-plus.SwipeShiftCaret.plist (ROOT_PATH_NS) - pan mode, velocity, vertical lock; Activator icon present.",
+    "ios_versions": {
+      "min": "5.0",
+      "max": null,
+      "notes": "layout/DEBIAN/control Depends firmware (>= 5.0); code gates iOS 7/9 groups; uses rootless.h ROOT_PATH so later rootless builds were intended. No upper bound evidence.",
+      "evidence": "source_analysis"
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate",
+      "preferenceloader"
+    ],
+    "reuse": "reference-only",
+    "reuse_notes": "No license file: reference-only. The marked-text (IME) caret handling is the unique, valuable part.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall (no master toggle in code besides pan/swipe mode).",
+    "test_method": "Focus a text field, swipe left/right on it -> caret moves one character; during Japanese conversion moves the conversion segment.",
+    "known_issues": "Swipe recognizers on the text view can conflict with scrolling and app gestures; UIWebDocumentView paths obsolete on modern iOS.",
+    "alternatives": [
+      "IOS-KEYBOARD-SWIPESEL-CARET-001"
+    ],
+    "functions": []
+  }
+]

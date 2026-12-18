@@ -1,0 +1,180 @@
+[
+  {
+    "id": "IOS-NOTIFICATIONS-QUIETDOWN-MUTE-001",
+    "name_ko": "앱별 알림 일정 시간 음소거 (배너·잠금화면·소리·화면켜짐 차단)",
+    "name_en": "Per-app timed notification mute (banner, lock screen, sound, wake)",
+    "category": "notifications",
+    "subcategories": [
+      "lockscreen",
+      "location_time"
+    ],
+    "keywords": [
+      "앱 알림 잠시 끄기",
+      "알림 일시 음소거",
+      "mute app notifications for 1 hour",
+      "CSNotificationDispatcher postNotificationRequest:",
+      "SBNotificationBannerDestination _postNotificationRequest",
+      "SBNCSoundController",
+      "SBNCScreenController turnOnScreenForNotificationRequest:",
+      "snooze"
+    ],
+    "summary": "shouldStopRequest(request) checks request.sectionIdentifier against config entries whose timeStamp is in the future or -1 (and prunes expired ones). Return-without-%orig at each presentation layer: CSNotificationDispatcher -postNotificationRequest: (iOS 13+; SBDashBoardNotificationDispatcher on 11-12) for lock screen/NC, SBNotificationBannerDestination -_postNotificationRequest:modal:completion: for banners, SBNCScreenController -turnOnScreenForNotificationRequest: for wake, SBNCSoundController -playSoundForNotificationRequest:presentingDestination: (only when -_isDeviceUILocked).",
+    "call_flow": "incoming request -> CSNotificationDispatcher/SBNotificationBannerDestination/SBNCSoundController/SBNCScreenController -> shouldStopRequest(sectionIdentifier, timestamp) -> return | %orig",
+    "project": "Skittyblock/QuietDown",
+    "commit": "a2962f2686162c3ff50cf8da9f0e9828f13459d0",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "54-108",
+        "role": "config entries and shouldStopRequest"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "269-325",
+        "role": "presentation-layer hooks"
+      }
+    ],
+    "classes": [
+      "CSNotificationDispatcher",
+      "SBDashBoardNotificationDispatcher",
+      "SBNotificationBannerDestination",
+      "SBNCScreenController",
+      "SBNCSoundController",
+      "NCNotificationRequest"
+    ],
+    "methods": [
+      "-postNotificationRequest:",
+      "-postNotificationRequest:forCoalescedNotification:",
+      "-_postNotificationRequest:modal:completion:",
+      "-turnOnScreenForNotificationRequest:",
+      "-playSoundForNotificationRequest:presentingDestination:",
+      "-_isDeviceUILocked"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "UserNotificationsUIKit",
+      "SpringBoardServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Prefs domain xyz.skitty.quietdown (refreshPrefs) + Darwin xyz.skitty.quietdown.prefschanged; mute entries stored in /var/mobile/Library/QuietDown/config.plist (ROOT_PATH_NS) as {id, timeStamp(-1=forever)}.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 11.0); code has iOS 11-12 and iOS 13+ selector variants (comments). Uses <rootless.h> ROOT_PATH_NS so rootless builds are possible, but control Architecture iphoneos-arm (rootful). Upper bound unverified.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copy only into GPL projects; otherwise re-implement the per-layer hook idea.",
+    "reuse_value": 4,
+    "disable_method": "Disable in Settings > QuietDown (hooks only %init'ed when enabled at launch → respring); delete config.plist entries; uninstall.",
+    "test_method": "Mute Messages for 15 minutes via icon menu; send an iMessage: no banner/sound/wake; after 15 min notifications resume.",
+    "known_issues": "Reads/writes config.plist synchronously in SpringBoard on every request; unsynchronised mutable dictionary.",
+    "alternatives": [
+      "IOS-NOTIFICATIONS-NOTIFILTER-INTERCEPT-001",
+      "IOS-NOTIFICATIONS-SELENIUM-SNOOZE-001"
+    ],
+    "comparison": "Hooks presentation destinations separately (fine control, iOS 11-14 era). NotiFilter (iOS 18) blocks earlier at BBServer and mutes via request options, which is more future-proof.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  },
+  {
+    "id": "IOS-HOMESCREEN-QUIETDOWN-SHORTCUT-002",
+    "name_ko": "앱 아이콘 길게 누르기 메뉴/위로 스와이프로 알림 음소거 메뉴 열기",
+    "name_en": "Add a 'Mute Options' icon shortcut item and swipe-up gesture on app icons",
+    "category": "homescreen",
+    "subcategories": [
+      "gestures",
+      "notifications"
+    ],
+    "keywords": [
+      "아이콘 길게 누르기 메뉴 추가",
+      "앱 단축 메뉴",
+      "3D touch shortcut",
+      "applicationShortcutItems",
+      "SBSApplicationShortcutItem",
+      "activateShortcut:withBundleIdentifier:forIconView:",
+      "SBIconView swipe up",
+      "context menu"
+    ],
+    "summary": "iOS 13+: -[SBIconView applicationShortcutItems] appends an SBSApplicationShortcutItem with a custom type; +[SBIconView activateShortcut:withBundleIdentifier:forIconView:] intercepts that type and posts an in-process NSNotification. iOS 11-12 used SBUIAppIconForceTouchControllerDataProvider / SBUIAppIconForceTouchController. -[SBIconView setLocation:] adds a UISwipeGestureRecognizer (up). SpringBoard -applicationDidFinishLaunching: registers %new -showMuteMenu: which presents a UIAlertController action sheet on keyWindow.rootViewController.",
+    "call_flow": "long-press icon -> SBIconView -applicationShortcutItems (+Mute Options) -> +activateShortcut:… -> NSNotification xyz.skitty.quietdown.menu -> SpringBoard -showMuteMenu: -> UIAlertController",
+    "project": "Skittyblock/QuietDown",
+    "commit": "a2962f2686162c3ff50cf8da9f0e9828f13459d0",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "125-267",
+        "role": "menu, shortcut items, swipe gesture"
+      }
+    ],
+    "classes": [
+      "SBIconView",
+      "SBSApplicationShortcutItem",
+      "SBUIAppIconForceTouchControllerDataProvider",
+      "SBUIAppIconForceTouchController",
+      "SpringBoard"
+    ],
+    "methods": [
+      "-applicationShortcutItems",
+      "+activateShortcut:withBundleIdentifier:forIconView:",
+      "-setLocation:",
+      "-appIconForceTouchShortcutViewController:activateApplicationShortcutItem:",
+      "-applicationDidFinishLaunching:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "UIKit",
+      "SpringBoard",
+      "UserNotificationsUIKit",
+      "SpringBoardServices"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": "Prefs domain xyz.skitty.quietdown (refreshPrefs) + Darwin xyz.skitty.quietdown.prefschanged; mute entries stored in /var/mobile/Library/QuietDown/config.plist (ROOT_PATH_NS) as {id, timeStamp(-1=forever)}.",
+    "ios_versions": {
+      "min": "11.0",
+      "max": null,
+      "notes": "control Depends firmware (>= 11.0); code has iOS 11-12 and iOS 13+ selector variants (comments). Uses <rootless.h> ROOT_PATH_NS so rootless builds are possible, but control Architecture iphoneos-arm (rootful). Upper bound unverified.",
+      "evidence": "source_analysis"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": true,
+      "rootless": null,
+      "roothide": null
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0: copy only into GPL projects; otherwise re-implement the per-layer hook idea.",
+    "reuse_value": 4,
+    "disable_method": "Disable in Settings > QuietDown (hooks only %init'ed when enabled at launch → respring); delete config.plist entries; uninstall.",
+    "test_method": "Long-press an app icon: 'Mute Options' appears; selecting it shows the mute action sheet.",
+    "known_issues": null,
+    "alternatives": [],
+    "comparison": null,
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

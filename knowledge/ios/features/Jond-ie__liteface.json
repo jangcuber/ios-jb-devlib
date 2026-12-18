@@ -1,0 +1,79 @@
+[
+  {
+    "id": "IOS-PRIVACY_SECURITY_UX-LITEFACE-TOAST-001",
+    "name_ko": "모든 Face ID 프롬프트를 상단 작은 글리프(경량 UI)로 표시",
+    "name_en": "Show every Face ID prompt as the small top glyph (lightweight UI)",
+    "category": "privacy_security_ux",
+    "subcategories": [
+      "animations"
+    ],
+    "keywords": [
+      "Face ID 애니메이션",
+      "Face ID 작은 표시",
+      "face id small glyph",
+      "FaceIdToastViewController",
+      "lightweightUIMode",
+      "CoreAuthUI",
+      "iOS 18 Face ID",
+      "인증 UI"
+    ],
+    "summary": "Injected into CoreAuthUI only. FaceIdToastViewController -initWithGlyph:presentingController:title:lightweightUIMode: replaces mode 0 (centre box) with 2 (small top glyph used for hidden/locked apps). Presentation only — the authentication itself is unchanged. %ctor verifies class and selector before %init.",
+    "call_flow": "LAContext evaluate -> CoreAuthUI -> FaceIdToastViewController init (mode 0 -> 2)",
+    "project": "Jond-ie/liteface",
+    "commit": "5ff87f8cffa543f129f14e77786488fa67af8ae6",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-22",
+        "role": "whole tweak"
+      },
+      {
+        "path": "LiteFace.plist",
+        "lines": "1-1",
+        "role": "CoreAuthUI filter"
+      }
+    ],
+    "classes": [
+      "FaceIdToastViewController"
+    ],
+    "methods": [
+      "-initWithGlyph:presentingController:title:lightweightUIMode:"
+    ],
+    "functions": [],
+    "frameworks": [
+      "CoreAuthUI"
+    ],
+    "api_visibility": "private",
+    "target_processes": [
+      "com.apple.springboard"
+    ],
+    "prefs": null,
+    "ios_versions": {
+      "min": "18.0",
+      "max": "27.x",
+      "notes": "control firmware (>= 18.0), (<< 28.0); %ctor checks the selector exists.",
+      "evidence": "developer_claim"
+    },
+    "version_differences": null,
+    "schemes": {
+      "rootful": null,
+      "rootless": true,
+      "roothide": null
+    },
+    "dependencies": [
+      "ellekit"
+    ],
+    "license": "GPL-3.0",
+    "reuse": "reference-only",
+    "reuse_notes": "GPL-3.0; 22 lines.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "Open an app that uses Face ID (e.g. password manager): small glyph at top instead of box.",
+    "known_issues": null,
+    "alternatives": [],
+    "comparison": "Safe pattern for auth-UI theming: change only presentation parameters, never the evaluation result.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18"
+  }
+]

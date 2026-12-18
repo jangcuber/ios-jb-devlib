@@ -1,0 +1,118 @@
+{
+  "id": "GeoSn0w/OpenJailbreak",
+  "platform": "ios",
+  "curated": {
+    "analyzed_by": "agent:g5-multitask-apps",
+    "analyzed_at": "2026-12-18",
+    "name": "OpenJailbreak",
+    "summary": "Open-source jailbreak project (GPL)",
+    "summary_ko": "오픈소스 탈옥 프로젝트(iOS 11-16).",
+    "tier": "reference-only",
+    "reuse_value": 0,
+    "categories": [
+      "system_utility"
+    ],
+    "notes": "RESTRICTED reference (public jailbreak exploits (research reference)). Restored 2026-12-18 at the user's request; previously excluded. Never execute its scripts/binaries; not analysed in depth yet.",
+    "verification": "triage (README/control/license only)",
+    "features": [],
+    "license_note": "GPL-3.0",
+    "exclusion_reason": "Policy: jailbreak exploits.",
+    "restricted": "public jailbreak exploits (research reference)",
+    "policy_history": "Policy: jailbreak exploits."
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/GeoSn0w/OpenJailbreak",
+      "owner": "GeoSn0w",
+      "description": "GeoSn0w's OpenJailbreak Project, an open-source iOS 11 to iOS 13 Jailbreak project & vault.",
+      "language": "C",
+      "license": "GPL-3.0",
+      "stars": 409,
+      "forks": 47,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-07-07T11:04:40Z",
+      "created_at": "2020-05-29T21:55:34Z",
+      "default_branch": "master",
+      "size_kb": 2309,
+      "topics": [
+        "hacktoberfest",
+        "ios",
+        "jailbreak",
+        "kernel",
+        "xnu"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0",
+      "iOS Exploits Collection/iOS 13/tfp0 Kernel Exploits/time_waste/LICENSE": "GPL-3.0",
+      "iOS Exploits Collection/iOS 12/tfp0 Kernel Exploits/sock_port/LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "11b74af92c8aeff0bcbb147ea0f902229228898e",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 6715,
+      "Header": 6382,
+      "Objective-C": 2997
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [
+        "sock_port"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "IOKit",
+      "UIKit",
+      "XCTest",
+      "device",
+      "libkern",
+      "mach",
+      "netinet",
+      "openssl",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "app_tweaks_social",
+      "audio_media",
+      "files_packages",
+      "system_utility"
+    ],
+    "category_scores": {
+      "audio_media": 1,
+      "files_packages": 1,
+      "system_utility": 1,
+      "app_tweaks_social": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

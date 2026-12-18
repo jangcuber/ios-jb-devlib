@@ -1,0 +1,98 @@
+{
+  "id": "CreatureSurvive/TweakSettings",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/CreatureSurvive/TweakSettings",
+      "owner": "CreatureSurvive",
+      "description": "Dedicated settings app for accessing tweaks preference bundles.",
+      "language": "Objective-C",
+      "license": "NONE",
+      "stars": 99,
+      "forks": 19,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2024-08-03T02:19:27Z",
+      "created_at": "2021-05-22T17:32:49Z",
+      "default_branch": "master",
+      "size_kb": 5776,
+      "topics": [
+        "ios",
+        "ios-app",
+        "jailbreak",
+        "jailbreak-tweak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "NONE",
+    "license_class": "none",
+    "license_files": {},
+    "source_available": true,
+    "analyzed_commit": "4162605bfebd2a925a681c81ed5f03c3152cb901",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 235,
+      "Header": 1060,
+      "Objective-C": 1469
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.creaturecoding.tweaksettings"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "tool",
+        "xcodeproj"
+      ],
+      "dependencies": [
+        "com.creaturecoding.preferred",
+        "firmware",
+        "preferenceloader"
+      ],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "CoreServices",
+      "CoreSpotlight",
+      "Preferences",
+      "UIKit",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "settings_app",
+      "tweak_prefs",
+      "homescreen"
+    ],
+    "category_scores": {
+      "homescreen": 1,
+      "settings_app": 2,
+      "tweak_prefs": 2
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

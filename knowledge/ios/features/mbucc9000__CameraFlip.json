@@ -1,0 +1,107 @@
+[
+  {
+    "id": "IOS-CAMERA-CAMERAFLIP-FLIPREC-001",
+    "name_ko": "녹화 중 끊김 없이 전/후면 카메라 전환 (AVAssetWriter 자체 녹화)",
+    "name_en": "Flip cameras mid-recording into one continuous file (own AVAssetWriter pipeline)",
+    "category": "camera",
+    "subcategories": [
+      "gestures"
+    ],
+    "keywords": [
+      "녹화 중 카메라 전환",
+      "flip camera while recording",
+      "double tap flip",
+      "AVAssetWriter",
+      "AVCaptureVideoDataOutput",
+      "AVCaptureAudioDataOutput",
+      "AVCaptureMovieFileOutput",
+      "PLCameraController",
+      "PLCameraView",
+      "더블탭 카메라 전환"
+    ],
+    "summary": "iOS 6 Camera (PhotoLibrary PLCameraController/PLCameraView). When recording starts, AVCaptureMovieFileOutput -startRecordingToOutputFileURL:recordingDelegate: is taken over by an FTRRecorder that adds AVCaptureVideoDataOutput + AVCaptureAudioDataOutput feeding one AVAssetWriter (sized for the back camera; front frames scaled via AVVideoScalingModeKey). A double-tap on the preview (PLCameraView gesture, replacing _handleOverlayViewDoubleTap:) calls PL's own -_reallyToggleCamera; only the video input changes, the mic input stays, sample timing is shifted to stay continuous. -stopRecording/-isRecording/-recordedDuration/-outputFileURL are answered for PL and PL's delegate callbacks fire normally so PL saves the file. Any setup failure falls back to the stock movie output.",
+    "call_flow": "record -> AVCaptureMovieFileOutput startRecording (hook) -> FTRRecorder startWithOutput -> data outputs -> AVAssetWriter ; double-tap -> beginFlip -> PLCameraView _reallyToggleCamera -> writer continues ; stop -> finishWriting -> PL delegate didFinishRecording",
+    "project": "mbucc9000/CameraFlip",
+    "commit": "e684bcfdb64e8a3a57512121e9f7a3d492130960",
+    "files": [
+      {
+        "path": "Tweak.x",
+        "lines": "1-60",
+        "role": "design notes + PL interfaces"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "264-960",
+        "role": "FTRRecorder"
+      },
+      {
+        "path": "Tweak.x",
+        "lines": "1123-1275",
+        "role": "gesture + hooks"
+      }
+    ],
+    "classes": [
+      "PLCameraController",
+      "PLCameraView",
+      "AVCaptureMovieFileOutput",
+      "AVCaptureSession",
+      "AVAssetWriter",
+      "AVAssetWriterInput",
+      "AVCaptureVideoDataOutput",
+      "AVCaptureAudioDataOutput"
+    ],
+    "methods": [
+      "-startRecordingToOutputFileURL:recordingDelegate:",
+      "-stopRecording",
+      "-isRecording",
+      "-recordedDuration",
+      "-outputFileURL",
+      "-commitConfiguration",
+      "-_reallyToggleCamera",
+      "-_toggleCameraButtonWasPressed:",
+      "-_handleOverlayViewDoubleTap:",
+      "-cameraControllerModeDidChange:"
+    ],
+    "functions": [
+      "CMSampleBufferCreateCopyWithNewTiming"
+    ],
+    "frameworks": [
+      "AVFoundation",
+      "CoreMedia",
+      "PhotoLibrary"
+    ],
+    "api_visibility": "mixed",
+    "target_processes": [
+      "com.apple.camera"
+    ],
+    "prefs": "none",
+    "ios_versions": {
+      "min": "6.0",
+      "max": "6.x",
+      "evidence": "source_analysis",
+      "notes": "Makefile TARGET iphone:clang:6.1:6.0; PLCameraController (iOS 6 PhotoLibrary). Modern iOS Camera (CAM*) is different."
+    },
+    "schemes": {
+      "rootful": true,
+      "rootless": false,
+      "roothide": false
+    },
+    "dependencies": [
+      "mobilesubstrate"
+    ],
+    "license": "MIT",
+    "reuse": "full",
+    "reuse_notes": "MIT.",
+    "reuse_value": 3,
+    "disable_method": "Uninstall.",
+    "test_method": "iOS 6: record video, double-tap preview twice, stop: single file with both cameras.",
+    "known_issues": "Writer sized for back camera; front frames upscaled.",
+    "alternatives": [
+      "IOS-CAMERA-RECORDPAUSE-PAUSE-001"
+    ],
+    "comparison": "RecordPause uses AVCaptureMovieFileOutput pause/resume on modern CameraUI; CameraFlip replaces the movie output with its own AVAssetWriter to allow input swaps.",
+    "evidence": "source_analysis",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  }
+]

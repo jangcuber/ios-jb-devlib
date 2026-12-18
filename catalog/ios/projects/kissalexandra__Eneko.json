@@ -1,0 +1,150 @@
+{
+  "id": "kissalexandra/Eneko",
+  "platform": "ios",
+  "curated": {
+    "name": "Eneko",
+    "tier": "valuable",
+    "reuse_value": 3,
+    "summary": "Live (video) wallpapers for lock and home screen on iOS 14+.",
+    "summary_ko": "iOS 14+ 라이브(영상) 배경화면.",
+    "categories": [
+      "lockscreen",
+      "theming"
+    ],
+    "code_quality": "medium",
+    "verification": "metadata_only",
+    "features": [],
+    "buildable": "unknown",
+    "notes": "GPL-3.0; by Traurige.",
+    "ios_min": "14.0",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "9afd4f462229c0016ae80c2d5412c2ffe2279b44"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/kissalexandra/Eneko",
+      "owner": "kissalexandra",
+      "description": "Live wallpapers for iOS",
+      "language": "Objective-C",
+      "license": "GPL-3.0",
+      "stars": 135,
+      "forks": 28,
+      "fork": false,
+      "parent": null,
+      "archived": true,
+      "pushed_at": "2025-04-08T07:33:09Z",
+      "created_at": "2021-04-25T18:19:39Z",
+      "default_branch": "main",
+      "size_kb": 17517,
+      "topics": [
+        "homescreen",
+        "ios",
+        "jailbreak-tweak",
+        "livewallpaper",
+        "lockscreen",
+        "objective-c",
+        "video-wallpaper"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "COPYING": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "9afd4f462229c0016ae80c2d5412c2ffe2279b44",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 188,
+      "Objective-C": 823
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "dev.traurige.eneko"
+      ],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "com.mrgcgamer.libgcuniversal",
+        "firmware",
+        "gcuniversal",
+        "mobilesubstrate",
+        "preferenceloader"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AVFoundation",
+      "Preferences",
+      "SafariServices",
+      "UIKit"
+    ],
+    "hooked_classes": [
+      "CCUIModularControlCenterOverlayViewController",
+      "CSCoverSheetViewController",
+      "CSModalButton",
+      "NSProcessInfo",
+      "SBBacklightController",
+      "SBDashBoardCameraPageViewController",
+      "SBIconController",
+      "SBLockScreenEmergencyCallViewController",
+      "SBLockScreenManager",
+      "SBMediaController",
+      "SiriUIBackgroundBlurView",
+      "SpringBoard",
+      "TUCall"
+    ],
+    "hooked_class_count": 13,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "lockscreen",
+      "ipados",
+      "springboard",
+      "homescreen",
+      "aod",
+      "controlcenter"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "homescreen": 2,
+      "lockscreen": 8,
+      "aod": 2,
+      "controlcenter": 2,
+      "theming": 1,
+      "camera": 2,
+      "audio_media": 2,
+      "ipados": 3,
+      "system_utility": 1,
+      "phone_messages": 2,
+      "siri_search": 2,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "archived",
+    "updated_at": "2026-12-18"
+  }
+}

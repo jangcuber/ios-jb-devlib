@@ -1,0 +1,29 @@
+{
+  "id": "jb-paths",
+  "platform": "ios",
+  "name": "Jailbreak path helpers",
+  "name_ko": "탈옥 경로 처리 (rootful/rootless/roothide)",
+  "summary": "Resolve jailbreak-owned and user-data paths for rootful (/), rootless (/var/jb) and roothide (jbroot()) builds; prefs plist / Application Support / Logs helpers",
+  "keywords": [
+    "rootless",
+    "rootful",
+    "roothide",
+    "/var/jb",
+    "jbroot",
+    "libroot",
+    "THEOS_PACKAGE_INSTALL_PREFIX",
+    "prefs path",
+    "path"
+  ],
+  "language": "Objective-C",
+  "files": [
+    "src/DLPaths.h"
+  ],
+  "depends_on": [],
+  "license": "MIT",
+  "provenance": [],
+  "provenance_note": "original code written for devlib; no third-party code copied",
+  "build_status": "build_verified",
+  "build_check": "compiled + linked into templates/tweak-logos-rootless (Theos 13c2237, iPhoneOS16.5 SDK, arm64+arm64e, rootless) and tweak-logos-rootful (iPhoneOS14.5 SDK) on 2026-12-18; not run on a device",
+  "usage": "#import \"DLPaths.h\"  DLJBPath(@\"/Library/Foo\"); DLPrefsPlistPath(@\"com.me.x\"); roothide builds: -DDL_SCHEME_ROOTHIDE=1"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "theiphoneos1project/MicroInjector",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/theiphoneos1project/MicroInjector",
+      "owner": "theiphoneos1project",
+      "description": "A powerful runtime code injection platform designed specifically for iPhone OS 1, targeted for armv6 devices.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 17,
+      "forks": 0,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-09-11T03:55:50Z",
+      "created_at": "2026-07-05T00:46:44Z",
+      "default_branch": "main",
+      "size_kb": 52,
+      "topics": [
+        "armv6",
+        "injector",
+        "ios1",
+        "iphoneos1",
+        "pxl",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "e3dd8ac11da64a948205a673043768ce62ce0d30",
+    "remote_status": "ok",
+    "languages_loc": {
+      "C": 976,
+      "Header": 349,
+      "Objective-C": 1396
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [],
+      "theos_targets": [],
+      "min_ios_from_target": [],
+      "sdk_from_target": [],
+      "archs": [],
+      "control_architectures": [],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CoreFoundation",
+      "UIKit",
+      "mach",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "files_packages",
+      "hardware_buttons",
+      "floating_windows",
+      "battery_charging",
+      "audio_media",
+      "phone_messages"
+    ],
+    "category_scores": {
+      "hardware_buttons": 1,
+      "floating_windows": 1,
+      "battery_charging": 1,
+      "audio_media": 1,
+      "files_packages": 2,
+      "phone_messages": 1,
+      "dev_runtime": 1
+    },
+    "reuse_value_auto": 3,
+    "relevance_auto": 2,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

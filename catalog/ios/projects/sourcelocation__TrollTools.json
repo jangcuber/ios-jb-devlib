@@ -1,0 +1,112 @@
+{
+  "id": "sourcelocation/TrollTools",
+  "platform": "ios",
+  "curated": {},
+  "auto": {
+    "github": {
+      "url": "https://github.com/sourcelocation/TrollTools",
+      "owner": "sourcelocation",
+      "description": "TrollTools - Revolutionizing iOS 15 customisation",
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "stars": 451,
+      "forks": 34,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2023-11-26T15:36:29Z",
+      "created_at": "2022-10-21T14:30:43Z",
+      "default_branch": "main",
+      "size_kb": 4829,
+      "topics": [
+        "customisation",
+        "customization",
+        "ios",
+        "iphone",
+        "jb",
+        "swift",
+        "swiftui",
+        "themes",
+        "trollstore",
+        "trolltools"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "fa85ff8b800448c3ef9e68530b6e1ae296fd1626",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Header": 412,
+      "Swift": 3333,
+      "C": 363,
+      "Objective-C": 1584
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "net.sourceloc.trolltoolsroothelper"
+      ],
+      "theos_targets": [
+        "iphone:clang:14.5:14.0"
+      ],
+      "min_ios_from_target": [
+        "14.0"
+      ],
+      "sdk_from_target": [
+        "14.5"
+      ],
+      "archs": [
+        "arm64"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "tool"
+      ],
+      "dependencies": [],
+      "target_bundles": [],
+      "target_executables": [],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "Security",
+      "SpringBoardServices",
+      "UIKit",
+      "arpa",
+      "dispatch",
+      "mach",
+      "netinet",
+      "objc",
+      "sys"
+    ],
+    "hooked_classes": [],
+    "hooked_class_count": 0,
+    "hook_method_count": 0,
+    "categories_auto": [
+      "system_utility",
+      "app_tweaks_social",
+      "location_time"
+    ],
+    "category_scores": {
+      "system_utility": 2,
+      "app_tweaks_social": 1,
+      "location_time": 1
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 2,
+    "maintenance_auto": "slow",
+    "updated_at": "2026-12-18"
+  }
+}

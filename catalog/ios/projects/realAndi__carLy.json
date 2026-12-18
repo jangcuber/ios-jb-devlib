@@ -1,0 +1,143 @@
+{
+  "id": "realAndi/carLy",
+  "platform": "ios",
+  "curated": {
+    "name": "carLy",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "summary": "Synced lyrics and a customizable Now Playing screen for CarPlay.",
+    "summary_ko": "CarPlay용 동기화 가사 및 커스텀 Now Playing 화면.",
+    "categories": [
+      "music",
+      "audio_media",
+      "external_input"
+    ],
+    "notes": "In g4 area (music/CarPlay) but not deep-analysed due to time; good candidate for a follow-up pass. MIT.",
+    "verification": "metadata_only",
+    "analyzed_by": "agent:g4_cc_media_hw",
+    "analyzed_at": "2026-12-18"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/realAndi/carLy",
+      "owner": "realAndi",
+      "description": "Time-synced lyrics on CarPlay's own Now Playing screen for Spotify, Apple Music and other audio apps. Jailbreak tweak, Sileo/APT package.",
+      "language": "Objective-C",
+      "license": "MIT",
+      "stars": 3,
+      "forks": 1,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2026-10-18T21:53:02Z",
+      "created_at": "2026-10-18T21:33:04Z",
+      "default_branch": "main",
+      "size_kb": 4539,
+      "topics": [
+        "carplay",
+        "ios-jb",
+        "jailbreak",
+        "tweak"
+      ],
+      "status": "ok"
+    },
+    "license_effective": "MIT",
+    "license_class": "permissive",
+    "license_files": {
+      "LICENSE": "MIT"
+    },
+    "source_available": true,
+    "analyzed_commit": "165d2bf7152dc0a3e967565edbce8c09cbadde6f",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Objective-C": 22734,
+      "Header": 3257,
+      "Swift": 43,
+      "Logos": 1870
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.andi.carly"
+      ],
+      "theos_targets": [
+        "iphone:clang:latest:15.0"
+      ],
+      "min_ios_from_target": [
+        "15.0"
+      ],
+      "sdk_from_target": [
+        "latest"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm64"
+      ],
+      "package_schemes": [
+        "rootless"
+      ],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [],
+      "dependencies": [
+        "firmware",
+        "mobilesubstrate",
+        "preferenceloader",
+        "sqlite3"
+      ],
+      "target_bundles": [
+        "com.apple.CarPlayTemplateUIHost",
+        "com.apple.Music",
+        "com.spotify.client"
+      ],
+      "target_executables": [],
+      "rootless_signal": true,
+      "roothide_signal": false,
+      "rootful_signal": false,
+      "uses_orion": false,
+      "builds_with": "unknown"
+    },
+    "frameworks": [
+      "CommonCrypto",
+      "CoreFoundation",
+      "CoreGraphics",
+      "Preferences",
+      "UIKit",
+      "UniformTypeIdentifiers",
+      "objc",
+      "os",
+      "sys"
+    ],
+    "hooked_classes": [
+      "CPUINowPlayingView",
+      "CPUINowPlayingViewController",
+      "CPUIPlayModeControlView",
+      "CPUITransportControlView",
+      "MCDNowPlayingViewController",
+      "MRNowPlayingPlayerClient",
+      "NSURLSessionTask"
+    ],
+    "hooked_class_count": 7,
+    "hook_method_count": 17,
+    "categories_auto": [
+      "music",
+      "audio_media",
+      "display",
+      "files_packages",
+      "app_tweaks_social"
+    ],
+    "category_scores": {
+      "display": 1,
+      "audio_media": 5,
+      "music": 11,
+      "files_packages": 1,
+      "app_tweaks_social": 1
+    },
+    "reuse_value_auto": 5,
+    "relevance_auto": 3,
+    "maintenance_auto": "active",
+    "updated_at": "2026-12-18"
+  }
+}

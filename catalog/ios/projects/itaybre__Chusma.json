@@ -1,0 +1,144 @@
+{
+  "id": "itaybre/Chusma",
+  "platform": "ios",
+  "curated": {
+    "name": "Chusma",
+    "tier": "valuable",
+    "reuse_value": 4,
+    "code_quality": "medium",
+    "summary": "Owner alert when Find My / Find My Friends locates the device (findmydeviced/fmflocatord hooks -> rocketbootstrap IPC -> own BBDataProvider). iOS 12-13.",
+    "summary_ko": "나의 찾기/친구 찾기로 기기 위치가 조회되면 소유자에게 알림 (데몬 훅 → rocketbootstrap IPC → 자체 알림 섹션). iOS 12-13.",
+    "categories": [
+      "privacy_security_ux",
+      "notifications",
+      "location_time"
+    ],
+    "ios_min": "12.0",
+    "rootful": true,
+    "package_ids": [
+      "com.itaysoft.chusma"
+    ],
+    "dependencies": [
+      "mobilesubstrate",
+      "com.rpetrich.rocketbootstrap",
+      "ws.hbang.common"
+    ],
+    "buildable": "unknown",
+    "notes": "Policy check: owner-side privacy alert; location is still delivered (no Find My disabling/spoofing).",
+    "features": [
+      "IOS-PRIVACY_SECURITY_UX-CHUSMA-LOCATEALERT-001"
+    ],
+    "verification": "source_analysis",
+    "analyzed_by": "agent:g3-lockscreen-notifications",
+    "analyzed_at": "2026-12-18",
+    "analyzed_commit": "d80ee19728ab11727eff6bc0be95aec68bad6e5c"
+  },
+  "auto": {
+    "github": {
+      "url": "https://github.com/itaybre/Chusma",
+      "owner": "itaybre",
+      "description": "Get a notifications when someone is tracking you through Find My iPhone or Find My Friends",
+      "language": "Logos",
+      "license": "GPL-3.0",
+      "stars": 11,
+      "forks": 5,
+      "fork": false,
+      "parent": null,
+      "archived": false,
+      "pushed_at": "2021-09-17T01:41:53Z",
+      "created_at": "2020-06-22T02:35:38Z",
+      "default_branch": "master",
+      "size_kb": 136,
+      "topics": [],
+      "status": "ok"
+    },
+    "license_effective": "GPL-3.0",
+    "license_class": "copyleft",
+    "license_files": {
+      "LICENSE": "GPL-3.0"
+    },
+    "source_available": true,
+    "analyzed_commit": "d80ee19728ab11727eff6bc0be95aec68bad6e5c",
+    "remote_status": "ok",
+    "languages_loc": {
+      "Logos": 276,
+      "Header": 15,
+      "Objective-C": 39
+    },
+    "build": {
+      "evidence": "static_analysis",
+      "package_ids": [
+        "com.itaysoft.chusma"
+      ],
+      "theos_targets": [
+        "iphone:13.3:12.0"
+      ],
+      "min_ios_from_target": [],
+      "sdk_from_target": [
+        "12.0"
+      ],
+      "archs": [
+        "arm64",
+        "arm64e"
+      ],
+      "control_architectures": [
+        "iphoneos-arm"
+      ],
+      "package_schemes": [],
+      "ci_package_schemes": [],
+      "theos_project_kinds": [
+        "aggregate",
+        "application",
+        "bundle",
+        "tweak"
+      ],
+      "dependencies": [
+        "Cephei",
+        "CepheiPrefs",
+        "com.rpetrich.rocketbootstrap",
+        "mobilesubstrate",
+        "rocketbootstrap",
+        "ws.hbang.common"
+      ],
+      "target_bundles": [
+        "com.apple.springboard"
+      ],
+      "target_executables": [
+        "findmydeviced",
+        "fmflocatord"
+      ],
+      "rootless_signal": false,
+      "roothide_signal": false,
+      "rootful_signal": true,
+      "uses_orion": false,
+      "builds_with": "theos"
+    },
+    "frameworks": [
+      "AppSupport",
+      "BulletinBoard",
+      "CepheiPrefs",
+      "SpringBoard",
+      "rocketbootstrap"
+    ],
+    "hooked_classes": [
+      "BBServer",
+      "FMDCommandHandlerLocate",
+      "FindBaseServiceProvider",
+      "SpringBoard"
+    ],
+    "hooked_class_count": 4,
+    "hook_method_count": 5,
+    "categories_auto": [
+      "notifications",
+      "springboard"
+    ],
+    "category_scores": {
+      "springboard": 2,
+      "notifications": 3
+    },
+    "reuse_value_auto": 2,
+    "relevance_auto": 3,
+    "maintenance_auto": "stale",
+    "updated_at": "2026-12-18"
+  }
+}
